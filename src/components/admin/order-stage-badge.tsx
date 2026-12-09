@@ -8,6 +8,7 @@ const VARIANT_BY_STAGE: Record<OrderStage, "default" | "secondary" | "outline" |
     awaitingApproval: "secondary",
     needsRevision: "destructive",
     delivered: "default",
+    archived: "outline",
   };
 
 const LABEL_BY_STAGE = Object.fromEntries(

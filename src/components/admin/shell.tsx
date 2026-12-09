@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  CheckCircle,
+  Buildings,
   ClockCounterClockwise,
   Gauge,
   Receipt,
@@ -12,6 +12,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { SignOutButton } from "@/components/client-area/sign-out-button";
 import { Separator } from "@/components/ui/separator";
+import type { UserRole } from "@/lib/auth/role";
 import { cn } from "@/lib/utils";
 
 /**
@@ -30,21 +31,24 @@ function displayNameFromEmail(email: string) {
 }
 
 const NAV_ITEMS = [
-  { href: "/admin", label: "Dashboard", icon: Gauge },
-  { href: "/admin/production/delivered", label: "Delivered projects", icon: CheckCircle },
-  { href: "/admin/clients", label: "Clients", icon: UsersThree },
-  { href: "/admin/projects", label: "Project history", icon: ClockCounterClockwise },
-  { href: "/admin/finance", label: "Invoices", icon: Receipt },
-];
+  { href: "/admin", label: "Dashboard", icon: Gauge, roles: ["admin", "employee"] },
+  { href: "/admin/clients", label: "Clients", icon: UsersThree, roles: ["admin"] },
+  { href: "/admin/projects", label: "Project history", icon: ClockCounterClockwise, roles: ["admin"] },
+  { href: "/admin/finance", label: "Invoices", icon: Receipt, roles: ["admin", "employee"] },
+  { href: "/admin/company", label: "Company", icon: Buildings, roles: ["admin"] },
+] as const;
 
 export function AdminShell({
   email,
+  role,
   children,
 }: {
   email: string;
+  role: UserRole;
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
+  const navItems = NAV_ITEMS.filter((item) => (item.roles as readonly string[]).includes(role));
 
   return (
     <div className="flex h-screen">
@@ -63,7 +67,7 @@ export function AdminShell({
         <Separator className="my-3" />
 
         <nav className="flex flex-1 flex-col gap-1">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const active =
               item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
             const Icon = item.icon;
@@ -79,7 +83,7 @@ export function AdminShell({
                 )}
               >
                 <Icon className="size-4" />
-                {item.label}
+                {item.href === "/admin/finance" && role === "employee" ? "My payouts" : item.label}
               </Link>
             );
           })}

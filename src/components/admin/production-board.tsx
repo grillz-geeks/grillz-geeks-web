@@ -6,7 +6,7 @@ import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status
 import { PriorityBadge } from "@/components/admin/priority-badge";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
-import { ORDER_STAGES, type MockOrder, type OrderStage } from "@/lib/mock/admin";
+import { ORDER_STAGES, type MockOrder, type OrderSegment, type OrderStage } from "@/lib/mock/admin";
 import { cn } from "@/lib/utils";
 
 const DOT_CLASS_BY_STAGE: Record<OrderStage, string> = {
@@ -15,15 +15,29 @@ const DOT_CLASS_BY_STAGE: Record<OrderStage, string> = {
   awaitingApproval: "bg-primary/75",
   needsRevision: "bg-destructive",
   delivered: "bg-primary",
+  archived: "bg-muted-foreground",
 };
 
-const BOARD_STAGES = ORDER_STAGES.filter((stage) => stage.value !== "delivered");
+const BOARD_STAGES = ORDER_STAGES.filter(
+  (stage) => stage.value !== "delivered" && stage.value !== "archived",
+);
 
-export function ProductionBoard({ orders }: { orders: MockOrder[] }) {
+export function ProductionBoard({
+  title,
+  segment,
+  orders,
+}: {
+  title: string;
+  segment: OrderSegment;
+  orders: MockOrder[];
+}) {
+  const segmentOrders = orders.filter((order) => order.segment === segment);
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="space-y-3">
+      <h3 className="text-sm font-medium">{title}</h3>
+      <div className="grid grid-cols-1 gap-4 rounded-lg bg-muted/40 p-4 sm:grid-cols-2 lg:grid-cols-4">
       {BOARD_STAGES.map((stage) => {
-        const stageOrders = orders.filter((order) => order.stage === stage.value);
+        const stageOrders = segmentOrders.filter((order) => order.stage === stage.value);
         return (
           <div key={stage.value} className="space-y-3">
             <div className="flex items-center gap-2">
@@ -69,6 +83,7 @@ export function ProductionBoard({ orders }: { orders: MockOrder[] }) {
           </div>
         );
       })}
+      </div>
     </div>
   );
 }
