@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Material de referência (não faz parte do app Next.js):
+    "design-system-v2/**",
   ]),
 ]);
 
