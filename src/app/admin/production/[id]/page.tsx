@@ -1,9 +1,11 @@
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/admin/back-link";
 import { OrderActionsMenu } from "@/components/admin/order-actions-menu";
+import { OrderAssignmentCard } from "@/components/admin/order-assignment-card";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
 import { OrderStageBadge } from "@/components/admin/order-stage-badge";
 import { PriorityBadge } from "@/components/admin/priority-badge";
+import { SegmentBadge } from "@/components/admin/segment-badge";
 import { TimelineImageSlot } from "@/components/admin/timeline-image-slot";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getMockOrder, mockOrders } from "@/lib/mock/admin";
@@ -37,7 +39,7 @@ export default async function OrderDetailPage({
   return (
     <div className="space-y-6 p-8">
       <div>
-        <BackLink href="/admin/production" label="Back to production" />
+        <BackLink href="/admin" label="Back to production" />
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <h1 className="text-2xl font-semibold">Order {order.orderNumber}</h1>
           <OrderStageBadge stage={order.stage} />
@@ -55,6 +57,12 @@ export default async function OrderDetailPage({
         </CardHeader>
         <CardContent>
           <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div>
+              <dt className="text-xs text-muted-foreground">Segment</dt>
+              <dd className="mt-1">
+                <SegmentBadge segment={order.segment} />
+              </dd>
+            </div>
             <div>
               <dt className="text-xs text-muted-foreground">Payment status</dt>
               <dd className="mt-1">
@@ -82,6 +90,11 @@ export default async function OrderDetailPage({
           </dl>
         </CardContent>
       </Card>
+
+      <OrderAssignmentCard
+        collaboratorId={order.collaboratorId}
+        collaboratorPercentage={order.collaboratorPercentage}
+      />
 
       <Card>
         <CardHeader>
