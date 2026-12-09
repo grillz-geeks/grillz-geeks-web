@@ -1,0 +1,358 @@
+{
+  "description": "Fontes canônicas do DS consumidas pelo layout. Exemplos genéricos e componentes sem aplicação não são apresentados como integrações comprovadas.",
+  "components": {
+    "button": {
+      "status": "shared",
+      "sources": [
+        "shared/gg-button.js",
+        "shared/icon-button.js",
+        "shared/link.js",
+        "components.template.css"
+      ]
+    },
+    "buybar": {
+      "status": "shared",
+      "sources": [
+        "shared/renderers/buybar/orderSummaryBar.template.js",
+        "shared/styles/buybar.css"
+      ]
+    },
+    "field": {
+      "status": "shared",
+      "sources": [
+        "fields/fields.css",
+        "fields/text-field.template.js",
+        "shared/renderers/forms/contact.template.js"
+      ]
+    },
+    "textarea": {
+      "status": "shared",
+      "sources": [
+        "fields/fields.css",
+        "fields/textarea.template.js",
+        "shared/renderers/forms/contact.template.js"
+      ]
+    },
+    "select": {
+      "status": "shared",
+      "sources": [
+        "fields/fields.css",
+        "fields/layout-selects.js",
+        "shared/renderers/forms/scope.template.js"
+      ]
+    },
+    "option": {
+      "status": "shared",
+      "sources": [
+        "shared/renderers/selection/choices.template.js",
+        "shared/styles/selection.css",
+        "components.template.css"
+      ]
+    },
+    "radio": {
+      "status": "shared",
+      "sources": [
+        "shared/selection-controls.js",
+        "shared/selection-controls.css",
+        "components.template.css"
+      ]
+    },
+    "checkbox": {
+      "status": "shared",
+      "sources": [
+        "shared/selection-controls.js",
+        "shared/selection-controls.css",
+        "components.template.css"
+      ]
+    },
+    "switch": {
+      "status": "shared",
+      "sources": [
+        "shared/selection-controls.js",
+        "shared/selection-controls.css",
+        "components.template.css"
+      ]
+    },
+    "segmented": {
+      "status": "shared",
+      "sources": [
+        "shared/renderers/selection/segmentedControl.template.js",
+        "components.template.css"
+      ]
+    },
+    "dropzone": {
+      "status": "shared",
+      "sources": [
+        "shared/renderers/dropzone/industryUploadEmpty.template.js",
+        "shared/renderers/forms/contact.template.js",
+        "shared/styles/dropzone.css"
+      ]
+    },
+    "file-chip": {
+      "status": "shared",
+      "sources": [
+        "shared/renderers/dropzone/uploadFileRow.template.js",
+        "shared/renderers/dropzone/uploadFileStatus.template.js",
+        "shared/renderers/dropzone/uploadPanelMarkup.template.js",
+        "shared/styles/dropzone.css",
+        "shared/styles/site.css"
+      ]
+    },
+    "header": {
+      "status": "shared",
+      "sources": [
+        "shared/header.template.html",
+        "shared/navigation.css",
+        "shared/styles/header.css"
+      ]
+    },
+    "footer": {
+      "status": "shared",
+      "sources": [
+        "shared/footer.js",
+        "shared/footer.css"
+      ]
+    },
+    "language-menu": {
+      "status": "shared",
+      "sources": [
+        "shared/header.template.html",
+        "shared/icon-button.js",
+        "shared/navigation.css"
+      ]
+    },
+    "tabs": {
+      "status": "shared",
+      "sources": [
+        "shared/renderers/project/batchProjectList.template.js",
+        "shared/styles/selection.css",
+        "shared/tabs-motion.js"
+      ]
+    },
+    "stepper": {
+      "status": "shared",
+      "sources": [
+        "shared/renderers/steps/artisanConfigStepper.template.js",
+        "shared/styles/site.css",
+        "shared/closing-cta.js",
+        "drawer/drawer.js",
+        "drawer/drawer.css"
+      ]
+    },
+    "big-numbers": {
+      "status": "shared",
+      "sources": [
+        "shared/big-numbers.js",
+        "shared/big-numbers.css"
+      ]
+    },
+    "card-choice": {
+      "status": "shared",
+      "sources": [
+        "cards/choice-card.template.js",
+        "cards/choice-card.css"
+      ]
+    },
+    "card-project": {
+      "status": "shared",
+      "sources": [
+        "cards/project-card.template.js",
+        "cards/project-card.css"
+      ]
+    },
+    "card-course": {
+      "status": "shared",
+      "sources": [
+        "shared/academy.js",
+        "shared/academy.css"
+      ]
+    },
+    "badge": {
+      "status": "shared",
+      "sources": [
+        "tags/tags.js",
+        "tags/tags.css",
+        "tags/layout-adapter.js"
+      ]
+    },
+    "work-card": {
+      "status": "shared",
+      "sources": [
+        "shared/selected-work.js",
+        "shared/selected-work.css",
+        "shared/cases-carousel.js",
+        "shared/cases-carousel.css"
+      ]
+    },
+    "accordion": {
+      "status": "shared",
+      "sources": [
+        "accordion/course-accordion.js",
+        "accordion/course-accordion.css",
+        "shared/renderers/services/services.template.js"
+      ]
+    },
+    "empty": {
+      "status": "shared",
+      "sources": [
+        "empty/empty.js",
+        "empty/empty.css",
+        "shared/renderers/dropzone/industryUploadEmpty.template.js",
+        "shared/renderers/project/batchEmpty.template.js"
+      ]
+    },
+    "toast": {
+      "status": "prepared",
+      "sources": [
+        "toast/toast.js",
+        "toast/toast.css"
+      ]
+    },
+    "alert": {
+      "status": "shared",
+      "sources": [
+        "alerts/alerts.js",
+        "alerts/alerts.css",
+        "shared/renderers/feedback/notify.template.js"
+      ]
+    },
+    "drawer": {
+      "status": "shared",
+      "sources": [
+        "drawer/drawer.css",
+        "drawer/drawer.js",
+        "shared/renderers/project/renderProjectDrawer.template.js"
+      ],
+      "note": "Drawer de projeto aplicado; stepper opcional preparado."
+    },
+    "lightbox": {
+      "status": "shared",
+      "sources": [
+        "lightbox/lightbox.js",
+        "lightbox/lightbox.css",
+        "shared/closing-cta.js"
+      ],
+      "note": "Lightbox aplicado em About; Dialog é variação disponível."
+    },
+    "container": {
+      "status": "shared",
+      "sources": [
+        "components.template.css",
+        "shared/styles/site.css"
+      ]
+    },
+    "section": {
+      "status": "shared",
+      "sources": [
+        "components.template.css",
+        "shared/styles/site.css"
+      ]
+    },
+    "grid": {
+      "status": "shared",
+      "sources": [
+        "components.template.css",
+        "shared/styles/site.css"
+      ]
+    },
+    "sidebar": {
+      "status": "admin",
+      "sources": []
+    },
+    "table": {
+      "status": "shared",
+      "sources": [
+        "shared/renderers/data/summaryTable.template.js",
+        "shared/renderers/data/industrySummaryDetails.template.js",
+        "shared/styles/site.css"
+      ],
+      "note": "Somente tabelas do site; admin fora do escopo."
+    },
+    "sla": {
+      "status": "admin",
+      "sources": []
+    },
+    "revenue": {
+      "status": "admin",
+      "sources": []
+    },
+    "breadcrumb": {
+      "status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "note": "Exemplo de catálogo; sem integração pública equivalente verificada."
+    },
+    "avatar": {
+      "status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "note": "Exemplo de catálogo; sem integração pública equivalente verificada."
+    },
+    "progress": {
+      "status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "note": "Exemplo de catálogo; sem integração pública equivalente verificada."
+    },
+    "sparkline": {
+      "status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "note": "Exemplo de catálogo; sem integração pública equivalente verificada."
+    },
+    "timeline": {
+      "status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "note": "Exemplo de catálogo; sem integração pública equivalente verificada."
+    },
+    "tooltip": {
+      "status": "shared",
+      "sources": [
+        "tooltip/tooltip.js",
+        "tooltip/tooltip.css"
+      ]
+    },
+    "skeleton": {
+      "status": "shared",
+      "sources": [
+        "skeleton/skeleton.js",
+        "skeleton/skeleton.css"
+      ],
+      "note": "Layout usa o renderer em modo estático para conteúdo reservado; carregamento usa o mesmo componente com animação."
+    },
+    "hero": {
+      "status": "shared",
+      "sources": [
+        "shared/home-hero.css",
+        "shared/hero-grillz.css",
+        "shared/hero-grillz-motion.js",
+        "shared/styles/site.css",
+        "shared/gg-button.js"
+      ],
+      "note": "Estrutura em src/frame.html home(); documentação usa o build original."
+    },
+    "sound": {
+      "status": "shared",
+      "sources": [
+        "shared/sound.css",
+        "shared/sound.js"
+      ],
+      "note": "Header Blueprint Continuum; inicialização opcional por clique."
+    },
+    "card-highlight": {
+      "status": "shared",
+      "sources": [
+        "shared/academy.js",
+        "shared/academy.css"
+      ],
+      "assets": "src/assets/academy/highlights-3d-v1/",
+      "note": "Variação editorial illustrated-3d usada em Academy → Built for real work. Assets embutidos por scripts/build.mjs."
+    }
+  }
+}

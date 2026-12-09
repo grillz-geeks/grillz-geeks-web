@@ -1,0 +1,157 @@
+/* Ponte prototipo -> design-system-v2 (fundamentos).
+   Liga as variaveis do prototipo aos tokens --gg-* de design-system-v2/tokens/tokens.css.
+   So troca valores de variaveis: nenhuma marcacao, layout ou componente muda.
+   Lado claro de light-dark() fica como estava: o design system so define o tema escuro.
+   #gg2#gg2 garante prioridade sobre os estilos que as paginas injetam em tempo de execucao. */
+
+#gg2#gg2{
+  --radius-card:var(--gg-radius-24);
+  --paper:light-dark(#fff,var(--gg-color-bg-page));
+  --ink:light-dark(#232524,var(--gg-color-text-primary));
+  --muted:light-dark(#666b67,var(--gg-color-text-secondary));
+  --soft:light-dark(#f1f2ef,var(--gg-color-bg-surface));
+  --line:light-dark(#ccd0c9,var(--gg-color-border-default));
+  --inverse:light-dark(#fff,var(--gg-color-bg-page));
+  font-family:var(--gg-font-family-sans);
+}
+
+/* Paginas escuras: Services, Contato */
+#gg2#gg2 .svc-root,#gg2#gg2 .ct-root{
+  --bg:var(--gg-color-bg-page);
+  --paper:var(--gg-color-neutral-850);
+  --card:var(--gg-color-bg-surface);
+  --card2:var(--gg-color-bg-raised);
+  --ink:var(--gg-color-text-primary);
+  --muted:var(--gg-color-text-secondary);
+  --dim:var(--gg-color-neutral-600);
+  --line:var(--gg-color-border-default);
+  --fill:var(--gg-color-accent);
+  --fill-hi:var(--gg-color-gold-300);
+  --radius:var(--gg-radius-24);
+  --font:var(--gg-font-family-sans);
+  --mono:var(--gg-font-family-mono);
+  --ease:var(--gg-ease-soft);
+  --pop:var(--gg-ease-pop);
+  --ct-pop:var(--gg-ease-pop);
+  --out:var(--gg-ease-out);
+}
+
+/* Area administrativa: valores do modo admin do design system */
+#gg2#gg2 .admin-ui{
+  --bg:var(--gg-color-neutral-950);
+  --card:var(--gg-color-neutral-850);
+  --card2:var(--gg-color-neutral-800);
+  --ink:var(--gg-color-text-primary);
+  --muted:var(--gg-color-text-secondary);
+  --line:var(--gg-color-border-default);
+  --fill:var(--gg-color-accent);
+  --fill-hi:var(--gg-color-gold-300);
+  --r:var(--gg-radius-24);
+  --font:var(--gg-font-family-sans);
+  --mono:var(--gg-font-family-mono);
+  --ad-soft:var(--gg-ease-soft);
+  --pop:var(--gg-ease-pop);
+}
+
+/* Blocos escuros dentro das paginas claras */
+#gg2#gg2 .industry-summary{
+  --paper:var(--gg-color-neutral-850);
+  --ink:var(--gg-color-text-primary);
+  --muted:var(--gg-color-text-secondary);
+  --line:var(--gg-color-border-default);
+  --inverse:var(--gg-color-bg-page);
+}
+#gg2#gg2 .custom-choice,#gg2#gg2 .industry-content{
+  --fill:var(--gg-color-accent);
+  --fill-hi:var(--gg-color-gold-300);
+  --custom-ease:var(--gg-ease-route);
+}
+
+/* ---------- Button do design system nos CTAs do site público ----------
+   As cores do botão seguem --ink/--paper do contexto, como o botão antigo fazia:
+   no tema escuro são os tokens do DS; no tema claro o botão fica escuro sobre fundo claro. */
+#gg2 .gg-button:not(.gg-button--accent,.gg-button--brand,.gg-button--inverse){
+  --gg-btn-ink:var(--ink);
+  --gg-btn-paper:var(--paper);
+  --gg-button-primary-bg:var(--gg-btn-ink);
+  --gg-button-primary-text:var(--gg-btn-paper);
+  /* Inverse do DS: botão claro (tema escuro) tem bolinha no azul da marca e seta na cor do botão */
+  --gg-button-circle-bg:light-dark(var(--gg-btn-paper),var(--gg-color-brand-navy));
+  --gg-button-circle-text:var(--gg-btn-ink);
+  --gg-button-ghost-border:color-mix(in srgb,var(--gg-btn-ink) 45%,transparent);
+  --gg-cad-guide:color-mix(in srgb,var(--gg-btn-ink) 35%,transparent);
+  --gg-cad-focus:var(--gg-btn-ink);
+  --gg-cad-dimension-color:color-mix(in srgb,var(--gg-btn-ink) 55%,transparent);
+}
+/* Fotos e faixas escuras: o botão é sempre o do tema escuro */
+#gg2 :is(.home-hero .hero-actions,.closing-banner,.academy-card) .gg-button{--gg-btn-ink:var(--gg-color-text-primary);--gg-btn-paper:var(--gg-color-bg-page);--gg-button-circle-bg:var(--gg-color-brand-navy)}
+#gg2 .gg-button--ghost{color:var(--gg-btn-ink)}
+/* O reset do protótipo (#gg2 button{font:inherit}) não pode apagar a tipografia do componente */
+#gg2 .gg-button{font-size:var(--gg-density-body);font-weight:var(--gg-font-weight-regular)}
+#gg2 .gg-button--sm{font-size:var(--gg-font-size-14)}
+#gg2 .gg-button--lg{font-size:var(--gg-font-size-17)}
+#gg2 .gg-button:disabled{opacity:1}
+#gg2#gg2 .gg-button:focus-visible{outline:none}
+/* Encaixes de layout que os botões antigos tinham */
+#gg2 .svc-root .svc-buy .gg-button{flex:1;min-width:0;white-space:normal}
+#gg2 .ct-root .ct-submit .gg-button{flex:1 0 calc(100% - 36px)}
+
+/* ---------- Accordion do design system no FAQ de Services ---------- */
+#gg2 .gg-accordion__heading{margin:0;font:inherit;letter-spacing:normal}
+#gg2 .gg-accordion__trigger{font-size:clamp(19px,1.6vw,26px);line-height:1.2;letter-spacing:-.02em}
+#gg2 .gg-accordion--sm .gg-accordion__trigger{font-size:var(--gg-font-size-17)}
+#gg2#gg2 .gg-accordion__trigger:focus-visible{outline:var(--gg-border-hairline) solid var(--gg-color-text-primary);outline-offset:var(--gg-space-1)}
+/* ---------- Logo do design system no header ----------
+   O SVG vem do símbolo #gg-logo de design-system-v2/index.template.html (injetado pelo build).
+   64px no desktop; 44px abaixo de 768px (o header mobile mantém 72px de altura). Cores da marca preservadas. */
+#gg2 .header .logo{display:flex;align-items:center}
+#gg2 .header .logo .gg-logo{display:block;height:var(--gg-space-16);width:auto;aspect-ratio:1279.63/1033.11;flex:none}
+@media (max-width:767px){#gg2 .header .logo .gg-logo{height:var(--gg-space-11)}}
+
+/* ---------- Header do design system: links com interação CAD e Account ----------
+   O layout do header (grid, pílula deslizante, menu mobile, seletor de idioma) continua o do protótipo.
+   Cantos e quadrado CAD seguem a cor do texto do link (claro sobre foto, escuro no tema claro). */
+#gg2 .header .gg-header__link{position:relative;--gg-cad-focus:currentColor;--gg-cad-guide:color-mix(in srgb,currentColor 40%,transparent)}
+#gg2#gg2 .header .gg-header__link:focus-visible{outline:none}
+#gg2 .header .gg-header__link .gg-cad-label__real{font-weight:inherit}
+#gg2 .header .gg-header__link[aria-current="page"] .gg-cad-label__real{font-weight:var(--gg-font-weight-bold)}
+/* Account do topo fica sobre a foto na Home e na Academy: sempre a versão do tema escuro. O do menu mobile segue o painel. */
+#gg2:is(.is-home,.is-academy) .header .header-actions .header-account{--gg-btn-ink:var(--gg-color-text-primary);--gg-btn-paper:var(--gg-color-bg-page)}
+
+/* Header no desktop (≥900px, onde o menu fica na linha): menu a 56px do logo, igual ao Header do design system.
+   Idioma e Account seguem à direita. Abaixo disso, o header mobile não muda.
+   #gg2#gg2: o navigation.css do protótipo é carregado depois desta ponte. */
+@media (min-width:900px){
+ #gg2#gg2 .header{grid-template-columns:auto minmax(0,1fr) auto}
+ #gg2#gg2 .header .nav{justify-self:start;margin-inline-start:calc(var(--gg-space-14) - 24px)}
+}
+
+/* ---------- Seletor de idioma: botão lang do design system (Header) ----------
+   Mesmo visual do DS (ghost circular, código EN/PT/ES em mono). O dropdown com bandeiras continua igual. */
+
+/* ---------- Títulos: Code Pro Black LC do design system ----------
+   Só h1–h6 (as perguntas do FAQ continuam no texto do componente). Corpo, botões e IBM Plex Mono não mudam. */
+#gg2 :where(h1,h2,h3,h4,h5,h6):where(:not(.gg-accordion__heading)){font-family:var(--gg-font-family-display)}
+
+/* ---------- Galeria do About: Work card gallery com fundo branco (padrão do design system) ---------- */
+#gg2#gg2 gg-about-gallery .ag-placeholder,#gg2#gg2 gg-about-gallery .ag-placeholder-surface{background:var(--gg-color-neutral-0);color:var(--gg-color-neutral-1000)}
+#gg2#gg2 gg-about-gallery .ag-placeholder-surface{border:var(--gg-border-hairline) solid var(--gg-color-neutral-200)}
+#gg2#gg2 gg-about-gallery .ag-placeholder-art{background:linear-gradient(165deg,var(--gg-color-brand-mist) 0%,color-mix(in srgb,var(--gg-color-brand-mist) 70%,var(--gg-color-neutral-0)) 20%,var(--gg-color-neutral-0) 51%,var(--gg-color-neutral-0) 100%)}
+#gg2#gg2 gg-about-gallery .ag-placeholder-surface::after{background-image:linear-gradient(color-mix(in srgb,var(--gg-color-brand-navy) 7%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--gg-color-brand-navy) 7%,transparent) 1px,transparent 1px)}
+#gg2#gg2 gg-about-gallery .ag-placeholder-tag{border-color:color-mix(in srgb,var(--gg-color-neutral-1000) 50%,transparent);background:color-mix(in srgb,var(--gg-color-neutral-0) 78%,transparent);color:var(--gg-color-neutral-1000);font-weight:700}
+#gg2#gg2 gg-about-gallery .ag-placeholder-center{color:color-mix(in srgb,var(--gg-color-neutral-1000) 20%,transparent)}
+
+#gg2#gg2 gg-about-gallery .ag-placeholder-copy{color:var(--gg-color-brand-navy)}
+/* O design system traz o contorno como padrão dos primários; no layout ele só aparece na Blueprint Continuum (classe gg-button--ring, aplicada pelo gg-button.js). */
+#gg2 :is(.gg-button--primary,.gg-button--inverse,.gg-button--brand,.gg-button--accent):not(.gg-button--ring){border-width:var(--gg-border-none);border-color:var(--gg-color-alpha-clear);box-shadow:none}
+/* Blueprint Continuum, páginas claras (About e Contact): cantos e medidas do hover em navy para aparecerem sobre o fundo branco */
+#gg2[data-background-variant="blueprint-continuum"] :is(gg-about-gallery,.ct-root) .gg-button--ring{--gg-cad-guide:color-mix(in srgb,var(--gg-color-brand-navy) 45%,transparent);--gg-cad-focus:var(--gg-color-brand-navy);--gg-cad-dimension-color:color-mix(in srgb,var(--gg-color-brand-navy) 70%,transparent)}
+
+/* Outline icons follow the contextual ink of the layout. */
+#gg2 .gg-button--icon{--gg-icon-button-ink:var(--gg-btn-ink)}
+
+/* Initial typography, dimensions, outline and focus come from the DS. */
+#gg2 .header .gg-button--initial{--gg-icon-button-ink:var(--gg-color-neutral-0);--gg-cad-focus:var(--gg-color-neutral-0)}
+
+/* Services FAQ follows the light blueprint surface rather than the legacy dark tokens. */
+#gg2[data-background-variant="blueprint-continuum"] .svc-root .gg-accordion{--gg-color-text-primary:#0c2266;--gg-color-text-secondary:rgba(12,34,102,.72);--gg-color-bg-page:#fff;--gg-color-border-default:rgba(12,34,102,.2);--gg-color-border-strong:rgba(12,34,102,.3)}

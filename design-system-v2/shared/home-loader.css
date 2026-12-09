@@ -1,0 +1,27 @@
+/* Only the Home / Blueprint Continuum participates in this lifecycle. */
+#gg2.is-home[data-background-variant="blueprint-continuum"] .gg-home-loader{position:absolute;left:0;right:0;top:var(--gg-home-loader-top,0px);height:var(--gg-home-loader-height,100svh);z-index:1000;background:none;isolation:isolate;color:#D6EAFF;cursor:pointer;touch-action:none}
+#gg2 .gg-home-loader__mark{position:absolute;left:50%;top:47%;width:min(46vw,360px);transform:translate(-50%,-50%);transform-origin:0 0}
+#gg2 .gg-home-loader__mark svg{display:block;width:100%;height:auto;overflow:visible;--gg-logo-ink:#0c2266;--gg-logo-outline:#fff}
+#gg2 .gg-home-loader__mark .fx{opacity:0}
+#gg2 .gg-home-loader__mark .gs,#gg2 .gg-home-loader__mark svg>g .fx{transform-box:fill-box;transform-origin:center}
+#gg2 .gg-home-loader__trace{fill:none;stroke:#EFB941;stroke-width:7;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+#gg2 .gg-home-loader__cad{position:absolute;inset:-14px -16px;pointer-events:none}
+#gg2 .gg-home-loader__cad i{position:absolute;width:18px;height:18px;border:0 solid #D6EAFF;opacity:.7}
+#gg2 .gg-home-loader__cad i:nth-child(1){left:0;top:0;border-width:1px 0 0 1px}#gg2 .gg-home-loader__cad i:nth-child(2){right:0;top:0;border-width:1px 1px 0 0}#gg2 .gg-home-loader__cad i:nth-child(3){left:0;bottom:0;border-width:0 0 1px 1px}#gg2 .gg-home-loader__cad i:nth-child(4){right:0;bottom:0;border-width:0 1px 1px 0}
+#gg2 .gg-home-loader__dim{position:absolute;left:0;right:0;top:-34px;display:flex;align-items:center;gap:8px;color:rgba(214,234,255,.6);font:500 10px/1 var(--gg-font-family-mono);letter-spacing:.12em}
+#gg2 .gg-home-loader__dim::before,#gg2 .gg-home-loader__dim::after{content:"";flex:1;height:1px;background:rgba(214,234,255,.35)}
+#gg2 .gg-home-loader__status{position:absolute;left:50%;top:calc(47% + min(23vw,180px) + 40px);transform:translateX(-50%);font:500 12px/1 var(--gg-font-family-mono);letter-spacing:.16em;color:#D6EAFF;white-space:nowrap;display:flex;gap:10px;align-items:center}
+#gg2 .gg-home-loader__status b{font-weight:500}
+#gg2 .gg-home-loader__status span{font-family:var(--gg-cad-font-pixel-family,"Doto",monospace);font-weight:800;font-size:18px;letter-spacing:.04em;color:#EFB941;min-width:3.2ch;text-align:right}
+#gg2 .gg-home-loader__bar{position:absolute;left:0;bottom:0;width:0;height:2px;background:#EFB941}
+#gg2 .gg-home-loader__skip{position:absolute;right:18px;bottom:16px;padding:10px 14px;border:1px solid rgba(214,234,255,.25);border-radius:99px;background:transparent;color:rgba(214,234,255,.6);font:500 11px/1 var(--gg-font-family-mono);letter-spacing:.14em;cursor:pointer}
+#gg2 .gg-home-loader__skip:focus-visible{outline:2px solid #EFB941;outline-offset:3px}
+#gg2.is-home[data-background-variant="blueprint-continuum"].gg-home-loading .header>*{opacity:0;pointer-events:none}
+#gg2.is-home[data-background-variant="blueprint-continuum"].gg-home-loading .home-hero>:not(.hero-product){opacity:0}
+#gg2.is-home[data-background-variant="blueprint-continuum"].gg-home-loading .hero-product{opacity:0}
+#gg2.is-home[data-background-variant="blueprint-continuum"].gg-home-loading #gg2-main>:not(.home-hero){visibility:hidden}
+#gg2.is-home[data-background-variant="blueprint-continuum"].gg-home-loading gg-footer{visibility:hidden}
+#gg2.is-home[data-background-variant="blueprint-continuum"].gg-home-flying .header .logo svg.gg-logo{visibility:hidden}
+#gg2 .gg-home-loader-line{display:block;overflow:clip;vertical-align:bottom;padding:0;margin:0}
+#gg2 .gg-home-loader-line>span{display:block;height:100%;white-space:nowrap}
+@media(max-width:520px){#gg2 .gg-home-loader__mark{width:72vw}#gg2 .gg-home-loader__status{top:calc(47% + 36vw + 34px)}}

@@ -1,0 +1,162 @@
+/* Shared field appearance. Native inputs, handlers and DOM order stay intact. */
+:root{--gg-field-radius:12px;--gg-field-light-bg:var(--gg-color-neutral-0,#fff);--gg-field-light-ink:var(--gg-color-brand-navy,#0c2266);--gg-field-light-muted:color-mix(in srgb,var(--gg-color-brand-navy) 70%,transparent);--gg-field-light-line:color-mix(in srgb,var(--gg-color-brand-navy) 50%,transparent);--gg-field-dark-bg:rgba(255,255,255,.04);--gg-field-dark-ink:var(--gg-color-neutral-0,#fff);--gg-field-dark-muted:#a9b7d3;--gg-field-dark-line:rgba(169,183,211,.7)}
+.gg-field,[data-field-surface="dark"]{--field-surface:var(--gg-field-dark-bg);--field-ink:var(--gg-field-dark-ink);--field-muted:var(--gg-field-dark-muted);--field-line:var(--gg-field-dark-line);--field-focus:var(--gg-color-brand-yellow,#f4bb38);--field-ring:color-mix(in srgb,var(--gg-color-brand-yellow) 18%,transparent);--field-outline:var(--gg-color-brand-yellow);--field-error:#ff9a86}
+[data-field-surface="light"]{--field-surface:var(--gg-field-light-bg);--field-ink:var(--gg-field-light-ink);--field-muted:var(--gg-field-light-muted);--field-line:var(--gg-field-light-line);--field-focus:var(--gg-color-brand-yellow,#f4bb38);--field-ring:color-mix(in srgb,var(--gg-color-brand-navy) 12%,transparent);--field-outline:var(--gg-color-brand-navy);--field-error:#b52c20}
+[data-field-surface] .gg-field{--field-surface:inherit;--field-ink:inherit;--field-muted:inherit;--field-line:inherit;--field-focus:inherit;--field-ring:inherit;--field-outline:inherit;--field-error:inherit}
+.gg-field__input{box-sizing:border-box;border:1px solid var(--field-line);border-radius:var(--gg-field-radius);background:var(--field-surface);color:var(--field-ink);caret-color:var(--gg-color-brand-yellow);font-family:var(--gg-font-family-sans);outline:none;box-shadow:none;transition:border-color 180ms ease,box-shadow 180ms ease,background-color 180ms ease}
+.gg-field__label,.gg-field__helper,.gg-field__counter{color:var(--field-muted)}
+.gg-field:hover .gg-field__input,.gg-field.is-hover .gg-field__input{border-color:var(--field-ink)}
+.gg-field__input:focus,.gg-field.is-focus .gg-field__input{border-color:var(--field-focus);box-shadow:0 0 0 3px var(--field-ring)}
+.gg-field__input[aria-invalid="true"],.gg-field.is-error .gg-field__input{border-color:var(--field-error)}
+.gg-field.is-error .gg-field__helper{color:var(--field-error)}
+.gg-field__input:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.gg-field--external .gg-field__label{position:static;transform:none;display:block;margin-bottom:8px;pointer-events:auto}
+.gg-field--external .gg-field__input{padding:16px;min-height:56px}
+.gg-field--inline .gg-field__input{min-height:36px;padding:4px 8px}
+.gg-field--inline .gg-field__label{font-size:13px}
+.ds-field-applications{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.ds-field-surface{padding:24px;border-radius:20px;background:var(--gg-color-brand-blueprint,#081d49);display:grid;gap:24px;width:100%}
+.ds-field-surface[data-field-surface="light"]{background:#f5f7fc}
+.ds-field-surface h3{color:var(--field-ink);font-size:18px;margin:0}
+
+#gg2#gg2#gg2#gg2{--field-surface:var(--gg-field-dark-bg);--field-ink:var(--gg-field-dark-ink);--field-muted:var(--gg-field-dark-muted);--field-line:var(--gg-field-dark-line);--field-focus:var(--gg-color-brand-yellow,#f4bb38);--field-ring:color-mix(in srgb,var(--gg-color-brand-yellow) 18%,transparent);--field-outline:var(--gg-color-brand-yellow);--field-error:#ff9a86}
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"],#gg2#gg2#gg2#gg2 .ct-root{--field-surface:var(--gg-field-light-bg);--field-ink:var(--gg-field-light-ink);--field-muted:var(--gg-field-light-muted);--field-line:var(--gg-field-light-line);--field-focus:var(--gg-color-brand-yellow,#f4bb38);--field-ring:color-mix(in srgb,var(--gg-color-brand-navy) 12%,transparent);--field-outline:var(--gg-color-brand-navy);--field-error:#b52c20}
+#gg2#gg2#gg2#gg2 :is(.ct-field input,.ct-field textarea,.bz-field input,.auth .field input,.auth .field textarea,input[data-field],textarea[data-field],input[data-idea-field],textarea[data-idea-field],input[data-batch-field],textarea[data-batch-field],.batch-editor-name-input,[data-project-drawer-note]):not(.admin-ui *){box-sizing:border-box;border:1px solid var(--field-line);border-radius:var(--gg-field-radius);background:var(--field-surface);color:var(--field-ink);caret-color:var(--gg-color-brand-yellow);box-shadow:none;outline:none;transition:border-color 180ms ease,box-shadow 180ms ease,background-color 180ms ease}
+#gg2#gg2#gg2#gg2 :is(.ct-field input,.ct-field textarea,.bz-field input,.auth .field input,.auth .field textarea,input[data-field],textarea[data-field],input[data-idea-field],textarea[data-idea-field],input[data-batch-field],textarea[data-batch-field],.batch-editor-name-input,[data-project-drawer-note]):not(.admin-ui *):hover{border-color:var(--field-ink)}
+#gg2#gg2#gg2#gg2 :is(.ct-field input,.ct-field textarea,.bz-field input,.auth .field input,.auth .field textarea,input[data-field],textarea[data-field],input[data-idea-field],textarea[data-idea-field],input[data-batch-field],textarea[data-batch-field],.batch-editor-name-input,[data-project-drawer-note]):not(.admin-ui *):focus{border-color:var(--field-focus);box-shadow:0 0 0 3px var(--field-ring)}
+#gg2#gg2#gg2#gg2 :is(.ct-field input,.ct-field textarea,.bz-field input,.auth .field input,.auth .field textarea,input[data-field],textarea[data-field],input[data-idea-field],textarea[data-idea-field],input[data-batch-field],textarea[data-batch-field],.batch-editor-name-input,[data-project-drawer-note]):not(.admin-ui *):disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+#gg2#gg2#gg2#gg2 :is(.ct-field input,.ct-field textarea,.bz-field input,.auth .field input,.auth .field textarea,input[data-field],textarea[data-field],input[data-idea-field],textarea[data-idea-field],input[data-batch-field],textarea[data-batch-field],.batch-editor-name-input,[data-project-drawer-note]):not(.admin-ui *)[aria-invalid="true"]{border-color:var(--field-error)}
+#gg2#gg2#gg2#gg2 :is(.ct-field.err,.ct-field.ct-err,.bz-field.bz-invalid) :is(input,textarea){border-color:var(--field-error)}
+#gg2#gg2#gg2#gg2 :is(.ct-fl,.bz-field label,.bz-help,.ct-count){color:var(--field-muted)}
+#gg2#gg2#gg2#gg2 :is(.ct-field.err em,.ct-field.ct-err em,.bz-error){color:var(--field-error)}
+#gg2#gg2#gg2#gg2 :is(.ct-field input,.ct-field textarea,.bz-field input){padding:28px 20px 12px}
+#gg2#gg2#gg2#gg2 :is(.auth .field input,input[data-field],textarea[data-field],input[data-idea-field],textarea[data-idea-field],textarea[data-batch-field],[data-project-drawer-note]):not(.admin-ui *){padding:16px;min-height:56px}
+#gg2#gg2#gg2#gg2 :is(.ct-field textarea,textarea[data-field],textarea[data-idea-field],textarea[data-batch-field],[data-project-drawer-note]):not(.admin-ui *){resize:vertical}
+#gg2#gg2#gg2#gg2 .batch-editor-name-input{padding:4px 8px;min-height:36px}
+@media(prefers-reduced-motion:reduce){.gg-field__input,#gg2#gg2#gg2#gg2 :is(.ct-field input,.ct-field textarea,.bz-field input,.auth .field input,.auth .field textarea,input[data-field],textarea[data-field],input[data-idea-field],textarea[data-idea-field],input[data-batch-field],textarea[data-batch-field],.batch-editor-name-input,[data-project-drawer-note]):not(.admin-ui *){transition:none}}
+
+.gg-field.gg-field--external .gg-field__label{transform:none}
+
+/* Override the documentation’s generic white keyboard-focus outline for fields only. */
+.gg-page .gg-field__input:focus-visible,.gg-field.is-focus{outline-color:var(--field-outline)}
+
+
+
+/* The same surface-aware keyboard outline is used by the actual site fields. */
+#gg2#gg2#gg2#gg2 :is(.ct-field input,.ct-field textarea,.bz-field input,.auth .field input,.auth .field textarea,input[data-field],textarea[data-field],input[data-idea-field],textarea[data-idea-field],input[data-batch-field],textarea[data-batch-field],.batch-editor-name-input,[data-project-drawer-note]):not(.admin-ui *):focus-visible{outline:var(--gg-border-focus) solid var(--field-outline);outline-offset:var(--gg-border-outline-offset)}
+
+/* Composite fields reuse the same surface, text and focus tokens. */
+.gg-composite{display:flex;align-items:stretch;min-width:0;min-height:56px;border:1px solid var(--field-line);border-radius:var(--gg-field-radius);background:var(--field-surface);color:var(--field-ink);overflow:clip}
+.gg-composite:hover{border-color:var(--field-ink)}
+.gg-composite:focus-within{border-color:var(--field-focus);outline:var(--gg-border-focus) solid var(--field-outline);outline-offset:var(--gg-border-outline-offset);box-shadow:0 0 0 3px var(--field-ring)}
+.gg-composite__input{appearance:auto;box-sizing:border-box;flex:1 1 0;min-width:0;width:100%;border:0;border-radius:0;background:transparent;color:inherit;font:inherit;padding:16px;caret-color:var(--gg-color-brand-yellow);color-scheme:dark}
+[data-field-surface="light"] .gg-composite__input{color-scheme:light}
+.gg-composite__input::placeholder{color:var(--field-muted);opacity:1}
+.gg-page .gg-composite .gg-composite__input:focus-visible,.gg-page .gg-composite .gg-composite__select:focus-visible{outline:none}
+.gg-composite__addon,.gg-composite__hint{display:flex;align-items:center;justify-content:center;padding:0 16px;color:var(--field-muted);flex:none}
+.gg-composite__addon{border-right:0}
+.gg-composite__addon--plain{border:0;font-family:var(--gg-font-family-mono);font-weight:var(--gg-font-weight-bold);font-size:var(--gg-font-size-12);padding:0 6px}
+.gg-composite__hint{padding:0 16px 0 8px}
+.gg-composite__select,.gg-composite__action{border:0;border-left:1px solid var(--field-line);background:transparent;color:inherit;font:inherit;padding:0 12px;min-height:44px;flex:none}
+.gg-composite__select:first-child{border-left:0;border-right:1px solid var(--field-line);max-width:112px}
+.gg-composite__select option{background:var(--gg-color-brand-blueprint);color:var(--gg-color-neutral-0)}
+[data-field-surface="light"] .gg-composite__select option{background:var(--gg-color-neutral-0);color:var(--gg-color-brand-navy)}
+.gg-composite__action{cursor:pointer;min-width:44px;font-size:var(--gg-font-size-24)}
+.gg-composite__action:hover{background:var(--field-ring)}
+.gg-composite__values{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:1;min-width:0;padding:8px}
+.gg-composite__values input{min-width:90px;padding:8px;min-height:36px}
+.gg-composite__tag{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--field-line);border-radius:8px;padding:4px 8px;font-size:var(--gg-font-size-13);font-weight:var(--gg-font-weight-bold)}
+.gg-composite__tag button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;min-width:24px;min-height:28px}
+
+.gg-composite__brand{display:flex;align-items:center;justify-content:center;flex:none;width:44px;color:var(--field-muted)}
+.gg-composite__brand svg{display:block;width:40px;height:26px}
+.gg-composite__select:first-child{max-width:120px}
+
+/* Compact circular steppers, with no internal dividers. */
+.gg-composite[data-composite="quantity"]{align-items:center;padding-right:8px;gap:4px}
+.gg-composite[data-composite="quantity"] .gg-composite__action{flex:0 0 32px;width:32px;height:32px;min-width:32px;min-height:32px;padding:0;border:1px solid var(--field-line);border-radius:50%;font-size:var(--gg-font-size-20);display:inline-flex;align-items:center;justify-content:center}
+
+/* Consistent trailing alignment for currency, card brand and calendar. */
+.gg-composite{position:relative}
+.gg-composite__currency{position:relative;display:flex;flex:0 0 112px;min-width:0;border-left:1px solid var(--field-line)}
+.gg-composite__currency .gg-composite__select:first-child{appearance:none;border:0;max-width:none;width:100%;padding:0 32px 0 14px;cursor:pointer}
+.gg-composite__currency>svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none;color:var(--field-ink)}
+.gg-composite[data-composite="card"]{padding-right:16px}
+.gg-composite__brand{width:32px}
+.gg-composite__brand svg{width:32px;height:22px}
+.gg-composite__calendar{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--field-ink);pointer-events:none}
+.gg-composite[data-composite="date"] input{padding-right:16px}
+.gg-composite[data-composite="date"] input::-webkit-calendar-picker-indicator{opacity:0;width:24px;height:24px;margin:0;cursor:pointer}
+
+/* Country select matches currency geometry while retaining the native menu. */
+.gg-composite__country{position:relative;display:flex;flex:0 0 112px;min-width:0;border-right:1px solid var(--field-line)}
+.gg-composite__country .gg-composite__select:first-child{appearance:none;border:0;max-width:none;width:100%;padding:0 32px 0 16px;cursor:pointer}
+.gg-composite__country>svg{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:18px;height:18px;pointer-events:none;color:var(--field-ink)}
+
+/* Keep the live character counter inside the textarea, clear of text and resize handle. */
+.gg-field--counter .gg-field__box{position:relative}
+.gg-field--counter textarea.gg-field__input,#gg2#gg2#gg2#gg2 .ct-field textarea{padding-bottom:40px}
+.gg-field--counter .gg-field__counter,#gg2#gg2#gg2#gg2 .ct-field .ct-count{position:absolute;right:20px;bottom:12px;line-height:16px;pointer-events:none}
+
+/* Select shares the existing field surfaces and focus, with native semantics. */
+.gg-select__box{position:relative;min-width:0}
+.gg-select select.gg-field__input{appearance:none;min-height:56px;padding:16px 48px 16px 16px;cursor:pointer}
+.gg-select__arrow{position:absolute;right:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;pointer-events:none;color:var(--field-ink)}
+.gg-select--compact{max-width:180px}
+.gg-select--compact .gg-field__label{position:static;transform:none;font-size:var(--gg-font-size-13)}
+.gg-select select:disabled{cursor:not-allowed}
+.gg-select option{background:var(--field-surface);color:var(--field-ink)}
+#gg2#gg2#gg2#gg2 :is(select[data-scope],select[data-batch-page-size],select[data-project-filter],#gg2-contact select):not(.admin-ui *){box-sizing:border-box;min-height:56px;border:1px solid var(--field-line);border-radius:var(--gg-field-radius);padding:12px 16px;background:var(--field-surface);color:var(--field-ink);font-family:var(--gg-font-family-sans);cursor:pointer}
+#gg2#gg2#gg2#gg2 :is(select[data-scope],select[data-batch-page-size],select[data-project-filter],#gg2-contact select):not(.admin-ui *):focus{border-color:var(--field-focus);box-shadow:0 0 0 3px var(--field-ring);outline:var(--gg-border-focus) solid var(--field-outline);outline-offset:var(--gg-border-outline-offset)}
+/* Progressive native picker styling. Older browsers retain their system menu. */
+@supports(appearance:base-select){
+.gg-select select.gg-field__input,.gg-select select.gg-field__input::picker(select){appearance:base-select}
+.gg-select select.gg-field__input::picker-icon{display:none}
+.gg-select select.gg-field__input::picker(select){margin-top:8px;border:1px solid var(--field-line);border-radius:12px;padding:6px;background:var(--gg-color-brand-blueprint);color:var(--field-ink);box-shadow:0 8px 24px rgb(0 0 0 / .14)}
+[data-field-surface="light"] .gg-select select.gg-field__input::picker(select){background:var(--gg-color-neutral-0)}
+.gg-select option{padding:12px;border-radius:8px;background:transparent;color:inherit;min-height:44px;gap:8px}
+.gg-select option:hover,.gg-select option:focus{background:var(--field-ring)}
+.gg-select option:checked{background:var(--field-ring);font-weight:var(--gg-font-weight-bold)}
+.gg-select option::checkmark{content:"";display:block;flex:none;width:18px;height:18px;color:var(--field-outline);background:currentColor;order:1;margin-left:auto;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m5 12 4 4 10-10' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+}
+
+.gg-page .gg-select option:focus-visible{outline-color:var(--field-outline);outline-offset:-2px}
+
+/* Keep the customizable picker below its field, with scrolling instead of flipping. */
+@supports(appearance:base-select){
+.gg-select select.gg-field__input::picker(select){position-area:none;position-try-fallbacks:none;inset:auto;top:anchor(bottom);left:anchor(left);width:anchor-size(width);box-sizing:border-box;max-height:240px;overflow-y:auto;margin:8px 0 0}
+}
+.gg-select__arrow{transition:transform 180ms ease}
+.gg-select__box:has(select:open) .gg-select__arrow{transform:translateY(-50%) rotate(180deg)}
+@media(prefers-reduced-motion:reduce){.gg-select__arrow{transition:none}}
+
+@supports(appearance:base-select){
+.gg-select__box{anchor-scope:--gg-select-trigger}
+.gg-select select.gg-field__input{anchor-name:--gg-select-trigger}
+.gg-select select.gg-field__input::picker(select){position-anchor:--gg-select-trigger;top:anchor(--gg-select-trigger bottom);left:anchor(--gg-select-trigger left);width:anchor-size(--gg-select-trigger width)}
+}
+
+/* Optically centered chevron with a fuller, consistent silhouette. */
+.gg-select__arrow{width:20px;height:20px;right:16px;transform-origin:center;transform-box:view-box}
+
+/* Site adapter uses the same select, picker, chevron and check rules as the DS. */
+#gg2 .gg-select--layout{display:inline-block;width:100%;vertical-align:middle;min-width:0}
+#gg2 .gg-select--layout .gg-select__box{display:block}
+#gg2 .gg-select--layout-compact{width:88px}
+#gg2#gg2#gg2#gg2 .gg-select--layout select.gg-field__input{appearance:none;padding:16px 48px 16px 16px;width:100%;font:inherit}
+#gg2#gg2#gg2#gg2 .gg-select--layout select:disabled{cursor:not-allowed;opacity:.5}
+#gg2 .gg-select--layout option:focus-visible{outline-color:var(--field-outline);outline-offset:-2px}
+@supports(appearance:base-select){#gg2#gg2#gg2#gg2 .gg-select--layout select.gg-field__input{appearance:base-select}}
+
+#gg2#gg2#gg2#gg2 .gg-select--layout select.gg-field__input{min-height:56px;border:1px solid var(--field-line);border-radius:var(--gg-field-radius);background:var(--field-surface);color:var(--field-ink);box-shadow:none}
+#gg2#gg2#gg2#gg2 .gg-select--layout select.gg-field__input:focus{border-color:var(--field-focus);box-shadow:0 0 0 3px var(--field-ring);outline:var(--gg-border-focus) solid var(--field-outline);outline-offset:var(--gg-border-outline-offset)}
+#gg2 .gg-select--layout:not(.gg-select--layout-compact){min-width:200px;max-width:100%}
+@supports(appearance:base-select){
+.gg-select[data-field-surface="light"] select.gg-field__input::picker(select){background:var(--gg-color-neutral-0)}
+}
+
+/* Separate option highlights so hover and selection do not touch. */
+@supports(appearance:base-select){
+.gg-select select.gg-field__input::picker(select){padding:8px}
+.gg-select option+option{margin-top:6px}
+}

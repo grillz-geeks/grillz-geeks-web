@@ -1,0 +1,40 @@
+{
+  "color": {
+    "bg": {
+      "page": {
+        "$type": "color",
+        "$value": "{gg.color.neutral.950}"
+      },
+      "surface": {
+        "$type": "color",
+        "$value": "{gg.color.neutral.850}"
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{gg.color.neutral.800}"
+      }
+    }
+  },
+  "density": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{gg.size.buttonSm}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{gg.space.3}"
+    },
+    "body": {
+      "$type": "dimension",
+      "$value": "{gg.font.size.14}"
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{gg.space.4}"
+    },
+    "circle": {
+      "$type": "dimension",
+      "$value": "{gg.size.circleSm}"
+    }
+  }
+}

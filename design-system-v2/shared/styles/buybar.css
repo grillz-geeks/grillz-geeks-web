@@ -1,0 +1,165 @@
+/* Shared layout CSS; fragment IDs preserve the original cascade. */
+/* @fragment 001 */
+#gg2.is-batch-editing .artisan-price-region { opacity:1; visibility:visible; }/* @endfragment */
+/* @fragment 002 */#gg2 .batch-editor .artisan-price-line{grid-template-columns:auto minmax(0,1fr)}/* @endfragment */
+/* @fragment 003 */#gg2 .batch-editor .artisan-price-overview{grid-column:1/-1}/* @endfragment */
+/* @fragment 004 */#gg2 .batch-editor .artisan-price-block{display:none}/* @endfragment */
+/* @fragment 005 */#gg2 .batch-editor .artisan-price-save{grid-column:1;grid-row:2;justify-self:start}/* @endfragment */
+/* @fragment 006 */#gg2 .batch-editor .artisan-price-actions>.primary{grid-column:2;grid-row:2}/* @endfragment */
+/* @fragment 007 */
+#gg2.is-artisan.has-step-panel .artisan-price-region{display:none!important;}/* @endfragment */
+/* @fragment 008 */
+#gg2.is-artisan.artisan-stage-entering .artisan-name-bar,#gg2.is-artisan.artisan-stage-entering .artisan-side-region,#gg2.is-artisan.artisan-stage-entering .artisan-price-region { opacity:0; visibility:hidden; pointer-events:none; }/* @endfragment */
+/* @fragment 009 */
+#gg2 .artisan-price-region { grid-area:price; min-width:0; min-height:0; overflow:hidden; border-top:1px solid var(--line); background:var(--paper); pointer-events:auto; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:0 24px; opacity:0; visibility:hidden; transition:opacity 300ms ease,visibility 300ms; }/* @endfragment */
+/* @fragment 010 */
+#gg2.is-artisan.has-artisan-regions .artisan-side-region,#gg2.is-artisan.has-artisan-regions .artisan-price-region { opacity:1; visibility:visible; }/* @endfragment */
+/* @fragment 011 */
+ #gg2 .artisan-price-region { padding:0 16px; }/* @endfragment */
+/* @fragment 012 */
+ #gg2.is-artisan #gg2-artisan-workspace,#gg2.is-artisan #gg2-main,#gg2.is-artisan .artisan-side-region,#gg2 .artisan-price-region { transition:none; }/* @endfragment */
+/* @fragment 013 */
+
+#gg2 .artisan-price-region { position:relative; z-index:5; overflow:visible; display:block; padding:0; border:0; background:transparent; }/* @endfragment */
+/* @fragment 014 */
+#gg2 .artisan-price-panel { position:absolute; left:0; right:0; bottom:0; background:var(--paper); border-top:1px solid var(--line); }/* @endfragment */
+/* @fragment 015 */
+#gg2 .artisan-price-actions > .button{border-radius:999px}/* @endfragment */
+/* @fragment 016 */
+#gg2 .order-summary-viewport{--fill:#c9a24a;position:absolute;left:0;right:0;z-index:6;opacity:1;visibility:visible}/* @endfragment */
+/* @fragment 017 */
+#gg2 .order-summary-viewport .artisan-price-panel{position:absolute}/* @endfragment */
+/* @fragment 018 */
+#gg2 .order-summary-anchor{height:var(--artisan-price-height,96px)}/* @endfragment */
+/* @fragment 019 */
+#gg2 .artisan-price-line { display:flex; align-items:center; gap:32px; padding:20px 32px; min-height:96px; }/* @endfragment */
+/* @fragment 020 */
+#gg2 .artisan-price-overview { flex:1; min-width:0; }/* @endfragment */
+/* @fragment 021 */
+#gg2 .artisan-price-title { display:block; font-size:22px; font-weight:500; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }/* @endfragment */
+/* @fragment 022 */
+#gg2 .artisan-price-specs { margin:6px 0 0; font-size:14px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }/* @endfragment */
+/* @fragment 023 */
+#gg2 .artisan-price-actions { display:flex; align-items:center; gap:48px; flex:none; }/* @endfragment */
+/* @fragment 024 */
+#gg2 .artisan-price-save { white-space:nowrap; }/* @endfragment */
+/* @fragment 025 */
+#gg2 .artisan-price-block { text-align:right; }/* @endfragment */
+/* @fragment 026 */
+#gg2 .artisan-price-toggle { display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-left:auto; padding:2px 4px; min-height:44px; border:0; border-radius:999px; background:transparent; color:var(--ink); font:inherit; cursor:pointer; }/* @endfragment */
+/* @fragment 027 */
+#gg2 .artisan-price-value { font-size:26px; font-weight:500; line-height:1.15; white-space:nowrap; }/* @endfragment */
+/* @fragment 028 */
+#gg2 .artisan-price-chevron { display:block; font-size:24px; line-height:1; transition:transform 250ms ease; }/* @endfragment */
+/* @fragment 029 */
+#gg2 .artisan-price-panel:not(.is-collapsed) .artisan-price-chevron { transform:rotate(180deg); }/* @endfragment */
+/* @fragment 030 */
+#gg2 .artisan-price-caption { margin:0; color:var(--muted); font-size:13px; }/* @endfragment */
+/* @fragment 031 */
+#gg2 .artisan-price-details-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:20px; }/* @endfragment */
+/* @fragment 032 */
+#gg2 .artisan-price-scroll .artisan-price-details-heading h2 { margin:0; }/* @endfragment */
+/* @fragment 033 */
+#gg2 .artisan-price-expanded-specs { color:var(--muted); font-size:14px; }/* @endfragment */
+/* @fragment 034 */
+#gg2 .artisan-price-details { display:grid; grid-template-rows:1fr; transition:grid-template-rows 250ms ease; }/* @endfragment */
+/* @fragment 035 */
+#gg2 .artisan-price-panel.is-collapsed .artisan-price-details { grid-template-rows:0fr; }/* @endfragment */
+/* @fragment 036 */
+#gg2 .artisan-price-details > div { min-height:0; overflow:hidden; }/* @endfragment */
+/* @fragment 037 */
+#gg2 .artisan-price-scroll { max-height:max(0px,calc(var(--artisan-config-height,var(--hero-viewport,100svh)) * .5 - var(--artisan-price-height))); overflow:auto; overscroll-behavior:contain; padding:24px; border-bottom:1px solid var(--line); }/* @endfragment */
+/* @fragment 038 */
+#gg2 .artisan-price-scroll h2 { margin:0 0 20px; font-size:24px; }/* @endfragment */
+/* @fragment 039 */
+#gg2 .artisan-price-scroll h3 { font-size:16px; }/* @endfragment */
+/* @fragment 040 */
+#gg2 .artisan-price-brief p { white-space:pre-wrap; }/* @endfragment */
+/* @fragment 041 */
+ #gg2 .artisan-price-line { display:grid; grid-template-columns:minmax(0,1fr) auto; padding:20px 16px; gap:16px; }/* @endfragment */
+/* @fragment 042 */
+ #gg2 .artisan-price-overview { grid-column:1; grid-row:1; }/* @endfragment */
+/* @fragment 043 */
+ #gg2 .artisan-price-title { font-size:20px; }/* @endfragment */
+/* @fragment 044 */
+ #gg2 .artisan-price-specs,#gg2 .artisan-price-caption { display:none; }/* @endfragment */
+/* @fragment 045 */
+ #gg2 .artisan-price-actions { display:contents; }/* @endfragment */
+/* @fragment 046 */
+ #gg2 .artisan-price-block { grid-column:2; grid-row:1; }/* @endfragment */
+/* @fragment 047 */
+ #gg2 .artisan-price-actions > .primary { grid-column:1/-1; grid-row:2; width:100%; }/* @endfragment */
+/* @fragment 048 */
+ #gg2 .artisan-price-save { grid-column:1/-1; grid-row:3; justify-self:center; }/* @endfragment */
+/* @fragment 049 */
+ #gg2 .artisan-price-scroll { padding:16px; }/* @endfragment */
+/* @fragment 050 */ #gg2 .artisan-price-details,#gg2 .artisan-price-chevron { transition:none; }/* @endfragment */
+/* @fragment 051 */
+ #gg2 .artisan-price-panel { position:fixed; bottom:0; left:0; right:0; }/* @endfragment */
+/* @fragment 052 */
+
+/* Floating configurator summary follows the Academy purchase pill. */
+#gg2 .order-summary-pill{left:50%;right:auto;bottom:16px;width:min(1100px,calc(100% - 32px));transform:translateX(-50%);background:rgba(33,35,34,.94);border:1px solid rgba(236,238,234,.16);border-radius:28px;backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 12px 40px #0002;overflow:hidden;}/* @endfragment */
+/* @fragment 053 */
+#gg2 .order-summary-pill.is-collapsed{border-radius:28px;}/* @endfragment */
+/* @fragment 054 */
+#gg2 .order-summary-pill .artisan-price-line{padding:10px 12px 10px 24px;min-height:88px;gap:24px;}/* @endfragment */
+/* @fragment 055 */
+#gg2 .order-summary-pill .artisan-price-title{font-size:18px;}/* @endfragment */
+/* @fragment 056 */
+#gg2 .order-summary-pill .artisan-price-specs{font:11px/1.5 monospace;letter-spacing:.045em;}/* @endfragment */
+/* @fragment 057 */
+#gg2 .order-summary-pill .artisan-price-actions{gap:24px;}/* @endfragment */
+/* @fragment 058 */
+#gg2 .order-summary-pill .artisan-price-value{font-size:26px;}/* @endfragment */
+/* @fragment 059 */
+#gg2 .order-summary-pill .artisan-price-caption{font-size:11px;}/* @endfragment */
+/* @fragment 060 */
+#gg2 .order-summary-pill .artisan-price-save{font-size:13px;}/* @endfragment */
+/* @fragment 061 */
+#gg2 .order-summary-pill .artisan-price-actions>.primary{display:inline-flex;align-items:center;justify-content:space-between;gap:18px;min-height:56px;padding:7px 7px 7px 22px;border-radius:999px;font-size:15px;white-space:nowrap;}/* @endfragment */
+/* @fragment 062 */
+#gg2 .order-summary-pill .artisan-price-actions>.primary::after{content:'↗';display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--ink);font:26px/1 Arial,sans-serif;}/* @endfragment */
+/* @fragment 063 */
+#gg2 .industry-summary .order-summary-pill{width:calc(100% - 32px);max-width:1400px;}/* @endfragment */
+/* @fragment 064 */
+#gg2 .industry-summary .order-summary-pill:not(.is-collapsed){background:rgba(33,35,34,.82);backdrop-filter:blur(18px) saturate(1.2);-webkit-backdrop-filter:blur(18px) saturate(1.2);}/* @endfragment */
+/* @fragment 065 */
+#gg2 .industry-summary .artisan-price-details,#gg2 .industry-summary .artisan-price-scroll{background:transparent;}/* @endfragment */
+/* @fragment 066 */
+#gg2 .industry-summary .artisan-price-scroll{max-height:max(0px,min(480px,calc(var(--artisan-config-height,100svh) - var(--artisan-price-height,88px) - 48px)));padding:28px;}/* @endfragment */
+/* @fragment 067 */
+#gg2 .industry-summary .artisan-price-details-heading h2{font-size:28px;letter-spacing:-.04em;}/* @endfragment */
+/* @fragment 068 */
+#gg2 .industry-summary .artisan-price-actions>.primary::after{width:34px;height:34px;font-size:24px;}/* @endfragment */
+/* @fragment 069 */#gg2 .industry-summary .artisan-price-scroll{padding:20px 16px;}/* @endfragment */
+/* @fragment 070 */#gg2 .industry-summary .artisan-price-details-heading h2{font-size:24px;}/* @endfragment */
+/* @fragment 071 */#gg2 .order-summary-pill .artisan-price-line{gap:16px;padding-left:20px;}/* @endfragment */
+/* @fragment 072 */#gg2 .order-summary-pill .artisan-price-actions{gap:16px;}/* @endfragment */
+/* @fragment 073 */#gg2 .order-summary-pill .artisan-price-actions>.primary{font-size:13px;gap:10px;padding-left:16px;}/* @endfragment */
+/* @fragment 074 */#gg2 .order-summary-pill .artisan-price-title{font-size:16px;}/* @endfragment */
+/* @fragment 075 */#gg2 .order-summary-pill .artisan-price-caption{max-width:145px;}/* @endfragment */
+/* @fragment 076 */#gg2 .order-summary-pill.is-collapsed{border-radius:28px;}/* @endfragment */
+/* @fragment 077 */#gg2 .order-summary-pill .artisan-price-line{gap:10px;padding:14px;}/* @endfragment */
+/* @fragment 078 */#gg2 .order-summary-pill .artisan-price-title{font-size:16px;}/* @endfragment */
+/* @fragment 079 */#gg2 .order-summary-pill .artisan-price-actions>.primary{min-height:52px;gap:12px;padding-left:20px;}/* @endfragment */
+/* @fragment 080 */#gg2 .order-summary-pill .artisan-price-save{min-height:32px;padding:4px 8px;}/* @endfragment */
+/* @fragment 081 */#gg2 .order-summary-pill .artisan-price-value{font-size:22px;}/* @endfragment */
+/* @fragment 082 */
+ #gg2.has-step-panel.is-artisan-teeth .artisan-price-region{opacity:0;visibility:hidden;pointer-events:none;}/* @endfragment */
+/* @fragment 083 */
+ #gg2.has-step-panel.is-artisan-teeth.has-teeth-selection .artisan-price-region{opacity:1;visibility:visible;pointer-events:auto;}/* @endfragment */
+/* @fragment 084 */
+ #gg2.is-artisan.has-step-panel.is-artisan-teeth:not(.has-teeth-selection) .artisan-price-region{opacity:0;visibility:hidden;pointer-events:none;}/* @endfragment */
+/* @fragment 085 */
+ #gg2.has-step-panel .order-summary-pill .artisan-price-line{padding:10px 12px;gap:8px;min-height:0;}/* @endfragment */
+/* @fragment 086 */
+ #gg2.has-step-panel .order-summary-pill .artisan-price-title{font-size:14px;}/* @endfragment */
+/* @fragment 087 */
+ #gg2.has-step-panel .order-summary-pill .artisan-price-value{font-size:20px;}/* @endfragment */
+/* @fragment 088 */
+ #gg2.has-step-panel .order-summary-pill .artisan-price-save{grid-column:1;grid-row:2;justify-self:start;font-size:12px;}/* @endfragment */
+/* @fragment 089 */
+ #gg2.has-step-panel .order-summary-pill .artisan-price-actions>.primary{grid-column:2;grid-row:2;width:auto;min-height:44px;height:44px;padding:5px 5px 5px 14px;gap:8px;font-size:12px;}/* @endfragment */
+/* @fragment 090 */
+ #gg2.has-step-panel .order-summary-pill .artisan-price-actions>.primary::after{width:32px;height:32px;font-size:22px;}/* @endfragment */

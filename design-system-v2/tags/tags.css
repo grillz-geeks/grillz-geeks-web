@@ -1,0 +1,30 @@
+/* Canonical Tag styles, shared by the DS, light DOM and component shadow roots.
+   !important deliberately supersedes the prototype's legacy visual declarations.
+   Position, z-index, margins and responsive placement remain with the page. */
+.gg-tag{
+ display:inline-flex;align-items:center!important;justify-content:center!important;gap:6px!important;
+ width:fit-content;max-width:100%;box-sizing:border-box!important;
+ padding:8px 14px!important;min-height:0!important;border:2px solid var(--gg-tag-stroke,#0c2266)!important;
+ border-radius:999px!important;background:var(--gg-tag-bg,transparent)!important;color:var(--gg-tag-ink,#0c2266)!important;
+ font:700 11px/1.3 var(--gg-font-family-mono,'IBM Plex Mono',monospace)!important;
+ letter-spacing:.12em!important;text-transform:uppercase!important;text-decoration:none!important;
+ box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ transition:none!important;animation:none!important;
+}
+.gg-tag--navy-outline{--gg-tag-stroke:#0c2266;--gg-tag-ink:#0c2266;--gg-tag-bg:transparent}
+.gg-tag--yellow{--gg-tag-stroke:#efb941;--gg-tag-ink:#0c2266;--gg-tag-bg:#efb941}
+.gg-tag--blue-soft{--gg-tag-stroke:#b5d1f6;--gg-tag-ink:#0c2266;--gg-tag-bg:#d6e8ff}
+.gg-tag--white-outline{--gg-tag-stroke:rgba(255,255,255,.8);--gg-tag-ink:#fff;--gg-tag-bg:transparent}
+.gg-tag--muted-outline{--gg-tag-stroke:#c4cee4;--gg-tag-ink:#c4cee4;--gg-tag-bg:transparent}
+.gg-tag--glass{--gg-tag-stroke:rgba(236,238,234,.3);--gg-tag-ink:#eceeea;--gg-tag-bg:rgba(20,21,21,.82)}
+.gg-tag--light-glass{--gg-tag-stroke:rgba(16,17,17,.5);--gg-tag-ink:#101111;--gg-tag-bg:rgba(255,255,255,.78)}
+.gg-tag--adaptive-outline{--gg-tag-stroke:var(--fg,#eceeea);--gg-tag-ink:var(--fg,#eceeea);--gg-tag-bg:transparent}
+.gg-tag--sm{padding:5px 10px!important;font-size:10px!important;line-height:1.2!important;letter-spacing:.1em!important}
+.gg-tag--counter{padding:3px 6px!important;min-width:20px!important;border:0!important;background:var(--gg-counter-bg,#d6e8ff)!important;color:var(--gg-counter-ink,#0c2266)!important;font-size:11px!important;line-height:1.3!important;letter-spacing:0!important;text-transform:none!important;font-variant-numeric:tabular-nums!important}
+.gg-tag .dot,.gg-tag .ad-dot{flex:none;width:6px;height:6px;border-radius:50%;background:currentColor}
+
+
+.gg-tag--sentence{text-transform:none!important;letter-spacing:normal!important}
+
+/* Count badges in tabs: consistent shape and spacing for active/inactive states. */
+[role="tab"] .gg-tag--counter{display:inline-flex!important;vertical-align:middle;margin-left:6px;min-height:20px!important;height:20px!important;flex:none;white-space:nowrap}

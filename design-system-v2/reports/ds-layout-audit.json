@@ -1,0 +1,2254 @@
+{
+  "date": "2026-12-05",
+  "method": "Auditoria estrutural; não equivale a testar todos os comportamentos.",
+  "category_counts": {
+    "Conectados": 55,
+    "Conectados — fonte ainda no layout": 2,
+    "Só no DS": 4,
+    "Conectados no código — falta documentar": 11,
+    "Só no layout — composição sem documentação completa": 5,
+    "Legados — decidir se permanecem": 2,
+    "Admin — fora do escopo": 6
+  },
+  "catalog_counts": {
+    "documentado_conectado": 54,
+    "catalogo_sem_aplicacao_comprovada": 4,
+    "fora_escopo_admin": 6,
+    "documentado_fonte_local": 2,
+    "documentado_conectado_com_simulacao": 1
+  },
+  "catalog": [
+    {
+      "id": "button",
+      "name": "Button",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/gg-button.js",
+        "shared/icon-button.js",
+        "shared/link.js",
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-button",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "buybar",
+      "name": "CTA bar fixa",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/buybar/orderSummaryBar.template.js",
+        "shared/styles/buybar.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-buybar",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "field",
+      "name": "Text field",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "fields/fields.css",
+        "fields/text-field.template.js",
+        "shared/renderers/forms/contact.template.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-field",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "textarea",
+      "name": "Textarea",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "fields/fields.css",
+        "fields/textarea.template.js",
+        "shared/renderers/forms/contact.template.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-textarea",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "select",
+      "name": "Select",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "fields/fields.css",
+        "fields/layout-selects.js",
+        "shared/renderers/forms/scope.template.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-select",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "option",
+      "name": "Option pill",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/selection/choices.template.js",
+        "shared/styles/selection.css",
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-option",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "radio",
+      "name": "Radio button",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/selection-controls.js",
+        "shared/selection-controls.css",
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-radio",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "radio-card",
+      "name": "Radio card",
+      "status": "catalogo_sem_aplicacao_comprovada",
+      "manifest_status": "prepared",
+      "sources": [],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-radio-card",
+      "where": "Só no DS — uso no layout não comprovado",
+      "documentation_status": "Sim",
+      "connection_status": "Não comprovada",
+      "next_action": "Conectar somente se houver necessidade no layout; não é obrigatório usar todo o catálogo.",
+      "group": "Só no DS"
+    },
+    {
+      "id": "checkbox-card",
+      "name": "Checkbox card",
+      "status": "catalogo_sem_aplicacao_comprovada",
+      "manifest_status": "prepared",
+      "sources": [],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-checkbox-card",
+      "where": "Só no DS — uso no layout não comprovado",
+      "documentation_status": "Sim",
+      "connection_status": "Não comprovada",
+      "next_action": "Conectar somente se houver necessidade no layout; não é obrigatório usar todo o catálogo.",
+      "group": "Só no DS"
+    },
+    {
+      "id": "checkbox",
+      "name": "Checkbox",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/selection-controls.js",
+        "shared/selection-controls.css",
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-checkbox",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "switch",
+      "name": "Switch",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/selection-controls.js",
+        "shared/selection-controls.css",
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-switch",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "segmented",
+      "name": "Segmented control",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/selection/segmentedControl.template.js",
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-segmented",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "dropzone",
+      "name": "Dropzone",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/dropzone/industryUploadEmpty.template.js",
+        "shared/renderers/forms/contact.template.js",
+        "shared/styles/dropzone.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-dropzone",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "file-chip",
+      "name": "File chip",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/dropzone/uploadFileRow.template.js",
+        "shared/renderers/dropzone/uploadFileStatus.template.js",
+        "shared/renderers/dropzone/uploadPanelMarkup.template.js",
+        "shared/styles/dropzone.css",
+        "shared/styles/site.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-file-chip",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "footer",
+      "name": "Footer",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/footer.js",
+        "shared/footer.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-footer",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "header",
+      "name": "Header",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/header.template.html",
+        "shared/navigation.css",
+        "shared/styles/header.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-header",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "language-menu",
+      "name": "Language menu",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/header.template.html",
+        "shared/icon-button.js",
+        "shared/navigation.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-language-menu",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "sidebar",
+      "name": "Sidebar admin",
+      "status": "fora_escopo_admin",
+      "manifest_status": "admin",
+      "sources": [],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-sidebar",
+      "where": "Catálogo / área administrativa",
+      "documentation_status": "Sim",
+      "connection_status": "Fora desta auditoria do site",
+      "next_action": "Auditar separadamente com o dashboard.",
+      "group": "Admin — fora do escopo"
+    },
+    {
+      "id": "tabs",
+      "name": "Tabs",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/project/batchProjectList.template.js",
+        "shared/styles/selection.css",
+        "shared/tabs-motion.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-tabs",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "stepper",
+      "name": "Stepper",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/steps/artisanConfigStepper.template.js",
+        "shared/styles/site.css",
+        "shared/closing-cta.js",
+        "drawer/drawer.js",
+        "drawer/drawer.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-stepper",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "breadcrumb",
+      "name": "Breadcrumb / eyebrow",
+      "status": "catalogo_sem_aplicacao_comprovada",
+      "manifest_status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-breadcrumb",
+      "where": "Só no DS — uso no layout não comprovado",
+      "documentation_status": "Sim",
+      "connection_status": "Não comprovada",
+      "next_action": "Conectar somente se houver necessidade no layout; não é obrigatório usar todo o catálogo.",
+      "group": "Só no DS"
+    },
+    {
+      "id": "big-numbers",
+      "name": "Big Numbers",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/big-numbers.js",
+        "shared/big-numbers.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-big-numbers",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "card-choice",
+      "name": "Card de escolha",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "cards/choice-card.template.js",
+        "cards/choice-card.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-card-choice",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "card-project",
+      "name": "Card de projeto",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "cards/project-card.template.js",
+        "cards/project-card.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-card-project",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "card-course",
+      "name": "Card de curso",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/academy.js",
+        "shared/academy.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-card-course",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "badge",
+      "name": "Tag",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "tags/tags.js",
+        "tags/tags.css",
+        "tags/layout-adapter.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-badge",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "avatar",
+      "name": "Avatar",
+      "status": "fora_escopo_admin",
+      "manifest_status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-avatar",
+      "where": "Catálogo / área administrativa",
+      "documentation_status": "Sim",
+      "connection_status": "Fora desta auditoria do site",
+      "next_action": "Auditar separadamente com o dashboard.",
+      "group": "Admin — fora do escopo"
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/data/summaryTable.template.js",
+        "shared/renderers/data/industrySummaryDetails.template.js",
+        "shared/styles/site.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-table",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "progress",
+      "name": "Progress / tracker",
+      "status": "fora_escopo_admin",
+      "manifest_status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-progress",
+      "where": "Catálogo / área administrativa",
+      "documentation_status": "Sim",
+      "connection_status": "Fora desta auditoria do site",
+      "next_action": "Auditar separadamente com o dashboard.",
+      "group": "Admin — fora do escopo"
+    },
+    {
+      "id": "sla",
+      "name": "SLA bar",
+      "status": "fora_escopo_admin",
+      "manifest_status": "admin",
+      "sources": [],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-sla",
+      "where": "Catálogo / área administrativa",
+      "documentation_status": "Sim",
+      "connection_status": "Fora desta auditoria do site",
+      "next_action": "Auditar separadamente com o dashboard.",
+      "group": "Admin — fora do escopo"
+    },
+    {
+      "id": "sparkline",
+      "name": "Sparkline",
+      "status": "fora_escopo_admin",
+      "manifest_status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-sparkline",
+      "where": "Catálogo / área administrativa",
+      "documentation_status": "Sim",
+      "connection_status": "Fora desta auditoria do site",
+      "next_action": "Auditar separadamente com o dashboard.",
+      "group": "Admin — fora do escopo"
+    },
+    {
+      "id": "timeline",
+      "name": "Timeline",
+      "status": "fora_escopo_admin",
+      "manifest_status": "prepared",
+      "sources": [
+        "components.template.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-timeline",
+      "where": "Catálogo / área administrativa",
+      "documentation_status": "Sim",
+      "connection_status": "Fora desta auditoria do site",
+      "next_action": "Auditar separadamente com o dashboard.",
+      "group": "Admin — fora do escopo"
+    },
+    {
+      "id": "work-card",
+      "name": "Work card",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/selected-work.js",
+        "shared/selected-work.css",
+        "shared/cases-carousel.js",
+        "shared/cases-carousel.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-work-card",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "accordion",
+      "name": "Accordion / FAQ",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "accordion/course-accordion.js",
+        "accordion/course-accordion.css",
+        "shared/renderers/services/services.template.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-accordion",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "empty",
+      "name": "Feedback result",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "empty/empty.js",
+        "empty/empty.css",
+        "shared/renderers/dropzone/industryUploadEmpty.template.js",
+        "shared/renderers/project/batchEmpty.template.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-empty",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "toast",
+      "name": "Toast",
+      "status": "catalogo_sem_aplicacao_comprovada",
+      "manifest_status": "prepared",
+      "sources": [
+        "toast/toast.js",
+        "toast/toast.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-toast",
+      "where": "Só no DS — uso no layout não comprovado",
+      "documentation_status": "Sim",
+      "connection_status": "Não comprovada",
+      "next_action": "Conectar somente se houver necessidade no layout; não é obrigatório usar todo o catálogo.",
+      "group": "Só no DS"
+    },
+    {
+      "id": "tooltip",
+      "name": "Tooltip e walkthrough",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "tooltip/tooltip.js",
+        "tooltip/tooltip.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-tooltip",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "alert",
+      "name": "Alert",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "alerts/alerts.js",
+        "alerts/alerts.css",
+        "shared/renderers/feedback/notify.template.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-alert",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "drawer",
+      "name": "Drawer lateral",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "drawer/drawer.css",
+        "drawer/drawer.js",
+        "shared/renderers/project/renderProjectDrawer.template.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-drawer",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "lightbox",
+      "name": "Lightbox",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "lightbox/lightbox.js",
+        "lightbox/lightbox.css",
+        "shared/closing-cta.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-lightbox",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "skeleton",
+      "name": "Skeleton",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "skeleton/skeleton.js",
+        "skeleton/skeleton.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-skeleton",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "grid",
+      "name": "Grid",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "components.template.css",
+        "shared/styles/site.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-grid",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "container",
+      "name": "Container",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "components.template.css",
+        "shared/styles/site.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-container",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "section",
+      "name": "Section",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "components.template.css",
+        "shared/styles/site.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-section",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "business-identity",
+      "name": "Identificação empresarial",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/business-identity.js",
+        "shared/business-identity.css",
+        "../src/frame.html",
+        "previews/business-identity-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-business-identity",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "about-gallery",
+      "name": "Galeria de About",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/closing-cta.js",
+        "lightbox/lightbox.js",
+        "../src/frame.html",
+        "previews/about-gallery-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-about-gallery",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "describe-form",
+      "name": "Formulário guiado · Describe it",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "../src/frame.html",
+        "shared/renderers/forms/ideaField.template.js",
+        "shared/styles/site.css",
+        "previews/stepper-describe-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-describe-form",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "arch-scene",
+      "name": "Cena 3D da arcada",
+      "status": "documentado_fonte_local",
+      "manifest_status": "shared",
+      "sources": [
+        "../src/components/artisan-scene.js",
+        "../src/frame.html",
+        "previews/arch-scene-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-arch-scene",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Opcional: mover a fonte oficial da cena para o DS. A demo já usa o código real; não existe uma segunda cena.",
+      "group": "Conectados — fonte ainda no layout"
+    },
+    {
+      "id": "metals-karats",
+      "name": "Metais e quilates",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "../src/frame.html",
+        "shared/styles/site.css",
+        "shared/selection-controls.js",
+        "../src/components/artisan-scene.js",
+        "previews/metals-karats-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-metals-karats",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "finishes-stones",
+      "name": "Acabamentos e pedras",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "../src/frame.html",
+        "shared/styles/site.css",
+        "shared/selection-controls.js",
+        "../src/components/artisan-scene.js",
+        "previews/finishes-layout.html",
+        "previews/stones-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-finishes-stones",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "style-fields",
+      "name": "Campos especiais dos estilos",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "../src/frame.html",
+        "shared/renderers/dropzone/styleLogoUpload.template.js",
+        "shared/styles/site.css",
+        "previews/style-fields-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-style-fields",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "screen-transitions",
+      "name": "Transições entre telas",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "../src/frame.html",
+        "shared/closing-cta.js",
+        "../src/components/artisan-scene.js",
+        "previews/transitions-layout.html",
+        "previews/style-panel-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-screen-transitions",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "editorial-blocks",
+      "name": "Blocos editoriais",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/academy.js",
+        "../src/data/courses.js",
+        "previews/course-editorial-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-editorial-blocks",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "case-composition",
+      "name": "Composição de case",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/closing-cta.js",
+        "../src/frame.html",
+        "previews/case-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-case-composition",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "cursor",
+      "name": "Cursores personalizados",
+      "status": "documentado_conectado_com_simulacao",
+      "manifest_status": "prepared",
+      "sources": [],
+      "verified_sources": [
+        "design-system-v2/shared/media-cursor.css",
+        "design-system-v2/previews/cursor-demo.html"
+      ],
+      "missing_sources": [],
+      "documentation": "#component-cursor",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim para CAD/Drag/View; sticker Academy é simulação sinalizada",
+      "next_action": "Não tratar a simulação do sticker como aplicação ativa na Academy.",
+      "group": "Conectados"
+    },
+    {
+      "id": "student-work",
+      "name": "Made by students",
+      "status": "documentado_conectado",
+      "manifest_status": "prepared",
+      "sources": [],
+      "verified_sources": [
+        "design-system-v2/shared/academy.js",
+        "design-system-v2/previews/student-work-layout.html"
+      ],
+      "missing_sources": [],
+      "documentation": "#component-student-work",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "testimonials",
+      "name": "Carrossel de depoimentos",
+      "status": "documentado_conectado",
+      "manifest_status": "prepared",
+      "sources": [],
+      "verified_sources": [
+        "design-system-v2/shared/academy.js",
+        "design-system-v2/previews/testimonials-layout.html"
+      ],
+      "missing_sources": [],
+      "documentation": "#component-testimonials",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "teeth-selector",
+      "name": "Seletor de dentes e arcadas",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "../src/frame.html",
+        "shared/styles/site.css",
+        "../src/components/artisan-scene.js",
+        "shared/renderers/selection/artisanOptionRow.template.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-teeth-selector",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "style-panel",
+      "name": "Painel de estilos",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "../src/frame.html",
+        "shared/styles/site.css",
+        "shared/selection-controls.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-style-panel",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "viewer",
+      "name": "Viewer 3D e ferramentas",
+      "status": "documentado_fonte_local",
+      "manifest_status": "prepared",
+      "sources": [],
+      "verified_sources": [
+        "src/components/artisan-scene.js",
+        "design-system-v2/previews/viewer-layout.html"
+      ],
+      "missing_sources": [],
+      "documentation": "#component-viewer",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Opcional: mover a fonte oficial da cena para o DS. A demo já usa o código real; não existe uma segunda cena.",
+      "group": "Conectados — fonte ainda no layout"
+    },
+    {
+      "id": "loading",
+      "name": "Loading",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/home-loader.css",
+        "shared/home-loader.js",
+        "../scripts/build.mjs",
+        "previews/loading-home-layout.html"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-loading",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "sound",
+      "name": "Controle de som",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/sound.css",
+        "shared/sound.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-sound",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "card-highlight",
+      "name": "Card de destaque",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/academy.js",
+        "shared/academy.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-card-highlight",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "hero",
+      "name": "Hero",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/home-hero.css",
+        "shared/hero-grillz.css",
+        "shared/hero-grillz-motion.js",
+        "shared/styles/site.css",
+        "shared/gg-button.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-hero",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "project-menu",
+      "name": "Menu de ações do projeto",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/project/batchMoreMenu.template.js",
+        "shared/styles/site.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-project-menu",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "action-bar",
+      "name": "Action bar",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/project/batchBulkActions.template.js",
+        "shared/styles/site.css",
+        "lightbox/lightbox.js"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-action-bar",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    },
+    {
+      "id": "pagination",
+      "name": "Paginação",
+      "status": "documentado_conectado",
+      "manifest_status": "shared",
+      "sources": [
+        "shared/renderers/project/batchPagination.template.js",
+        "shared/styles/site.css"
+      ],
+      "verified_sources": [],
+      "missing_sources": [],
+      "documentation": "#component-pagination",
+      "where": "DS e layout",
+      "documentation_status": "Sim",
+      "connection_status": "Sim — mesma implementação",
+      "next_action": "Nenhuma conexão pendente; manter build e prévias atualizados.",
+      "group": "Conectados"
+    }
+  ],
+  "composition_gaps": [
+    {
+      "id": "contact",
+      "name": "Contact e candidatura comercial",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "parcial",
+      "evidence": [
+        "design-system-v2/shared/renderers/forms/contact.template.js:1"
+      ],
+      "action": "Documentar composição, motivos, volume, consentimento, validação e envio; preservar campos/Dropzone já documentados.",
+      "priority": "alta",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Documentar composição, motivos, volume, consentimento, validação e envio; preservar campos/Dropzone já documentados."
+    },
+    {
+      "id": "contact-success",
+      "name": "Confirmação de envio de Contact",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "ausente",
+      "evidence": [
+        "design-system-v2/shared/renderers/forms/contact.template.js:59"
+      ],
+      "action": "Documentar confirmação, protocolo e próximos passos junto ao formulário.",
+      "priority": "media",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Não como composição",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Documentar confirmação, protocolo e próximos passos junto ao formulário."
+    },
+    {
+      "id": "b2b-editorial",
+      "name": "Composições comerciais B2B",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "parcial",
+      "evidence": [
+        "design-system-v2/shared/renderers/services/services.template.js:1"
+      ],
+      "action": "Separar hero comercial, entregáveis e processo; mapear os componentes existentes, sem duplicar o FAQ.",
+      "priority": "media",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Separar hero comercial, entregáveis e processo; mapear os componentes existentes, sem duplicar o FAQ."
+    },
+    {
+      "id": "b2b-calculator",
+      "name": "Calculadora e apresentação de volume da página B2B",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "parcial",
+      "evidence": [
+        "design-system-v2/shared/renderers/services/services.template.js:57"
+      ],
+      "action": "Documentar interações da calculadora e distinguir faixas comerciais do resumo de preços do pedido.",
+      "priority": "media",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Documentar interações da calculadora e distinguir faixas comerciais do resumo de preços do pedido."
+    },
+    {
+      "id": "b2b-lightbox",
+      "name": "Visualização de mídia específica de B2B",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "ausente",
+      "evidence": [
+        "design-system-v2/shared/renderers/services/services.template.js:34"
+      ],
+      "action": "Conferir ligação com GGOverlay: o template mantém svc-lb próprio; padronizar antes de registrar outra variação.",
+      "priority": "alta",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Não como composição",
+      "connection_status": "Código compartilhado; integração com Lightbox padrão ainda não comprovada",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Conferir ligação com GGOverlay: o template mantém svc-lb próprio; padronizar antes de registrar outra variação."
+    },
+    {
+      "id": "works-composition",
+      "name": "Abertura e composição da listagem Works",
+      "status": "implementacao_local_ou_legada",
+      "connection": "local",
+      "coverage": "parcial",
+      "evidence": [
+        "src/frame.html:3013"
+      ],
+      "action": "Work cards e carrossel estão cobertos; decidir se título, contexto e CTA precisam de composição própria.",
+      "priority": "media",
+      "where": "Layout",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Peças conectadas; composição ainda no layout",
+      "group": "Só no layout — composição sem documentação completa",
+      "next_action": "Work cards e carrossel estão cobertos; decidir se título, contexto e CTA precisam de composição própria."
+    },
+    {
+      "id": "closing-cta",
+      "name": "CTA editorial de encerramento das páginas",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "parcial",
+      "evidence": [
+        "design-system-v2/shared/closing-cta.js:2"
+      ],
+      "action": "Registrar composição e variantes de encerramento, além dos botões/Section já documentados.",
+      "priority": "media",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Registrar composição e variantes de encerramento, além dos botões/Section já documentados."
+    },
+    {
+      "id": "course-opening",
+      "name": "Abertura e apresentação comercial da página do curso",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "parcial",
+      "evidence": [
+        "design-system-v2/shared/academy.js:490"
+      ],
+      "action": "Cards, módulos, blocos editoriais e barra de matrícula têm docs; conferir hero e apresentação do curso como composição distinta.",
+      "priority": "media",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Cards, módulos, blocos editoriais e barra de matrícula têm docs; conferir hero e apresentação do curso como composição distinta."
+    },
+    {
+      "id": "batch-extraction",
+      "name": "Revisão de campos extraídos da importação",
+      "status": "implementacao_local_ou_legada",
+      "connection": "local",
+      "coverage": "ausente",
+      "evidence": [
+        "src/frame.html:2138",
+        "src/frame.html:2137"
+      ],
+      "action": "Documentar campos extraídos, avisos/confiança e ações de revisão. Extrair renderer se a composição for mantida.",
+      "priority": "alta",
+      "where": "Layout",
+      "documentation_status": "Não como composição",
+      "connection_status": "Peças conectadas; composição ainda no layout",
+      "group": "Só no layout — composição sem documentação completa",
+      "next_action": "Documentar campos extraídos, avisos/confiança e ações de revisão. Extrair renderer se a composição for mantida."
+    },
+    {
+      "id": "batch-source-detail",
+      "name": "Detalhe dos projetos encontrados em um arquivo",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "parcial",
+      "evidence": [
+        "design-system-v2/shared/renderers/dropzone/uploadProjectsMarkup.template.js:1"
+      ],
+      "action": "A linha de arquivo está documentada; complementar a lista/painel de projetos e a ligação para o projeto.",
+      "priority": "media",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "A linha de arquivo está documentada; complementar a lista/painel de projetos e a ligação para o projeto."
+    },
+    {
+      "id": "batch-review",
+      "name": "Revisão e confirmação do lote antes de encaminhar",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "parcial",
+      "evidence": [
+        "design-system-v2/shared/renderers/data/industryBatchReview.template.js:1"
+      ],
+      "action": "Tabela e CTA não cobrem o fluxo inteiro; confirmar permanência deste estado após a retirada de carrinho/revisão de orçamento.",
+      "priority": "media",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Tabela e CTA não cobrem o fluxo inteiro; confirmar permanência deste estado após a retirada de carrinho/revisão de orçamento."
+    },
+    {
+      "id": "batch-completion",
+      "name": "Conclusão do encaminhamento do lote",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "ausente",
+      "evidence": [
+        "design-system-v2/shared/renderers/feedback/industryBatchCompletion.template.js:1"
+      ],
+      "action": "Resolver textos/ação de carrinho remanescentes antes de documentar a conclusão.",
+      "priority": "alta",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Não como composição",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Resolver textos/ação de carrinho remanescentes antes de documentar a conclusão."
+    },
+    {
+      "id": "config-name",
+      "name": "Referência/nome do pedido no início do configurador",
+      "status": "implementacao_local_ou_legada",
+      "connection": "local",
+      "coverage": "parcial",
+      "evidence": [
+        "src/frame.html:2583"
+      ],
+      "action": "Campo básico documentado; falta a composição da etapa anterior à seleção de dentes.",
+      "priority": "media",
+      "where": "Layout",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Peças conectadas; composição ainda no layout",
+      "group": "Só no layout — composição sem documentação completa",
+      "next_action": "Campo básico documentado; falta a composição da etapa anterior à seleção de dentes."
+    },
+    {
+      "id": "config-target",
+      "name": "Seleção do alvo das escolhas (todos ou parte dos dentes)",
+      "status": "conectado_sem_documentacao_completa",
+      "connection": "shared",
+      "coverage": "parcial",
+      "evidence": [
+        "design-system-v2/shared/renderers/selection/targetChips.template.js:1",
+        "design-system-v2/shared/renderers/forms/scope.template.js:1"
+      ],
+      "action": "Complementar documentação de escopo e estados mistos nos painéis do configurador.",
+      "priority": "media",
+      "where": "Layout e código compartilhado no DS",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Sim no código; falta documentação completa",
+      "group": "Conectados no código — falta documentar",
+      "next_action": "Complementar documentação de escopo e estados mistos nos painéis do configurador."
+    },
+    {
+      "id": "config-summary",
+      "name": "Composição completa da etapa 6/6 do configurador",
+      "status": "implementacao_local_ou_legada",
+      "connection": "local",
+      "coverage": "parcial",
+      "evidence": [
+        "src/frame.html:2425"
+      ],
+      "action": "Tabela, barra e cabeçalho são cobertos; documentar composição completa somente após confirmar o destino da ação de checkout.",
+      "priority": "media",
+      "where": "Layout",
+      "documentation_status": "Parcial — peças documentadas, composição incompleta",
+      "connection_status": "Peças conectadas; composição ainda no layout",
+      "group": "Só no layout — composição sem documentação completa",
+      "next_action": "Tabela, barra e cabeçalho são cobertos; documentar composição completa somente após confirmar o destino da ação de checkout."
+    },
+    {
+      "id": "custom-quote",
+      "name": "Solicitação de orçamento personalizado",
+      "status": "implementacao_local_ou_legada",
+      "connection": "local",
+      "coverage": "ausente",
+      "evidence": [
+        "src/frame.html:2636"
+      ],
+      "action": "Confirmar permanência e limites frente à área logada; depois documentar ou remover. Não confundir com quoteReview já retirado.",
+      "priority": "alta",
+      "where": "Layout",
+      "documentation_status": "Não como composição",
+      "connection_status": "Peças conectadas; composição ainda no layout",
+      "group": "Só no layout — composição sem documentação completa",
+      "next_action": "Confirmar permanência e limites frente à área logada; depois documentar ou remover. Não confundir com quoteReview já retirado."
+    },
+    {
+      "id": "legacy-public",
+      "name": "Rotas públicas antigas: CAD, Como funciona, FAQ, Depoimentos e Enroll",
+      "status": "implementacao_local_ou_legada",
+      "connection": "local",
+      "coverage": "legado",
+      "evidence": [
+        "src/frame.html:3015",
+        "src/frame.html:3016",
+        "src/frame.html:3017",
+        "src/frame.html:3018",
+        "src/frame.html:3019"
+      ],
+      "action": "Renderers ainda existem; validar quais rotas são alcançáveis pelo fluxo vigente antes de documentar. Algumas são placeholders, não os componentes atuais.",
+      "priority": "media",
+      "where": "Layout",
+      "documentation_status": "Não — legado a decidir",
+      "connection_status": "Não tratar como fluxo atual sem validar uso",
+      "group": "Legados — decidir se permanecem",
+      "next_action": "Renderers ainda existem; validar quais rotas são alcançáveis pelo fluxo vigente antes de documentar. Algumas são placeholders, não os componentes atuais."
+    },
+    {
+      "id": "closed",
+      "name": "Estado antigo de fluxo de orçamento encerrado",
+      "status": "implementacao_local_ou_legada",
+      "connection": "local",
+      "coverage": "legado",
+      "evidence": [
+        "src/frame.html:3012"
+      ],
+      "action": "Confirmar uso e destino; não documentar automaticamente como fluxo vigente.",
+      "priority": "media",
+      "where": "Layout",
+      "documentation_status": "Não — legado a decidir",
+      "connection_status": "Não tratar como fluxo atual sem validar uso",
+      "group": "Legados — decidir se permanecem",
+      "next_action": "Confirmar uso e destino; não documentar automaticamente como fluxo vigente."
+    }
+  ],
+  "routes": [
+    {
+      "id": "identity",
+      "path": "/custom-grillz/identify",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "wholesaleApply",
+      "path": "/wholesale/apply",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "home",
+      "path": "/home",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "b2b",
+      "path": "/services/b2b",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "cad",
+      "path": "/services/b2b/cad",
+      "scope": "legado_ou_alias",
+      "note": ""
+    },
+    {
+      "id": "b2bcases",
+      "path": "/services/b2b/cases",
+      "scope": "legado_ou_alias",
+      "note": ""
+    },
+    {
+      "id": "how",
+      "path": "/services/b2b/how-it-works",
+      "scope": "legado_ou_alias",
+      "note": ""
+    },
+    {
+      "id": "b2bcontact",
+      "path": "/services/b2b/contact",
+      "scope": "legado_ou_alias",
+      "note": ""
+    },
+    {
+      "id": "b2c",
+      "path": "/services/b2c",
+      "scope": "legado_ou_alias",
+      "note": "b2c redireciona para artisan"
+    },
+    {
+      "id": "faq",
+      "path": "/services/faq",
+      "scope": "legado_ou_alias",
+      "note": ""
+    },
+    {
+      "id": "works",
+      "path": "/works",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "case",
+      "path": "/works/:slug",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "custom",
+      "path": "/custom-grillz",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "artisan",
+      "path": "/services/b2c/custom-grillz",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "industry",
+      "path": "/services/b2b/custom-grillz",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "academy",
+      "path": "/academy",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "courses",
+      "path": "/academy/courses",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "course",
+      "path": "/academy/courses/ultimate-cad-grillz-course",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "ipad",
+      "path": "/academy/courses/ipad-course",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "testimonials",
+      "path": "/academy/testimonials",
+      "scope": "legado_ou_alias",
+      "note": ""
+    },
+    {
+      "id": "enroll",
+      "path": "/academy/enroll",
+      "scope": "legado_ou_alias",
+      "note": ""
+    },
+    {
+      "id": "about",
+      "path": "/about",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "contact",
+      "path": "/contact",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "projects",
+      "path": "/app/projects",
+      "scope": "area_logada_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "project",
+      "path": "/app/projects/:id",
+      "scope": "area_logada_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "newproject",
+      "path": "/app/projects/new",
+      "scope": "area_logada_fora_escopo",
+      "note": "newproject é alias de entrada do pedido"
+    },
+    {
+      "id": "account",
+      "path": "/app/account",
+      "scope": "area_logada_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "notifications",
+      "path": "/app/notifications",
+      "scope": "area_logada_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "support",
+      "path": "/app/support",
+      "scope": "area_logada_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "admin",
+      "path": "/admin",
+      "scope": "admin_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "adminquotes",
+      "path": "/admin/quotes",
+      "scope": "admin_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "production",
+      "path": "/admin/production",
+      "scope": "admin_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "clients",
+      "path": "/admin/clients",
+      "scope": "admin_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "client",
+      "path": "/admin/clients/:id",
+      "scope": "admin_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "adminprojects",
+      "path": "/admin/projects",
+      "scope": "admin_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "adminproject",
+      "path": "/admin/projects/:id",
+      "scope": "admin_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "finance",
+      "path": "/admin/finance",
+      "scope": "admin_fora_escopo",
+      "note": ""
+    },
+    {
+      "id": "quote",
+      "path": "Configurador / Request custom quote",
+      "scope": "site",
+      "note": ""
+    },
+    {
+      "id": "closed",
+      "path": "Configurador / Fluxo encerrado",
+      "scope": "legado_ou_alias",
+      "note": ""
+    }
+  ],
+  "modules": [
+    {
+      "path": "src/components/academy.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/academy.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/academy.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/academy.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/artisan-scene.js",
+      "symlink": false,
+      "canonical": "src/components/artisan-scene.js",
+      "registered": false
+    },
+    {
+      "path": "src/components/big-numbers.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/big-numbers.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/big-numbers.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/big-numbers.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/business-identity.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/business-identity.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/business-identity.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/business-identity.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/cases-carousel.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/cases-carousel.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/cases-carousel.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/cases-carousel.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/closing-cta.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/closing-cta.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/demo-orders-build.mjs",
+      "symlink": false,
+      "canonical": "src/components/demo-orders-build.mjs",
+      "registered": false
+    },
+    {
+      "path": "src/components/dental-preview-masks.js",
+      "symlink": false,
+      "canonical": "src/components/dental-preview-masks.js",
+      "registered": false
+    },
+    {
+      "path": "src/components/design-system-bridge.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/design-system-bridge.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/footer.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/footer.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/footer.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/footer.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/gg-button.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/gg-button.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/hero-grillz-motion.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/hero-grillz-motion.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/hero-grillz.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/hero-grillz.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/home-hero.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/home-hero.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/home-loader.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/home-loader.css",
+      "registered": false
+    },
+    {
+      "path": "src/components/home-loader.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/home-loader.js",
+      "registered": false
+    },
+    {
+      "path": "src/components/icon-button.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/icon-button.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/link.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/link.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/link.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/link.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/media-cursor.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/media-cursor.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/navigation.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/navigation.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/page-blueprint.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/page-blueprint.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/page-blueprint.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/page-blueprint.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/selected-work.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/selected-work.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/selected-work.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/selected-work.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/selection-controls.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/selection-controls.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/selection-controls.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/selection-controls.js",
+      "registered": true
+    },
+    {
+      "path": "src/components/sound.css",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/sound.css",
+      "registered": true
+    },
+    {
+      "path": "src/components/sound.js",
+      "symlink": true,
+      "canonical": "design-system-v2/shared/sound.js",
+      "registered": true
+    }
+  ],
+  "shared_templates": [
+    {
+      "path": "design-system-v2/shared/renderers/buybar/orderSummaryBar.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/data/batchItemPriceMarkup.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/data/industryBatchReview.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/data/industryPricingDetails.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/data/industrySummaryDetails.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/data/summaryTable.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/dropzone/batchUpload.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/dropzone/industryFilePicker.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/dropzone/industryUploadEmpty.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/dropzone/industryUploadUI.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/dropzone/styleLogoUpload.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/dropzone/uploadFileRow.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/dropzone/uploadFileStatus.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/dropzone/uploadPanelMarkup.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/dropzone/uploadProjectsMarkup.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/feedback/industryBatchCompletion.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/feedback/industryPrototypeBadge.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/feedback/notify.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/forms/batchField.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/forms/contact.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/forms/ideaField.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/forms/scope.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/project/batchBulkActions.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/project/batchCardCounts.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/project/batchEmpty.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/project/batchGeneralEmpty.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/project/batchMoreMenu.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/project/batchPagination.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/project/batchProjectList.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/project/projectDrawerTabs.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/project/renderProjectDrawer.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/selection/artisanOptionRow.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/selection/choices.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/selection/segmentedControl.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/selection/targetChips.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/services/services.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/steps/artisanConfigStepIcon.template.js",
+      "included": true
+    },
+    {
+      "path": "design-system-v2/shared/renderers/steps/artisanConfigStepper.template.js",
+      "included": true
+    }
+  ],
+  "template_include_count": 43,
+  "findings": [
+    {
+      "id": "manifest-drift",
+      "priority": "media",
+      "detail": "cursor, student-work, testimonials e viewer estão marcados prepared no manifesto apesar de possuírem demos da implementação original.",
+      "evidence": [
+        "cursor",
+        "student-work",
+        "testimonials",
+        "viewer"
+      ],
+      "group": "Cadastro a corrigir"
+    },
+    {
+      "id": "loader-registry",
+      "priority": "baixa",
+      "detail": "home-loader.css/js são links corretos para o DS, mas não estão em shared/sources.json; o teste atual não cobre esses dois links.",
+      "evidence": [
+        "design-system-v2/shared/sources.json",
+        "src/components/home-loader.css",
+        "src/components/home-loader.js"
+      ],
+      "group": "Cadastro a corrigir"
+    },
+    {
+      "id": "local-scene",
+      "priority": "media",
+      "detail": "Cena documentada e reutilizada pelo DS, mas fonte canônica continua em src/components/artisan-scene.js; não há segunda cena no DS.",
+      "evidence": [
+        "src/components/artisan-scene.js"
+      ],
+      "group": "Organização dos arquivos — não é falha de conexão"
+    },
+    {
+      "id": "cart-residue",
+      "priority": "alta",
+      "detail": "industryBatchCompletion ainda diz projetos adicionados ao carrinho e oferece Ir para o carrinho; navigate(cart) chama a integração Stripe ainda indisponível.",
+      "evidence": [
+        "design-system-v2/shared/renderers/feedback/industryBatchCompletion.template.js",
+        "src/frame.html"
+      ],
+      "group": "Funcionamento a revisar"
+    },
+    {
+      "id": "snapshot",
+      "priority": "alta",
+      "detail": "Captura PNG validada em arquivo; download pelo navegador embutido não foi confirmado e falhou nos testes anteriores. Não considerar resolvido pela existência da documentação.",
+      "evidence": [
+        "src/frame.html",
+        "scripts/preview-server.py"
+      ],
+      "group": "Funcionamento a revisar"
+    },
+    {
+      "id": "enamel-catalog",
+      "priority": "media",
+      "detail": "Campo Enamel possui renderer e demo, mas o catálogo atual não oferece essa opção como estilo; a cena em catalogMode normaliza estilos desconhecidos para Polished/Solid. Revisar cobertura funcional e texto da documentação.",
+      "evidence": [
+        "src/frame.html",
+        "src/components/artisan-scene.js"
+      ],
+      "group": "Funcionamento a revisar"
+    }
+  ],
+  "retired": [
+    "login",
+    "register",
+    "forgot",
+    "sent",
+    "cart",
+    "checkout",
+    "quoteReview"
+  ]
+}

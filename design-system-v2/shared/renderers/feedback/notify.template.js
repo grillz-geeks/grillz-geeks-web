@@ -1,0 +1,1 @@
+function notify(text){inlineAlert.hidden=false;inlineAlert.innerHTML=ggAlert({variant:'info',message:text,dismissible:true});inlineAlert.onclick=event=>{if(event.target.closest('[data-alert-dismiss]')){inlineAlert.hidden=true;inlineAlert.replaceChildren();}};}

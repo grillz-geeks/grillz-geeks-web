@@ -1,0 +1,74 @@
+{
+  "samples": [
+    {
+      "columns": "79.2578px 1178.04px 232.725px",
+      "gap": "24px",
+      "height": 111.98,
+      "maxWidth": "none",
+      "minHeight": "0px",
+      "name": "Header",
+      "padding": "24px 34px 24px 28px",
+      "selector": ".header",
+      "width": 1600
+    },
+    {
+      "columns": "none",
+      "gap": "10px",
+      "height": 45.45,
+      "maxWidth": "none",
+      "minHeight": "auto",
+      "name": "Ações do header",
+      "padding": "0px",
+      "selector": ".header-actions",
+      "width": 232.72
+    },
+    {
+      "columns": "none",
+      "gap": "16px",
+      "height": 56,
+      "maxWidth": "100%",
+      "minHeight": "56px",
+      "name": "Secundário da Home",
+      "padding": "8px 20px",
+      "selector": ".home-hero .gg-button--ghost",
+      "width": 165.74
+    },
+    {
+      "columns": "533.33px 533.33px 533.33px",
+      "gap": "normal",
+      "height": 266.66,
+      "maxWidth": "none",
+      "minHeight": "0px",
+      "name": "Faixa de métricas",
+      "padding": "0px",
+      "selector": ".gg-stats-continuum",
+      "width": 1600
+    },
+    {
+      "columns": "none",
+      "gap": "normal",
+      "height": 265.41,
+      "maxWidth": "none",
+      "minHeight": "auto",
+      "name": "Métrica individual",
+      "padding": "22px 66.6667px 34px",
+      "selector": ".gg-stat-continuum",
+      "width": 533.33
+    },
+    {
+      "columns": "none",
+      "gap": "normal",
+      "height": 998.31,
+      "maxWidth": "none",
+      "minHeight": "0px",
+      "name": "Footer",
+      "padding": "0px 34px 24px",
+      "selector": ".gg-footer",
+      "width": 1600
+    }
+  ],
+  "viewport": {
+    "height": 900,
+    "width": 1600
+  }
+}

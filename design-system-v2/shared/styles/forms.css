@@ -1,0 +1,19 @@
+/* Shared layout CSS; fragment IDs preserve the original cascade. */
+/* @fragment 001 */
+#gg2 .industry-idea-form .field{margin:0;gap:10px}/* @endfragment */
+/* @fragment 002 */#gg2 label.field{display:grid;gap:7px;margin-bottom:16px}/* @endfragment */
+/* @fragment 003 */#gg2 .batch-project-list label.field{margin:0}/* @endfragment */
+/* @fragment 004 */
+#gg2.is-artisan .artisan-name-bar .field { margin:0; }/* @endfragment */
+/* @fragment 005 */
+#gg2.is-artisan .artisan-config-options .field { max-width:320px; }/* @endfragment */
+/* @fragment 006 */
+#gg2.is-artisan .artisan-side-content .field { margin-bottom:16px; }/* @endfragment */
+/* @fragment 007 */
+ #gg2 .artisan-dock .artisan-style-fields .field-label{font-size:12px;}/* @endfragment */
+/* @fragment 008 */
+#gg2[data-background-variant="blueprint-continuum"].is-artisan #gg2-artisan-name :is(h2,label,.field){color:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 009 */
+#gg2[data-background-variant="blueprint-continuum"] :where(#gg2-main > .ct-root) :is(.ct-field,.ct-ticket,.ct-file){color-scheme:dark;--ink:#eceeea;--muted:#a3a7a3;--dim:#5b5f5c;--line:#363937;--fill:#c9a24a;--fill-hi:#f1dc9c;--ok:#93c47d;color:var(--ink);}/* @endfragment */
+/* @fragment 010 */
+#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root :is(#ct-w-name,#ct-w-email,#ct-w-company,#ct-w-site,#ct-w-msg):is(.err,.ct-err) :is(input,textarea){box-shadow:inset 0 0 0 2px var(--late,#ec7b63);}/* @endfragment */

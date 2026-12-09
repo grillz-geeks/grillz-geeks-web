@@ -1,0 +1,11 @@
+/* Loading placeholders use site navy and ice, without semantic status colors. */
+.gg-loading{--loading-base:color-mix(in srgb,var(--gg-color-brand-navy) 9%,transparent);--loading-shine:color-mix(in srgb,var(--gg-color-neutral-0) 55%,transparent);display:grid;gap:16px;width:100%}
+.gg-loading[data-skeleton-surface="dark"]{--loading-base:color-mix(in srgb,var(--gg-site-color-ice) 15%,transparent);--loading-shine:color-mix(in srgb,var(--gg-site-color-ice) 15%,transparent)}
+.gg-loading .gg-skeleton{width:100%;min-height:16px;height:16px;border-radius:8px;background:var(--loading-base);position:relative;overflow:hidden}
+.gg-loading .gg-skeleton::after{background:linear-gradient(90deg,transparent,var(--loading-shine),transparent);animation:gg-shimmer 1.8s ease-in-out infinite}
+.gg-loading .gg-skeleton--title{width:64%;height:24px;min-height:24px}.gg-loading .gg-skeleton--short{width:78%}.gg-loading .gg-skeleton--media{height:auto;min-height:0;aspect-ratio:16/9;border-radius:20px}.gg-loading .gg-skeleton--circle{height:40px;min-height:40px;width:40px;border-radius:50%}
+.gg-loading__row{display:grid;grid-template-columns:40px 1fr 20%;gap:16px;align-items:center;padding-block:12px;border-bottom:1px solid var(--loading-base)}
+.ds-loading-stage{padding:28px;border-radius:24px;background:var(--gg-color-neutral-0);color:var(--gg-color-brand-navy)}.ds-loading-stage--dark{background:var(--gg-color-brand-blueprint);color:var(--gg-color-neutral-0)}.ds-loading-stage>p{color:inherit;margin:0 0 24px}
+@media(prefers-reduced-motion:reduce){.gg-loading .gg-skeleton::after{animation:none;display:none}}
+.gg-loading[data-skeleton-static] .gg-skeleton::after{animation:none;display:none}
+#gg2 .placeholder>.gg-loading{max-width:320px}

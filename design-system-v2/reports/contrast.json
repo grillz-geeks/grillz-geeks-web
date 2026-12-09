@@ -1,0 +1,642 @@
+[
+  {
+    "mode": "site",
+    "foreground": "color.text.primary",
+    "background": "color.bg.page",
+    "ratio": 15.089,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.primary",
+    "background": "color.bg.surface",
+    "ratio": 13.209,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.primary",
+    "background": "color.bg.raised",
+    "ratio": 12.041,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.secondary",
+    "background": "color.bg.page",
+    "ratio": 7.227,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.secondary",
+    "background": "color.bg.surface",
+    "ratio": 6.326,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.secondary",
+    "background": "color.bg.raised",
+    "ratio": 5.767,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.disabled",
+    "background": "color.bg.page",
+    "ratio": 5.886,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.disabled",
+    "background": "color.bg.surface",
+    "ratio": 5.152,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.disabled",
+    "background": "color.bg.raised",
+    "ratio": 4.697,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.accent",
+    "background": "color.bg.page",
+    "ratio": 7.341,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.accent",
+    "background": "color.bg.surface",
+    "ratio": 6.427,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.accent",
+    "background": "color.bg.raised",
+    "ratio": 5.859,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.design",
+    "background": "color.bg.page",
+    "ratio": 10.663,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.design",
+    "background": "color.bg.surface",
+    "ratio": 9.334,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.design",
+    "background": "color.bg.raised",
+    "ratio": 8.509,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.review",
+    "background": "color.bg.page",
+    "ratio": 8.16,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.review",
+    "background": "color.bg.surface",
+    "ratio": 7.143,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.review",
+    "background": "color.bg.raised",
+    "ratio": 6.512,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.approve",
+    "background": "color.bg.page",
+    "ratio": 10.393,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.approve",
+    "background": "color.bg.surface",
+    "ratio": 9.098,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.approve",
+    "background": "color.bg.raised",
+    "ratio": 8.294,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.done",
+    "background": "color.bg.page",
+    "ratio": 8.753,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.done",
+    "background": "color.bg.surface",
+    "ratio": 7.662,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.done",
+    "background": "color.bg.raised",
+    "ratio": 6.985,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.late",
+    "background": "color.bg.page",
+    "ratio": 6.359,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.late",
+    "background": "color.bg.surface",
+    "ratio": 5.567,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.late",
+    "background": "color.bg.raised",
+    "ratio": 5.075,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.info",
+    "background": "color.bg.page",
+    "ratio": 10.663,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.info",
+    "background": "color.bg.surface",
+    "ratio": 9.334,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.status.info",
+    "background": "color.bg.raised",
+    "ratio": 8.509,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "field.border.default",
+    "background": "color.bg.page",
+    "ratio": 4.054,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "field.border.default",
+    "background": "color.bg.surface",
+    "ratio": 3.549,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "field.border.default",
+    "background": "color.bg.raised",
+    "ratio": 3.236,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.focus",
+    "background": "color.bg.page",
+    "ratio": 15.089,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.focus",
+    "background": "color.bg.surface",
+    "ratio": 13.209,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.focus",
+    "background": "color.bg.raised",
+    "ratio": 12.041,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "button.primary.text",
+    "background": "button.primary.bg",
+    "ratio": 14.621,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.primary",
+    "background": "accent.subtle over surface",
+    "ratio": 10.676,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.text.secondary",
+    "background": "accent.subtle over surface",
+    "ratio": 5.113,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "site",
+    "foreground": "color.accent",
+    "background": "accent.subtle over surface",
+    "ratio": 5.194,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.primary",
+    "background": "color.bg.page",
+    "ratio": 15.384,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.primary",
+    "background": "color.bg.surface",
+    "ratio": 13.706,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.primary",
+    "background": "color.bg.raised",
+    "ratio": 13.209,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.secondary",
+    "background": "color.bg.page",
+    "ratio": 7.368,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.secondary",
+    "background": "color.bg.surface",
+    "ratio": 6.564,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.secondary",
+    "background": "color.bg.raised",
+    "ratio": 6.326,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.disabled",
+    "background": "color.bg.page",
+    "ratio": 6.001,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.disabled",
+    "background": "color.bg.surface",
+    "ratio": 5.346,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.disabled",
+    "background": "color.bg.raised",
+    "ratio": 5.152,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.accent",
+    "background": "color.bg.page",
+    "ratio": 7.485,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.accent",
+    "background": "color.bg.surface",
+    "ratio": 6.669,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.accent",
+    "background": "color.bg.raised",
+    "ratio": 6.427,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.design",
+    "background": "color.bg.page",
+    "ratio": 10.871,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.design",
+    "background": "color.bg.surface",
+    "ratio": 9.685,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.design",
+    "background": "color.bg.raised",
+    "ratio": 9.334,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.review",
+    "background": "color.bg.page",
+    "ratio": 8.32,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.review",
+    "background": "color.bg.surface",
+    "ratio": 7.412,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.review",
+    "background": "color.bg.raised",
+    "ratio": 7.143,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.approve",
+    "background": "color.bg.page",
+    "ratio": 10.596,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.approve",
+    "background": "color.bg.surface",
+    "ratio": 9.44,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.approve",
+    "background": "color.bg.raised",
+    "ratio": 9.098,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.done",
+    "background": "color.bg.page",
+    "ratio": 8.924,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.done",
+    "background": "color.bg.surface",
+    "ratio": 7.951,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.done",
+    "background": "color.bg.raised",
+    "ratio": 7.662,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.late",
+    "background": "color.bg.page",
+    "ratio": 6.484,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.late",
+    "background": "color.bg.surface",
+    "ratio": 5.777,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.late",
+    "background": "color.bg.raised",
+    "ratio": 5.567,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.info",
+    "background": "color.bg.page",
+    "ratio": 10.871,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.info",
+    "background": "color.bg.surface",
+    "ratio": 9.685,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.status.info",
+    "background": "color.bg.raised",
+    "ratio": 9.334,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "field.border.default",
+    "background": "color.bg.page",
+    "ratio": 4.134,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "field.border.default",
+    "background": "color.bg.surface",
+    "ratio": 3.683,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "field.border.default",
+    "background": "color.bg.raised",
+    "ratio": 3.549,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.focus",
+    "background": "color.bg.page",
+    "ratio": 15.384,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.focus",
+    "background": "color.bg.surface",
+    "ratio": 13.706,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.focus",
+    "background": "color.bg.raised",
+    "ratio": 13.209,
+    "minimum": 3,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "button.primary.text",
+    "background": "button.primary.bg",
+    "ratio": 14.621,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.primary",
+    "background": "accent.subtle over surface",
+    "ratio": 11.096,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.text.secondary",
+    "background": "accent.subtle over surface",
+    "ratio": 5.315,
+    "minimum": 4.5,
+    "pass": true
+  },
+  {
+    "mode": "admin",
+    "foreground": "color.accent",
+    "background": "accent.subtle over surface",
+    "ratio": 5.399,
+    "minimum": 4.5,
+    "pass": true
+  }
+]

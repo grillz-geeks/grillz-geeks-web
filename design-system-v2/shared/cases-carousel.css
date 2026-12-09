@@ -1,0 +1,69 @@
+/* Loaded after the Home card styles. Only carousel geometry is overridden. */
+:host { --case-accent: var(--work-accent); color: var(--ink); }
+.intro { font-size:12px; color:var(--muted); }
+.carousel { position:relative; isolation:isolate; outline:none; }
+.viewport { position:relative; height:560px; overflow:hidden; touch-action:pan-y; --card-width:360px; --step:340px; }
+.viewport::before { content:''; position:absolute; width:1100px; max-width:100%; height:100%; top:0; left:50%; transform:translateX(-50%); background:radial-gradient(ellipse, color-mix(in srgb,var(--case-accent) 22%,transparent) 15%,transparent 72%); pointer-events:none; }
+.slide { position:absolute; width:var(--card-width); aspect-ratio:3/4; top:50%; left:50%; transform:translate(-50%,-50%) translateX(calc(var(--slide-center) * 100% + var(--offset) * var(--gg-case-gap,16px))) scale(var(--scale)); opacity:var(--opacity); z-index:var(--layer); transition:transform 520ms cubic-bezier(.22,.61,.36,1),opacity 520ms cubic-bezier(.22,.61,.36,1); will-change:transform; }
+.slide.seed { transition:none; }
+.slide[data-away="true"] { pointer-events:none; }
+.slide .work-card { width:100%; height:100%; aspect-ratio:3/4; }
+.shade { position:absolute; inset:0; background:#000; opacity:var(--shade); pointer-events:none; border-radius:var(--radius-card); transition:opacity 520ms cubic-bezier(.22,.61,.36,1); z-index:2; }
+.work-copy,.featured .work-copy { display:flex; flex-direction:column; align-items:flex-start; left:24px; right:24px; bottom:24px; gap:14px; }
+.work-copy h3,.featured .work-copy h3 { font-size:clamp(28px,10cqw,40px); }
+.work-copy p { font-size:13px; }
+.case-cta { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:5px 5px 5px 18px; border-radius:999px; background:var(--ink); color:var(--inverse); font-size:13px; }
+.case-cta .work-circle { width:32px; height:32px; background:var(--inverse); color:var(--ink); }
+.case-cta .work-circle span { font-size:23px; }
+.slide:not(.active) .case-cta { visibility:hidden; }
+.slide:not(.active) .work-copy { opacity:.8; }
+.slide:not(.active):hover { opacity: min(1,calc(var(--opacity) + .12)); cursor:pointer; }
+.placeholder-note { position:absolute; top:47%; left:20px; right:20px; text-align:center; color:#eceeea; font-size:12px; }
+.control { position:absolute; top:50%; transform:translateY(-50%); z-index:20; display:grid; place-items:center; width:var(--gg-case-control-size,48px); height:var(--gg-case-control-size,48px); border-radius:50%; border:var(--gg-case-control-border,1px solid var(--line)); color:var(--gg-case-control-color,var(--ink)); background:var(--gg-case-control-bg,var(--paper)); box-shadow:var(--gg-case-control-shadow,none); font:24px/1 Arial,sans-serif; cursor:pointer; }
+.prev { left:8px; } .next { right:8px; }
+.position { text-align:center; font:11px/1.5 monospace; letter-spacing:.08em; color:var(--muted); margin:10px 0 0; }
+.empty { padding:72px 16px; text-align:center; color:var(--muted); }
+[hidden] { display:none!important; }
+button:focus-visible,select:focus-visible,.carousel:focus-visible { outline:3px solid var(--case-accent); outline-offset:4px; }
+.work-card.is-active:focus-visible img { transform:scale(1.04); }
+.work-card.is-active:focus-visible::after { opacity:.1; }
+.work-card.is-active:focus-visible .work-circle span { transform:translateX(3px); }
+@media(max-width:1023px) { .viewport { height:510px; --card-width:330px; --step:300px; } }
+@media(max-width:767px) {
+  .viewport { height:calc(var(--card-width) * 1.333333 + 48px); --card-width:75%; --step:64%; }
+  .slide { width:75%; transform:translate(-50%,-50%) translateX(calc(var(--slide-center) * 100% + var(--offset) * var(--gg-case-gap,16px))) scale(var(--scale)); }
+  .viewport { height:clamp(350px,105vw,590px); }
+  .work-copy,.featured .work-copy { left:20px; right:20px; bottom:20px; gap:10px; }
+  .work-copy h3,.featured .work-copy h3 { font-size:clamp(25px,10cqw,36px); }
+  .work-tag { left:20px; top:20px; ;font-weight:700}
+  .placeholder-note { font-size:10px; }
+  .control { top:auto; bottom:-7px; transform:none; width:36px; height:36px; font-size:20px; }
+  .prev { left:calc(50% - 95px); } .next { right:calc(50% - 95px); }
+  .position { padding:4px 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .slide,.shade { transition:none; }
+  .work-card.is-active:focus-visible img,.work-card.is-active:focus-visible .work-circle span { transform:none; }
+}
+
+/* Work card branco (padrão do design system): CTA claro com círculo escuro */
+.case-cta { background: var(--gg-color-neutral-0, #fff); color: var(--gg-color-neutral-1000, #101111); box-shadow: inset 0 0 0 1px var(--gg-color-neutral-200, #c9ceca); }
+.case-cta .work-circle { background: var(--gg-color-neutral-1000, #101111); color: var(--gg-color-neutral-0, #fff); }
+.placeholder-note { color: color-mix(in srgb, var(--gg-color-neutral-1000, #101111) 40%, transparent); }
+
+/* Card branco: botão "Ver case" no azul da marca */
+.case-cta { color: var(--gg-color-brand-navy, #0c2266); }
+.case-cta .work-circle { background: var(--gg-color-brand-navy, #0c2266); color: var(--gg-color-neutral-0, #fff); }
+
+/* Hooks for page-level themes (defaults keep the white CTA above). Used by Blueprint Continuum on Works. */
+.case-cta { background: var(--gg-case-cta-bg, var(--gg-color-neutral-0, #fff)); box-shadow: var(--gg-case-cta-shadow, inset 0 0 0 1px var(--gg-color-neutral-200, #c9ceca)); }
+
+/* Standard outlined icon buttons with the shared arrow geometry. */
+.control { background:#fff;color:var(--gg-color-brand-navy,#0c2266);border:1px solid currentColor;box-shadow:none;transition:background .25s,color .25s; }
+.control-arrow { width:22px;height:22px;transition:transform .3s; }
+.prev .control-arrow { transform:rotate(180deg); }
+.control:hover { background:var(--gg-color-brand-navy,#0c2266);color:#fff; }
+.control:focus-visible { outline:2px solid var(--gg-color-brand-navy,#0c2266);outline-offset:4px; }
+@media(prefers-reduced-motion:reduce){.control,.control-arrow{transition:none;}}
+
+@media(pointer:fine){.viewport,.slide,.slide:not(.active):hover,.work-card.is-active{cursor:none}.control,.case-cta,.gg-ds-cta{cursor:pointer}}

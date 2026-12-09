@@ -1,0 +1,150 @@
+{
+  "$description": "Canonical DS implementations consumed by the local layout build. Source compatibility paths are symlinks, not copies.",
+  "files": [
+    {
+      "canonical": "design-system-v2/shared/academy.css",
+      "compatibility": "src/components/academy.css",
+      "sha256": "c5348541cf2d94695e0082adfb6a204944f5911d33faed02fa567ac06fd9c85f"
+    },
+    {
+      "canonical": "design-system-v2/shared/academy.js",
+      "compatibility": "src/components/academy.js",
+      "sha256": "1a8783c0bca6550bffa1956b640d25f0ca756f97d4a0c1d29b6fed5f8e4899fa"
+    },
+    {
+      "canonical": "design-system-v2/shared/big-numbers.css",
+      "compatibility": "src/components/big-numbers.css",
+      "sha256": "d5f01c876c5032108271625ee129fdecdf4fd24c4daf7e47c88f7cff2bb2f1d1"
+    },
+    {
+      "canonical": "design-system-v2/shared/big-numbers.js",
+      "compatibility": "src/components/big-numbers.js",
+      "sha256": "5398b0b291d95e0f876d18db11caca8d5b3e8acc52185887a39a7f8d0b3665eb"
+    },
+    {
+      "canonical": "design-system-v2/shared/business-identity.css",
+      "compatibility": "src/components/business-identity.css",
+      "sha256": "d79ec0b9419622aa83c63de81d28006f807edec818397c31f82b3ce931f467ce"
+    },
+    {
+      "canonical": "design-system-v2/shared/business-identity.js",
+      "compatibility": "src/components/business-identity.js",
+      "sha256": "e2028169e4584c7b78f52dee1f596087c9836c606bf4dfc3aff2db5c581715af"
+    },
+    {
+      "canonical": "design-system-v2/shared/cases-carousel.css",
+      "compatibility": "src/components/cases-carousel.css",
+      "sha256": "fd50ceb6f6eacddae32214457cb6009f2f158257edbec443bb2179b84d4d3f00"
+    },
+    {
+      "canonical": "design-system-v2/shared/cases-carousel.js",
+      "compatibility": "src/components/cases-carousel.js",
+      "sha256": "ad0d324fe6dd6ec073956334961b4f1be6bc7290ac2631248bb3d59729eb62c6"
+    },
+    {
+      "canonical": "design-system-v2/shared/closing-cta.js",
+      "compatibility": "src/components/closing-cta.js",
+      "sha256": "7cbdaae8cb87c3495ed37d5c3bafed68e1591b109782c96ab2e84f7e8aaafda2"
+    },
+    {
+      "canonical": "design-system-v2/shared/design-system-bridge.css",
+      "compatibility": "src/components/design-system-bridge.css",
+      "sha256": "94df6ac0c473e785da43f52d73944caffab9a27570db41a8e5e90b0121c56c53"
+    },
+    {
+      "canonical": "design-system-v2/shared/footer.css",
+      "compatibility": "src/components/footer.css",
+      "sha256": "76150fb2e5f64c0e5aec91f73a00b8021c77e38aa12dc6d908c797d29cc8fb4d"
+    },
+    {
+      "canonical": "design-system-v2/shared/footer.js",
+      "compatibility": "src/components/footer.js",
+      "sha256": "9a9ff4fee203bbde5504c1a54baffcf487f870b2cf4e1e9152b17f00ccf5bbf2"
+    },
+    {
+      "canonical": "design-system-v2/shared/gg-button.js",
+      "compatibility": "src/components/gg-button.js",
+      "sha256": "7032f40be2de9780bbd2fda9cb6224e3bd4bc12ff9038abd24ec47380a4aac2f"
+    },
+    {
+      "canonical": "design-system-v2/shared/hero-grillz-motion.js",
+      "compatibility": "src/components/hero-grillz-motion.js",
+      "sha256": "060ffe2b6e9c91ba8cf12471d9179aeeed39804965a9e7a972edde22952b79c6"
+    },
+    {
+      "canonical": "design-system-v2/shared/hero-grillz.css",
+      "compatibility": "src/components/hero-grillz.css",
+      "sha256": "b5433e311168a6445f6e84b51818df6434265827dba2bf7aaf62ccab47f547b6"
+    },
+    {
+      "canonical": "design-system-v2/shared/home-hero.css",
+      "compatibility": "src/components/home-hero.css",
+      "sha256": "cd6069866a78da81898488c339a1d03b3b6d2894dbb3d0abe894e64f2993aa7f"
+    },
+    {
+      "canonical": "design-system-v2/shared/icon-button.js",
+      "compatibility": "src/components/icon-button.js",
+      "sha256": "074b0578454f0d9f4a69f8ad3a6e880e7421bf45c8d9bfd8cdd0398482635b6e"
+    },
+    {
+      "canonical": "design-system-v2/shared/link.css",
+      "compatibility": "src/components/link.css",
+      "sha256": "6b76643639bbf8e118af275716cb597d3715a0805060d4bd421a02b1dac94b4a"
+    },
+    {
+      "canonical": "design-system-v2/shared/link.js",
+      "compatibility": "src/components/link.js",
+      "sha256": "c160f28b9c977999ea8718638277ee273eb3bd49a27ad5145a691e87938bb3f5"
+    },
+    {
+      "canonical": "design-system-v2/shared/media-cursor.css",
+      "compatibility": "src/components/media-cursor.css",
+      "sha256": "a289458e58d5f0ed19d6b95eefd9ad85fcb7bb9e065b682d545580666dff76a2"
+    },
+    {
+      "canonical": "design-system-v2/shared/navigation.css",
+      "compatibility": "src/components/navigation.css",
+      "sha256": "84b32f75823cf091aadd8cfde719b73296490d15fbaf2cf7207e026b89656c19"
+    },
+    {
+      "canonical": "design-system-v2/shared/page-blueprint.css",
+      "compatibility": "src/components/page-blueprint.css",
+      "sha256": "62cf29e82e7dbc6d2989d2fc8a3047f4b04c8c7e19e433325bb41ba1a565df75"
+    },
+    {
+      "canonical": "design-system-v2/shared/page-blueprint.js",
+      "compatibility": "src/components/page-blueprint.js",
+      "sha256": "b77ae61d55d875d3a6c9131fc6b547c61375d16b3daddffe5bda0dcf2110b79c"
+    },
+    {
+      "canonical": "design-system-v2/shared/selected-work.css",
+      "compatibility": "src/components/selected-work.css",
+      "sha256": "b080da4de49a22bdfe468b7a3b69b7f5e68736dad18f5031f4f11fa23ca91637"
+    },
+    {
+      "canonical": "design-system-v2/shared/selected-work.js",
+      "compatibility": "src/components/selected-work.js",
+      "sha256": "868629ac6aa74a08020739f9646e041674326185d77576ee0e0725fbde00c96b"
+    },
+    {
+      "canonical": "design-system-v2/shared/selection-controls.css",
+      "compatibility": "src/components/selection-controls.css",
+      "sha256": "88ad79e2c0972b0f623af2cb43b2d8d72673ca2810daa08bd11851272edaae32"
+    },
+    {
+      "canonical": "design-system-v2/shared/selection-controls.js",
+      "compatibility": "src/components/selection-controls.js",
+      "sha256": "6692e5be25405243c6031ca09a35ee80356d14f0fb7ab73de28ea6d93754ef8d"
+    },
+    {
+      "canonical": "design-system-v2/shared/sound.css",
+      "compatibility": "src/components/sound.css",
+      "sha256": "d974e7f1a294fa0445f41f3158f524dfa64032c660ec688a1992960b90b5c240"
+    },
+    {
+      "canonical": "design-system-v2/shared/sound.js",
+      "compatibility": "src/components/sound.js",
+      "sha256": "86adc6819ed117ce576772725f01bf7fb9887894fdcda3fc3d996fa2412f69e8"
+    }
+  ]
+}

@@ -1,0 +1,5400 @@
+{
+  "values": {
+    "150ms": [
+      {
+        "file": "src/frame.html",
+        "line": 908,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 909,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 910,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1386,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1393,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1393,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1454,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1799,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1868,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2780,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1393,
+        "source": "js"
+      }
+    ],
+    "200ms": [
+      {
+        "file": "src/frame.html",
+        "line": 987,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1003,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1386,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1416,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1416,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1452,
+        "source": "css"
+      }
+    ],
+    "cubic-bezier(0, 0, 0.2, 1)": [
+      {
+        "file": "src/frame.html",
+        "line": 987,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1003,
+        "source": "css"
+      }
+    ],
+    "2.8s": [
+      {
+        "file": "src/frame.html",
+        "line": 1355,
+        "source": "css"
+      }
+    ],
+    "cubic-bezier(.15,.65,.2,1)": [
+      {
+        "file": "src/frame.html",
+        "line": 1355,
+        "source": "css"
+      }
+    ],
+    "cubic-bezier(.65,0,.35,1)": [
+      {
+        "file": "src/frame.html",
+        "line": 1367,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3544,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3556,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4112,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4248,
+        "source": "js"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 315,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 229,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 255,
+        "source": "js"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 15,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 187,
+        "source": "js"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 195,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 17,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 17,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 16,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 223,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 235,
+        "source": "js"
+      }
+    ],
+    "400ms": [
+      {
+        "file": "src/frame.html",
+        "line": 1369,
+        "source": "css"
+      },
+      {
+        "file": "src/components/media-cursor.css",
+        "line": 2,
+        "source": "css"
+      },
+      {
+        "file": "src/components/media-cursor.css",
+        "line": 2,
+        "source": "css"
+      },
+      {
+        "file": "src/components/media-cursor.css",
+        "line": 2,
+        "source": "css"
+      },
+      {
+        "file": "src/components/media-cursor.css",
+        "line": 2,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 22,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 24,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 32,
+        "source": "css"
+      }
+    ],
+    "700ms": [
+      {
+        "file": "src/frame.html",
+        "line": 1372,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1373,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1379,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1379,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1379,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1382,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1431,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1431,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1449,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2059,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2059,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2059,
+        "source": "css"
+      }
+    ],
+    "1.1s": [
+      {
+        "file": "src/frame.html",
+        "line": 1377,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5520,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 62,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 48,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 83,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 48,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 35,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 26,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 54,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 38,
+        "source": "css"
+      },
+      {
+        "file": "src/components/sound.css",
+        "line": 27,
+        "source": "css"
+      }
+    ],
+    ".35s": [
+      {
+        "file": "src/frame.html",
+        "line": 1377,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2151,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6254,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 115,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 117,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 135,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 134,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 33,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 98,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 51,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 51,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 74,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 89,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 89,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 54,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 27,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 27,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 38,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 38,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 38,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 110,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 62,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 188,
+        "source": "css"
+      },
+      {
+        "file": "src/components/home-hero.css",
+        "line": 27,
+        "source": "css"
+      },
+      {
+        "file": "src/components/home-hero.css",
+        "line": 27,
+        "source": "css"
+      },
+      {
+        "file": "src/components/home-hero.css",
+        "line": 27,
+        "source": "css"
+      },
+      {
+        "file": "src/components/home-hero.css",
+        "line": 27,
+        "source": "css"
+      },
+      {
+        "file": "src/components/home-hero.css",
+        "line": 28,
+        "source": "css"
+      },
+      {
+        "file": "src/components/home-hero.css",
+        "line": 29,
+        "source": "css"
+      }
+    ],
+    "120ms": [
+      {
+        "file": "src/frame.html",
+        "line": 1434,
+        "source": "css"
+      }
+    ],
+    "3.2s": [
+      {
+        "file": "src/frame.html",
+        "line": 1435,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1447,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1448,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1449,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1450,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 60,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 76,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 79,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 83,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 87,
+        "source": "css"
+      }
+    ],
+    "450ms": [
+      {
+        "file": "src/frame.html",
+        "line": 1435,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2780,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 22,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 22,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 26,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 27,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 48,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 49,
+        "source": "css"
+      }
+    ],
+    "1s": [
+      {
+        "file": "src/frame.html",
+        "line": 1436,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1539,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 62,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 48,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 183,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 183,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 53,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 86,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 117,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 151,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 163,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 169,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 64,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 63,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 48,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 28,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 57,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 58,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 54,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 42,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 112,
+        "source": "css"
+      },
+      {
+        "file": "src/components/home-hero.css",
+        "line": 34,
+        "source": "css"
+      }
+    ],
+    "250ms": [
+      {
+        "file": "src/frame.html",
+        "line": 1448,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1449,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1812,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1816,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1819,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1916,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1948,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1954,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 98,
+        "source": "css"
+      }
+    ],
+    "500ms": [
+      {
+        "file": "src/frame.html",
+        "line": 1448,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 34,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 34,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 34,
+        "source": "css"
+      }
+    ],
+    "3s": [
+      {
+        "file": "src/frame.html",
+        "line": 1497,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 315,
+        "source": "css"
+      }
+    ],
+    "350ms": [
+      {
+        "file": "src/frame.html",
+        "line": 1650,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1651,
+        "source": "css"
+      }
+    ],
+    "180ms": [
+      {
+        "file": "src/frame.html",
+        "line": 1698,
+        "source": "css"
+      }
+    ],
+    "300ms": [
+      {
+        "file": "src/frame.html",
+        "line": 1784,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1879,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1879,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1884,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1884,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1886,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 1886,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2058,
+        "source": "css"
+      },
+      {
+        "file": "src/components/media-cursor.css",
+        "line": 2,
+        "source": "css"
+      }
+    ],
+    "cubic-bezier(.16,1,.3,1)": [
+      {
+        "file": "src/frame.html",
+        "line": 2059,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2059,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2070,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2151,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2172,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2252,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5455,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5456,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5472,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5520,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5536,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6254,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6390,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6390,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6390,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6393,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6393,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6524,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3450,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3890,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3891,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4108,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4115,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4123,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4124,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4125,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4387,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4393,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4579,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4622,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4622,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4699,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4830,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4831,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4972,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4973,
+        "source": "js"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 17,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 17,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 12,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 369,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 276,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 273,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 283,
+        "source": "js"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 17,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 10,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 248,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 250,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 251,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 253,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 9,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 294,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 311,
+        "source": "js"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 10,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 238,
+        "source": "js"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 16,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 17,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 15,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 188,
+        "source": "js"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 10,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 17,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 202,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 218,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 231,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 232,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 17,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 16,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 224,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 236,
+        "source": "js"
+      },
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 25,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 14,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-wheel-preview.html",
+        "line": 14,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 2,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 187,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 213,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 217,
+        "source": "css"
+      },
+      {
+        "file": "src/components/footer.css",
+        "line": 20,
+        "source": "css"
+      },
+      {
+        "file": "src/components/footer.css",
+        "line": 45,
+        "source": "css"
+      },
+      {
+        "file": "src/components/media-cursor.css",
+        "line": 2,
+        "source": "css"
+      },
+      {
+        "file": "src/components/media-cursor.css",
+        "line": 2,
+        "source": "css"
+      },
+      {
+        "file": "src/components/media-cursor.css",
+        "line": 2,
+        "source": "css"
+      },
+      {
+        "file": "src/components/media-cursor.css",
+        "line": 2,
+        "source": "css"
+      },
+      {
+        "file": "src/components/navigation.css",
+        "line": 24,
+        "source": "css"
+      },
+      {
+        "file": "src/components/navigation.css",
+        "line": 24,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 110,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 110,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 113,
+        "source": "css"
+      }
+    ],
+    ".6s": [
+      {
+        "file": "src/frame.html",
+        "line": 2070,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2172,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2245,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2260,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2260,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2276,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5486,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5536,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 107,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 108,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 115,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 125,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 184,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 185,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 184,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 68,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 87,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 150,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 194,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 114,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 166,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 180,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 214,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 115,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 149,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 170,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 128,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 162,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 32,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 71,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 71,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 76,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 111,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 175,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 63,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 141,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 105,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 72,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 42,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 52,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-wheel-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 33,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 110,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 111,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 144,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 145,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 158,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 187,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 187,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 213,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 217,
+        "source": "css"
+      },
+      {
+        "file": "src/components/hero-grillz.css",
+        "line": 28,
+        "source": "css"
+      },
+      {
+        "file": "src/components/page-blueprint.css",
+        "line": 21,
+        "source": "css"
+      },
+      {
+        "file": "src/components/sound.css",
+        "line": 28,
+        "source": "css"
+      }
+    ],
+    ".4s": [
+      {
+        "file": "src/frame.html",
+        "line": 2103,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2172,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2252,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4500,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4511,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 79,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 79,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 79,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 30,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 63,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 125,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 141,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 141,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 186,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 68,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 100,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 56,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 146,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 267,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 279,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 54,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 83,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 178,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 185,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 113,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 119,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 129,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 39,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 120,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 38,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 44,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 50,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 80,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 89,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 27,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 33,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 39,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 39,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 41,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 42,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 42,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-wheel-preview.html",
+        "line": 32,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-wheel-preview.html",
+        "line": 32,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 31,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 148,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 184,
+        "source": "css"
+      }
+    ],
+    ".3s": [
+      {
+        "file": "src/frame.html",
+        "line": 2125,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2777,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5472,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6524,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 34,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 34,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 71,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 79,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 79,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 79,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 138,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 189,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 189,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 41,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 41,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 65,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 100,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 100,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 150,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 24,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 44,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 56,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 56,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 78,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 78,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 101,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 146,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 151,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 40,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 40,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 54,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 57,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 57,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 62,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 83,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 83,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 95,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 95,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 100,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 128,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 128,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 166,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 209,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 214,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 40,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 40,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 67,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 67,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 86,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 86,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 106,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 106,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 119,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 142,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 149,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 34,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 34,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 38,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 38,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 60,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 119,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 119,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 133,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 150,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 150,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 170,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 39,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 39,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 58,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 58,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 66,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 66,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 162,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 28,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 28,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 65,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 33,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 46,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 46,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 82,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 82,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 91,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 100,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 100,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 106,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 19,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 19,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 75,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 84,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 86,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 90,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 94,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 94,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 105,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 109,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 109,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 31,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 53,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 56,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 56,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 56,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 80,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 80,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 82,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 94,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 94,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 94,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 105,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 105,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 124,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 141,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 89,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 99,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 99,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 112,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 100,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 39,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 40,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 40,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 33,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 33,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 53,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 53,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 145,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 148,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 156,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 156,
+        "source": "css"
+      },
+      {
+        "file": "src/components/cases-carousel.css",
+        "line": 63,
+        "source": "css"
+      },
+      {
+        "file": "src/components/footer.css",
+        "line": 20,
+        "source": "css"
+      },
+      {
+        "file": "src/components/footer.css",
+        "line": 45,
+        "source": "css"
+      },
+      {
+        "file": "src/components/navigation.css",
+        "line": 24,
+        "source": "css"
+      },
+      {
+        "file": "src/components/sound.css",
+        "line": 29,
+        "source": "css"
+      }
+    ],
+    ".25s": [
+      {
+        "file": "src/frame.html",
+        "line": 2150,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2252,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2432,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2432,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2432,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2435,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2435,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5455,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5520,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6130,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6130,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6253,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6253,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6253,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6393,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6393,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 87,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 148,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 93,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 38,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 71,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 118,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 118,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 76,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 83,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 468,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 475,
+        "source": "css"
+      },
+      {
+        "file": "src/components/cases-carousel.css",
+        "line": 62,
+        "source": "css"
+      },
+      {
+        "file": "src/components/cases-carousel.css",
+        "line": 62,
+        "source": "css"
+      },
+      {
+        "file": "src/components/hero-grillz.css",
+        "line": 32,
+        "source": "css"
+      },
+      {
+        "file": "src/components/sound.css",
+        "line": 16,
+        "source": "css"
+      },
+      {
+        "file": "src/components/sound.css",
+        "line": 16,
+        "source": "css"
+      }
+    ],
+    "cubic-bezier(.22,1.28,.36,1)": [
+      {
+        "file": "src/frame.html",
+        "line": 2245,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2260,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2260,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2276,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3460,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3480,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4127,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4579,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4723,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 350,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 12,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 365,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 266,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 295,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 10,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 228,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 9,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 301,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 326,
+        "source": "js"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 10,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 10,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 335,
+        "source": "js"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 360,
+        "source": "js"
+      }
+    ],
+    "23s": [
+      {
+        "file": "src/frame.html",
+        "line": 2405,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5374,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5382,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5394,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5953,
+        "source": "css"
+      }
+    ],
+    ".2s": [
+      {
+        "file": "src/frame.html",
+        "line": 2435,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5472,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6388,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 62,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 62,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 170,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 114,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 69,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 69,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 69,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 52,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 52,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 61,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 69,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 69,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 74,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 74,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 80,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 109,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 46,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 46,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 90,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 95,
+        "source": "css"
+      },
+      {
+        "file": "src/components/page-blueprint.css",
+        "line": 23,
+        "source": "css"
+      }
+    ],
+    ".7s": [
+      {
+        "file": "src/frame.html",
+        "line": 2769,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5525,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 83,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 83,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 46,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 111,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 47,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 103,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 151,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 14,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 18,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 129,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 101,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 139,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 50,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 57,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 50,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 46,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 63,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 83,
+        "source": "css"
+      }
+    ],
+    "cubic-bezier(.215,.61,.355,1)": [
+      {
+        "file": "src/frame.html",
+        "line": 2769,
+        "source": "css"
+      }
+    ],
+    "70ms": [
+      {
+        "file": "src/frame.html",
+        "line": 2774,
+        "source": "css"
+      }
+    ],
+    "140ms": [
+      {
+        "file": "src/frame.html",
+        "line": 2775,
+        "source": "css"
+      }
+    ],
+    "cubic-bezier(.34,1.56,.64,1)": [
+      {
+        "file": "src/frame.html",
+        "line": 2780,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5499,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5503,
+        "source": "css"
+      },
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 31,
+        "source": "css"
+      }
+    ],
+    ".45s": [
+      {
+        "file": "src/frame.html",
+        "line": 5398,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5499,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5499,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5920,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6095,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6224,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 107,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 138,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 210,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 143,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 107,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 31,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 59,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 74,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 82,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 111,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 40,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 45,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 47,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 39,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 64,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 42,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 44,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 60,
+        "source": "css"
+      },
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 31,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 50,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 91,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 116,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 144,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 243,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 271,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 322,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 350,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 588,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 719,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 110,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 110,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 113,
+        "source": "css"
+      },
+      {
+        "file": "src/components/sound.css",
+        "line": 31,
+        "source": "css"
+      }
+    ],
+    ".18s": [
+      {
+        "file": "src/frame.html",
+        "line": 5455,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6390,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6544,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6544,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 78,
+        "source": "css"
+      }
+    ],
+    ".22s": [
+      {
+        "file": "src/frame.html",
+        "line": 5456,
+        "source": "css"
+      }
+    ],
+    ".1s": [
+      {
+        "file": "src/frame.html",
+        "line": 5486,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 268,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 57,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 57,
+        "source": "css"
+      }
+    ],
+    ".8s": [
+      {
+        "file": "src/frame.html",
+        "line": 5503,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5819,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 97,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 199,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 92,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 130,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 131,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 135,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 91,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 72,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 37,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 103,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 171,
+        "source": "css"
+      },
+      {
+        "file": "src/components/sound.css",
+        "line": 30,
+        "source": "css"
+      }
+    ],
+    ".55s": [
+      {
+        "file": "src/frame.html",
+        "line": 5503,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 23,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 172,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 48,
+        "source": "css"
+      },
+      {
+        "file": "src/components/navigation.css",
+        "line": 24,
+        "source": "css"
+      },
+      {
+        "file": "src/components/navigation.css",
+        "line": 24,
+        "source": "css"
+      }
+    ],
+    "1.3s": [
+      {
+        "file": "src/frame.html",
+        "line": 5504,
+        "source": "css"
+      }
+    ],
+    ".5s": [
+      {
+        "file": "src/frame.html",
+        "line": 5525,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5537,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 31,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 113,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 77,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 86,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 148,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 166,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 60,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 66,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 119,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 120,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 134,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 64,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 82,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 90,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 91,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 51,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 75,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 85,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 86,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 94,
+        "source": "css"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 107,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 32,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 51,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 28,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 99,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 105,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 80,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 80,
+        "source": "js"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 57,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 57,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 60,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 60,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 60,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 28,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 63,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 76,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 51,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-wheel-preview.html",
+        "line": 36,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-wheel-preview.html",
+        "line": 49,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 51,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 105,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 109,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 156,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 180,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 188,
+        "source": "css"
+      }
+    ],
+    ".9s": [
+      {
+        "file": "src/frame.html",
+        "line": 5536,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5537,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 65,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 66,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 121,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 138,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 124,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 199,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 54,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 73,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 100,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 111,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 122,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 104,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 59,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 92,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 109,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 146,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 78,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 28,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 34,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 112,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 71,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 43,
+        "source": "css"
+      },
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 57,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 42,
+        "source": "css"
+      }
+    ],
+    ".16s": [
+      {
+        "file": "src/frame.html",
+        "line": 5543,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 60,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 46,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 320,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 46,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 41,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 235,
+        "source": "css"
+      }
+    ],
+    ".12s": [
+      {
+        "file": "src/frame.html",
+        "line": 5544,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 73,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 68,
+        "source": "css"
+      }
+    ],
+    "cubic-bezier(.76,0,.24,1)": [
+      {
+        "file": "src/frame.html",
+        "line": 5819,
+        "source": "css"
+      }
+    ],
+    ".32s": [
+      {
+        "file": "src/frame.html",
+        "line": 6390,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 6390,
+        "source": "css"
+      }
+    ],
+    "1.2s": [
+      {
+        "file": "src/frame.html",
+        "line": 4500,
+        "source": "css"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4511,
+        "source": "css"
+      },
+      {
+        "file": "reference/about-preview.html",
+        "line": 58,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 45,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 83,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 90,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 101,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 136,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 267,
+        "source": "css"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 279,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 44,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 40,
+        "source": "css"
+      },
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 25,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 23,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 89,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 120,
+        "source": "css"
+      }
+    ],
+    "480": [
+      {
+        "file": "src/frame.html",
+        "line": 2980,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2981,
+        "source": "js"
+      }
+    ],
+    "cubic-bezier(.22,1,.36,1)": [
+      {
+        "file": "src/frame.html",
+        "line": 2980,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 2981,
+        "source": "js"
+      },
+      {
+        "file": "src/components/navigation.css",
+        "line": 163,
+        "source": "css"
+      }
+    ],
+    "220": [
+      {
+        "file": "src/frame.html",
+        "line": 3450,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4123,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 311,
+        "source": "js"
+      }
+    ],
+    "850": [
+      {
+        "file": "src/frame.html",
+        "line": 3460,
+        "source": "js"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 134,
+        "source": "js"
+      },
+      {
+        "file": "reference/outcomes-wheel-preview.html",
+        "line": 129,
+        "source": "js"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 335,
+        "source": "js"
+      }
+    ],
+    "380": [
+      {
+        "file": "src/frame.html",
+        "line": 3460,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3470,
+        "source": "js"
+      }
+    ],
+    "cubic-bezier(.55,0,.75,.2)": [
+      {
+        "file": "src/frame.html",
+        "line": 3460,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3470,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4123,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 311,
+        "source": "js"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 10,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 136,
+        "source": "js"
+      },
+      {
+        "file": "reference/outcomes-wheel-preview.html",
+        "line": 130,
+        "source": "js"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 11,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 335,
+        "source": "js"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 361,
+        "source": "js"
+      }
+    ],
+    "900": [
+      {
+        "file": "src/frame.html",
+        "line": 3480,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3824,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4622,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 5634,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 219,
+        "source": "js"
+      },
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 90,
+        "source": "js"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 360,
+        "source": "js"
+      }
+    ],
+    "reduced?150:800": [
+      {
+        "file": "src/frame.html",
+        "line": 3544,
+        "source": "js"
+      }
+    ],
+    "reduced?150:400": [
+      {
+        "file": "src/frame.html",
+        "line": 3546,
+        "source": "js"
+      }
+    ],
+    "ease-out": [
+      {
+        "file": "src/frame.html",
+        "line": 3546,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3677,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3684,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3824,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4263,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4854,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4863,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4867,
+        "source": "js"
+      }
+    ],
+    "reduced?150:650": [
+      {
+        "file": "src/frame.html",
+        "line": 3556,
+        "source": "js"
+      }
+    ],
+    "450": [
+      {
+        "file": "src/frame.html",
+        "line": 3677,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3890,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3891,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4115,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4127,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4263,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4387,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4393,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 276,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 253,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 301,
+        "source": "js"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 238,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 202,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 232,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 224,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 236,
+        "source": "js"
+      }
+    ],
+    "600": [
+      {
+        "file": "src/frame.html",
+        "line": 3684,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3824,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4124,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4579,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4831,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 350,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 365,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 266,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 273,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 248,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 294,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 218,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 231,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 235,
+        "source": "js"
+      }
+    ],
+    "200": [
+      {
+        "file": "src/frame.html",
+        "line": 3939,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3939,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4846,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4863,
+        "source": "js"
+      }
+    ],
+    "ease": [
+      {
+        "file": "src/frame.html",
+        "line": 3939,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 3939,
+        "source": "js"
+      }
+    ],
+    "250": [
+      {
+        "file": "src/frame.html",
+        "line": 3942,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4973,
+        "source": "js"
+      }
+    ],
+    "ease-in-out": [
+      {
+        "file": "src/frame.html",
+        "line": 3942,
+        "source": "js"
+      }
+    ],
+    "100": [
+      {
+        "file": "src/frame.html",
+        "line": 4023,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4023,
+        "source": "js"
+      }
+    ],
+    "520": [
+      {
+        "file": "src/frame.html",
+        "line": 4108,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 251,
+        "source": "js"
+      }
+    ],
+    "1100": [
+      {
+        "file": "src/frame.html",
+        "line": 4112,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 229,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 255,
+        "source": "js"
+      }
+    ],
+    "650": [
+      {
+        "file": "src/frame.html",
+        "line": 4123,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 250,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 311,
+        "source": "js"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 195,
+        "source": "js"
+      }
+    ],
+    "500": [
+      {
+        "file": "src/frame.html",
+        "line": 4125,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4699,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4723,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4830,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 283,
+        "source": "js"
+      },
+      {
+        "file": "reference/admin-quotes-preview.html",
+        "line": 295,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-modular-preview.html",
+        "line": 228,
+        "source": "js"
+      },
+      {
+        "file": "reference/configurator-steps-preview.html",
+        "line": 326,
+        "source": "js"
+      }
+    ],
+    "customReduced.matches?150:duration": [
+      {
+        "file": "src/frame.html",
+        "line": 4248,
+        "source": "js"
+      }
+    ],
+    "1000": [
+      {
+        "file": "src/frame.html",
+        "line": 4579,
+        "source": "js"
+      }
+    ],
+    "800": [
+      {
+        "file": "src/frame.html",
+        "line": 4622,
+        "source": "js"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 187,
+        "source": "js"
+      }
+    ],
+    "ease-in": [
+      {
+        "file": "src/frame.html",
+        "line": 4846,
+        "source": "js"
+      }
+    ],
+    "150": [
+      {
+        "file": "src/frame.html",
+        "line": 4854,
+        "source": "js"
+      },
+      {
+        "file": "src/frame.html",
+        "line": 4867,
+        "source": "js"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 186,
+        "source": "js"
+      }
+    ],
+    "550": [
+      {
+        "file": "src/frame.html",
+        "line": 4972,
+        "source": "js"
+      }
+    ],
+    "1500": [
+      {
+        "file": "src/frame.html",
+        "line": 5640,
+        "source": "js"
+      }
+    ],
+    "1.4s": [
+      {
+        "file": "reference/about-preview.html",
+        "line": 50,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 68,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 44,
+        "source": "css"
+      },
+      {
+        "file": "src/components/big-numbers.css",
+        "line": 104,
+        "source": "css"
+      }
+    ],
+    ".08s": [
+      {
+        "file": "reference/about-preview.html",
+        "line": 59,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 46,
+        "source": "css"
+      },
+      {
+        "file": "reference/academy-preview.html",
+        "line": 304,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 45,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 41,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 234,
+        "source": "css"
+      },
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 24,
+        "source": "css"
+      }
+    ],
+    "1.5s": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 50,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 50,
+        "source": "css"
+      },
+      {
+        "file": "reference/course-preview.html",
+        "line": 45,
+        "source": "css"
+      }
+    ],
+    "1.6s": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 63,
+        "source": "css"
+      },
+      {
+        "file": "reference/case-study-preview.html",
+        "line": 65,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 45,
+        "source": "css"
+      }
+    ],
+    "2s": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 131,
+        "source": "css"
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 69,
+        "source": "css"
+      }
+    ],
+    ".15s": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 138,
+        "source": "css"
+      },
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 69,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 95,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 664,
+        "source": "css"
+      },
+      {
+        "file": "src/components/business-identity.css",
+        "line": 664,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 110,
+        "source": "css"
+      }
+    ],
+    "0s": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 299,
+        "source": "css"
+      }
+    ],
+    ".24s": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 325,
+        "source": "css"
+      }
+    ],
+    "4s": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 330,
+        "source": "css"
+      }
+    ],
+    "700": [
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 369,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 223,
+        "source": "js"
+      }
+    ],
+    ".07s": [
+      {
+        "file": "reference/contact-preview.html",
+        "line": 27,
+        "source": "css"
+      },
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 76,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 40,
+        "source": "css"
+      }
+    ],
+    ".14s": [
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 77,
+        "source": "css"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 41,
+        "source": "css"
+      }
+    ],
+    ".26s": [
+      {
+        "file": "reference/creation-process-preview.html",
+        "line": 79,
+        "source": "css"
+      }
+    ],
+    ".01ms": [
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 86,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 128,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 96,
+        "source": "css"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 111,
+        "source": "css"
+      }
+    ],
+    ".01ms!important": [
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 86,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-project-drawer-preview.html",
+        "line": 96,
+        "source": "js"
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 111,
+        "source": "js"
+      }
+    ],
+    "reduce?150:500": [
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 188,
+        "source": "js"
+      }
+    ],
+    ".01ms!important;animation:none!important": [
+      {
+        "file": "reference/industry-describe-preview.html",
+        "line": 128,
+        "source": "js"
+      }
+    ],
+    "300": [
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 225,
+        "source": "js"
+      }
+    ],
+    "500*d": [
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 114,
+        "source": "js"
+      },
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 120,
+        "source": "js"
+      },
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 121,
+        "source": "js"
+      }
+    ],
+    "850*d": [
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 119,
+        "source": "js"
+      }
+    ],
+    "400*d": [
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 122,
+        "source": "js"
+      }
+    ],
+    "200*d": [
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 128,
+        "source": "js"
+      },
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 129,
+        "source": "js"
+      },
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 130,
+        "source": "js"
+      }
+    ],
+    "450*d": [
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 131,
+        "source": "js"
+      }
+    ],
+    "520*d": [
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 135,
+        "source": "js"
+      }
+    ],
+    "320*d": [
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 141,
+        "source": "js"
+      }
+    ],
+    "600*d": [
+      {
+        "file": "reference/lightbox-preview.html",
+        "line": 143,
+        "source": "js"
+      }
+    ],
+    "reduce?0:380": [
+      {
+        "file": "reference/outcomes-preview.html",
+        "line": 136,
+        "source": "js"
+      },
+      {
+        "file": "reference/outcomes-wheel-preview.html",
+        "line": 130,
+        "source": "js"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 335,
+        "source": "js"
+      },
+      {
+        "file": "reference/services-b2b-b2c-preview.html",
+        "line": 361,
+        "source": "js"
+      }
+    ],
+    "cubic-bezier(.2,.7,.2,1)": [
+      {
+        "file": "src/components/big-numbers.css",
+        "line": 104,
+        "source": "css"
+      },
+      {
+        "file": "src/components/selected-work.css",
+        "line": 98,
+        "source": "css"
+      }
+    ],
+    "520ms": [
+      {
+        "file": "src/components/cases-carousel.css",
+        "line": 7,
+        "source": "css"
+      },
+      {
+        "file": "src/components/cases-carousel.css",
+        "line": 7,
+        "source": "css"
+      },
+      {
+        "file": "src/components/cases-carousel.css",
+        "line": 11,
+        "source": "css"
+      }
+    ],
+    "cubic-bezier(.22,.61,.36,1)": [
+      {
+        "file": "src/components/cases-carousel.css",
+        "line": 7,
+        "source": "css"
+      },
+      {
+        "file": "src/components/cases-carousel.css",
+        "line": 7,
+        "source": "css"
+      },
+      {
+        "file": "src/components/cases-carousel.css",
+        "line": 11,
+        "source": "css"
+      }
+    ],
+    ".25s;": [
+      {
+        "file": "src/components/hero-grillz.css",
+        "line": 32,
+        "source": "js"
+      }
+    ],
+    "480ms": [
+      {
+        "file": "src/components/navigation.css",
+        "line": 163,
+        "source": "css"
+      }
+    ],
+    ".2s;": [
+      {
+        "file": "src/components/page-blueprint.css",
+        "line": 23,
+        "source": "js"
+      }
+    ]
+  },
+  "keyframes": {
+    "gg-counter-scan": [
+      {
+        "file": "src/frame.html",
+        "line": 1355
+      }
+    ],
+    "gg-custom-sheen": [
+      {
+        "file": "src/frame.html",
+        "line": 1378
+      }
+    ],
+    "gg-brief-write": [
+      {
+        "file": "src/frame.html",
+        "line": 1437
+      }
+    ],
+    "gg-brief-caret": [
+      {
+        "file": "src/frame.html",
+        "line": 1437
+      }
+    ],
+    "gg-import-scan": [
+      {
+        "file": "src/frame.html",
+        "line": 1451
+      }
+    ],
+    "gg-import-hit": [
+      {
+        "file": "src/frame.html",
+        "line": 1451
+      }
+    ],
+    "gg-import-fly": [
+      {
+        "file": "src/frame.html",
+        "line": 1451
+      }
+    ],
+    "gg-import-result": [
+      {
+        "file": "src/frame.html",
+        "line": 1451
+      }
+    ],
+    "ocr-scan": [
+      {
+        "file": "src/frame.html",
+        "line": 1507
+      }
+    ],
+    "upload-spin": [
+      {
+        "file": "src/frame.html",
+        "line": 1543
+      }
+    ],
+    "project-scrim-in": [
+      {
+        "file": "src/frame.html",
+        "line": 1652
+      }
+    ],
+    "project-scrim-out": [
+      {
+        "file": "src/frame.html",
+        "line": 1653
+      }
+    ],
+    "gg-lang-in": [
+      {
+        "file": "src/frame.html",
+        "line": 2776
+      }
+    ],
+    "gg-sticker-slap": [
+      {
+        "file": "src/frame.html",
+        "line": 5505
+      }
+    ],
+    "gg-sticker-sway": [
+      {
+        "file": "src/frame.html",
+        "line": 5511
+      }
+    ],
+    "flow": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 133
+      }
+    ],
+    "tick": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 134
+      }
+    ],
+    "loopdash": [
+      {
+        "file": "reference/academy-preview.html",
+        "line": 135
+      }
+    ],
+    "rv": [
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 51
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 51
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 151
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 140
+      }
+    ],
+    "gx": [
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 54
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 123
+      },
+      {
+        "file": "reference/admin-invoices-preview.html",
+        "line": 65
+      },
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 95
+      }
+    ],
+    "pop": [
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 69
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 116
+      },
+      {
+        "file": "reference/contact-preview.html",
+        "line": 61
+      },
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 88
+      }
+    ],
+    "gy": [
+      {
+        "file": "reference/admin-clients-preview.html",
+        "line": 99
+      },
+      {
+        "file": "reference/admin-history-preview.html",
+        "line": 116
+      }
+    ],
+    "grow": [
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 125
+      }
+    ],
+    "drop": [
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 153
+      }
+    ],
+    "rise": [
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 168
+      }
+    ],
+    "dash": [
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 268
+      }
+    ],
+    "ringf": [
+      {
+        "file": "reference/admin-dashboard-preview.html",
+        "line": 280
+      }
+    ],
+    "vin": [
+      {
+        "file": "reference/admin-production-preview.html",
+        "line": 173
+      }
+    ],
+    "spin": [
+      {
+        "file": "reference/contact-preview.html",
+        "line": 35
+      }
+    ],
+    "pulse": [
+      {
+        "file": "reference/contact-preview.html",
+        "line": 70
+      }
+    ],
+    "shake": [
+      {
+        "file": "reference/contact-preview.html",
+        "line": 90
+      }
+    ],
+    "sheen": [
+      {
+        "file": "reference/custom-grillz-preview.html",
+        "line": 55
+      }
+    ],
+    "bump": [
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 49
+      }
+    ],
+    "hold": [
+      {
+        "file": "reference/home-wholesale-retail-preview.html",
+        "line": 51
+      }
+    ],
+    "blink": [
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 59
+      }
+    ],
+    "type": [
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 61
+      }
+    ],
+    "hit": [
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 77
+      }
+    ],
+    "scan": [
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 80
+      }
+    ],
+    "fly": [
+      {
+        "file": "reference/industry-start-preview.html",
+        "line": 84
+      }
+    ],
+    "gg-scroll-wheel": [
+      {
+        "file": "src/components/home-hero.css",
+        "line": 35
+      }
+    ],
+    "gg-sound-wave": [
+      {
+        "file": "src/components/sound.css",
+        "line": 32
+      }
+    ]
+  }
+}

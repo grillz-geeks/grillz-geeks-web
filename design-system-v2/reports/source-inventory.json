@@ -1,0 +1,162 @@
+[
+  {
+    "file": "src/frame.html",
+    "sha256": "b62d8b132d78a3b07f538974163c116a9e2d33284eb716e0fb2a08d17d1a85d9"
+  },
+  {
+    "file": "reference/about-preview.html",
+    "sha256": "90e743cfc92dc02ff3db149542568ecfa8531d4258a193d33132dea21558c614"
+  },
+  {
+    "file": "reference/academy-preview.html",
+    "sha256": "45bcac43e1c0f8c3131e07b28019588e6e2ed4eb0573cf4ee07ee324a9ce071f"
+  },
+  {
+    "file": "reference/admin-clients-preview.html",
+    "sha256": "4890269f5e5e70f19a4b5b37ec3c3d4b29426251a4dc4694e3bcd75ffe08dd20"
+  },
+  {
+    "file": "reference/admin-dashboard-preview.html",
+    "sha256": "081392bca0621413c64003dd45b93dd4ce31cda908df57f060d1f21ca07e5b6d"
+  },
+  {
+    "file": "reference/admin-history-preview.html",
+    "sha256": "56c82b98bfc2a79a7440455a479d7f3acc67dafb15739a673a99cafc29c4e541"
+  },
+  {
+    "file": "reference/admin-invoices-preview.html",
+    "sha256": "6a53f3012a14f4708e366baa41650a5ae04d06352b67cf1966abd5921bc54224"
+  },
+  {
+    "file": "reference/admin-production-preview.html",
+    "sha256": "de96909b6641a95b39b27151315c3fe02ea60e5eeaa40bc4b441bc8865144a7f"
+  },
+  {
+    "file": "reference/admin-quotes-preview.html",
+    "sha256": "9b23b8e008c4d3637dedb02fef9650d339923663a1f288df37e5c580677e9eed"
+  },
+  {
+    "file": "reference/case-study-preview.html",
+    "sha256": "b2db7c7ff0e21b71004bb158919a862cfa69107f8de78841a3c394f6e12c1a5f"
+  },
+  {
+    "file": "reference/configurator-modular-preview.html",
+    "sha256": "7a25b04989bd0daffbb9bd5d93ad1b0a8f4c9aed88fcb4a4d72ad6759eef73a5"
+  },
+  {
+    "file": "reference/configurator-steps-preview.html",
+    "sha256": "1a68a6f9d592e33e92a4ef3c6b0f1fcdb03f90da3245e51278eee2c1f945d556"
+  },
+  {
+    "file": "reference/contact-preview.html",
+    "sha256": "e85e248518ac05895c3061a92e8ca9c52d902e2b7347e5027f0062da35e59b0b"
+  },
+  {
+    "file": "reference/course-preview.html",
+    "sha256": "d3de5f8cc43314586abef07a1c3fdf9f903a15b65b2c36385385c51fa0786b73"
+  },
+  {
+    "file": "reference/creation-process-preview.html",
+    "sha256": "0c9a1375216647a1cb43c64af8cab3a3e6912d6f99b2b89b2c45d0458c76bdb6"
+  },
+  {
+    "file": "reference/custom-grillz-preview.html",
+    "sha256": "c688ee7ed57f4a7594a7e3e91b8a7045dc3ce194982beed2e9c9b08dd6c7f520"
+  },
+  {
+    "file": "reference/home-wholesale-retail-preview.html",
+    "sha256": "5171157d297c979ea9fdf8b0c898856baf850a9de561b0d62400ae537ebb64cb"
+  },
+  {
+    "file": "reference/industry-describe-preview.html",
+    "sha256": "50f968d179638c5e9ded61b30c237b237c3aabf0fb1c683299656a82109ce45f"
+  },
+  {
+    "file": "reference/industry-project-drawer-preview.html",
+    "sha256": "19ff5228af824e2cdfb8951cabe3d43be3be40b079f656c89390b13703b0e27e"
+  },
+  {
+    "file": "reference/industry-start-preview.html",
+    "sha256": "a90887be321cbd3287ca7b71a64e5a24a3a4c5ce47c448e4d3e9cdd39bb44966"
+  },
+  {
+    "file": "reference/lightbox-preview.html",
+    "sha256": "e6f1753a62567a369336edec9310a2b0808576a97801a7047b3dfb977213c927"
+  },
+  {
+    "file": "reference/outcomes-preview.html",
+    "sha256": "1f9b3f27d0cd58bf1c2370a53b7546bf6a344fb6286b616d7e8f72cdbe6619af"
+  },
+  {
+    "file": "reference/outcomes-wheel-preview.html",
+    "sha256": "fdb4cefe6ac9bb552931e477964ea9c0cb254b57f7a73d51b79a68b9b52024b7"
+  },
+  {
+    "file": "reference/services-b2b-b2c-preview.html",
+    "sha256": "acc789755a8d07a114604793549fa03992e043c44e92194984b12642ad1b3d7d"
+  },
+  {
+    "file": "src/components/academy.css",
+    "sha256": "c5348541cf2d94695e0082adfb6a204944f5911d33faed02fa567ac06fd9c85f"
+  },
+  {
+    "file": "src/components/big-numbers.css",
+    "sha256": "d5f01c876c5032108271625ee129fdecdf4fd24c4daf7e47c88f7cff2bb2f1d1"
+  },
+  {
+    "file": "src/components/business-identity.css",
+    "sha256": "d79ec0b9419622aa83c63de81d28006f807edec818397c31f82b3ce931f467ce"
+  },
+  {
+    "file": "src/components/cases-carousel.css",
+    "sha256": "fd50ceb6f6eacddae32214457cb6009f2f158257edbec443bb2179b84d4d3f00"
+  },
+  {
+    "file": "src/components/design-system-bridge.css",
+    "sha256": "94df6ac0c473e785da43f52d73944caffab9a27570db41a8e5e90b0121c56c53"
+  },
+  {
+    "file": "src/components/footer.css",
+    "sha256": "3a2cc7d80c340ec5c8129cb89572d779acbd8983f42cde666b19ecb9dc4bbbad"
+  },
+  {
+    "file": "src/components/hero-grillz.css",
+    "sha256": "b5433e311168a6445f6e84b51818df6434265827dba2bf7aaf62ccab47f547b6"
+  },
+  {
+    "file": "src/components/home-hero.css",
+    "sha256": "cd6069866a78da81898488c339a1d03b3b6d2894dbb3d0abe894e64f2993aa7f"
+  },
+  {
+    "file": "src/components/home-loader.css",
+    "sha256": "4da0d02163ee3d65a47a3f37e028610c692c868378e33084bde556a71aa00f24"
+  },
+  {
+    "file": "src/components/link.css",
+    "sha256": "6b76643639bbf8e118af275716cb597d3715a0805060d4bd421a02b1dac94b4a"
+  },
+  {
+    "file": "src/components/media-cursor.css",
+    "sha256": "a289458e58d5f0ed19d6b95eefd9ad85fcb7bb9e065b682d545580666dff76a2"
+  },
+  {
+    "file": "src/components/navigation.css",
+    "sha256": "84b32f75823cf091aadd8cfde719b73296490d15fbaf2cf7207e026b89656c19"
+  },
+  {
+    "file": "src/components/page-blueprint.css",
+    "sha256": "62cf29e82e7dbc6d2989d2fc8a3047f4b04c8c7e19e433325bb41ba1a565df75"
+  },
+  {
+    "file": "src/components/selected-work.css",
+    "sha256": "b080da4de49a22bdfe468b7a3b69b7f5e68736dad18f5031f4f11fa23ca91637"
+  },
+  {
+    "file": "src/components/selection-controls.css",
+    "sha256": "f98734971157ecd60ba28c6b13f904730f6d251800bc1928ad40ece59a09f114"
+  },
+  {
+    "file": "src/components/sound.css",
+    "sha256": "e81d05b95f7304857bb2fac726d38226b59d08a01afbac708be979991ed22ca7"
+  }
+]

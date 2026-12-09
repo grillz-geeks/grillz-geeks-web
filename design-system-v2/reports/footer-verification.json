@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-25",
+  "contexts": [
+    "home",
+    "works",
+    "about",
+    "contact",
+    "academy",
+    "course",
+    "ipad",
+    "case",
+    "b2b"
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "columns": 4
+    },
+    {
+      "width": 390,
+      "columns": 1
+    }
+  ],
+  "checks": [
+    "Original built document preserved byte for byte, except appended route/scroll helper",
+    "All 9 contexts rendered at both widths",
+    "Logo, Dudinha sticker, wordmark and 10 footer column links present in all contexts",
+    "Original contextual transition backgrounds retained",
+    "Catalog uses one preview with context and width selectors; height follows footer dimensions",
+    "No footer text links overflow at 390px or 1440px in any of the 9 contexts",
+    "Context selector and mobile width selector verified inside the catalog; iframe height expands to the full footer"
+  ],
+  "layout_sha256": "a91a8d1ac341e482b57c910b6416d4f57abfaade9084b2948a18287431479c72",
+  "limitations": [
+    "Not a screenshot pixel-diff test.",
+    "The original iPad course component logs a connectedCallback error; the shared footer still renders.",
+    "Full mobile pages have horizontal overflow outside the footer; all nine footers retain their text links inside the viewport."
+  ]
+}

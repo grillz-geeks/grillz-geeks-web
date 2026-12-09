@@ -1,0 +1,4 @@
+/* Shared layout CSS; fragment IDs preserve the original cascade. */
+/* @fragment 001 */#gg2 .layout-alert{padding:16px;background:transparent}/* @endfragment */
+/* @fragment 002 */
+#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-cta,#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-toast,#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-done .ct-big,#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-consent[aria-checked="true"] .ct-bx{color:#fff;}/* @endfragment */
