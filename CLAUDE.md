@@ -29,7 +29,7 @@ Fase 1 — site institucional (público):
 - Rodapé (footer)
 
 Fase 2 — plataforma logada (depois do site):
-- Login com dois perfis: **cliente** (área do cliente) e **interno** (área da equipe).
+- **Login único**, com três cargos possíveis que decidem o que a pessoa vê depois de entrar: **client** (Área do cliente), **employee** (Área administrativa, visão restrita aos próprios pedidos) e **admin** (Área administrativa, visão completa). Ver "Login e cargos" abaixo.
 
 ## Idioma
 
@@ -40,23 +40,25 @@ Existem **dois sistemas de idioma diferentes** no projeto — um para o site pú
 - Português (`pt`) aparece com prefixo (ex: `grillzgeeks.com/pt/services/b2b`).
 - Textos traduzíveis ficam em `messages/en.json` e `messages/pt.json`.
 
-**Plataforma logada** (`src/app/app/...`, Área do cliente): sempre em **inglês, escrito direto no código** (sem next-intl, sem arquivo de tradução). Para outros idiomas, veja "Idioma da plataforma" na seção "Área do cliente" abaixo.
+**Plataforma logada** (`src/app/app/...` e `src/app/admin/...`): sempre em **inglês, escrito direto no código** (sem next-intl, sem arquivo de tradução). Para outros idiomas, veja "Idioma da plataforma" na seção "Área do cliente" abaixo — o mesmo widget do Google Tradutor funciona nas duas áreas.
 
-Por isso a pasta `src/app/app/` fica **fora** de `src/app/[locale]/`, como uma rota de primeiro nível — é o mesmo motivo de `src/app/auth/confirm` também ficar fora.
+Por isso as pastas `src/app/app/` e `src/app/admin/` ficam **fora** de `src/app/[locale]/`, como rotas de primeiro nível — é o mesmo motivo de `src/app/auth/confirm` também ficar fora.
 
 ## Estrutura de páginas (fase atual)
 
 As páginas do **site público** já existem como estrutura vazia (só título e um aviso de "em construção", sem texto final nem visual): Home, Services (B2B com subpáginas de CAD/Cases/Como funciona/Contato, e B2C), FAQ, Works (portfólio + página de case), Custom Grillz, Academy (com cursos, depoimentos e matrícula), Design your Grillz / Design your client's Grillz, About e Contact.
 
-A **Área administrativa** (`/admin/...`) ainda não foi criada — fica para quando decidirmos como diferenciar perfil de cliente e de time interno (ver "Login" abaixo).
-
 A **Área do cliente** (`/app/...`) já existe, com dados fictícios (ver "Área do cliente" abaixo).
 
-## Login
+A **Área administrativa** (`/admin/...`) já existe completa, com dados fictícios (ver "Área administrativa" abaixo).
+
+## Login e cargos
 
 Já existem as páginas de **login, criar conta e recuperar senha** (`/login`, `/register`, `/forgot-password`, `/reset-password`), usando **Supabase Auth**. Enquanto as variáveis `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` não estiverem configuradas no `.env.local` (ou na Vercel em produção), essas páginas mostram um aviso de "login ainda não disponível" em vez de dar erro — o resto do site continua funcionando normalmente.
 
-Depois de logar, a pessoa cai em `/app/projects` (Área do cliente). **Ainda não existe diferença entre perfil de cliente e perfil de time interno** — quem cria conta em `/register` não vira automaticamente nem cliente nem interno; essa parte fica para quando a Thais decidir como isso deve funcionar. Por enquanto, todo mundo logado cai na Área do cliente.
+O login é **único** — não existe uma tela de login separada para cliente e para equipe. O que diferencia é o **cargo** (`role`) salvo na tabela `profiles` do Supabase (`supabase/migrations/`), com três valores possíveis: `client` → cai em `/app/projects`; `employee` → cai em `/admin`, mas só vê os pedidos atribuídos a si, sem Clients/Project history/Company no menu; `admin` → cai em `/admin` com acesso completo. Quem cria conta em `/register` entra como `client` por padrão — subir alguém para `employee`/`admin` é feito manualmente no Supabase por enquanto.
+
+**Enquanto o Supabase não estiver configurado** (ou a tabela `profiles` ainda não existir no projeto dela), o guard de cargo não trava nada: qualquer pessoa logada acessa `/admin` com visão completa, igual ao comportamento anterior. Isso é proposital — ver `src/lib/auth/role.ts`.
 
 ## Área do cliente
 
@@ -84,6 +86,23 @@ A plataforma é **sempre escrita em inglês**. Para outros idiomas, a pessoa tro
 
 Importante: é tradução automática, **não revisada por humano** — a qualidade varia por idioma. E depende do Google continuar oferecendo esse widget gratuito do jeito que é hoje (é um serviço não-oficial/não documentado oficialmente pelo Google, mas amplamente usado).
 
+## Área administrativa
+
+Rotas protegidas em `/admin/...` (`src/app/admin/`, **fora** do `[locale]`, mesma lógica de idioma e mesma trava de login da Área do cliente — ver "Idioma" e "Login e cargos" acima). Visão completa para `admin`, visão restrita (só os próprios pedidos, sem Clients/Project history/Company no menu) para `employee`.
+
+- `/admin` — **Dashboard**: KPIs, fila de orçamentos recebidos (com um painel "ver todos"), e o **quadro de produção** em **dois quadros separados** — Single (pedido avulso) e Recurrent (cliente com contrato) — cada um com as etapas Novas solicitações / Em design / Aguardando aprovação / Precisa de revisão.
+- `/admin/clients`, `/admin/clients/[id]` — Clientes e detalhe (projetos, pagamentos, timeline).
+- `/admin/production/[id]` — **Detalhe do pedido**: dados, itens, linha do tempo, e **atribuição de colaborador** (campo opcional; se preenchido, exige a % dele nesse pedido).
+- `/admin/projects` — **Histórico de projetos** (abas Delivered / Archived).
+- `/admin/finance` — **Faturas**: recebíveis, documentos de invoice, e **Team payouts** (quanto cada colaborador tem a receber, com um botão "Pay via Stripe" simulado).
+- `/admin/company` — **Company**: Pricing (abas Single / Recurrent / Collaborator %) e Process (SLA por etapa, abas Single / Recurrent).
+
+**Segmentação Single/Recurrent**: todo cliente e pedido tem um `segment` (`single` ou `recurrent`) — substitui a classificação antiga por VIP/Regular/New. Cliente recorrente tem preço pré-definido (aba Recurrent em Pricing); avulso usa o preço padrão (aba Single).
+
+**Colaboradores**: pessoas com cargo `employee` podem ser atribuídas a um pedido, com uma % de comissão por pedido. A % padrão de cada colaborador fica em Company → Pricing → Collaborator %, com override individual por pessoa.
+
+**Os dados exibidos são fictícios** (`src/lib/mock/admin.ts`) — mesma lógica da Área do cliente: nada ligado ao Supabase ainda além do login/cargo, botões de ação (Aprovar, Pedir revisão, etc.) ainda não fazem nada de verdade.
+
 ## Identidade visual e design system
 
 A identidade visual já existe: **azul e branco**, baseada na logo (azul principal `#0c2266`), **sem amarelo na plataforma**. A fonte é **Manrope** (Google Fonts).
@@ -93,6 +112,10 @@ Os componentes de interface vêm do **shadcn/ui** (`src/components/ui/`), config
 As logos (SVG) ficam em `public/brand/`: `logo-mark.svg` (símbolo azul/branco, usado na plataforma) e `logo-full.svg` (versão colorida com amarelo, não usar na plataforma).
 
 **Regra importante**: sempre que precisar de um componente de interface novo (botão, modal, dropdown, checkbox, etc.), **buscar no shadcn/ui** (`npx shadcn@latest add <componente>`) em vez de escrever do zero. Só criar um componente customizado quando o shadcn realmente não tiver nada parecido. Atenção: este projeto usa o shadcn com **Base UI** (não Radix) — para um `Button` virar outro elemento (ex: um link), usa-se `render={<Link ... />}` + `nativeButton={false}`, não o `asChild` do Radix.
+
+### design-system-v2/
+
+A pasta `design-system-v2/` na raiz do repositório é um design system de referência (tokens DTCG, componentes, documentação) com dois modos: `site` (claro, com dourado) e `admin` (escuro). **Não é usado pela plataforma** — a Área do cliente e a Área administrativa continuam no modo claro, azul, sem amarelo, como descrito acima. É material de consulta/inspiração de padrões de componente, não um dark mode adotado. Fica fora do lint/typecheck (`eslint.config.mjs`, `tsconfig.json`).
 
 ## Ainda não decidido
 
