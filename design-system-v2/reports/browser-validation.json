@@ -1,0 +1,244 @@
+{
+  "components": 36,
+  "matrices": [
+    {
+      "component": "button",
+      "actual": 90,
+      "expected": 90
+    },
+    {
+      "component": "buybar",
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "component": "field",
+      "actual": 54,
+      "expected": 54
+    },
+    {
+      "component": "textarea",
+      "actual": 24,
+      "expected": 24
+    },
+    {
+      "component": "select",
+      "actual": 18,
+      "expected": 18
+    },
+    {
+      "component": "option",
+      "actual": 30,
+      "expected": 30
+    },
+    {
+      "component": "radio-card",
+      "actual": 20,
+      "expected": 20
+    },
+    {
+      "component": "checkbox",
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "component": "switch",
+      "actual": 5,
+      "expected": 5
+    },
+    {
+      "component": "segmented",
+      "actual": 15,
+      "expected": 15
+    },
+    {
+      "component": "dropzone",
+      "actual": 28,
+      "expected": 28
+    },
+    {
+      "component": "file-chip",
+      "actual": 20,
+      "expected": 20
+    },
+    {
+      "component": "header",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "component": "sidebar",
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "component": "tabs",
+      "actual": 30,
+      "expected": 30
+    },
+    {
+      "component": "stepper",
+      "actual": 16,
+      "expected": 16
+    },
+    {
+      "component": "breadcrumb",
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "component": "card",
+      "actual": 45,
+      "expected": 45
+    },
+    {
+      "component": "badge",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "component": "avatar",
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "component": "table",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "component": "progress",
+      "actual": 12,
+      "expected": 12
+    },
+    {
+      "component": "sla",
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "component": "sparkline",
+      "actual": 4,
+      "expected": 4
+    },
+    {
+      "component": "timeline",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "component": "accordion",
+      "actual": 10,
+      "expected": 10
+    },
+    {
+      "component": "empty",
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "component": "toast",
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "component": "tooltip",
+      "actual": 6,
+      "expected": 6
+    },
+    {
+      "component": "alert",
+      "actual": 16,
+      "expected": 16
+    },
+    {
+      "component": "drawer",
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "component": "lightbox",
+      "actual": 8,
+      "expected": 8
+    },
+    {
+      "component": "skeleton",
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "component": "grid",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "component": "container",
+      "actual": 2,
+      "expected": 2
+    },
+    {
+      "component": "section",
+      "actual": 2,
+      "expected": 2
+    }
+  ],
+  "viewports": [
+    {
+      "width": 1440,
+      "scroll": 1440
+    },
+    {
+      "width": 1280,
+      "scroll": 1280
+    },
+    {
+      "width": 900,
+      "scroll": 900
+    },
+    {
+      "width": 560,
+      "scroll": 560
+    },
+    {
+      "width": 390,
+      "scroll": 390
+    },
+    {
+      "width": 320,
+      "scroll": 320
+    }
+  ],
+  "interactions": [
+    "cad-button-states",
+    "cad-header-item-states",
+    "cad-button-matrix-visual-guards",
+    "switch",
+    "segmented-keyboard",
+    "tabs",
+    "sidebar-sliding-indicator",
+    "file-add-remove",
+    "table-sort-select",
+    "buybar-disclosure",
+    "drawer-escape-focus",
+    "lightbox-escape-focus",
+    "toast",
+    "form-validation",
+    "admin-mode-and-copy",
+    "navigation-search"
+  ],
+  "errors": [],
+  "externalRequests": [],
+  "renderedContrast": [
+    {
+      "context": "site",
+      "minimum": 5.885612788817628,
+      "count": 106
+    },
+    {
+      "context": "admin",
+      "minimum": 6.000814719303772,
+      "count": 106
+    }
+  ],
+  "expandedMatricesMobile": true
+}

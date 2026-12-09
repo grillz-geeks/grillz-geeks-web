@@ -1,0 +1,26 @@
+/* Shared surfaces and footer/text composition; CAD mechanics remain in components.css. */
+.gg-link--light,.gg-link-surface--light{--gg-link-ink:var(--gg-color-brand-navy)}
+.gg-link--dark,.gg-link-surface--dark{--gg-link-ink:var(--gg-color-neutral-0)}
+.gg-link,#gg2 .gg-footer .gg-link{color:var(--gg-link-ink,var(--gg-color-text-primary));--gg-cad-focus:var(--gg-link-ink,var(--gg-color-text-primary));--gg-cad-guide:color-mix(in srgb,var(--gg-link-ink,var(--gg-color-text-primary)) 40%,transparent)}
+.gg-link--cad,#gg2 .gg-footer .gg-link--cad{position:relative;display:inline-flex;align-items:center;justify-content:var(--gg-link-justify,flex-start);min-height:0;height:auto;padding:0;border:0;background:transparent;font-size:var(--gg-font-size-14);line-height:1.6;text-decoration:none}
+.gg-link--cad:hover,#gg2 .gg-footer .gg-link--cad:hover{text-decoration:none}
+.gg-link--cad:focus-visible,#gg2 .gg-footer .gg-link--cad:focus-visible{outline:none}
+.gg-link--cad .gg-cad-label{text-align:var(--gg-link-align,left)}
+.gg-link--cad .gg-cad-label__visual{left:var(--gg-link-label-x,0%);transform:translate(var(--gg-link-label-shift,0%),-50%)}
+/* Compact, symmetric corners scale with the link rather than a button hit area. */
+.gg-link--cad.gg-header__link>.gg-cad-corners{inset:-.3em -.6em;--gg-cad-corner-arm:.45em;--gg-cad-corner-stroke:1px}
+.gg-link--cad.gg-header__link:is(:focus-visible,.is-focus)>.gg-cad-corners{inset:-.3em -.6em;--gg-cad-corner-arm:.45em;--gg-cad-corner-stroke:1px}
+.gg-link__external{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;margin-left:6px;vertical-align:middle}
+.gg-link__external .gg-arrow-icon{display:block;width:17px;height:17px}
+.gg-link[aria-disabled="true"],#gg2 .gg-footer .gg-link[aria-disabled="true"]{color:var(--gg-color-text-disabled);cursor:not-allowed}
+
+/* Contact: subdued text, solid navy CAD feedback, same shared interaction. */
+.gg-link.gg-link--secondary{--gg-link-ink:rgba(12,34,102,.72);--gg-cad-focus:var(--gg-color-brand-navy);--gg-cad-guide:var(--gg-color-brand-navy)}
+.gg-link--secondary:is(:hover,:focus-visible,.is-hover,.is-focus){text-decoration:underline;text-decoration-style:dashed;text-decoration-thickness:1px;text-underline-offset:.3em}
+#gg2 .ct-root .ct-chan .gg-link--secondary{color:var(--gg-link-ink);font-size:inherit;font-weight:inherit}
+#gg2 .ct-root .ct-chan .gg-link--secondary .gg-cad-label,#gg2 .ct-root .ct-chan .gg-link--secondary .gg-cad-label>span{color:inherit;font-size:inherit;text-align:var(--gg-link-align,left)}
+
+/* Anchor the real and Doto labels to the same contextual edge. */
+.gg-link--align-left{--gg-link-align:left;--gg-link-justify:flex-start;--gg-link-label-x:0%;--gg-link-label-shift:0%}
+.gg-link--align-center{--gg-link-align:center;--gg-link-justify:center;--gg-link-label-x:50%;--gg-link-label-shift:-50%}
+.gg-link--align-right{--gg-link-align:right;--gg-link-justify:flex-end;--gg-link-label-x:100%;--gg-link-label-shift:-100%}

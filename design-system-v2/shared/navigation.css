@@ -1,0 +1,166 @@
+#gg2 .header{--gg-header-selected-bg:rgba(236,238,234,.14);--gg-header-selected-ring:inset 0 0 0 1px rgba(236,238,234,.16)}
+#gg2 .header,#gg2.is-home .header {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:24px;}
+#gg2 .header .logo {justify-self:start;}
+#gg2 .header .nav,#gg2.is-home .header .nav {justify-content:center;justify-self:center;max-width:none;gap:24px;}
+#gg2 .header .header-account {justify-self:end;}
+@media(max-width:767px){
+ #gg2 .header,#gg2.is-home .header {grid-template-columns:1fr 1fr;padding:20px 16px;gap:16px;}
+ #gg2 .header .nav,#gg2.is-home .header .nav {grid-column:1/-1;grid-row:2;gap:clamp(12px,4vw,24px);width:100%;}
+ #gg2 .header .header-account {grid-column:2;grid-row:1;}
+ #gg2 .header .nav .link,#gg2.is-home .header .nav .link {min-height:44px;}
+}
+
+
+
+/* Academy hero continues behind the transparent site header. */
+#gg2.is-academy .paper{position:relative;}
+#gg2.is-academy .header{position:absolute;top:0;left:0;right:0;z-index:20;background:rgba(24,25,25,.18);border-bottom:1px solid rgba(236,238,234,.14);backdrop-filter:blur(14px) saturate(1.2);}
+#gg2.is-academy .header-account{background:transparent;border-radius:999px;padding:10px 18px;min-height:44px;}
+
+#gg2 .header{border-bottom-color:rgba(236,238,234,.14);}
+#gg2 .header .nav>.pill{display:none;pointer-events:none;}
+@media(min-width:860px){
+ #gg2 .header .nav,#gg2.is-home .header .nav{position:relative;isolation:isolate;padding:5px;gap:4px;}
+ #gg2 .header .nav>.pill{display:block;position:absolute;left:0;top:5px;bottom:5px;width:0;border-radius:999px;background:var(--gg-header-selected-bg);box-shadow:var(--gg-header-selected-ring);z-index:-1;opacity:0;transition:transform .55s cubic-bezier(.16,1,.3,1),width .55s cubic-bezier(.16,1,.3,1),background .3s;}
+ #gg2 .header .nav>.pill.is-exploring{background:rgba(236,238,234,.10);}
+ #gg2 .header .nav>.pill.is-positioned{opacity:1;}
+ #gg2 .header .nav .link,#gg2.is-home .header .nav .link{position:relative;padding:11px 18px;border-radius:999px;color:rgba(236,238,234,.78);text-decoration:none;}
+ #gg2 .header .nav .link[aria-current=page],#gg2 .header .nav .link:hover,#gg2 .header .nav .link:focus-visible{color:var(--ink);text-decoration:none!important;}
+}
+@media(prefers-reduced-motion:reduce){#gg2 .header .nav>.pill{transition:none;}}
+
+/* Shared account button uses the same pill across service and editorial pages. */
+#gg2 .header .header-account{border-radius:999px;padding:10px 18px;min-height:44px;background:transparent;}
+
+/* Headers have no divider below the shared navigation. */
+#gg2 .header,#gg2.is-home .header,#gg2.is-academy .header{border-bottom:0;}
+
+#gg2 .header .header-actions{display:flex;align-items:center;justify-self:end;gap:10px;min-width:0;}
+#gg2 .header .site-language{appearance:auto;color:var(--ink);background:transparent;border:1px solid rgba(236,238,234,.3);border-radius:999px;min-height:44px;width:116px;padding:9px 12px;font:inherit;cursor:pointer;color-scheme:dark;}
+#gg2 .header .site-language option{background:#181919;color:#eceeea;}
+#gg2 .header .site-language:focus-visible{outline:2px solid var(--ink);outline-offset:3px;}
+@media(max-width:767px){#gg2 .header .header-actions{grid-column:2;grid-row:1;gap:8px;}#gg2 .header .site-language{width:105px;font-size:12px;padding:9px 8px;}#gg2 .header .header-actions .header-account{font-size:12px;padding:10px 12px;}}
+
+#gg2 .header .header-actions .header-account{white-space:nowrap;flex:none;}
+@media(max-width:767px){#gg2 .header,#gg2.is-home .header{grid-template-columns:minmax(0,1fr) auto;}#gg2 .header .site-language{flex:none;}}
+
+/* The current page is emphasized independently of hover and focus. */
+#gg2 .header .nav .link[aria-current=page],#gg2.is-home .header .nav .link[aria-current=page]{font-weight:700;}
+
+/* One-row mobile header; the shared routes open in an overlaid navigation panel. */
+#gg2 .mobile-menu-toggle,#gg2 .mobile-menu-label,#gg2 .mobile-menu-account,#gg2 .mobile-menu-backdrop{display:none;}
+@media(max-width:899px){
+ #gg2 .header,#gg2.is-home .header{position:relative;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 20px;min-height:72px;z-index:30;}
+ #gg2.is-artisan > .paper > .header{z-index:30;}
+ #gg2 .header .header-actions{grid-column:2;grid-row:1;gap:8px;}
+ #gg2 .header .header-actions .header-account{display:none;}
+ #gg2 .header .logo{min-height:44px;}
+ #gg2 .header .mobile-menu-toggle{display:inline-flex;--gg-icon-button-ink:var(--ink);--gg-cad-focus:var(--ink);--gg-cad-guide:var(--ink);}
+ #gg2 .header .nav,#gg2.is-home .header .nav{display:none;position:absolute;top:100%;left:0;right:0;grid-column:auto;grid-row:auto;justify-self:stretch;width:auto;max-width:none;flex-direction:column;align-items:stretch;gap:8px;padding:24px 20px 28px;background:var(--paper);border-radius:0 0 24px 24px;border-bottom:1px solid var(--line);z-index:32;max-height:calc(100dvh - var(--mobile-menu-top,72px));overflow:auto;isolation:auto;}
+ #gg2 .header.is-mobile-menu-open .nav{display:flex;}
+ #gg2 .header .nav>.pill{display:none;}
+ #gg2 .header .mobile-menu-label{display:block;margin-bottom:12px;color:var(--muted);}
+ #gg2 .header .nav .link,#gg2.is-home .header .nav .link{display:flex;align-items:center;justify-content:space-between;min-height:60px;width:100%;padding:14px 20px;border-radius:32px;font-size:25px;letter-spacing:-.025em;color:var(--ink);text-decoration:none!important;text-align:left;}
+ #gg2 .header .nav .link:after{content:'↗';font-size:22px;opacity:.5;}
+ #gg2 .header .nav .link[aria-current=page]{background:var(--soft);font-weight:700;}
+ #gg2 .header .nav .link[aria-current=page]:after{opacity:1;}
+ #gg2 .header .mobile-menu-account{display:flex;justify-content:space-between;min-height:52px;border-radius:40px;padding:12px 22px;margin-top:16px;}
+ #gg2 .header .mobile-menu-backdrop:not([hidden]){display:block;position:fixed;top:var(--mobile-menu-top,72px);bottom:0;left:0;right:0;width:100%;padding:0;border:0;background:#0008;z-index:31;}
+ #gg2 .header.is-mobile-menu-open{background:var(--paper);backdrop-filter:none;}
+}
+
+/* Shared header outline thickness across every route and interaction state. */
+#gg2 .header :is(.language-trigger,.header-account,.mobile-menu-toggle){border-width:2px!important}
+
+/* Active navigation on the light blue/yellow continuous backgrounds. */
+#gg2#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:is(.is-works,:has(gg-about-gallery),:has(gg-case-study),:has(gg-course-page),:has(.business-identity.bz-screen),:has(.custom-choice),:has(.industry-start-page),:has(.industry-describe-page),:has(.industry-import-page)) .header .nav .link[aria-current=page]{background:#0c2266!important;color:#fff!important;--ink:#fff;--gg-cad-guide:#fff}
+#gg2#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:is(.is-works,:has(gg-about-gallery),:has(gg-case-study),:has(gg-course-page),:has(.business-identity.bz-screen),:has(.custom-choice),:has(.industry-start-page),:has(.industry-describe-page),:has(.industry-import-page)) .header .nav .link[aria-current=page] .gg-cad-label{color:#fff!important}
+
+#gg2#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:is(.is-works,:has(gg-about-gallery),:has(gg-case-study),:has(gg-course-page),:has(.business-identity.bz-screen),:has(.custom-choice),:has(.industry-start-page),:has(.industry-describe-page),:has(.industry-import-page)) .header .nav .link:not([aria-current=page]):is(:hover,:focus-visible){background:#d6e8ff!important;color:#0c2266!important;--ink:#0c2266;--gg-cad-guide:#0c2266}
+#gg2#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:is(.is-works,:has(gg-about-gallery),:has(gg-case-study),:has(gg-course-page),:has(.business-identity.bz-screen),:has(.custom-choice),:has(.industry-start-page),:has(.industry-describe-page),:has(.industry-import-page)) .header .nav .link:not([aria-current=page]):is(:hover,:focus-visible) .gg-cad-label{color:#0c2266!important}
+
+/* Desktop CAD frame stays detached from the navigation pill. */
+@media(min-width:900px){
+ #gg2 .header .nav .gg-header__link>.gg-cad-corners{inset:calc(var(--gg-space-2)*-1) calc((var(--gg-space-4) + var(--gg-border-focus))*-1);--gg-cad-corner-arm:var(--gg-cad-corner-arm-hover);--gg-cad-corner-stroke:var(--gg-cad-corner-stroke-hover);z-index:1}
+ #gg2 .header .nav .gg-header__link:is(:hover,:focus-visible):not(:active):not(.is-cad-pointerpress):not(.is-cad-keypress)>.gg-cad-corners{opacity:1!important;transform:none;--gg-cad-corner-color:var(--gg-color-brand-yellow)}
+}
+
+/* Account shares the header's yellow CAD frame on either surface. */
+#gg2 .header .header-account::before{--gg-cad-corner-color:var(--gg-color-brand-yellow)!important}
+
+/* Open mobile menus on light page contexts use an opaque white surface. */
+@media(max-width:899px){
+ #gg2#gg2#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:is(.is-works,:has(gg-about-gallery),:has(gg-case-study),:has(gg-course-page),:has(.business-identity.bz-screen),:has(.ct-root),:has(.svc-root),:has(.custom-choice),:has(.industry-start-page),:has(.industry-describe-page),:has(.industry-import-page)) .header.is-mobile-menu-open,
+ #gg2#gg2#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:is(.is-works,:has(gg-about-gallery),:has(gg-case-study),:has(gg-course-page),:has(.business-identity.bz-screen),:has(.ct-root),:has(.svc-root),:has(.custom-choice),:has(.industry-start-page),:has(.industry-describe-page),:has(.industry-import-page)) .header.is-mobile-menu-open .nav{background:var(--gg-color-neutral-0)!important;background-image:none!important}
+}
+
+/* Header navigation uses ggLink; mobile anchors both label layers on the left. */
+#gg2 .header .nav .gg-link{--gg-link-ink:inherit;color:inherit}
+@media(min-width:900px){
+ #gg2 .header .nav .gg-link{--gg-link-align:center;--gg-link-label-x:50%;--gg-link-label-shift:-50%}
+}
+@media(max-width:899px){
+ #gg2 .header .nav .gg-link{--gg-link-align:left;--gg-link-label-x:0%;--gg-link-label-shift:0%}
+}
+
+/* Mobile uses the shared SVG arrow and fits Doto into the text's own width. */
+#gg2 .header .nav .gg-link__arrow{display:none}
+@media(max-width:899px){
+ #gg2 .header .nav .gg-link::after{content:none}
+ #gg2 .header .nav .gg-link{gap:16px}
+ #gg2 .header .nav .gg-link .gg-cad-label{flex:0 1 auto;min-width:0;max-width:calc(100% - 40px)}
+ #gg2 .header .nav .gg-link__arrow{display:inline-flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;color:currentColor}
+ #gg2 .header .nav .gg-link__arrow svg{display:block;width:24px;height:24px}
+}
+
+/* Keep every mobile destination in one scrollable column, including Account. */
+@media(max-width:899px){
+ #gg2 .header .nav,#gg2.is-home .header .nav{flex-wrap:nowrap;align-content:stretch}
+ #gg2 .header .nav>.link,#gg2 .header .nav>.mobile-menu-label,#gg2 .header .nav>.mobile-menu-account{flex-shrink:0}
+ #gg2 .header .nav>.mobile-menu-account{width:100%;align-self:stretch;box-sizing:border-box}
+}
+
+/* Mobile navigation uses the same CAD frame metrics as the shared button. */
+@media(max-width:899px){
+ #gg2 .header .nav .gg-link>.gg-cad-corners{
+  inset:calc(var(--gg-space-2)*-1 - var(--gg-border-focus));
+  --gg-cad-corner-arm:var(--gg-cad-corner-arm-hover);
+  --gg-cad-corner-stroke:var(--gg-cad-corner-stroke-hover);
+ }
+ #gg2 .header .nav .gg-link:is(:focus-visible,.is-focus)>.gg-cad-corners{
+  inset:calc((var(--gg-space-2) - var(--gg-border-hairline))*-1);
+  --gg-cad-corner-arm:var(--gg-cad-corner-arm-focus);
+  --gg-cad-corner-stroke:var(--gg-cad-corner-stroke-focus);
+ }
+ #gg2 .header .nav .gg-link:is(:active,.is-pressed,.is-cad-pointerpress,.is-cad-keypress)>.gg-cad-corners{inset:var(--gg-space-0)}
+}
+
+/* Header action frames use yellow independently of their icon/outline colour. */
+#gg2 .header :is(.language-trigger,.mobile-menu-toggle)::before{--gg-cad-corner-color:var(--gg-color-brand-yellow)!important}
+
+/* Dark mobile menu: Home navy and grain, without its separate grid layer. */
+@media(max-width:899px){
+ #gg2[data-background-variant="blueprint-continuum"]:is(.is-home,.is-academy,.is-artisan) .header.is-mobile-menu-open,
+ #gg2[data-background-variant="blueprint-continuum"]:is(.is-home,.is-academy,.is-artisan) .header.is-mobile-menu-open .nav{
+  background-color:#051D4B!important;
+  background-image:var(--gg-home-navy-surface)!important;
+  background-size:300px 300px,600px 600px,100% 100%;
+  background-blend-mode:screen,screen,normal;
+ }
+}
+
+/* Dark mobile selection uses the desktop indicator's shared surface. */
+@media(max-width:899px){
+ #gg2[data-background-variant="blueprint-continuum"]:is(.is-home,.is-academy,.is-artisan) .header .nav .link[aria-current="page"]{background:var(--gg-header-selected-bg);box-shadow:var(--gg-header-selected-ring);color:var(--ink);font-weight:700}
+}
+
+@media(max-width:899px){
+ #gg2[data-background-variant="blueprint-continuum"]:is(.is-home,.is-academy,.is-artisan) .header .mobile-menu-label{color:var(--gg-color-gold-300)}
+}
+
+/* Gentle mobile surface change; open panels have no bottom divider. */
+@media(max-width:899px){
+ #gg2 .header{transition:background-color 480ms cubic-bezier(.22,1,.36,1)}
+ #gg2 .header.is-mobile-menu-open .nav{border-bottom:0;box-shadow:none}
+}
+@media(max-width:899px) and (prefers-reduced-motion:reduce){#gg2 .header{transition:none}}

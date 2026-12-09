@@ -1,0 +1,249 @@
+/* Shared layout CSS; fragment IDs preserve the original cascade. */
+/* @fragment 001 */
+
+.nav {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}/* @endfragment */
+/* @fragment 002 */
+
+.btn,
+.nav-link,
+.form-check-input,
+.form-control,
+.form-range,
+.form-select {
+  font: inherit;
+}/* @endfragment */
+/* @fragment 003 */
+
+.btn,
+.nav-link {
+  appearance: button;
+  display: inline-flex;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-height: 28px;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0 8px;
+  -webkit-app-region: no-drag;
+  border: 1px solid var(--input);
+  border-radius: var(--radius-lg);
+  corner-shape: var(--corner-shape);
+  color: var(--secondary-foreground);
+  background: var(--secondary);
+  cursor: var(--cursor-interaction, pointer);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}/* @endfragment */
+/* @fragment 004 */
+
+.btn:not(:disabled):hover,
+.nav-link:not(:disabled):not([aria-disabled="true"]):hover {
+  background: color-mix(in srgb, var(--foreground) 6%, var(--secondary));
+}/* @endfragment */
+/* @fragment 005 */
+
+.nav-pills .nav-link {
+  min-width: 0;
+  border-color: transparent;
+  color: var(--muted-foreground);
+  background: transparent;
+}/* @endfragment */
+/* @fragment 006 */
+
+.nav-justified .nav-link {
+  flex: 1 1 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}/* @endfragment */
+/* @fragment 007 */
+
+.nav-pills .nav-link.active {
+  color: var(--foreground);
+  background: var(--muted);
+}/* @endfragment */
+/* @fragment 008 */
+
+.btn:disabled,
+.nav-link:disabled,
+.nav-link[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.4;
+}/* @endfragment */
+/* @fragment 009 */
+
+.btn:focus-visible,
+.nav-link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}/* @endfragment */
+/* @fragment 010 */
+  .btn,
+  .nav-link,
+  .form-control,
+  .form-select {
+    min-width: 44px;
+    min-height: 44px;
+  }/* @endfragment */
+/* @fragment 011 */#gg2 .header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 26px;border-bottom:1px solid var(--line);flex-wrap:wrap}/* @endfragment */
+/* @fragment 012 */#gg2 .nav{display:flex;gap:15px;align-items:center;flex-wrap:wrap}/* @endfragment */
+/* @fragment 013 */#gg2 .nav .link{font-size:12px;text-decoration:none}/* @endfragment */
+/* @fragment 014 */#gg2 .nav .link[aria-current=page]{text-decoration:underline}/* @endfragment */
+/* @fragment 015 */#gg2 .header{padding:18px;gap:18px}/* @endfragment */
+/* @fragment 016 */#gg2 .nav{gap:12px}/* @endfragment */
+/* @fragment 017 */#gg2 .nav .link{min-height:44px}/* @endfragment */
+/* @fragment 018 */
+#gg2.is-artisan > .paper > .header { grid-row:1; position:relative; z-index:6; background:transparent; }/* @endfragment */
+/* @fragment 019 */
+#gg2.is-artisan.artisan-fullscreen > .paper > .header { display:none; }/* @endfragment */
+/* @fragment 020 */
+#gg2.is-home .header{color:var(--ink);}/* @endfragment */
+/* @fragment 021 */
+#gg2.is-home .header .logo{color:color-mix(in srgb,var(--ink) 72%,transparent);}/* @endfragment */
+/* @fragment 022 */
+#gg2.is-home .header .nav .link{color:var(--ink);}/* @endfragment */
+/* @fragment 023 */
+#gg2.is-home .header .nav .link[aria-current=page],#gg2.is-home .header .nav .link:hover,#gg2.is-home .header .nav .link:focus-visible{color:var(--ink);}/* @endfragment */
+/* @fragment 024 */
+#gg2.is-home .header .button{color:var(--ink);border-color:var(--line);background:color-mix(in srgb,var(--paper) 68%,transparent);}/* @endfragment */
+/* @fragment 025 */
+#gg2.is-home .header{padding-left:28px;}/* @endfragment */
+/* @fragment 026 */#gg2.is-home .header{padding-left:16px;}/* @endfragment */
+/* @fragment 027 */
+/* Blueprint Continuum — Works page: same pattern as About (navy header, white page, navy text, yellow primary). */
+#gg2.is-works[data-background-variant="blueprint-continuum"] .header{
+ color-scheme:dark;
+ background:var(--gg-color-brand-navy);
+ border-bottom-color:transparent;
+}/* @endfragment */
+/* @fragment 028 */
+
+
+
+/* Blueprint Continuum — About page: navy header, white page, navy text, yellow primary button. */
+#gg2[data-background-variant="blueprint-continuum"]:has(gg-about-gallery) .header{
+ color-scheme:dark;
+ background:var(--gg-color-brand-navy);
+ border-bottom-color:transparent;
+}/* @endfragment */
+/* @fragment 029 */
+
+/* Shared language picker: only the selected flag stays visible in the header. */
+#gg2 .language-picker{position:relative;flex:none;}/* @endfragment */
+/* @fragment 030 */
+#gg2 .language-flag{display:block;width:26px;height:18px;overflow:hidden;border-radius:3px;box-shadow:0 0 0 1px rgba(236,238,234,.15);flex:none;}/* @endfragment */
+/* @fragment 031 */
+#gg2 .language-flag svg{display:block;width:100%;height:100%;}/* @endfragment */
+/* @fragment 032 */
+#gg2 .language-options{position:absolute;top:calc(100% + 12px);right:0;min-width:190px;padding:6px;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),0 20px 48px #0005;z-index:50;}/* @endfragment */
+/* @fragment 033 */
+#gg2 .language-options[hidden]{display:none;}/* @endfragment */
+/* @fragment 034 */
+#gg2 .language-option{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer;text-align:left;}/* @endfragment */
+/* @fragment 035 */
+#gg2 .language-option:hover,#gg2 .language-option:focus-visible{background:var(--soft);}/* @endfragment */
+/* @fragment 036 */
+#gg2 .language-check{margin-left:auto;opacity:0;font-size:13px;}/* @endfragment */
+/* @fragment 037 */
+#gg2 .language-option[aria-selected=true] .language-check{opacity:1;}/* @endfragment */
+/* @fragment 038 */
+#gg2 .language-option:focus-visible{outline:2px solid var(--ink);outline-offset:2px;}/* @endfragment */
+/* @fragment 039 */
+/* Blueprint Continuum: language list as plain stacked codes under the trigger (no panel, flags or names). */
+#gg2[data-background-variant="blueprint-continuum"] .language-options{top:100%;right:auto;left:50%;transform:translateX(-50%);min-width:0;padding:0;border-radius:0;background:transparent;box-shadow:none;text-align:center;}/* @endfragment */
+/* @fragment 040 */
+#gg2[data-background-variant="blueprint-continuum"] .language-option{display:block;width:auto;min-height:0;margin:12px auto 0;padding:2px 4px;border-radius:0;background:transparent;color:var(--ink);font-size:13px;font-weight:500;line-height:1.2;letter-spacing:.15em;text-transform:uppercase;text-align:center;opacity:0;animation:gg-lang-in .7s cubic-bezier(.215,.61,.355,1) forwards;}/* @endfragment */
+/* @fragment 041 */
+#gg2[data-background-variant="blueprint-continuum"] .language-option > span{display:none;}/* @endfragment */
+/* @fragment 042 */
+#gg2[data-background-variant="blueprint-continuum"] .language-option::before{content:attr(data-language-option);}/* @endfragment */
+/* @fragment 043 */
+#gg2[data-background-variant="blueprint-continuum"] .language-option[aria-selected=true]{display:none;}/* @endfragment */
+/* @fragment 044 */
+#gg2[data-background-variant="blueprint-continuum"] .language-option:hover,#gg2[data-background-variant="blueprint-continuum"] .language-option:focus-visible{background:transparent;}/* @endfragment */
+/* @fragment 045 */
+#gg2[data-background-variant="blueprint-continuum"] .language-option:nth-child(3){animation-delay:70ms;}/* @endfragment */
+/* @fragment 046 */
+#gg2[data-background-variant="blueprint-continuum"] .language-option:nth-child(4){animation-delay:140ms;}/* @endfragment */
+/* @fragment 047 */
+#gg2[data-background-variant="blueprint-continuum"] .language-option:is(:hover,:focus-visible){animation:none;opacity:1;transition:opacity .3s;}/* @endfragment */
+/* @fragment 048 */#gg2[data-background-variant="blueprint-continuum"] .language-option{animation:none;opacity:.5;}/* @endfragment */
+/* @fragment 049 */
+#gg2[data-background-variant="blueprint-continuum"]:not(.is-home):not(.is-artisan):not(:has(gg-academy-page)) .header{
+ color-scheme:dark;
+ border-bottom-color:transparent;
+ background-color:#051D4B;
+ background-image:var(--gg-home-navy-surface);
+ background-size:300px 300px,600px 600px,100% 100%;
+ background-blend-mode:screen,screen,normal;
+}/* @endfragment */
+/* @fragment 050 */
+#gg2[data-background-variant="blueprint-continuum"]:has(gg-academy-page) .header{color-scheme:dark;background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;}/* @endfragment */
+/* @fragment 051 */
+#gg2[data-background-variant="blueprint-continuum"].is-artisan .header{background:transparent;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;}/* @endfragment */
+/* @fragment 052 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-case-study) .header{position:relative;z-index:3;background:transparent!important;background-image:none!important;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;--ink:#0c2266;--muted:rgba(12,34,102,.72);--line:rgba(12,34,102,.3);--soft:rgba(12,34,102,.06);color:#0c2266!important;color-scheme:light;}/* @endfragment */
+/* @fragment 053 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-case-study) .header :is(.link,.header-account,.logo,.brand){color:#0c2266!important;}/* @endfragment */
+/* @fragment 054 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-case-study) .header .gg-button--initial{--gg-icon-button-ink:var(--gg-color-brand-navy);--gg-cad-focus:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 055 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-case-study) .header :is(.header-account){border:2px solid #0c2266!important;background:transparent!important;}/* @endfragment */
+/* @fragment 056 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-case-study) .header .gg-button--initial{--gg-icon-button-ink:var(--gg-color-brand-navy);--gg-cad-focus:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 057 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-case-study) .header .logo{filter:none;--gg-logo-outline:#fff;--gg-logo-ink:#0c2266;}/* @endfragment */
+/* @fragment 058 */
+#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-course-page[slug="ultimate-cad-grillz-course"]) .header{position:relative;z-index:3;background:transparent!important;background-image:none!important;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;--ink:#0c2266;--muted:rgba(12,34,102,.72);--line:rgba(12,34,102,.3);--soft:rgba(12,34,102,.06);color:#0c2266;color-scheme:light;}/* @endfragment */
+/* @fragment 059 */
+#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-course-page[slug="ultimate-cad-grillz-course"]) .header :is(.header-account){border:2px solid #0c2266;color:#0c2266;background:transparent;}/* @endfragment */
+/* @fragment 060 */
+#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-course-page[slug="ultimate-cad-grillz-course"]) .header .gg-button--initial{--gg-icon-button-ink:var(--gg-color-brand-navy);--gg-cad-focus:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 061 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-course-page[slug="ultimate-cad-grillz-course"]) .header{--ink:#0c2266;--muted:rgba(12,34,102,.72);--gg-color-header-text:#0c2266;color:#0c2266!important;}/* @endfragment */
+/* @fragment 062 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-course-page[slug="ultimate-cad-grillz-course"]) .header :is(.link,.header-account,.logo,.brand){color:#0c2266!important;}/* @endfragment */
+/* @fragment 063 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-course-page[slug="ultimate-cad-grillz-course"]) .header .gg-button--initial{--gg-icon-button-ink:var(--gg-color-brand-navy);--gg-cad-focus:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 064 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-course-page[slug="ultimate-cad-grillz-course"]) .header :is(.header-account){border:2px solid #0c2266!important;background:transparent!important;}/* @endfragment */
+/* @fragment 065 */
+#gg2#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-course-page[slug="ultimate-cad-grillz-course"]) .header .gg-button--initial{--gg-icon-button-ink:var(--gg-color-brand-navy);--gg-cad-focus:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 066 */
+/* Works (Continuum): header transparente; o fundo da seção sobe por trás dele e os textos do header ficam navy */
+#gg2.is-works[data-background-variant="blueprint-continuum"] .header{position:relative;z-index:3;color-scheme:light;background:transparent!important;background-image:none!important;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;
+ --ink:var(--gg-color-brand-navy);--muted:rgba(12,34,102,.72);--line:rgba(12,34,102,.3);--soft:rgba(12,34,102,.06);color:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 067 */#gg2.is-works[data-background-variant="blueprint-continuum"] .header .nav .link:not([aria-current=page]):not(:hover):not(:focus-visible){color:rgba(12,34,102,.72);}/* @endfragment */
+/* @fragment 068 */
+/* Works e About (Continuum): linha mais grossa (2px) no botão de idioma e no Account do header */
+#gg2#gg2#gg2.is-works[data-background-variant="blueprint-continuum"] .header :is(.header-account),#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-about-gallery) .header :is(.header-account){border-width:2px;border-style:solid;border-color:var(--gg-color-brand-navy,#0C2266);}/* @endfragment */
+/* @fragment 069 */
+#gg2#gg2#gg2.is-works[data-background-variant="blueprint-continuum"] .header .gg-button--initial,#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(gg-about-gallery) .header .gg-button--initial{--gg-icon-button-ink:var(--gg-color-brand-navy);--gg-cad-focus:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 070 */
+/* Home, Academy and Custom Grillz: same solid outline as About, with contrast on navy. */
+#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:is(.is-home,.is-academy,.is-artisan,:has(.custom-choice),:has(.industry-content)) .header :is(.header-account){border:2px solid #fff;background:transparent;color:#fff;}/* @endfragment */
+/* @fragment 071 */
+#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:is(.is-home,.is-academy,.is-artisan,:has(.custom-choice),:has(.industry-content)) .header .gg-button--initial{--gg-icon-button-ink:var(--gg-color-neutral-0);--gg-cad-focus:var(--gg-color-neutral-0);}/* @endfragment */
+/* @fragment 072 */
+/* Contact (Continuum): mesmo fundo de Works e About (branco + degradê amarelo/azul + quadriculado branco com spotlight), contínuo até o footer, e header transparente com textos navy */
+#gg2[data-background-variant="blueprint-continuum"]:has(.ct-root) .header{position:relative;z-index:3;color-scheme:light;background:transparent!important;background-image:none!important;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;
+ --ink:var(--gg-color-brand-navy);--muted:rgba(12,34,102,.72);--line:rgba(12,34,102,.3);--soft:rgba(12,34,102,.06);color:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 073 */#gg2[data-background-variant="blueprint-continuum"]:has(.ct-root) .header .nav .link:not([aria-current=page]):not(:hover):not(:focus-visible){color:rgba(12,34,102,.72);}/* @endfragment */
+/* @fragment 074 */
+#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(.ct-root) .header :is(.header-account){border-width:2px;border-style:solid;border-color:var(--gg-color-brand-navy,#0C2266);}/* @endfragment */
+/* @fragment 075 */
+#gg2#gg2#gg2[data-background-variant="blueprint-continuum"]:has(.ct-root) .header .gg-button--initial{--gg-icon-button-ink:var(--gg-color-brand-navy);--gg-cad-focus:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 076 */
+/* About (Continuum): mesmo fundo da Works (branco + degradê amarelo/azul + quadriculado branco com spotlight) e header transparente com textos navy */
+#gg2[data-background-variant="blueprint-continuum"]:has(gg-about-gallery) .header{position:relative;z-index:3;color-scheme:light;background:transparent!important;background-image:none!important;border-bottom-color:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;
+ --ink:var(--gg-color-brand-navy);--muted:rgba(12,34,102,.72);--line:rgba(12,34,102,.3);--soft:rgba(12,34,102,.06);color:var(--gg-color-brand-navy);}/* @endfragment */
+/* @fragment 077 */#gg2[data-background-variant="blueprint-continuum"]:has(gg-about-gallery) .header .nav .link:not([aria-current=page]):not(:hover):not(:focus-visible){color:rgba(12,34,102,.72);}/* @endfragment */

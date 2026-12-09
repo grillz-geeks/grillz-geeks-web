@@ -1,0 +1,1 @@
+function scope(){return s.page==='artisan'?targetChips():`<label class="field small">Aplicar escolhas a<select data-scope><option value="all">Todos os dentes selecionados</option>${s.selected.map(id=>`<option value="${id}" ${s.scope===id?'selected':''}>${toothName(id)}</option>`).join('')}</select></label>`;}

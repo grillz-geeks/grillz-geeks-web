@@ -1,0 +1,1 @@
+function batchUpload(item){return upload('references','Upload references',item.references).replace('data-upload="references"',`data-batch-upload="${escape(item.id)}"`).replaceAll('data-file-comment="references:',`data-batch-comment="${escape(item.id)}:`);}

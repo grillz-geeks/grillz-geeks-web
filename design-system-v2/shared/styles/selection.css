@@ -1,0 +1,40 @@
+/* Shared layout CSS; fragment IDs preserve the original cascade. */
+/* @fragment 001 */#gg2 .option{background:var(--paper);color:var(--ink);border:1px solid var(--line);min-height:44px;padding:9px 12px;border-radius:2px}/* @endfragment */
+/* @fragment 002 */#gg2 .option[aria-pressed=true],#gg2 .option[aria-selected=true]{border-color:var(--ink);background:var(--ink);color:var(--inverse)}/* @endfragment */
+/* @fragment 003 */#gg2 .industry-content .button,#gg2 .industry-content .option{border-radius:999px}/* @endfragment */
+/* @fragment 004 */
+#gg2 .batch-upload-list .batch-toolbar>.batch-tabs{grid-row:2}/* @endfragment */
+/* @fragment 005 */
+#gg2 .batch-tabs{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:thin}/* @endfragment */
+/* @fragment 006 */
+#gg2 .batch-tabs .step{white-space:nowrap;flex-shrink:0;border-radius:0;background:none;color:var(--muted)}/* @endfragment */
+/* @fragment 007 */
+#gg2 .batch-tabs .step[aria-selected=true]{border-bottom-color:var(--ink);color:var(--ink)}/* @endfragment */
+/* @fragment 008 */
+#gg2 .batch-tabs .step:focus-visible{outline-offset:-3px}/* @endfragment */
+/* @fragment 009 */#gg2 .batch-tabs{width:100%;order:0}/* @endfragment */
+/* @fragment 010 */
+#gg2.is-artisan .button,#gg2.is-artisan .option,#gg2.is-artisan .artisan-target-chip,#gg2.is-artisan .artisan-style-segments,#gg2.is-artisan .artisan-style-mode { border-radius:999px; }/* @endfragment */
+/* @fragment 011 */
+ #gg2 .artisan-col>.option{width:48px;min-height:36px;padding:0;border:0;background:transparent;color:var(--muted);font:500 10px/1 monospace;letter-spacing:.05em;}/* @endfragment */
+/* @fragment 012 */
+ #gg2 .artisan-col>.option[aria-pressed=true]{background:var(--ink);color:#141515;}/* @endfragment */
+/* @fragment 013 */
+ #gg2 .artisan-col>.option{min-height:40px;height:40px;}/* @endfragment */
+/* @fragment 014 */
+#gg2[data-background-variant="blueprint-continuum"].is-artisan .artisan-step-panel .artisan-col .artisan-radio,#gg2[data-background-variant="blueprint-continuum"].is-artisan .artisan-step-panel .artisan-col .option,#gg2[data-background-variant="blueprint-continuum"].is-artisan .artisan-step-panel .artisan-col .artisan-style-mode{color:rgba(12,34,102,.62);background:transparent;border-color:transparent;}/* @endfragment */
+/* @fragment 015 */
+#gg2[data-background-variant="blueprint-continuum"].is-artisan .artisan-step-panel .artisan-col :is(.artisan-radio,.artisan-style-mode)[aria-checked="true"],#gg2[data-background-variant="blueprint-continuum"].is-artisan .artisan-step-panel .artisan-col .option[aria-pressed="true"]{background:var(--gg-color-brand-navy);color:#fff;}/* @endfragment */
+/* @fragment 016 */
+/* Contact (Continuum): opções (Weekly, Monthly, volumes, necessidades…) no padrão das tags do site (borda navy de 3px, fundo branco translúcido, texto navy em bold e caixa alta) */
+#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-op{color-scheme:light;padding:9px 14px;min-height:38px;box-sizing:border-box;border-radius:999px;border:3px solid var(--gg-color-brand-navy,#0C2266);background:rgba(255,255,255,.66);box-shadow:none;color:var(--gg-color-brand-navy,#0C2266);font-size:11px;font-weight:700;line-height:1;letter-spacing:.06em;text-transform:uppercase;}/* @endfragment */
+/* @fragment 017 */
+#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-op:hover{background:#fff;box-shadow:none;}/* @endfragment */
+/* @fragment 018 */
+#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-op small{color:#9A6B0B;font-weight:700;letter-spacing:.02em;}/* @endfragment */
+/* @fragment 019 */
+#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-op[aria-checked="true"]{background:var(--gg-color-brand-navy,#0C2266);color:#fff;box-shadow:none;}/* @endfragment */
+/* @fragment 020 */
+#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-op[aria-checked="true"] small{color:#EFB941;}/* @endfragment */
+/* @fragment 021 */
+#gg2[data-background-variant="blueprint-continuum"] #gg2-main > .ct-root .ct-op:focus-visible{outline:2px solid var(--gg-color-brand-navy,#0C2266);outline-offset:3px;}/* @endfragment */

@@ -1,0 +1,171 @@
+/* Blueprint Continuum: technical stats band. Other background variants keep the original cards. */
+#gg2 .gg-stats-continuum { display:none; }
+#gg2.is-home[data-background-variant="blueprint-continuum"] .hero-stats { display:none; }
+#gg2.is-home[data-background-variant="blueprint-continuum"] #gg-hero-title {
+  font-family:var(--gg-font-family-display);
+  font-weight:400;
+  letter-spacing:.025em;
+  line-height:.86;
+}
+#gg2.is-home[data-background-variant="blueprint-continuum"] .gg-stats-continuum {
+  --gg-stats-cols:12;
+  --gg-stats-cell:calc(100vw / var(--gg-stats-cols));
+  --gg-stats-ink:#D6EAFF;
+  --gg-stats-ink-dim:rgba(214,234,255,.56);
+  --gg-stats-hair:rgba(214,234,255,.18);
+  --gg-stats-hair-soft:rgba(214,234,255,.09);
+  --gg-stats-yellow:#efb941;
+  position:absolute;
+  z-index:8;
+  inset:auto 0 0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  width:100%;
+  height:calc(var(--gg-stats-cell) * 2);
+  margin:0;
+  padding:0;
+  list-style:none;
+  box-sizing:border-box;
+  background:rgba(5,29,75,.78);
+  border-top:1px solid var(--gg-stats-hair);
+  border-bottom:1px solid var(--gg-stats-hair);
+  color:var(--gg-stats-ink);
+}
+#gg2 .gg-stat-continuum {
+  --p:0%;
+  position:relative;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:22px calc(var(--gg-stats-cell) * .5) 34px;
+  box-sizing:border-box;
+}
+#gg2 .gg-stat-continuum + .gg-stat-continuum { border-left:1px solid var(--gg-stats-hair); }
+#gg2 .gg-stat-ref {
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  margin:0;
+  color:var(--gg-stats-ink-dim);
+  font:500 11px/1 var(--gg-font-family-mono,ui-monospace),Menlo,monospace;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  white-space:nowrap;
+}
+#gg2 .gg-stat-number {
+  display:flex;
+  align-items:flex-start;
+  gap:.06em;
+  color:var(--gg-stats-yellow);
+  font-family:var(--gg-font-family-display);
+  font-size:clamp(56px,6.4vw,96px);
+  font-weight:900;
+  font-variant-numeric:tabular-nums;
+  letter-spacing:.025em;
+  line-height:1.05;
+}
+#gg2 .gg-stat-number sup {
+  margin:.08em 0 0;
+  color:transparent;
+  font-size:.46em;
+  line-height:1;
+  letter-spacing:0;
+  -webkit-text-stroke:1.5px var(--gg-stats-yellow);
+}
+#gg2 .gg-stat-description {
+  margin:0;
+  color:var(--gg-stats-ink);
+  font:500 16px/1.2 Manrope,var(--gg-font-family-sans,system-ui),sans-serif;
+}
+#gg2 .gg-stat-ruler {
+  position:absolute;
+  right:0;
+  bottom:0;
+  left:0;
+  height:9px;
+  overflow:visible;
+  background-image:
+    repeating-linear-gradient(to right,var(--gg-stats-hair) 0 1px,transparent 1px calc(var(--gg-stats-cell) / 4)),
+    repeating-linear-gradient(to right,var(--gg-stats-ink-dim) 0 1px,transparent 1px var(--gg-stats-cell));
+  background-position:left bottom;
+  background-size:auto 5px,auto 9px;
+  background-repeat:repeat-x;
+}
+#gg2 .gg-stat-ruler::after {
+  content:"";
+  position:absolute;
+  bottom:-1px;
+  left:0;
+  width:var(--p);
+  height:2px;
+  background:var(--gg-stats-yellow);
+  box-shadow:0 0 12px rgba(239,185,65,.55);
+  transition:width 1.4s cubic-bezier(.2,.7,.2,1);
+}
+#gg2 .gg-stat-continuum:hover .gg-stat-ruler::after { width:100%; }
+#gg2 .gg-stat-continuum:first-child::before,
+#gg2 .gg-stat-continuum:first-child::after,
+#gg2 .gg-stat-continuum:last-child::before,
+#gg2 .gg-stat-continuum:last-child::after {
+  content:"";
+  position:absolute;
+  z-index:2;
+  width:19px;
+  height:19px;
+  pointer-events:none;
+  opacity:.7;
+  background:
+    linear-gradient(var(--gg-stats-ink),var(--gg-stats-ink)) center/1px 19px no-repeat,
+    linear-gradient(90deg,var(--gg-stats-ink),var(--gg-stats-ink)) center/19px 1px no-repeat;
+}
+#gg2 .gg-stat-continuum:first-child::before { top:-10px; left:calc(var(--gg-stats-cell) - 9.5px); }
+#gg2 .gg-stat-continuum:first-child::after { bottom:-10px; left:calc(var(--gg-stats-cell) - 9.5px); }
+#gg2 .gg-stat-continuum:last-child::before { top:-10px; right:calc(var(--gg-stats-cell) - 9.5px); }
+#gg2 .gg-stat-continuum:last-child::after { right:calc(var(--gg-stats-cell) - 9.5px); bottom:-10px; }
+/* Keep the hero copy and CTAs clear of the band, and drop the scroll hint it would cover. */
+/* The header sits in the flow here, so the hero takes the rest of the viewport and the band
+   closes the first screen. On short screens the hero grows just enough for copy + CTAs. */
+@media (min-width:701px) {
+  #gg2.is-home[data-background-variant="blueprint-continuum"] .home-hero {
+    min-height:0;
+    height:max(calc(100vw / 6 + 480px), calc(var(--hero-viewport,100svh) - 112px));
+    padding-top:24px;
+    padding-bottom:calc(100vw / 6 + 32px);
+  }
+  #gg2.is-home[data-background-variant="blueprint-continuum"] .home-hero .hero-content { transform:none; }
+}
+@media (min-width:701px) {
+  /* Scroll hint stays centered above the stats band. */
+  #gg2.is-home[data-background-variant="blueprint-continuum"] .home-hero .hero-scroll {
+    left:50%;
+    right:auto;
+    bottom:calc(100vw / 6 + 16px);
+    height:42px;
+    justify-content:center;
+    transform:translateX(-50%);
+    color:#D6EAFF;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  #gg2 .gg-stat-ruler::after { transition:none; }
+}
+@media(max-width:700px) {
+  #gg2.is-home[data-background-variant="blueprint-continuum"] .home-hero { min-height:auto; }
+  #gg2.is-home[data-background-variant="blueprint-continuum"] .gg-stats-continuum {
+    --gg-stats-cols:6;
+    position:relative;
+    inset:auto;
+    display:block;
+    width:auto;
+    height:auto;
+    margin:30px -16px 0;
+    padding:0;
+  }
+  #gg2.is-home[data-background-variant="blueprint-continuum"] .home-hero { padding-bottom:24px; }
+  #gg2 .gg-stat-continuum { min-height:calc(var(--gg-stats-cell) * 3); padding:18px calc(var(--gg-stats-cell) * .5) 30px; }
+  #gg2 .gg-stat-continuum + .gg-stat-continuum { border-top:1px solid var(--gg-stats-hair); border-left:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  #gg2 .gg-stat-ruler::after { transition:none; }
+}

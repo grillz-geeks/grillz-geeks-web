@@ -1,0 +1,1 @@
+function choices(key,values,value){return `<div class="row spacing" style="margin-top:10px;margin-bottom:20px">${values.map(v=>`<button class="option" data-choice="${key}" data-value="${escape(v)}" aria-pressed="${(value??current(key))===v}">${escape(v)}</button>`).join('')}</div>`;}

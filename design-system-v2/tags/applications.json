@@ -1,0 +1,200 @@
+[
+  {
+    "context": "Home e Works · cards de trabalho",
+    "selectors": ".work-tag (Selected work e carrossel)",
+    "samples": [
+      [
+        "navy-outline",
+        "Case · Hustler",
+        "md"
+      ]
+    ]
+  },
+  {
+    "context": "Home · destaque Academy",
+    "selectors": ".academy-tag",
+    "samples": [
+      [
+        "yellow",
+        "Academy",
+        "md"
+      ]
+    ]
+  },
+  {
+    "context": "Academy · cards e informações dos cursos",
+    "selectors": ".course .pill; .course .facts span; .pill.soon (CAD e iPad)",
+    "samples": [
+      [
+        "yellow",
+        "Desktop · ZBrush + Rhino",
+        "sm"
+      ],
+      [
+        "yellow",
+        "26 lessons",
+        "sm"
+      ],
+      [
+        "white-outline",
+        "6 modules",
+        "sm"
+      ],
+      [
+        "white-outline",
+        "Basics → Iced-outs",
+        "sm"
+      ],
+      [
+        "white-outline",
+        "Private Discord",
+        "sm"
+      ],
+      [
+        "yellow",
+        "iPad",
+        "sm"
+      ],
+      [
+        "white-outline",
+        "Coming soon",
+        "sm"
+      ]
+    ]
+  },
+  {
+    "context": "Curso CAD · identificação da mídia",
+    "selectors": ".hero .media .tag",
+    "samples": [
+      [
+        "glass",
+        "Desktop · ZBrush + Rhino",
+        "sm"
+      ]
+    ]
+  },
+  {
+    "context": "Services/B2B · identificação da mídia",
+    "selectors": ".svc-tag",
+    "samples": [
+      [
+        "glass",
+        "CAD",
+        "sm"
+      ]
+    ]
+  },
+  {
+    "context": "About · galeria de mídia",
+    "selectors": ".ag-placeholder-tag",
+    "samples": [
+      [
+        "light-glass",
+        "Studio",
+        "md"
+      ]
+    ]
+  },
+  {
+    "context": "Case · identificação da imagem principal",
+    "selectors": ".heroMedia .tag",
+    "samples": [
+      [
+        "navy-outline",
+        "Render para aprovação",
+        "md"
+      ]
+    ]
+  },
+  {
+    "context": "Processo de criação · identificação do case",
+    "selectors": ".hud .badge (CreationProcess)",
+    "samples": [
+      [
+        "adaptive-outline",
+        "Case · Hustler · Fancy shapes",
+        "sm"
+      ]
+    ]
+  },
+  {
+    "context": "Order your Grillz · opções de entrada",
+    "selectors": ".industry-fit-tags .hero-tag",
+    "samples": [
+      [
+        "blue-soft",
+        "CAD ready",
+        "sm"
+      ],
+      [
+        "blue-soft",
+        "Custom design",
+        "sm"
+      ]
+    ]
+  },
+  {
+    "context": "Configurador · identificação da prévia",
+    "selectors": ".artisan-stage-region .tag; .stage .tag",
+    "samples": [
+      [
+        "white-outline",
+        "Esquema 2D",
+        "sm"
+      ]
+    ]
+  },
+  {
+    "context": "Pedidos · revisão dos projetos",
+    "selectors": ".batch-status; .batch-undefined; [data-batch-status]",
+    "samples": [
+      [
+        "yellow",
+        "To review",
+        "sm"
+      ],
+      [
+        "navy-outline",
+        "Reviewed",
+        "sm"
+      ],
+      [
+        "blue-soft",
+        "Teeth to be defined",
+        "sm"
+      ]
+    ]
+  },
+  {
+    "context": "Describe it · resumo do preço",
+    "selectors": ".batch-bar-mock",
+    "samples": [
+      [
+        "muted-outline",
+        "Mock values · Digital design",
+        "sm"
+      ]
+    ]
+  },
+  {
+    "context": "Painel do projeto · counter",
+    "selectors": ".project-drawer-tab-count",
+    "samples": [
+      [
+        "counter",
+        "0",
+        "sm"
+      ],
+      [
+        "counter",
+        "1",
+        "sm"
+      ],
+      [
+        "counter",
+        "12",
+        "sm"
+      ]
+    ]
+  }
+]

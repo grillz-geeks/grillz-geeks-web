@@ -1,0 +1,20 @@
+{
+  "valid": true,
+  "tokenCount": 322,
+  "componentCount": 40,
+  "allAliasesResolvable": true,
+  "allSpaceStepsMultipleOf4": true,
+  "allComponentCssVariablesDefined": true,
+  "runtimeVariablesWithFallbacks": [
+    "--gg-cad-fixed-width",
+    "--gg-cad-snap-x",
+    "--gg-cad-step",
+    "--gg-indicator-height",
+    "--gg-indicator-width",
+    "--gg-indicator-x",
+    "--gg-indicator-y"
+  ],
+  "noLiteralComponentColors": true,
+  "noPrimitiveDuplicationInAdmin": true,
+  "format": "DTCG 2025.10 structural checks; no import in Figma performed"
+}

@@ -1,0 +1,92 @@
+.gg-sound-control {
+  position: fixed; top: 0; right: 24px; z-index: 80;
+  transform: translateY(var(--gg-sound-top, calc(100vh - 68px)));
+  display: inline-flex; align-items: center; padding: 4px;
+  border: 1px solid rgba(236,238,234,.24); border-radius: 999px;
+  background: rgba(24,25,25,.82); color: #eceeea;
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  max-width: calc(100vw - 32px); box-sizing: border-box;
+}
+.gg-sound-variants { display: flex; align-items: center; gap: 2px; }
+.gg-sound-variant, .gg-sound {
+  appearance: none; border: 0; background: transparent; color: inherit;
+  min-height: 44px; padding: 10px 12px; border-radius: 999px;
+  font: 500 10px/1.2 var(--gg-font-family-mono, monospace);
+  letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+  transition: background .25s, border-color .25s;
+}
+.gg-sound-variant { color: rgba(236,238,234,.55); min-width: 44px; }
+.gg-sound-variant[aria-pressed=true] { background: #eceeea; color: #181919; }
+.gg-sound-variant:hover:not([aria-pressed=true]) { color: #eceeea; background: #ffffff14; }
+.gg-sound { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 112px; margin-left: 4px; }
+.gg-sound:hover { background: #ffffff14; }
+.gg-sound:focus-visible, .gg-sound-variant:focus-visible { outline: 2px solid #eceeea; outline-offset: 2px; }
+.gg-sound[hidden] { display: none; }
+.gg-sound__wave { display: flex; align-items: center; gap: 3px; width: 22px; height: 18px; }
+.gg-sound__wave i { width: 2px; height: 3px; background: currentColor; border-radius: 1px; }
+.gg-sound[data-playing=true] .gg-sound__wave i { animation: gg-sound-wave 1.1s ease-in-out infinite alternate; }
+.gg-sound__wave i:nth-child(2) { animation-delay: -.6s; }
+.gg-sound__wave i:nth-child(3) { animation-delay: -.3s; }
+.gg-sound__wave i:nth-child(4) { animation-delay: -.8s; }
+.gg-sound__wave i:nth-child(5) { animation-delay: -.45s; }
+@keyframes gg-sound-wave { from { height: 3px; } to { height: 16px; } }
+
+/* Blueprint Continuum uses one Adidas track and exposes only its animated meter,
+   immediately before the language picker in the header. */
+.gg-sound-control.is-blueprint-continuum {
+  position: static; z-index: auto; transform: none;
+  flex: none; padding: 0; border: 0; border-radius: 0;
+  background: transparent; color: inherit;
+  backdrop-filter: none; -webkit-backdrop-filter: none;
+  max-width: none;
+}
+.gg-sound-control.is-blueprint-continuum .gg-sound-variants,
+.gg-sound-control.is-blueprint-continuum .gg-sound__label { display: none; }
+.gg-sound-control.is-blueprint-continuum .gg-sound {
+  width: 44px; min-width: 44px; height: 44px; min-height: 44px;
+  margin: 0; padding: 0; gap: 0; border-radius: 50%;
+}
+.gg-sound-control.is-blueprint-continuum .gg-sound__wave {
+  width: 27px; height: 18px; gap:3px; justify-content:center;
+}
+.gg-sound-control.is-blueprint-continuum .gg-sound__wave i {
+  width: 3px;
+  flex:none;
+  height: 16px;
+  border-radius: 2px;
+  transform: scaleY(.25);
+  transform-origin: center;
+  transition: none;
+  will-change: transform;
+}
+.gg-sound-control.is-blueprint-continuum .gg-sound[data-playing=true] .gg-sound__wave i { transform:scaleY(.5); }
+.gg-sound-control.is-blueprint-continuum .gg-sound[data-playing=true] .gg-sound__wave i:nth-child(even) { transform:scaleY(.75); }
+.gg-sound-control.is-blueprint-continuum .gg-sound[data-playing=true] .gg-sound__wave i:nth-child(3) { transform:scaleY(1); }
+.gg-sound-control.is-blueprint-continuum .gg-sound[data-playing=true] .gg-sound__wave i { animation:none; }
+.gg-sound-control.is-blueprint-continuum .gg-sound:hover { background:currentColor; background:color-mix(in srgb,currentColor 10%,transparent); }
+.gg-sound-control.is-blueprint-continuum .gg-sound[aria-pressed=true],
+.gg-sound-control.is-blueprint-continuum .gg-sound[aria-pressed=true]:hover {
+  background:#fff;
+  color:#efb941;
+}
+.gg-sound-control.is-blueprint-continuum .gg-sound:focus-visible { outline-color:currentColor; }
+.gg-sound-control.is-blueprint-continuum .gg-sound[aria-busy=true] { opacity:.65; }
+@media(max-width:599px) {
+  .gg-sound-control { right: 16px; }
+  .gg-sound { min-width: 102px; padding: 10px; gap: 8px; }
+  .gg-sound-variant { padding: 10px 6px; font-size: 9.5px; letter-spacing: .06em; }
+}
+@media(max-width:359px) {
+  .gg-sound-control { right: 12px; max-width: calc(100vw - 24px); }
+  .gg-sound { min-width: 0; flex-shrink: 1; padding: 10px 8px; gap: 6px; }
+  .gg-sound__wave { flex-shrink: 0; width: 18px; gap: 2px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .gg-sound, .gg-sound-variant { transition: none; }
+  .gg-sound[data-playing=true] .gg-sound__wave i { animation: none; height: 10px; }
+  .gg-sound[data-playing=true] .gg-sound__wave i:nth-child(even) { height: 16px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+ .gg-sound-control.is-blueprint-continuum .gg-sound__wave i { transition:none; height:16px; animation:none; }
+}

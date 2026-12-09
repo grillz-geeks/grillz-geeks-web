@@ -1,0 +1,53 @@
+/* Shared contextual alerts: semantic color, soft grid and raised icon. */
+#gg2 .gg-alert{--alert-accent:#0c2266;--alert-tint:#d6e8ff;position:relative;isolation:isolate;display:flex;align-items:flex-start;gap:14px;padding:18px;border:2px solid #fff;border-radius:20px;background:#fff;box-shadow:0 4px 18px rgba(12,34,102,.07);overflow:hidden;color:#0c2266}
+#gg2 .gg-alert::before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at top left,var(--alert-tint),transparent 75%)}
+#gg2 .gg-alert::after{content:"";position:absolute;z-index:-1;inset:0;background-image:linear-gradient(to right,color-mix(in srgb,var(--alert-accent) 13%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--alert-accent) 13%,transparent) 1px,transparent 1px);background-size:24px 24px;mask-image:radial-gradient(ellipse 160px 120px at top left,#000,transparent)}
+#gg2 .gg-alert--warning{--alert-accent:#a56800;--alert-tint:#fff0ca}
+#gg2 .gg-alert--error{--alert-accent:#b42f25;--alert-tint:#ffe1de}
+#gg2 .gg-alert--success{--alert-accent:#23834d;--alert-tint:#d9f4e3}
+#gg2 .gg-alert__icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:50%;border:1px solid #fff;background:linear-gradient(145deg,#ffffffb3,#fff);color:var(--alert-accent);box-shadow:0 3px 10px color-mix(in srgb,var(--alert-accent) 10%,transparent)}
+#gg2 .gg-alert__content{min-width:0;display:grid;gap:0;padding-top:1px}
+#gg2 .gg-alert__title{font-size:14px;font-weight:700;line-height:1.5;color:#0c2266}
+#gg2 .gg-alert__message{margin:0;font-size:13px;line-height:1.55;color:rgba(12,34,102,.76)}
+
+#gg2 .gg-alert__content{flex:1}
+#gg2 .gg-alert__actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:16px}
+#gg2 .gg-alert__action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:7px 14px;border:1.5px solid #0c2266;border-radius:999px;background:#fff;color:#0c2266;font:inherit;font-size:13px;line-height:1.4;text-decoration:none;cursor:pointer;transition:background .2s}
+#gg2 .gg-alert__action:hover{background:#d6e8ff}
+#gg2 .gg-alert__action--secondary{padding:0;min-height:36px;border:0;background:transparent;text-decoration:underline;text-underline-offset:3px;color:rgba(12,34,102,.76)}
+#gg2 .gg-alert__action--secondary:hover{background:transparent;color:#0c2266}
+#gg2 .gg-alert__close{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;margin:-4px -4px 0 0;padding:0;border:0;border-radius:50%;background:transparent;color:rgba(12,34,102,.6);cursor:pointer}
+#gg2 .gg-alert__close:hover{background:#f1f2f5;color:#0c2266}
+#gg2 .gg-alert__action:focus-visible,#gg2 .gg-alert__close:focus-visible{outline:2px solid #0c2266;outline-offset:3px}
+
+/* Brand-aligned alert palette and compact inline variant. */
+#gg2 .gg-alert--info{--alert-accent:#0c2266;--alert-tint:#d6e8ff}
+#gg2 .gg-alert--warning{--alert-accent:#efb941;--alert-tint:#fff0ca}
+#gg2 .gg-alert--success{--alert-accent:#267b72;--alert-tint:#dcefeb}
+#gg2 .gg-alert--error{--alert-accent:#b42f25;--alert-tint:#f8e1df}
+#gg2 .gg-alert--warning .gg-alert__icon svg{color:#efb941}
+#gg2 .gg-alert--warning .gg-alert__icon svg>circle{fill:none;stroke:currentColor}
+#gg2 .gg-alert--compact{align-items:center;padding:14px 18px}
+#gg2 .gg-alert--compact .gg-alert__content{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:0}
+#gg2 .gg-alert--compact .gg-alert__actions{margin:0 0 0 auto;flex-shrink:0}
+#gg2 .gg-alert--compact .gg-alert__action{min-height:0}
+#gg2 .gg-alert--compact .gg-alert__icon{width:42px;height:42px;flex-basis:42px}
+#gg2 .gg-alert--compact .gg-alert__close{margin:0}
+
+/* Flat contextual layers for embedding inside page content. */
+#gg2 .gg-alert--contextual{background:var(--alert-tint);border:0;box-shadow:none}
+#gg2 .gg-alert--contextual::before,#gg2 .gg-alert--contextual::after{display:none}
+#gg2 .gg-alert--contextual .gg-alert__icon{background:#fff;border:0;box-shadow:none}
+#gg2 .gg-alert--contextual .gg-alert__action:not(.gg-alert__action--secondary){background:transparent}
+#gg2 .gg-alert--contextual .gg-alert__action:not(.gg-alert__action--secondary):hover{background:#ffffff80}
+#gg2 .gg-alert--contextual .gg-alert__close:hover{background:#ffffff80}
+
+/* Optional inverse icon treatment. */
+#gg2 .gg-alert--inverse-icon{--alert-icon-bg:var(--alert-accent)}
+#gg2 .gg-alert--warning.gg-alert--inverse-icon{--alert-icon-bg:#946500}
+#gg2 .gg-alert--inverse-icon .gg-alert__icon{background:var(--alert-icon-bg);border:0;color:#fff;box-shadow:none}
+#gg2 .gg-alert--inverse-icon .gg-alert__icon svg{color:#fff}
+#gg2 .gg-alert--inverse-icon .gg-alert__icon svg>circle{fill:none;stroke:currentColor}
+
+/* Drawer: 480px panel minus 24px content padding on each side. */
+#gg2 .gg-alert{width:432px;max-width:100%;box-sizing:border-box;justify-self:start;flex-shrink:1}

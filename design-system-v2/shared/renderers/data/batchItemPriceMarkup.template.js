@@ -1,0 +1,1 @@
+function batchItemPriceMarkup(item){const price=industryItemPricing(item);return `<strong>${price.type==='priced'?industryMoney(price.subtotal)+' · mock':'Sob orçamento'}</strong>${price.reasons.length?`<span class="small muted">${escape(price.reasons.join(' • '))}</span>`:''}`;}

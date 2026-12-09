@@ -1,0 +1,23 @@
+#gg2#gg2 .project-drawer{border-radius:28px 0 0 28px}
+#gg2#gg2 .project-drawer-head{display:flex;flex-direction:column;align-items:stretch;padding:24px;gap:28px}
+#gg2#gg2 .project-drawer-navigation{order:-1;display:flex;justify-content:flex-end;gap:8px;min-height:32px}
+#gg2#gg2 .project-drawer-heading{display:grid;gap:6px;padding:0 0 4px}
+.project-drawer-description{margin:2px 0 0;font-family:var(--gg-font-family-sans);font-size:var(--gg-font-size-14);line-height:1.6;color:var(--gg-site-color-text-secondary)}
+.gg-drawer-progress{margin-top:0}.gg-drawer-stepper{display:flex;gap:8px;list-style:none;margin:0 0 8px;padding:0}.gg-drawer-stepper li{flex:1;min-width:0}.gg-drawer-stepper li::before{content:"";display:block;height:5px;border-radius:999px;background:color-mix(in srgb,var(--gg-color-brand-navy) 18%,transparent)}.gg-drawer-stepper li.is-complete::before{background:var(--gg-color-brand-yellow)}.gg-drawer-stepper li[aria-current="step"]::before{background:var(--gg-color-brand-yellow)}
+.gg-drawer-progress__top,.gg-drawer-progress__bottom{margin:0;font-family:var(--gg-font-family-sans);font-size:var(--gg-font-size-14);line-height:1.5;color:var(--gg-color-brand-navy)}.gg-drawer-progress__top{margin-bottom:8px}.gg-drawer-progress__bottom{font-size:var(--gg-font-size-12);color:var(--gg-site-color-text-secondary)}
+#gg2#gg2 .project-drawer-navigation [data-project-drawer-close],.ds-drawer-scope [data-drawer-demo-close]{background:#f3f6ff;color:#0c2266}
+#gg2#gg2 .project-drawer-navigation [data-project-drawer-close]:is(:hover,:focus-visible),.ds-drawer-scope [data-drawer-demo-close]:is(:hover,:focus-visible){background:#d6e8ff}
+#gg2#gg2 .project-drawer-foot,.ds-drawer-scope .project-drawer-foot{position:relative;z-index:2;flex-shrink:0;background:white;transition:box-shadow .2s}
+#gg2#gg2 .project-drawer-foot.has-scroll,.ds-drawer-scope .project-drawer-foot.has-scroll{box-shadow:0 -8px 24px rgb(12 34 102 / .12)}
+#gg2#gg2 .project-drawer-foot--two,.ds-drawer-scope .project-drawer-foot--two{gap:12px}
+#gg2#gg2 .project-drawer-foot--two>.gg-button,.ds-drawer-scope .project-drawer-foot--two>.gg-button{flex:1;min-width:0;width:auto;justify-content:center}
+.ds-drawer-preview{background:var(--gg-color-brand-blueprint);padding:24px 0 24px 24px;border-radius:24px;display:flex;justify-content:flex-end}
+.ds-drawer-scope .project-drawer{width:480px;max-width:100%;height:640px;display:flex;flex-direction:column;min-height:0;background:white;color:var(--gg-color-brand-navy);overflow:hidden;box-sizing:border-box}
+.ds-drawer-scope .project-drawer-head{flex-shrink:0}.ds-drawer-scope .ds-drawer-content{padding:24px;border:0;flex:1;min-height:0;overflow:auto;font-family:var(--gg-font-family-sans)}
+.ds-drawer-scope .project-drawer-heading h2{font-family:var(--gg-font-family-display);margin:0;font-size:24px}.ds-drawer-scope .meta{font-family:var(--gg-font-family-mono);font-size:12px;color:var(--gg-site-color-text-secondary)}
+.ds-drawer-scope .project-drawer-icon{display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#f1f2f5;color:#0c2266;transition:background .25s;cursor:pointer}.ds-drawer-scope .project-drawer-icon:disabled{opacity:.35}.ds-drawer-scope .project-drawer-icon:is(:hover,:focus-visible):not(:disabled){background:#d6e8ff}.ds-drawer-scope .project-drawer-arrow--prev{transform:rotate(-45deg)}.ds-drawer-scope .project-drawer-arrow--next{transform:rotate(135deg)}
+.ds-drawer-scope .project-drawer-foot{display:flex;padding:16px 24px;border-top:1px solid var(--gg-site-color-border)}.ds-drawer-scope .project-drawer-done{width:100%;min-height:48px;justify-content:space-between;background:var(--gg-color-brand-yellow);color:var(--gg-color-brand-navy);box-shadow:inset 0 0 0 2px var(--gg-color-brand-yellow),inset 0 0 0 4px white}.ds-drawer-scope .project-drawer-done .gg-button__circle{background:var(--gg-color-brand-navy);color:white}
+@media(max-width:560px){#gg2#gg2 .project-drawer{border-radius:24px 0 0 24px}#gg2#gg2 .project-drawer-head{padding:20px 16px;gap:24px}}
+
+#gg2#gg2 .project-drawer-foot.has-scroll,.ds-drawer-scope .project-drawer-foot.has-scroll{border-top-color:transparent}
+#gg2#gg2 .project-drawer-foot--two>.gg-button:not(.project-drawer-done),.ds-drawer-scope .project-drawer-foot--two>.gg-button:not(.project-drawer-done){color:var(--gg-color-brand-navy);border-color:var(--gg-color-brand-navy);background:transparent;--gg-color-text-primary:var(--gg-color-brand-navy);--gg-cad-guide:var(--gg-color-brand-yellow)}

@@ -1,0 +1,3789 @@
+{
+  "$description": "Typography extracted from the active layout. Edit $value; retain sourceValue.",
+  "siteTypography": {
+    "font-1f482e6c2a": {
+      "$type": "string",
+      "$value": "12px/1.5 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "12px/1.5 monospace"
+        }
+      }
+    },
+    "letter-spacing-84ae5fc115": {
+      "$type": "string",
+      "$value": ".1em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".1em"
+        }
+      }
+    },
+    "font-size-c8119e27fa": {
+      "$type": "string",
+      "$value": "14px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "14px"
+        }
+      }
+    },
+    "font-weight-f7a6b4dd0c": {
+      "$type": "string",
+      "$value": "700",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "700"
+        }
+      }
+    },
+    "font-size-fdf48dd1fc": {
+      "$type": "string",
+      "$value": "clamp(30px,3.2vw,48px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(30px,3.2vw,48px)"
+        }
+      }
+    },
+    "line-height-2f5400900a": {
+      "$type": "string",
+      "$value": "1.08",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.08"
+        }
+      }
+    },
+    "font-weight-ac391da87c": {
+      "$type": "string",
+      "$value": "500",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "500"
+        }
+      }
+    },
+    "letter-spacing-082930e75e": {
+      "$type": "string",
+      "$value": "-.035em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.035em"
+        }
+      }
+    },
+    "font-size-f925a4f4bb": {
+      "$type": "string",
+      "$value": "16px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "16px"
+        }
+      }
+    },
+    "line-height-1d4e728a91": {
+      "$type": "string",
+      "$value": "1.6",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.6"
+        }
+      }
+    },
+    "font-size-dac93fc68b": {
+      "$type": "string",
+      "$value": "clamp(25px,4.3vw,32px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(25px,4.3vw,32px)"
+        }
+      }
+    },
+    "font-size-3f461ba12d": {
+      "$type": "string",
+      "$value": "15px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "15px"
+        }
+      }
+    },
+    "custom-font-f6e2dbfec8": {
+      "$type": "string",
+      "$value": "var(--gg-font-family-sans),Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "--font",
+          "sourceValue": "\"Manrope\",Arial,sans-serif"
+        }
+      }
+    },
+    "custom-mono-6a3bc1736e": {
+      "$type": "string",
+      "$value": "var(--gg-font-family-mono),ui-monospace,Menlo,monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "--mono",
+          "sourceValue": "\"IBM Plex Mono\",ui-monospace,Menlo,monospace"
+        }
+      }
+    },
+    "font-d1e509d96e": {
+      "$type": "string",
+      "$value": "15px/1.55 var(--font)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "15px/1.55 var(--font)"
+        }
+      }
+    },
+    "font-weight-168c05adc0": {
+      "$type": "string",
+      "$value": "400",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "400"
+        }
+      }
+    },
+    "letter-spacing-6fae304a87": {
+      "$type": "string",
+      "$value": "-.045em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.045em"
+        }
+      }
+    },
+    "line-height-2f0f15a477": {
+      "$type": "string",
+      "$value": ".95",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": ".95"
+        }
+      }
+    },
+    "font-f42667060e": {
+      "$type": "string",
+      "$value": "500 11px/1.3 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.3 var(--mono)"
+        }
+      }
+    },
+    "letter-spacing-1fa7ec6cf2": {
+      "$type": "string",
+      "$value": ".16em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".16em"
+        }
+      }
+    },
+    "text-transform-f87af515bf": {
+      "$type": "string",
+      "$value": "uppercase",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "text-transform",
+          "sourceValue": "uppercase"
+        }
+      }
+    },
+    "font-b5525e76b4": {
+      "$type": "string",
+      "$value": "400 18px/1 var(--font)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 18px/1 var(--font)"
+        }
+      }
+    },
+    "font-style-b8f48be2ac": {
+      "$type": "string",
+      "$value": "normal",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-style",
+          "sourceValue": "normal"
+        }
+      }
+    },
+    "font-size-640f57b706": {
+      "$type": "string",
+      "$value": "20px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "20px"
+        }
+      }
+    },
+    "font-0c31e19062": {
+      "$type": "string",
+      "$value": "700 19px/.86 var(--font)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "700 19px/.86 var(--font)"
+        }
+      }
+    },
+    "letter-spacing-e77c9f7cef": {
+      "$type": "string",
+      "$value": "-.04em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.04em"
+        }
+      }
+    },
+    "font-size-80ed7cd1dd": {
+      "$type": "string",
+      "$value": "clamp(42px,5.2vw,96px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(42px,5.2vw,96px)"
+        }
+      }
+    },
+    "line-height-dfd2d158da": {
+      "$type": "string",
+      "$value": ".8",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": ".8"
+        }
+      }
+    },
+    "letter-spacing-22ad3d49b2": {
+      "$type": "string",
+      "$value": "-.065em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.065em"
+        }
+      }
+    },
+    "font-weight-beb9a40bef": {
+      "$type": "string",
+      "$value": "800",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "800"
+        }
+      }
+    },
+    "font-size-38e38a1b56": {
+      "$type": "string",
+      "$value": "clamp(64px,10vw,210px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(64px,10vw,210px)"
+        }
+      }
+    },
+    "font-weight-ba94190bc7": {
+      "$type": "string",
+      "$value": "300",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "300"
+        }
+      }
+    },
+    "font-248c4b495b": {
+      "$type": "string",
+      "$value": "500 10px/1 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1 var(--mono)"
+        }
+      }
+    },
+    "letter-spacing-5824f8cf14": {
+      "$type": "string",
+      "$value": ".2em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".2em"
+        }
+      }
+    },
+    "font-size-47a845854b": {
+      "$type": "string",
+      "$value": "clamp(22px,1.9vw,30px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(22px,1.9vw,30px)"
+        }
+      }
+    },
+    "line-height-9a947010ce": {
+      "$type": "string",
+      "$value": "1.12",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.12"
+        }
+      }
+    },
+    "letter-spacing-0a08fb9ea5": {
+      "$type": "string",
+      "$value": "-.025em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.025em"
+        }
+      }
+    },
+    "line-height-0731f37062": {
+      "$type": "string",
+      "$value": "1.4",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.4"
+        }
+      }
+    },
+    "letter-spacing-5759b4b51a": {
+      "$type": "string",
+      "$value": ".14em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".14em"
+        }
+      }
+    },
+    "font-size-66472f22cc": {
+      "$type": "string",
+      "$value": "clamp(40px,4.4vw,80px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(40px,4.4vw,80px)"
+        }
+      }
+    },
+    "letter-spacing-38371529c9": {
+      "$type": "string",
+      "$value": "-.05em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.05em"
+        }
+      }
+    },
+    "letter-spacing-a204c8a89a": {
+      "$type": "string",
+      "$value": ".12em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".12em"
+        }
+      }
+    },
+    "font-size-677e5c4e2e": {
+      "$type": "string",
+      "$value": "clamp(30px,3.4vw,58px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(30px,3.4vw,58px)"
+        }
+      }
+    },
+    "font-size-5da6b210d1": {
+      "$type": "string",
+      "$value": "26px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "26px"
+        }
+      }
+    },
+    "font-size-3601663828": {
+      "$type": "string",
+      "$value": "clamp(42px,4.6vw,84px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(42px,4.6vw,84px)"
+        }
+      }
+    },
+    "font-size-cfa8e58f0f": {
+      "$type": "string",
+      "$value": "clamp(24px,2vw,34px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(24px,2vw,34px)"
+        }
+      }
+    },
+    "font-size-1872f12253": {
+      "$type": "string",
+      "$value": "clamp(28px,2.6vw,42px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(28px,2.6vw,42px)"
+        }
+      }
+    },
+    "line-height-937f2e4368": {
+      "$type": "string",
+      "$value": "1.05",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.05"
+        }
+      }
+    },
+    "font-size-370723f0bc": {
+      "$type": "string",
+      "$value": "clamp(90px,13vw,240px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(90px,13vw,240px)"
+        }
+      }
+    },
+    "letter-spacing-5d16aab238": {
+      "$type": "string",
+      "$value": "-.06em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.06em"
+        }
+      }
+    },
+    "line-height-933c7468e2": {
+      "$type": "string",
+      "$value": ".9",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": ".9"
+        }
+      }
+    },
+    "font-size-331f71dd1f": {
+      "$type": "string",
+      "$value": "clamp(44px,5.4vw,100px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(44px,5.4vw,100px)"
+        }
+      }
+    },
+    "font-size-5e6bfd438e": {
+      "$type": "string",
+      "$value": "18px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "18px"
+        }
+      }
+    },
+    "font-size-2b711526a3": {
+      "$type": "string",
+      "$value": "clamp(28px,3vw,52px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(28px,3vw,52px)"
+        }
+      }
+    },
+    "font-size-c8f4492b51": {
+      "$type": "string",
+      "$value": "clamp(64px,10vw,190px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(64px,10vw,190px)"
+        }
+      }
+    },
+    "line-height-288f605781": {
+      "$type": "string",
+      "$value": ".86",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": ".86"
+        }
+      }
+    },
+    "font-size-8b7e00c59a": {
+      "$type": "string",
+      "$value": "21vw",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "21vw"
+        }
+      }
+    },
+    "font-size-47f36d6d27": {
+      "$type": "string",
+      "$value": "9px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "9px"
+        }
+      }
+    },
+    "letter-spacing-1c87915ae8": {
+      "$type": "string",
+      "$value": ".08em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".08em"
+        }
+      }
+    },
+    "font-size-af8a04516a": {
+      "$type": "string",
+      "$value": "24px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "24px"
+        }
+      }
+    },
+    "line-height-dd73ba63c5": {
+      "$type": "string",
+      "$value": "1.2",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.2"
+        }
+      }
+    },
+    "font-size-216bce35de": {
+      "$type": "string",
+      "$value": "22px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "22px"
+        }
+      }
+    },
+    "letter-spacing-9eb6d6d358": {
+      "$type": "string",
+      "$value": "-.03em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.03em"
+        }
+      }
+    },
+    "font-size-ed6b7cccc4": {
+      "$type": "string",
+      "$value": "clamp(40px,5.5vw,76px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(40px,5.5vw,76px)"
+        }
+      }
+    },
+    "font-family-2c75066ba1": {
+      "$type": "string",
+      "$value": "IBM Plex Mono, monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "IBM Plex Mono, monospace"
+        }
+      }
+    },
+    "font-size-ff9ac3f080": {
+      "$type": "string",
+      "$value": "9",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "9"
+        }
+      }
+    },
+    "letter-spacing-effb397711": {
+      "$type": "string",
+      "$value": "1.5",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "1.5"
+        }
+      }
+    },
+    "font-family-48633189ac": {
+      "$type": "string",
+      "$value": "var(--gg-font-family-display,inherit)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "var(--gg-font-family-display,inherit)"
+        }
+      }
+    },
+    "font-1682cd615d": {
+      "$type": "string",
+      "$value": "500 11px/1.4 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.4 var(--mono)"
+        }
+      }
+    },
+    "letter-spacing-e64abc4594": {
+      "$type": "string",
+      "$value": ".15em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".15em"
+        }
+      }
+    },
+    "font-size-744d2c1d6e": {
+      "$type": "string",
+      "$value": "25px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "25px"
+        }
+      }
+    },
+    "line-height-4a52994c97": {
+      "$type": "string",
+      "$value": "1.1",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.1"
+        }
+      }
+    },
+    "line-height-a94b0c43af": {
+      "$type": "string",
+      "$value": "1.55",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.55"
+        }
+      }
+    },
+    "font-bdc489fda2": {
+      "$type": "string",
+      "$value": "9px var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "9px var(--mono)"
+        }
+      }
+    },
+    "letter-spacing-13dae33e97": {
+      "$type": "string",
+      "$value": ".05em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".05em"
+        }
+      }
+    },
+    "font-size-acd0923b1f": {
+      "$type": "string",
+      "$value": "clamp(56px,8vw,150px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(56px,8vw,150px)"
+        }
+      }
+    },
+    "font-size-114d86b492": {
+      "$type": "string",
+      "$value": "clamp(20px,1.7vw,26px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(20px,1.7vw,26px)"
+        }
+      }
+    },
+    "line-height-0057e643af": {
+      "$type": "string",
+      "$value": "1.25",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.25"
+        }
+      }
+    },
+    "letter-spacing-715f589ec6": {
+      "$type": "string",
+      "$value": "-.02em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.02em"
+        }
+      }
+    },
+    "font-size-d8e24c5323": {
+      "$type": "string",
+      "$value": "clamp(22px,2vw,32px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(22px,2vw,32px)"
+        }
+      }
+    },
+    "font-size-4eb9e820bf": {
+      "$type": "string",
+      "$value": "clamp(26px,2.6vw,44px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(26px,2.6vw,44px)"
+        }
+      }
+    },
+    "font-size-1b8885eccc": {
+      "$type": "string",
+      "$value": "clamp(34px,3.6vw,64px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(34px,3.6vw,64px)"
+        }
+      }
+    },
+    "font-size-e5d91ab348": {
+      "$type": "string",
+      "$value": "clamp(32px,3.7vw,58px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(32px,3.7vw,58px)"
+        }
+      }
+    },
+    "letter-spacing-12196633c1": {
+      "$type": "string",
+      "$value": "-.055em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.055em"
+        }
+      }
+    },
+    "line-height-ef157bcc7b": {
+      "$type": "string",
+      "$value": "1",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1"
+        }
+      }
+    },
+    "font-fbbd4271b6": {
+      "$type": "string",
+      "$value": "500 11px/1 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1 var(--mono)"
+        }
+      }
+    },
+    "font-736f172530": {
+      "$type": "string",
+      "$value": "400 clamp(22px,2vw,32px)/1.06 var(--font)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 clamp(22px,2vw,32px)/1.06 var(--font)"
+        }
+      }
+    },
+    "line-height-83dc0982d1": {
+      "$type": "string",
+      "$value": "1.5",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.5"
+        }
+      }
+    },
+    "letter-spacing-17dc030cb3": {
+      "$type": "string",
+      "$value": "-.015em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.015em"
+        }
+      }
+    },
+    "font-size-4263588643": {
+      "$type": "string",
+      "$value": "42px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "42px"
+        }
+      }
+    },
+    "font-size-4de18197b5": {
+      "$type": "string",
+      "$value": "19px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "19px"
+        }
+      }
+    },
+    "line-height-2b630df36c": {
+      "$type": "string",
+      "$value": "1.35",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.35"
+        }
+      }
+    },
+    "font-size-f37b3c4d52": {
+      "$type": "string",
+      "$value": "13px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "13px"
+        }
+      }
+    },
+    "font-size-51e521519a": {
+      "$type": "string",
+      "$value": "8px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "8px"
+        }
+      }
+    },
+    "font-size-b78fede320": {
+      "$type": "string",
+      "$value": "clamp(56px,6vw,120px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(56px,6vw,120px)"
+        }
+      }
+    },
+    "font-size-3e33250b42": {
+      "$type": "string",
+      "$value": "clamp(28px,5.5vw,76px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(28px,5.5vw,76px)"
+        }
+      }
+    },
+    "font-size-13039c122d": {
+      "$type": "string",
+      "$value": "10px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "10px"
+        }
+      }
+    },
+    "font-size-da24646115": {
+      "$type": "string",
+      "$value": "clamp(34px,5.6vw,102px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(34px,5.6vw,102px)"
+        }
+      }
+    },
+    "line-height-bf620ffddd": {
+      "$type": "string",
+      "$value": "1.04",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.04"
+        }
+      }
+    },
+    "font-size-37eb0e051d": {
+      "$type": "string",
+      "$value": "clamp(30px,8.5vw,68px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(30px,8.5vw,68px)"
+        }
+      }
+    },
+    "line-height-5222c79394": {
+      "$type": "string",
+      "$value": "1.18",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.18"
+        }
+      }
+    },
+    "letter-spacing-f06370369f": {
+      "$type": "string",
+      "$value": ".025em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".025em"
+        }
+      }
+    },
+    "font-2f94986fe9": {
+      "$type": "string",
+      "$value": "500 11px/1 var(--gg-font-family-mono,ui-monospace),Menlo,monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1 var(--gg-font-family-mono,ui-monospace),Menlo,monospace"
+        }
+      }
+    },
+    "letter-spacing-e5dfc114f6": {
+      "$type": "string",
+      "$value": ".18em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".18em"
+        }
+      }
+    },
+    "font-size-ec78b0d4d1": {
+      "$type": "string",
+      "$value": "clamp(56px,6.4vw,96px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(56px,6.4vw,96px)"
+        }
+      }
+    },
+    "font-weight-f81975c877": {
+      "$type": "string",
+      "$value": "900",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "900"
+        }
+      }
+    },
+    "font-variant-numeric-486e8b6ae9": {
+      "$type": "string",
+      "$value": "tabular-nums",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-variant-numeric",
+          "sourceValue": "tabular-nums"
+        }
+      }
+    },
+    "font-size-462a2bd17a": {
+      "$type": "string",
+      "$value": ".46em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": ".46em"
+        }
+      }
+    },
+    "letter-spacing-87ea576e7b": {
+      "$type": "string",
+      "$value": "0",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "0"
+        }
+      }
+    },
+    "font-862d330f1b": {
+      "$type": "string",
+      "$value": "500 16px/1.2 var(--gg-font-family-sans),var(--gg-font-family-sans,system-ui),sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 16px/1.2 Manrope,var(--gg-font-family-sans,system-ui),sans-serif"
+        }
+      }
+    },
+    "font-226f40f670": {
+      "$type": "string",
+      "$value": "400 11px/1.5 var(--mono,ui-monospace,Menlo,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 11px/1.5 var(--mono,ui-monospace,Menlo,monospace)"
+        }
+      }
+    },
+    "letter-spacing-f903d6f618": {
+      "$type": "string",
+      "$value": ".07em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".07em"
+        }
+      }
+    },
+    "font-size-865bb7dab6": {
+      "$type": "string",
+      "$value": "clamp(42px,3.8vw,60px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(42px,3.8vw,60px)"
+        }
+      }
+    },
+    "line-height-70a74efd20": {
+      "$type": "string",
+      "$value": "1.03",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.03"
+        }
+      }
+    },
+    "font-270359fedc": {
+      "$type": "string",
+      "$value": "400 16px/1.25 var(--font,var(--gg-font-family-sans),Arial,sans-serif)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 16px/1.25 var(--font,\"Manrope\",Arial,sans-serif)"
+        }
+      }
+    },
+    "letter-spacing-a224c942ab": {
+      "$type": "string",
+      "$value": "normal",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "normal"
+        }
+      }
+    },
+    "text-transform-c6b340dc7c": {
+      "$type": "string",
+      "$value": "none",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "text-transform",
+          "sourceValue": "none"
+        }
+      }
+    },
+    "font-16bbd49510": {
+      "$type": "string",
+      "$value": "400 17px/24px var(--font,var(--gg-font-family-sans),Arial,sans-serif)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 17px/24px var(--font,\"Manrope\",Arial,sans-serif)"
+        }
+      }
+    },
+    "font-size-5048280b31": {
+      "$type": "string",
+      "$value": "17px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "17px"
+        }
+      }
+    },
+    "line-height-6b0ffa982a": {
+      "$type": "string",
+      "$value": "24px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "24px"
+        }
+      }
+    },
+    "font-85d80daa44": {
+      "$type": "string",
+      "$value": "400 9px/1.2 var(--mono,ui-monospace,Menlo,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 9px/1.2 var(--mono,ui-monospace,Menlo,monospace)"
+        }
+      }
+    },
+    "letter-spacing-fb81e7c3ce": {
+      "$type": "string",
+      "$value": ".04em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".04em"
+        }
+      }
+    },
+    "font-e75417685c": {
+      "$type": "string",
+      "$value": "400 17px/1.2 var(--font,var(--gg-font-family-sans),Arial,sans-serif)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 17px/1.2 var(--font,\"Manrope\",Arial,sans-serif)"
+        }
+      }
+    },
+    "font-9bd8eb5d85": {
+      "$type": "string",
+      "$value": "400 32px/1 Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 32px/1 Arial,sans-serif"
+        }
+      }
+    },
+    "font-2074fb3a83": {
+      "$type": "string",
+      "$value": "400 13px/1.5 var(--font,var(--gg-font-family-sans),Arial,sans-serif)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 13px/1.5 var(--font,\"Manrope\",Arial,sans-serif)"
+        }
+      }
+    },
+    "font-size-f00bd87fec": {
+      "$type": "string",
+      "$value": "clamp(40px,7vw,56px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(40px,7vw,56px)"
+        }
+      }
+    },
+    "font-0a20ca0650": {
+      "$type": "string",
+      "$value": "700 10px/1 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "700 10px/1 monospace"
+        }
+      }
+    },
+    "font-size-2bf5d31cd7": {
+      "$type": "string",
+      "$value": "12px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "12px"
+        }
+      }
+    },
+    "font-6d6e9f1da0": {
+      "$type": "string",
+      "$value": "500 11px/1.3 var(--gg-font-family-mono,var(--gg-font-family-mono),monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.3 var(--gg-font-family-mono,'IBM Plex Mono',monospace)"
+        }
+      }
+    },
+    "font-90697c0789": {
+      "$type": "string",
+      "$value": "500 10px/1.2 var(--gg-font-family-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1.2 var(--gg-font-family-mono,monospace)"
+        }
+      }
+    },
+    "font-f306ba2cdd": {
+      "$type": "string",
+      "$value": "500 10px/1.3 var(--gg-font-family-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1.3 var(--gg-font-family-mono,monospace)"
+        }
+      }
+    },
+    "line-height-286d4fee6f": {
+      "$type": "string",
+      "$value": "1.3",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.3"
+        }
+      }
+    },
+    "font-family-3fb644ef8b": {
+      "$type": "string",
+      "$value": "var(--font,var(--gg-font-family-sans),Arial,sans-serif)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "var(--font,'Manrope',Arial,sans-serif)"
+        }
+      }
+    },
+    "font-size-2b2d731f78": {
+      "$type": "string",
+      "$value": "32px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "32px"
+        }
+      }
+    },
+    "letter-spacing-136c88b21b": {
+      "$type": "string",
+      "$value": "-1px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-1px"
+        }
+      }
+    },
+    "font-ec6f79097b": {
+      "$type": "string",
+      "$value": "500 10px/1.3 var(--font-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1.3 var(--font-mono,monospace)"
+        }
+      }
+    },
+    "font-58799791aa": {
+      "$type": "string",
+      "$value": "500 12px/1.4 var(--font,sans-serif)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 12px/1.4 var(--font,sans-serif)"
+        }
+      }
+    },
+    "font-size-25adad3fdf": {
+      "$type": "string",
+      "$value": "11px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "11px"
+        }
+      }
+    },
+    "font-9584d1324a": {
+      "$type": "string",
+      "$value": "700 18px/1.3 Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "700 18px/1.3 Arial,sans-serif"
+        }
+      }
+    },
+    "font-size-b11085524a": {
+      "$type": "string",
+      "$value": "clamp(28px,10cqw,40px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(28px,10cqw,40px)"
+        }
+      }
+    },
+    "font-size-bb5e29a04f": {
+      "$type": "string",
+      "$value": "23px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "23px"
+        }
+      }
+    },
+    "font-99e55cb222": {
+      "$type": "string",
+      "$value": "24px/1 Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "24px/1 Arial,sans-serif"
+        }
+      }
+    },
+    "font-c54f29a457": {
+      "$type": "string",
+      "$value": "11px/1.5 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "11px/1.5 monospace"
+        }
+      }
+    },
+    "font-size-91ad0ded70": {
+      "$type": "string",
+      "$value": "clamp(25px,10cqw,36px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(25px,10cqw,36px)"
+        }
+      }
+    },
+    "font-family-90652836f4": {
+      "$type": "string",
+      "$value": "monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "monospace"
+        }
+      }
+    },
+    "font-size-5810a489fd": {
+      "$type": "string",
+      "$value": "17",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "17"
+        }
+      }
+    },
+    "letter-spacing-446bf41c23": {
+      "$type": "string",
+      "$value": "3",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "3"
+        }
+      }
+    },
+    "custom-mono-72f9753527": {
+      "$type": "string",
+      "$value": "var(--font-mono,var(--gg-font-family-mono),ui-monospace,Menlo,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "--mono",
+          "sourceValue": "var(--font-mono,'IBM Plex Mono',ui-monospace,Menlo,monospace)"
+        }
+      }
+    },
+    "font-94f433c6be": {
+      "$type": "string",
+      "$value": "15px/1.55 var(--gg-font-family-sans),Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "15px/1.55 'Manrope',Arial,sans-serif"
+        }
+      }
+    },
+    "font-family-680eb51e92": {
+      "$type": "string",
+      "$value": "var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "var(--mono)"
+        }
+      }
+    },
+    "font-size-db478ca75c": {
+      "$type": "string",
+      "$value": "clamp(160px,30vw,520px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(160px,30vw,520px)"
+        }
+      }
+    },
+    "font-size-54fa683d9b": {
+      "$type": "string",
+      "$value": "clamp(44px,8.4vw,140px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(44px,8.4vw,140px)"
+        }
+      }
+    },
+    "line-height-9eaf0bb1d9": {
+      "$type": "string",
+      "$value": ".92",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": ".92"
+        }
+      }
+    },
+    "font-size-12eed2610b": {
+      "$type": "string",
+      "$value": "clamp(34px,4vw,60px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(34px,4vw,60px)"
+        }
+      }
+    },
+    "font-size-a28ca09bc8": {
+      "$type": "string",
+      "$value": "clamp(40px,4.4vw,64px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(40px,4.4vw,64px)"
+        }
+      }
+    },
+    "letter-spacing-db163dca18": {
+      "$type": "string",
+      "$value": ".06em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".06em"
+        }
+      }
+    },
+    "font-34b43e816d": {
+      "$type": "string",
+      "$value": "9px/1.5 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "9px/1.5 var(--mono)"
+        }
+      }
+    },
+    "font-size-dac1b15213": {
+      "$type": "string",
+      "$value": "clamp(48px,10vw,128px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(48px,10vw,128px)"
+        }
+      }
+    },
+    "font-size-c42fccfa7c": {
+      "$type": "string",
+      "$value": "clamp(40px,10vw,64px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(40px,10vw,64px)"
+        }
+      }
+    },
+    "font-c4c900bc18": {
+      "$type": "string",
+      "$value": "500 11px/1.3 var(--ag-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.3 var(--ag-mono)"
+        }
+      }
+    },
+    "line-height-3d3461c402": {
+      "$type": "string",
+      "$value": ".82",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": ".82"
+        }
+      }
+    },
+    "font-955e0d618f": {
+      "$type": "string",
+      "$value": "500 clamp(9px,3.7cqw,16px)/1 var(--gg-font-family-sans),Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 clamp(9px,3.7cqw,16px)/1 'Manrope',Arial,sans-serif"
+        }
+      }
+    },
+    "font-307df121ab": {
+      "$type": "string",
+      "$value": "500 clamp(9px,3.6cqw,16px)/1.4 var(--ag-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 clamp(9px,3.6cqw,16px)/1.4 var(--ag-mono)"
+        }
+      }
+    },
+    "font-size-51d0417d23": {
+      "$type": "string",
+      "$value": ".65em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": ".65em"
+        }
+      }
+    },
+    "font-size-47cdb8d989": {
+      "$type": "string",
+      "$value": "clamp(18px,9.6cqw,44px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(18px,9.6cqw,44px)"
+        }
+      }
+    },
+    "line-height-baf65b6531": {
+      "$type": "string",
+      "$value": "1.02",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.02"
+        }
+      }
+    },
+    "font-size-95cc64c358": {
+      "$type": "string",
+      "$value": "clamp(10px,4.2cqw,19px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(10px,4.2cqw,19px)"
+        }
+      }
+    },
+    "font-size-dcd20d6f4f": {
+      "$type": "string",
+      "$value": "clamp(26px,2.5vw,44px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(26px,2.5vw,44px)"
+        }
+      }
+    },
+    "font-size-34dce9dddc": {
+      "$type": "string",
+      "$value": "4em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "4em"
+        }
+      }
+    },
+    "line-height-92a7d25599": {
+      "$type": "string",
+      "$value": ".6",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": ".6"
+        }
+      }
+    },
+    "font-a2c4d9992d": {
+      "$type": "string",
+      "$value": "500 10px/1 var(--ag-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1 var(--ag-mono)"
+        }
+      }
+    },
+    "font-size-e5738321b2": {
+      "$type": "string",
+      "$value": "19vw",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "19vw"
+        }
+      }
+    },
+    "font-size-abe11ef3dc": {
+      "$type": "string",
+      "$value": "17vw",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "17vw"
+        }
+      }
+    },
+    "font-size-2923544545": {
+      "$type": "string",
+      "$value": "clamp(48px,6.6vw,124px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(48px,6.6vw,124px)"
+        }
+      }
+    },
+    "font-size-7b01134e28": {
+      "$type": "string",
+      "$value": "clamp(44px,5vw,92px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(44px,5vw,92px)"
+        }
+      }
+    },
+    "font-size-6850294f01": {
+      "$type": "string",
+      "$value": "20vw",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "20vw"
+        }
+      }
+    },
+    "font-1888226ba8": {
+      "$type": "string",
+      "$value": "400 17px/1 var(--font)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 17px/1 var(--font)"
+        }
+      }
+    },
+    "font-size-d12117648a": {
+      "$type": "string",
+      "$value": "clamp(40px,5vw,88px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(40px,5vw,88px)"
+        }
+      }
+    },
+    "font-size-390fda3171": {
+      "$type": "string",
+      "$value": "clamp(90px,19vw,340px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(90px,19vw,340px)"
+        }
+      }
+    },
+    "letter-spacing-a6d78e67e9": {
+      "$type": "string",
+      "$value": "-.07em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-.07em"
+        }
+      }
+    },
+    "font-size-beb2adfb7c": {
+      "$type": "string",
+      "$value": "clamp(38px,4.4vw,76px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(38px,4.4vw,76px)"
+        }
+      }
+    },
+    "font-size-f611151ac6": {
+      "$type": "string",
+      "$value": "clamp(20px,1.8vw,28px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(20px,1.8vw,28px)"
+        }
+      }
+    },
+    "font-size-62ce4730d7": {
+      "$type": "string",
+      "$value": "22vw",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "22vw"
+        }
+      }
+    },
+    "font-size-18d288e7e9": {
+      "$type": "string",
+      "$value": "clamp(28px,2.6vw,44px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(28px,2.6vw,44px)"
+        }
+      }
+    },
+    "font-size-4ed9842ce9": {
+      "$type": "string",
+      "$value": "clamp(48px,5.4vw,96px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(48px,5.4vw,96px)"
+        }
+      }
+    },
+    "font-size-6cd998aa36": {
+      "$type": "string",
+      "$value": "clamp(20px,2vw,32px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(20px,2vw,32px)"
+        }
+      }
+    },
+    "font-size-5633d72941": {
+      "$type": "string",
+      "$value": "clamp(24px,2.4vw,40px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(24px,2.4vw,40px)"
+        }
+      }
+    },
+    "font-size-b24357fb3f": {
+      "$type": "string",
+      "$value": "clamp(64px,11vw,200px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(64px,11vw,200px)"
+        }
+      }
+    },
+    "line-height-1479cb83b1": {
+      "$type": "string",
+      "$value": ".85",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": ".85"
+        }
+      }
+    },
+    "font-75a3675d05": {
+      "$type": "string",
+      "$value": "11px var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "11px var(--mono)"
+        }
+      }
+    },
+    "font-b36329412c": {
+      "$type": "string",
+      "$value": "500 12px/1 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 12px/1 var(--mono)"
+        }
+      }
+    },
+    "font-size-670039fc2d": {
+      "$type": "string",
+      "$value": "clamp(19px,1.6vw,26px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(19px,1.6vw,26px)"
+        }
+      }
+    },
+    "font-size-19858779e7": {
+      "$type": "string",
+      "$value": "clamp(32px,4.3vw,60px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(32px,4.3vw,60px)"
+        }
+      }
+    },
+    "line-height-9a6f9299ea": {
+      "$type": "string",
+      "$value": "1.06",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.06"
+        }
+      }
+    },
+    "font-size-adbe209ac7": {
+      "$type": "string",
+      "$value": "28px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "28px"
+        }
+      }
+    },
+    "line-height-d5fecede39": {
+      "$type": "string",
+      "$value": "1.65",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.65"
+        }
+      }
+    },
+    "letter-spacing-91bfdba1f8": {
+      "$type": "string",
+      "$value": "0px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "0px"
+        }
+      }
+    },
+    "font-size-bdd38b8aa5": {
+      "$type": "string",
+      "$value": "clamp(56px,8.2vw,118px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(56px,8.2vw,118px)"
+        }
+      }
+    },
+    "font-1ba131caee": {
+      "$type": "string",
+      "$value": "11px/1.4 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "11px/1.4 monospace"
+        }
+      }
+    },
+    "font-size-f36284df6b": {
+      "$type": "string",
+      "$value": "clamp(42px,4.4vw,64px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(42px,4.4vw,64px)"
+        }
+      }
+    },
+    "font-size-c66bf6ba2e": {
+      "$type": "string",
+      "$value": "21px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "21px"
+        }
+      }
+    },
+    "font-size-530b9d075d": {
+      "$type": "string",
+      "$value": "52px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "52px"
+        }
+      }
+    },
+    "font-2fe6fcc141": {
+      "$type": "string",
+      "$value": "10px/1.4 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "10px/1.4 monospace"
+        }
+      }
+    },
+    "letter-spacing-64f8088133": {
+      "$type": "string",
+      "$value": ".13em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".13em"
+        }
+      }
+    },
+    "font-size-01fc5e2a09": {
+      "$type": "string",
+      "$value": "54px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "54px"
+        }
+      }
+    },
+    "font-size-36db7c9b6c": {
+      "$type": "string",
+      "$value": "clamp(36px,9.4vw,58px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(36px,9.4vw,58px)"
+        }
+      }
+    },
+    "line-height-1690ad8bd4": {
+      "$type": "string",
+      "$value": "1.45",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.45"
+        }
+      }
+    },
+    "font-3fe84f5e9e": {
+      "$type": "string",
+      "$value": "500 11px/1.2 var(--font-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.2 var(--font-mono,monospace)"
+        }
+      }
+    },
+    "font-0e5db8472f": {
+      "$type": "string",
+      "$value": "500 10px/1 var(--gg-font-family-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1 var(--gg-font-family-mono,monospace)"
+        }
+      }
+    },
+    "font-size-458eb89883": {
+      "$type": "string",
+      "$value": "40px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "40px"
+        }
+      }
+    },
+    "font-size-cb1bf7e3d4": {
+      "$type": "string",
+      "$value": "clamp(23px,10cqw,34px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(23px,10cqw,34px)"
+        }
+      }
+    },
+    "font-size-3912ec46e8": {
+      "$type": "string",
+      "$value": "clamp(30px,10.5cqw,48px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(30px,10.5cqw,48px)"
+        }
+      }
+    },
+    "font-5dca66997f": {
+      "$type": "string",
+      "$value": "32px/1 Arial, sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "32px/1 Arial, sans-serif"
+        }
+      }
+    },
+    "font-size-8f0235c4cd": {
+      "$type": "string",
+      "$value": "38px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "38px"
+        }
+      }
+    },
+    "font-size-b33a230fd7": {
+      "$type": "string",
+      "$value": "var(--gg-density-body, 17px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "var(--gg-density-body, 17px)"
+        }
+      }
+    },
+    "font-weight-3deaa62086": {
+      "$type": "string",
+      "$value": "var(--gg-font-weight-regular, 400)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "var(--gg-font-weight-regular, 400)"
+        }
+      }
+    },
+    "font-size-cceae3a854": {
+      "$type": "string",
+      "$value": "clamp(25px,10cqw,40px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(25px,10cqw,40px)"
+        }
+      }
+    },
+    "font-2399b21e58": {
+      "$type": "string",
+      "$value": "500 11px/1.2 var(--font-mono,var(--gg-font-family-mono),monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.2 var(--font-mono,'IBM Plex Mono',monospace)"
+        }
+      }
+    },
+    "font-e79e5b9907": {
+      "$type": "string",
+      "$value": "500 11px/1.3 var(--gg-font-family-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.3 var(--gg-font-family-mono,monospace)"
+        }
+      }
+    },
+    "font-67e737338a": {
+      "$type": "string",
+      "$value": "500 10px/1.2 var(--gg-font-family-mono, monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1.2 var(--gg-font-family-mono, monospace)"
+        }
+      }
+    },
+    "font-size-ff78176877": {
+      "$type": "string",
+      "$value": "9.5px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "9.5px"
+        }
+      }
+    },
+    "font-3c967a9a43": {
+      "$type": "string",
+      "$value": "15px/1.5 var(--font)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "15px/1.5 var(--font)"
+        }
+      }
+    },
+    "font-26185baf7d": {
+      "$type": "string",
+      "$value": "700 20px/.86 var(--font)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "700 20px/.86 var(--font)"
+        }
+      }
+    },
+    "font-size-7dd07a108a": {
+      "$type": "string",
+      "$value": "clamp(48px,6.6vw,118px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(48px,6.6vw,118px)"
+        }
+      }
+    },
+    "font-size-597bd10d2d": {
+      "$type": "string",
+      "$value": "clamp(17px,1.35vw,21px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(17px,1.35vw,21px)"
+        }
+      }
+    },
+    "font-size-81207daab3": {
+      "$type": "string",
+      "$value": "clamp(30px,2.6vw,44px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(30px,2.6vw,44px)"
+        }
+      }
+    },
+    "font-size-765d7925c0": {
+      "$type": "string",
+      "$value": "clamp(38px,4.4vw,80px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(38px,4.4vw,80px)"
+        }
+      }
+    },
+    "font-size-f1d7c0d977": {
+      "$type": "string",
+      "$value": "clamp(16px,1.2vw,19px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(16px,1.2vw,19px)"
+        }
+      }
+    },
+    "font-size-39e96954f2": {
+      "$type": "string",
+      "$value": "clamp(24px,1.9vw,32px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(24px,1.9vw,32px)"
+        }
+      }
+    },
+    "font-size-c80294f687": {
+      "$type": "string",
+      "$value": "clamp(64px,6.4vw,112px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(64px,6.4vw,112px)"
+        }
+      }
+    },
+    "font-size-f212e285c0": {
+      "$type": "string",
+      "$value": ".3em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": ".3em"
+        }
+      }
+    },
+    "font-size-83656412e6": {
+      "$type": "string",
+      "$value": "clamp(30px,3vw,54px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(30px,3vw,54px)"
+        }
+      }
+    },
+    "font-f94f509916": {
+      "$type": "string",
+      "$value": "500 11px/1.25 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.25 var(--mono)"
+        }
+      }
+    },
+    "font-size-c96e6ea662": {
+      "$type": "string",
+      "$value": "clamp(36px,5.5vw,76px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(36px,5.5vw,76px)"
+        }
+      }
+    },
+    "font-size-82620c8241": {
+      "$type": "string",
+      "$value": "clamp(26px,5.5vw,76px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(26px,5.5vw,76px)"
+        }
+      }
+    },
+    "font-size-4cf6f0c972": {
+      "$type": "string",
+      "$value": "clamp(26px,5.9vw,36px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(26px,5.9vw,36px)"
+        }
+      }
+    },
+    "font-a706a2e065": {
+      "$type": "string",
+      "$value": "400 12px/1.2 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 12px/1.2 var(--mono)"
+        }
+      }
+    },
+    "custom-mono-756654acdf": {
+      "$type": "string",
+      "$value": "monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "--mono",
+          "sourceValue": "monospace"
+        }
+      }
+    },
+    "font-dde769ecdc": {
+      "$type": "string",
+      "$value": "bold 32px Arial",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "bold 32px Arial"
+        }
+      }
+    },
+    "font-3063a12b38": {
+      "$type": "string",
+      "$value": "18px Arial",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "18px Arial"
+        }
+      }
+    },
+    "font-d8283be423": {
+      "$type": "string",
+      "$value": "900 112px Arial, sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "900 112px Arial, sans-serif"
+        }
+      }
+    },
+    "font-size-4141322030": {
+      "$type": "string",
+      "$value": "clamp(56px,7.4vw,132px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(56px,7.4vw,132px)"
+        }
+      }
+    },
+    "font-size-88c7d0cb4e": {
+      "$type": "string",
+      "$value": "clamp(20px,1.6vw,26px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(20px,1.6vw,26px)"
+        }
+      }
+    },
+    "font-size-a711605d98": {
+      "$type": "string",
+      "$value": "13.5px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "13.5px"
+        }
+      }
+    },
+    "font-2a84b7d748": {
+      "$type": "string",
+      "$value": "500 10.5px/1 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10.5px/1 var(--mono)"
+        }
+      }
+    },
+    "font-3b2eb64f77": {
+      "$type": "string",
+      "$value": "500 10.5px/1.3 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10.5px/1.3 var(--mono)"
+        }
+      }
+    },
+    "font-size-3422be9eb7": {
+      "$type": "string",
+      "$value": "34px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "34px"
+        }
+      }
+    },
+    "font-size-9ff52fd624": {
+      "$type": "string",
+      "$value": "clamp(40px,4.4vw,76px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(40px,4.4vw,76px)"
+        }
+      }
+    },
+    "font-size-22aeb30e09": {
+      "$type": "string",
+      "$value": "clamp(20px,1.7vw,28px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(20px,1.7vw,28px)"
+        }
+      }
+    },
+    "font-size-ba98e8c8f4": {
+      "$type": "string",
+      "$value": "clamp(36px,7.4vw,132px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(36px,7.4vw,132px)"
+        }
+      }
+    },
+    "font-size-ee8a318f6b": {
+      "$type": "string",
+      "$value": "10.5px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "10.5px"
+        }
+      }
+    },
+    "font-family-c883c3f045": {
+      "$type": "string",
+      "$value": "var(--gg-font-family-display),sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "\"Code Pro Black LC\",sans-serif"
+        }
+      }
+    },
+    "letter-spacing-8451014026": {
+      "$type": "string",
+      "$value": "0.12em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "0.12em"
+        }
+      }
+    },
+    "font-synthesis-ec94853635": {
+      "$type": "string",
+      "$value": "none",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-synthesis",
+          "sourceValue": "none"
+        }
+      }
+    },
+    "font-size-02855dace3": {
+      "$type": "string",
+      "$value": "min(var(--gg-font-size-20),calc(var(--gg-button-circle-size)*.56))",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "min(var(--gg-font-size-20),calc(var(--gg-button-circle-size)*.56))"
+        }
+      }
+    },
+    "font-family-9007bed328": {
+      "$type": "string",
+      "$value": "var(--font)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "var(--font)"
+        }
+      }
+    },
+    "font-size-4684efce9d": {
+      "$type": "string",
+      "$value": "0",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "0"
+        }
+      }
+    },
+    "font-weight-a4131fcf18": {
+      "$type": "string",
+      "$value": "var(--font-weight-medium, 500)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "var(--font-weight-medium, 500)"
+        }
+      }
+    },
+    "font-size-931e9296d7": {
+      "$type": "string",
+      "$value": "var(--font-size-h1)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "var(--font-size-h1)"
+        }
+      }
+    },
+    "font-weight-1411c58a36": {
+      "$type": "string",
+      "$value": "var(--font-weight-medium)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "var(--font-weight-medium)"
+        }
+      }
+    },
+    "font-size-dc7684d5d9": {
+      "$type": "string",
+      "$value": "var(--font-size-h2)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "var(--font-size-h2)"
+        }
+      }
+    },
+    "font-size-b0ca7a434e": {
+      "$type": "string",
+      "$value": "var(--font-size-h3)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "var(--font-size-h3)"
+        }
+      }
+    },
+    "font-family-e50dc4f775": {
+      "$type": "string",
+      "$value": "var(--font-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "var(--font-mono)"
+        }
+      }
+    },
+    "font-size-d8bea1409a": {
+      "$type": "string",
+      "$value": "0.92em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "0.92em"
+        }
+      }
+    },
+    "font-weight-56c796ff80": {
+      "$type": "string",
+      "$value": "600",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "600"
+        }
+      }
+    },
+    "font-size-b27da20772": {
+      "$type": "string",
+      "$value": "var(--font-size-tooltip)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "var(--font-size-tooltip)"
+        }
+      }
+    },
+    "line-height-008b81b0f1": {
+      "$type": "string",
+      "$value": "var(--line-height-tooltip)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "var(--line-height-tooltip)"
+        }
+      }
+    },
+    "font-size-7d9347f2f1": {
+      "$type": "string",
+      "$value": "var(--font-size-small)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "var(--font-size-small)"
+        }
+      }
+    },
+    "line-height-27fdf79ea6": {
+      "$type": "string",
+      "$value": "var(--line-height-small)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "var(--line-height-small)"
+        }
+      }
+    },
+    "font-size-ecd6de2676": {
+      "$type": "string",
+      "$value": "max(16px, var(--font-size-normal))",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "max(16px, var(--font-size-normal))"
+        }
+      }
+    },
+    "font-55d5788ed0": {
+      "$type": "string",
+      "$value": "400 12px/1.4 var(--mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 12px/1.4 var(--mono,monospace)"
+        }
+      }
+    },
+    "custom-mono-467dd8b5b8": {
+      "$type": "string",
+      "$value": "var(--font-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "--mono",
+          "sourceValue": "var(--font-mono,monospace)"
+        }
+      }
+    },
+    "font-6cfeb2bf52": {
+      "$type": "string",
+      "$value": "500 10px/1.3 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1.3 var(--mono)"
+        }
+      }
+    },
+    "font-size-44d33cce35": {
+      "$type": "string",
+      "$value": "clamp(32px,4.6vw,52px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(32px,4.6vw,52px)"
+        }
+      }
+    },
+    "font-dad8c7a743": {
+      "$type": "string",
+      "$value": "14px var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "14px var(--mono)"
+        }
+      }
+    },
+    "font-bfcc2eb7e2": {
+      "$type": "string",
+      "$value": "10px var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "10px var(--mono)"
+        }
+      }
+    },
+    "font-25cc19000e": {
+      "$type": "string",
+      "$value": "14px/1.55 Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "14px/1.55 Arial,sans-serif"
+        }
+      }
+    },
+    "font-size-a4b0b9356a": {
+      "$type": "string",
+      "$value": "clamp(32px,4.6vw,51px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(32px,4.6vw,51px)"
+        }
+      }
+    },
+    "letter-spacing-0f3d314478": {
+      "$type": "string",
+      "$value": ".065em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".065em"
+        }
+      }
+    },
+    "font-size-dddd1694e5": {
+      "$type": "string",
+      "$value": "clamp(34px,4.8vw,55px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(34px,4.8vw,55px)"
+        }
+      }
+    },
+    "font-size-a95aaa94d7": {
+      "$type": "string",
+      "$value": "clamp(44px,7vw,74px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(44px,7vw,74px)"
+        }
+      }
+    },
+    "font-size-4303801c51": {
+      "$type": "string",
+      "$value": "clamp(32px,4.3vw,46px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(32px,4.3vw,46px)"
+        }
+      }
+    },
+    "font-size-8d7396503f": {
+      "$type": "string",
+      "$value": "clamp(28px,4vw,40px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(28px,4vw,40px)"
+        }
+      }
+    },
+    "font-22ffbb9b3b": {
+      "$type": "string",
+      "$value": "10px/1 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "10px/1 monospace"
+        }
+      }
+    },
+    "font-b6ff068a18": {
+      "$type": "string",
+      "$value": "11px/1 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "11px/1 monospace"
+        }
+      }
+    },
+    "font-09ee2f313f": {
+      "$type": "string",
+      "$value": "11px monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "11px monospace"
+        }
+      }
+    },
+    "font-3c9c351f63": {
+      "$type": "string",
+      "$value": "14px monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "14px monospace"
+        }
+      }
+    },
+    "font-340c6fd1a7": {
+      "$type": "string",
+      "$value": "400 12px/1.5 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "400 12px/1.5 monospace"
+        }
+      }
+    },
+    "font-595650937c": {
+      "$type": "string",
+      "$value": "11px/1.3 var(--font-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "11px/1.3 var(--font-mono,monospace)"
+        }
+      }
+    },
+    "font-0ecff99842": {
+      "$type": "string",
+      "$value": "8px monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "8px monospace"
+        }
+      }
+    },
+    "font-5e62c1d236": {
+      "$type": "string",
+      "$value": "12px/1.4 var(--font-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "12px/1.4 var(--font-mono,monospace)"
+        }
+      }
+    },
+    "font-0d004ccd47": {
+      "$type": "string",
+      "$value": "11px/1 var(--font-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "11px/1 var(--font-mono,monospace)"
+        }
+      }
+    },
+    "font-fad3aeb2aa": {
+      "$type": "string",
+      "$value": "14px var(--font-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "14px var(--font-mono,monospace)"
+        }
+      }
+    },
+    "font-91b7550e28": {
+      "$type": "string",
+      "$value": "10px var(--font-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "10px var(--font-mono,monospace)"
+        }
+      }
+    },
+    "font-5400a68317": {
+      "$type": "string",
+      "$value": "500 11px/1.3 var(--font-mono,ui-monospace,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.3 var(--font-mono,ui-monospace,monospace)"
+        }
+      }
+    },
+    "line-height-bb5bd40de2": {
+      "$type": "string",
+      "$value": "1.15",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "1.15"
+        }
+      }
+    },
+    "letter-spacing-6772934ea5": {
+      "$type": "string",
+      "$value": "-8px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "-8px"
+        }
+      }
+    },
+    "letter-spacing-d3ccabc39f": {
+      "$type": "string",
+      "$value": ".045em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".045em"
+        }
+      }
+    },
+    "font-f2654dea8d": {
+      "$type": "string",
+      "$value": "26px/1 Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "26px/1 Arial,sans-serif"
+        }
+      }
+    },
+    "font-937d0b66ee": {
+      "$type": "string",
+      "$value": "12px/1.4 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "12px/1.4 monospace"
+        }
+      }
+    },
+    "font-cc8e9fd218": {
+      "$type": "string",
+      "$value": "22px/1 Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "22px/1 Arial,sans-serif"
+        }
+      }
+    },
+    "font-9f155ee133": {
+      "$type": "string",
+      "$value": "500 10px/1.2 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1.2 monospace"
+        }
+      }
+    },
+    "font-db0e8c1a9f": {
+      "$type": "string",
+      "$value": "500 10px/1 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1 monospace"
+        }
+      }
+    },
+    "font-64a344856f": {
+      "$type": "string",
+      "$value": "10px/1.2 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "10px/1.2 monospace"
+        }
+      }
+    },
+    "font-fe645d3dd8": {
+      "$type": "string",
+      "$value": "11px/1.3 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "11px/1.3 monospace"
+        }
+      }
+    },
+    "font-e8ea1a8b92": {
+      "$type": "string",
+      "$value": "9px/1.2 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "9px/1.2 monospace"
+        }
+      }
+    },
+    "custom-gg-font-family-sans-078b8bc7da": {
+      "$type": "string",
+      "$value": "\"IBM Plex Sans\",var(--gg-font-family-sans),Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "--gg-font-family-sans",
+          "sourceValue": "\"IBM Plex Sans\",\"Manrope\",Arial,sans-serif"
+        }
+      }
+    },
+    "custom-gg-font-family-display-d7a2b97727": {
+      "$type": "string",
+      "$value": "\"IBM Plex Sans\",var(--gg-font-family-sans),Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "--gg-font-family-display",
+          "sourceValue": "\"IBM Plex Sans\",\"Manrope\",Arial,sans-serif"
+        }
+      }
+    },
+    "custom-gg-font-family-mono-330d5f1e09": {
+      "$type": "string",
+      "$value": "var(--gg-font-family-mono),ui-monospace,Menlo,monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "--gg-font-family-mono",
+          "sourceValue": "\"IBM Plex Mono\",ui-monospace,Menlo,monospace"
+        }
+      }
+    },
+    "font-size-dcae1d32e7": {
+      "$type": "string",
+      "$value": "clamp(64px,7.2vw,100px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(64px,7.2vw,100px)"
+        }
+      }
+    },
+    "line-height-ecbeb40405": {
+      "$type": "string",
+      "$value": ".84",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": ".84"
+        }
+      }
+    },
+    "font-size-f15e925ba6": {
+      "$type": "string",
+      "$value": "clamp(48px,8vw,116px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(48px,8vw,116px)"
+        }
+      }
+    },
+    "font-436b7a5422": {
+      "$type": "string",
+      "$value": "500 11px/1.45 monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1.45 monospace"
+        }
+      }
+    },
+    "line-height-9aed0770ac": {
+      "$type": "string",
+      "$value": "0",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "0"
+        }
+      }
+    },
+    "font-6ae0f825b8": {
+      "$type": "string",
+      "$value": "600 clamp(22px,1.9vw,30px)/1 var(--gg-font-family-handwritten),\"Segoe Print\",\"Bradley Hand\",cursive",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "600 clamp(22px,1.9vw,30px)/1 Caveat,\"Segoe Print\",\"Bradley Hand\",cursive"
+        }
+      }
+    },
+    "font-c72a3e1404": {
+      "$type": "string",
+      "$value": "500 11px/1 \"JetBrains Mono\",var(--gg-font-family-mono,ui-monospace),monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1 \"JetBrains Mono\",var(--gg-font-family-mono,ui-monospace),monospace"
+        }
+      }
+    },
+    "font-size-bee975f92c": {
+      "$type": "string",
+      "$value": "var(--mega-size,15vw)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "var(--mega-size,15vw)"
+        }
+      }
+    },
+    "font-family-c22a74604f": {
+      "$type": "string",
+      "$value": "var(--gg-cad-font-pixel-family,var(--gg-cad-font-pixel-family),monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "var(--gg-cad-font-pixel-family,\"Doto\",monospace)"
+        }
+      }
+    },
+    "font-weight-8eaed5a19a": {
+      "$type": "string",
+      "$value": "var(--gg-cad-font-pixel-weight,700)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-weight",
+          "sourceValue": "var(--gg-cad-font-pixel-weight,700)"
+        }
+      }
+    },
+    "font-size-3bc78902da": {
+      "$type": "string",
+      "$value": "clamp(64px,12vw,190px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(64px,12vw,190px)"
+        }
+      }
+    },
+    "font-5865ba5a48": {
+      "$type": "string",
+      "$value": "500 11px/1 \"JetBrains Mono\",ui-monospace,monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1 \"JetBrains Mono\",ui-monospace,monospace"
+        }
+      }
+    },
+    "letter-spacing-69bbf88e6b": {
+      "$type": "string",
+      "$value": ".02em",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": ".02em"
+        }
+      }
+    },
+    "font-family-590e126a5e": {
+      "$type": "string",
+      "$value": "\"gg-hide-arrow\",var(--gg-cad-font-pixel-family)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "\"gg-hide-arrow\",Doto"
+        }
+      }
+    },
+    "font-family-804d10734a": {
+      "$type": "string",
+      "$value": "\"gg-hide-arrow\",var(--gg-font-family-sans),Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "\"gg-hide-arrow\",\"Manrope\",Arial,sans-serif"
+        }
+      }
+    },
+    "font-size-bd0504fec2": {
+      "$type": "string",
+      "$value": "clamp(22px,10cqw,40px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(22px,10cqw,40px)"
+        }
+      }
+    },
+    "line-height-03351f3613": {
+      "$type": "string",
+      "$value": "20px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "20px"
+        }
+      }
+    },
+    "font-4e4ef9b0db": {
+      "$type": "string",
+      "$value": "500 clamp(9px,3.6cqw,16px)/1.4 var(--gg-font-family-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 clamp(9px,3.6cqw,16px)/1.4 var(--gg-font-family-mono)"
+        }
+      }
+    },
+    "font-6ae8ba5b8e": {
+      "$type": "string",
+      "$value": "500 clamp(9px,3.7cqw,16px)/1 var(--gg-font-family-sans,inherit)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 clamp(9px,3.7cqw,16px)/1 var(--gg-font-family-sans,inherit)"
+        }
+      }
+    },
+    "font-2441a22d43": {
+      "$type": "string",
+      "$value": "700 11px/1.3 var(--gg-font-family-mono,var(--gg-font-family-mono),monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "700 11px/1.3 var(--gg-font-family-mono,'IBM Plex Mono',monospace)"
+        }
+      }
+    },
+    "custom-mono-3884319ad7": {
+      "$type": "string",
+      "$value": "var(--gg-font-family-mono,monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "--mono",
+          "sourceValue": "var(--gg-font-family-mono,monospace)"
+        }
+      }
+    },
+    "font-b30d4fe0dd": {
+      "$type": "string",
+      "$value": "500 9px/1 var(--mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 9px/1 var(--mono)"
+        }
+      }
+    },
+    "font-kerning-45de577d76": {
+      "$type": "string",
+      "$value": "normal",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-kerning",
+          "sourceValue": "normal"
+        }
+      }
+    },
+    "font-size-6b76a05ee4": {
+      "$type": "string",
+      "$value": "clamp(44px,7.6vw,120px)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-size",
+          "sourceValue": "clamp(44px,7.6vw,120px)"
+        }
+      }
+    },
+    "font-5d25af4713": {
+      "$type": "string",
+      "$value": "700 11px var(--gg-font-family-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "700 11px var(--gg-font-family-mono)"
+        }
+      }
+    },
+    "line-height-1d049ca244": {
+      "$type": "string",
+      "$value": "16px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "16px"
+        }
+      }
+    },
+    "font-8a7867e3dd": {
+      "$type": "string",
+      "$value": "var(--gg-font-size-12)/1.4 var(--gg-font-family-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "var(--gg-font-size-12)/1.4 var(--gg-font-family-mono)"
+        }
+      }
+    },
+    "font-d0348e197c": {
+      "$type": "string",
+      "$value": "14px var(--gg-font-family-sans),Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "14px Manrope,Arial,sans-serif"
+        }
+      }
+    },
+    "line-height-ff4f29f987": {
+      "$type": "string",
+      "$value": "22px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "line-height",
+          "sourceValue": "22px"
+        }
+      }
+    },
+    "font-family-802a27c985": {
+      "$type": "string",
+      "$value": "var(--gg-font-family-sans),Arial,sans-serif",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font-family",
+          "sourceValue": "Manrope,Arial,sans-serif"
+        }
+      }
+    },
+    "font-cf28161d8b": {
+      "$type": "string",
+      "$value": "700 11px var(--gg-font-family-mono),monospace",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "700 11px 'IBM Plex Mono',monospace"
+        }
+      }
+    },
+    "font-aeb3e64dda": {
+      "$type": "string",
+      "$value": "500 10px/1 var(--gg-font-family-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 10px/1 var(--gg-font-family-mono)"
+        }
+      }
+    },
+    "font-4cd4340bed": {
+      "$type": "string",
+      "$value": "800 18px/1.4 var(--gg-cad-font-pixel-family,var(--gg-cad-font-pixel-family),monospace)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "800 18px/1.4 var(--gg-cad-font-pixel-family,\"Doto\",monospace)"
+        }
+      }
+    },
+    "font-50d3074b4f": {
+      "$type": "string",
+      "$value": "500 11px/1 var(--gg-font-family-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 11px/1 var(--gg-font-family-mono)"
+        }
+      }
+    },
+    "font-844545cdde": {
+      "$type": "string",
+      "$value": "500 12px/1 var(--gg-font-family-mono)",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "font",
+          "sourceValue": "500 12px/1 var(--gg-font-family-mono)"
+        }
+      }
+    }
+  }
+}

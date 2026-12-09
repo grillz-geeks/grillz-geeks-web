@@ -1,0 +1,48 @@
+/* Layout colour adapter. Component geometry and states come from DS components.css. */
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection{
+ --gg-switch-off-bg:#a8b5d4;--gg-switch-thumb-color:#fff;
+ --gg-color-accent:var(--gg-color-brand-navy);--gg-selection-hover:#233e82;
+ --gg-color-bg-page:#fff;--gg-color-bg-surface:#fff;--gg-color-bg-raised:#eaf0fa;
+ --gg-color-border-strong:#8796b8;--gg-color-border-default:#c6cee3;
+ --gg-color-text-primary:#0c2266;--gg-color-text-secondary:#53618a;--gg-color-text-disabled:#7c89a5;
+}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) :is(.auth,.admin-ui,[data-selection-surface="dark"]) .gg-layout-selection{
+ --gg-switch-off-bg:var(--gg-color-border-strong);
+ --gg-color-accent:var(--gg-color-brand-yellow);--gg-selection-hover:var(--gg-color-gold-300);
+ --gg-color-bg-page:#051d4b;--gg-color-bg-surface:#051d4b;--gg-color-bg-raised:#163364;
+ --gg-color-border-strong:#a8b5d4;--gg-color-border-default:#53618a;
+ --gg-color-text-primary:#fff;--gg-color-text-secondary:#a8b5d4;
+}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) label.gg-layout-selection{position:relative;display:inline-flex;align-items:center;gap:12px}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection .gg-checkbox__box{box-sizing:border-box;flex:0 0 20px;margin:0}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection .gg-checkbox__box svg{display:block;width:75%;height:75%}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator{display:block;box-sizing:border-box;flex:0 0 20px;width:20px;height:20px;padding:0;margin:0;opacity:1}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator::before,:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator::after{content:none}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio]:focus-visible .gg-radio-indicator{box-shadow:0 0 0 4px color-mix(in srgb,var(--gg-color-accent) 40%,transparent)}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .artisan-radio[data-gg-selection=radio]{display:flex;align-items:center;gap:12px}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .ct-volume-tier[data-gg-selection=radio]>.gg-radio-indicator{position:absolute;right:14px;top:14px}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-switch .gg-switch__track{flex:none;min-width:var(--gg-switch-w);border:0;padding:0}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-switch .gg-switch__thumb{display:block;margin:0;border:0;padding:0}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-switch .gg-switch__track::before,:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-switch .gg-switch__track::after{content:none}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .artisan-switch.gg-switch{width:auto;min-width:36px;height:auto;padding:0;border:0;background:transparent;box-shadow:none}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-switch[aria-checked=true]{--gg-switch-thumb-color:var(--gg-color-bg-page)}
+
+/* Segmented control is prepared in the library; no current screen is converted. */
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection.gg-segmented .gg-segmented__indicator{background:var(--gg-color-accent)}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection.gg-segmented{--gg-color-focus:var(--gg-color-accent)}
+
+/* Optional white translucent treatment for darker backgrounds. */
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection.gg-segmented--translucent{
+ --gg-color-accent:rgba(255,255,255,.14);--gg-color-focus:#fff;
+ --gg-color-bg-page:transparent;--gg-color-text-primary:#fff;
+ --gg-color-text-secondary:rgba(255,255,255,.72);--gg-color-border-strong:rgba(255,255,255,.24);
+}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-segmented--translucent .gg-segmented__option[aria-checked=true]{color:#fff}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-segmented--translucent .gg-segmented__indicator{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+
+/* Viewer toolbar consumes the same dark selection surface as the DS specimens. */
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-selection-surface="dark"] .artisan-switch.gg-switch{color:var(--gg-color-text-primary);align-items:center;}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-selection-surface="dark"] .artisan-switch .meta{color:var(--gg-color-text-primary);}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-selection-surface="dark"] .artisan-switch:disabled{opacity:1;color:var(--gg-color-text-disabled);}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-selection-surface="dark"] .artisan-switch:disabled .meta{color:var(--gg-color-text-disabled);}

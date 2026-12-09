@@ -1,0 +1,1 @@
+function ideaField(label,key,value,textarea=false,placeholder=''){return (textarea?area(label,key,value,placeholder):field(label,key,value,'text',placeholder)).replace('data-field=', 'data-idea-field=');}

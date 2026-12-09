@@ -1,0 +1,32 @@
+/* Only Works' showcase and About's gallery receive the white background. */
+#gg2 gg-page-blueprint { display:none; }
+#gg2[data-background-variant="blueprint-continuum"] gg-page-blueprint {
+  display:block;
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  z-index:0;
+  background:#fff;
+  pointer-events:none;
+  user-select:none;
+}
+#gg2 gg-page-blueprint svg { position:absolute;inset:0;width:100%;height:100%; }
+#gg2 gg-page-blueprint path { fill:none;stroke-width:1.4;vector-effect:non-scaling-stroke; }
+#gg2 gg-page-blueprint .l { stroke:rgba(12,34,102,.065); }
+#gg2 gg-page-blueprint .s { stroke:rgba(12,34,102,.12); }
+#gg2 gg-page-blueprint .page-blueprint-focus {
+  opacity:0;
+  mask-image:radial-gradient(circle 230px at var(--pointer-x,50%) var(--pointer-y,50%),#000,transparent);
+  -webkit-mask-image:radial-gradient(circle 230px at var(--pointer-x,50%) var(--pointer-y,50%),#000,transparent);
+  transition:opacity .6s ease;
+}
+#gg2 gg-page-blueprint .page-blueprint-focus.is-tracking { opacity:1;transition-duration:.2s; }
+#gg2 gg-page-blueprint .page-blueprint-focus path { stroke:rgba(12,34,102,.24); }
+#gg2.is-works[data-background-variant="blueprint-continuum"] #gg2-main > .section:has(> gg-page-blueprint) { position:relative;isolation:isolate; }
+#gg2.is-works[data-background-variant="blueprint-continuum"] #gg2-main > .section:has(> gg-page-blueprint) > :not(gg-page-blueprint) { position:relative;z-index:1; }
+#gg2[data-background-variant="blueprint-continuum"] gg-about-gallery .ag-view { isolation:isolate; }
+#gg2[data-background-variant="blueprint-continuum"] gg-about-gallery .ag-track { z-index:1; }
+#gg2[data-background-variant="blueprint-continuum"] gg-about-gallery .ag-closing-frame { background:transparent; }
+@media (hover:none), (pointer:coarse), (max-width:700px), (prefers-reduced-motion:reduce) {
+  #gg2 gg-page-blueprint .page-blueprint-focus { display:none;transition:none; }
+}
