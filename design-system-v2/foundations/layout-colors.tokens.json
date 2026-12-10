@@ -153,7 +153,7 @@
               },
               {
                 "file": "src/frame.html",
-                "line": 3758,
+                "line": 3776,
                 "selector": ":host([data-continuum]) .hero",
                 "property": "background",
                 "value": "radial-gradient(ellipse 80% 70% at 50% 50%,#051D4B 55%,#031B47 100%)",
@@ -217,7 +217,7 @@
               },
               {
                 "file": "design-system-v2/components.css",
-                "line": 491,
+                "line": 493,
                 "selector": ".gg-button--icon.gg-button--glass,#gg2[data-background-variant=\"blueprint-continuum\"].is-artisan .artisan-view-button",
                 "property": "color",
                 "value": "#fff",
@@ -765,10 +765,26 @@
                 "literal": "#53618a"
               },
               {
-                "file": "src/components/selection-controls.css",
-                "line": 9,
-                "selector": ":is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) :is(.auth,.admin-ui,[data-selection-surface=\"dark\"]) .gg-layout-selection",
-                "property": "--gg-color-border-default",
+                "file": "src/components/business-identity.css",
+                "line": 660,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation-kicker",
+                "property": "color",
+                "value": "#53618a",
+                "literal": "#53618a"
+              },
+              {
+                "file": "src/components/business-identity.css",
+                "line": 664,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation-head p",
+                "property": "color",
+                "value": "#53618a",
+                "literal": "#53618a"
+              },
+              {
+                "file": "src/components/business-identity.css",
+                "line": 668,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket .ct-lbl",
+                "property": "color",
                 "value": "#53618a",
                 "literal": "#53618a"
               }
@@ -815,6 +831,38 @@
                 "file": "src/components/business-identity.css",
                 "line": 648,
                 "selector": "#gg2 .ct-root .ct-volume-next",
+                "property": "border-top",
+                "value": "1px solid #c6cee3",
+                "literal": "#c6cee3"
+              },
+              {
+                "file": "src/components/business-identity.css",
+                "line": 665,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+                "property": "border",
+                "value": "1px solid #c6cee3",
+                "literal": "#c6cee3"
+              },
+              {
+                "file": "src/components/business-identity.css",
+                "line": 671,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx",
+                "property": "border-top",
+                "value": "1px solid #c6cee3",
+                "literal": "#c6cee3"
+              },
+              {
+                "file": "src/components/business-identity.css",
+                "line": 676,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation-demo",
+                "property": "border-top",
+                "value": "1px solid #c6cee3",
+                "literal": "#c6cee3"
+              },
+              {
+                "file": "src/components/business-identity.css",
+                "line": 677,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket div+div",
                 "property": "border-top",
                 "value": "1px solid #c6cee3",
                 "literal": "#c6cee3"
@@ -1497,7 +1545,7 @@
               },
               {
                 "file": "design-system-v2/components.css",
-                "line": 127,
+                "line": 128,
                 "selector": "input.gg-radio__control:focus-visible,.gg-radio.is-focus input.gg-radio__control,.gg-radio-card.is-focus :is(input.gg-radio__control,.gg-radio-indicator)",
                 "property": "box-shadow",
                 "value": "0 0 0 4px color-mix(in srgb,var(--gg-color-accent) 40%,transparent)",
@@ -1688,7 +1736,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 491,
+                "line": 493,
                 "selector": ".gg-button--icon.gg-button--glass,#gg2[data-background-variant=\"blueprint-continuum\"].is-artisan .artisan-view-button",
                 "property": "background",
                 "value": "rgba(0,2,8,.22)",
@@ -1715,7 +1763,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 491,
+                "line": 493,
                 "selector": ".gg-button--icon.gg-button--glass,#gg2[data-background-variant=\"blueprint-continuum\"].is-artisan .artisan-view-button",
                 "property": "border",
                 "value": "1px solid rgba(255,255,255,.24)",
@@ -1750,7 +1798,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 491,
+                "line": 493,
                 "selector": ".gg-button--icon.gg-button--glass,#gg2[data-background-variant=\"blueprint-continuum\"].is-artisan .artisan-view-button",
                 "property": "box-shadow",
                 "value": "inset 0 0 0 1px rgba(255,255,255,.024)",
@@ -1777,7 +1825,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 492,
+                "line": 494,
                 "selector": ".gg-button--icon.gg-button--glass:is(:hover,.is-hover),#gg2[data-background-variant=\"blueprint-continuum\"].is-artisan .artisan-view-button:hover",
                 "property": "background",
                 "value": "rgba(255,255,255,.08)",
@@ -1812,7 +1860,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 492,
+                "line": 494,
                 "selector": ".gg-button--icon.gg-button--glass:is(:hover,.is-hover),#gg2[data-background-variant=\"blueprint-continuum\"].is-artisan .artisan-view-button:hover",
                 "property": "border-color",
                 "value": "rgba(255,255,255,.45)",
@@ -3378,7 +3426,7 @@
               },
               {
                 "file": "src/components/business-identity.css",
-                "line": 737,
+                "line": 763,
                 "selector": "#gg2#gg2#gg2[data-background-variant=\"blueprint-continuum\"] .svc-root",
                 "property": "--dim",
                 "value": "rgba(12,34,102,.5)",
@@ -4967,6 +5015,95 @@
           }
         }
       },
+      "rgb-0c2266-a0_18": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.047058823529411764,
+            0.13333333333333333,
+            0.4
+          ],
+          "alpha": 0.18
+        },
+        "$extensions": {
+          "gg.layout": {
+            "base": "#0c2266",
+            "sourceReferences": [
+              {
+                "file": "src/components/business-identity.css",
+                "line": 657,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation",
+                "property": "border",
+                "value": "1px solid rgba(12,34,102,.18)",
+                "literal": "rgba(12,34,102,.18)"
+              }
+            ]
+          }
+        }
+      },
+      "rgb-0c2266-a0_12": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.047058823529411764,
+            0.13333333333333333,
+            0.4
+          ],
+          "alpha": 0.12
+        },
+        "$extensions": {
+          "gg.layout": {
+            "base": "#0c2266",
+            "sourceReferences": [
+              {
+                "file": "src/components/business-identity.css",
+                "line": 657,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation",
+                "property": "box-shadow",
+                "value": "0 24px 64px rgba(12,34,102,.12)",
+                "literal": "rgba(12,34,102,.12)"
+              },
+              {
+                "file": "src/components/page-blueprint.css",
+                "line": 16,
+                "selector": "#gg2 gg-page-blueprint .s",
+                "property": "stroke",
+                "value": "rgba(12,34,102,.12)",
+                "literal": "rgba(12,34,102,.12)"
+              }
+            ]
+          }
+        }
+      },
+      "rgb-efb941-a0_15": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9372549019607843,
+            0.7254901960784313,
+            0.2549019607843137
+          ],
+          "alpha": 0.15
+        },
+        "$extensions": {
+          "gg.layout": {
+            "base": "#efb941",
+            "sourceReferences": [
+              {
+                "file": "src/components/business-identity.css",
+                "line": 658,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation::before",
+                "property": "background",
+                "value": "linear-gradient(90deg,transparent,rgba(239,185,65,.15))",
+                "literal": "rgba(239,185,65,.15)"
+              }
+            ]
+          }
+        }
+      },
       "rgb-ffffff-a0_1": {
         "$type": "color",
         "$value": {
@@ -4984,7 +5121,7 @@
             "sourceReferences": [
               {
                 "file": "src/components/business-identity.css",
-                "line": 663,
+                "line": 689,
                 "selector": "#gg2#gg2[data-background-variant=\"blueprint-continuum\"].is-artisan .artisan-view-button:hover",
                 "property": "background",
                 "value": "rgba(255,255,255,.1)",
@@ -5019,7 +5156,7 @@
             "sourceReferences": [
               {
                 "file": "src/components/business-identity.css",
-                "line": 740,
+                "line": 766,
                 "selector": "#gg2#gg2 .industry-import-page .batch-upload-empty>span.small.muted",
                 "property": "color",
                 "value": "rgba(12,34,102,.56)",
@@ -6211,33 +6348,6 @@
           }
         }
       },
-      "rgb-0c2266-a0_12": {
-        "$type": "color",
-        "$value": {
-          "colorSpace": "srgb",
-          "components": [
-            0.047058823529411764,
-            0.13333333333333333,
-            0.4
-          ],
-          "alpha": 0.12
-        },
-        "$extensions": {
-          "gg.layout": {
-            "base": "#0c2266",
-            "sourceReferences": [
-              {
-                "file": "src/components/page-blueprint.css",
-                "line": 16,
-                "selector": "#gg2 gg-page-blueprint .s",
-                "property": "stroke",
-                "value": "rgba(12,34,102,.12)",
-                "literal": "rgba(12,34,102,.12)"
-              }
-            ]
-          }
-        }
-      },
       "rgb-0c2266-a0_24": {
         "$type": "color",
         "$value": {
@@ -6398,7 +6508,7 @@
               },
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .comm .top .lbl",
                 "property": "color",
                 "value": "rgba(255,255,255,.72)!important",
@@ -6800,7 +6910,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3762,
+                "line": 3780,
                 "selector": ":host([data-continuum]) .hero .gg-cont-bg .l",
                 "property": "stroke",
                 "value": "rgba(214,234,255,.07)",
@@ -6827,7 +6937,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3763,
+                "line": 3781,
                 "selector": ":host([data-continuum]) .hero .gg-cont-bg .s",
                 "property": "stroke",
                 "value": "rgba(214,234,255,.11)",
@@ -6854,7 +6964,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .hero::after",
                 "property": "background",
                 "value": "linear-gradient(rgba(3,27,71,0),#031B47)",
@@ -6862,7 +6972,7 @@
               },
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -6889,7 +6999,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -6916,7 +7026,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -6943,7 +7053,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -6970,7 +7080,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -6997,7 +7107,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -7024,7 +7134,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -7051,7 +7161,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -7078,7 +7188,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -7105,7 +7215,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -7132,7 +7242,7 @@
             "sourceReferences": [
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .comm p",
                 "property": "color",
                 "value": "rgba(255,255,255,.82)",
@@ -7511,7 +7621,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 524,
+                "line": 526,
                 "selector": ".gg-button.gg-button--destructive",
                 "property": "--button-ink",
                 "value": "#a52d2d",
@@ -7519,7 +7629,7 @@
               },
               {
                 "file": "design-system-v2/components.css",
-                "line": 524,
+                "line": 526,
                 "selector": ".gg-button.gg-button--destructive",
                 "property": "color",
                 "value": "#a52d2d!important",
@@ -7527,7 +7637,7 @@
               },
               {
                 "file": "design-system-v2/components.css",
-                "line": 524,
+                "line": 526,
                 "selector": ".gg-button.gg-button--destructive",
                 "property": "border-color",
                 "value": "#a52d2d!important",
@@ -7535,7 +7645,7 @@
               },
               {
                 "file": "design-system-v2/components.css",
-                "line": 529,
+                "line": 531,
                 "selector": ".gg-button.gg-button--destructive-fill",
                 "property": "background",
                 "value": "#a52d2d!important",
@@ -7562,7 +7672,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 525,
+                "line": 527,
                 "selector": ".gg-button.gg-button--destructive:hover:not(:disabled)",
                 "property": "background",
                 "value": "#fff0ee!important",
@@ -7589,7 +7699,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 525,
+                "line": 527,
                 "selector": ".gg-button.gg-button--destructive:hover:not(:disabled)",
                 "property": "color",
                 "value": "#852020!important",
@@ -7597,7 +7707,7 @@
               },
               {
                 "file": "design-system-v2/components.css",
-                "line": 525,
+                "line": 527,
                 "selector": ".gg-button.gg-button--destructive:hover:not(:disabled)",
                 "property": "border-color",
                 "value": "#852020!important",
@@ -7605,7 +7715,7 @@
               },
               {
                 "file": "design-system-v2/components.css",
-                "line": 530,
+                "line": 532,
                 "selector": ".gg-button.gg-button--destructive-fill:hover:not(:disabled)",
                 "property": "background",
                 "value": "#852020!important",
@@ -7632,7 +7742,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 526,
+                "line": 528,
                 "selector": ".gg-button.gg-button--destructive:active:not(:disabled)",
                 "property": "background",
                 "value": "#f9dcd8!important",
@@ -7659,7 +7769,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 527,
+                "line": 529,
                 "selector": ".gg-button.gg-button--destructive:focus-visible",
                 "property": "outline",
                 "value": "2px solid #f4b832",
@@ -7686,7 +7796,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 528,
+                "line": 530,
                 "selector": ".gg-button.gg-button--destructive:disabled",
                 "property": "color",
                 "value": "#7b86a3!important",
@@ -7713,7 +7823,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 528,
+                "line": 530,
                 "selector": ".gg-button.gg-button--destructive:disabled",
                 "property": "border-color",
                 "value": "#d3d9e6!important",
@@ -7740,7 +7850,7 @@
             "sourceReferences": [
               {
                 "file": "design-system-v2/components.css",
-                "line": 528,
+                "line": 530,
                 "selector": ".gg-button.gg-button--destructive:disabled",
                 "property": "background",
                 "value": "#f3f6fb!important",
@@ -8966,7 +9076,7 @@
               },
               {
                 "file": "src/frame.html",
-                "line": 3758,
+                "line": 3776,
                 "selector": ":host([data-continuum]) .hero",
                 "property": "background",
                 "value": "radial-gradient(ellipse 80% 70% at 50% 50%,#051D4B 55%,#031B47 100%)",
@@ -8974,7 +9084,7 @@
               },
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .hero::after",
                 "property": "background",
                 "value": "linear-gradient(rgba(3,27,71,0),#031B47)",
@@ -8982,7 +9092,7 @@
               },
               {
                 "file": "src/frame.html",
-                "line": 3768,
+                "line": 3786,
                 "selector": ":host([data-continuum]) .courses",
                 "property": "background",
                 "value": "linear-gradient(180deg,rgba(3,27,71,1) 0px,rgba(3,27,71,0.94) 40px,rgba(3,27,71,0.83) 80px,rgba(3,27,71,0.68) 120px,rgba(3,27,71,0.52) 160px,rgba(3,27,71,0.37) 200px,rgba(3,27,71,0.24) 240px,rgba(3,27,71,0.14) 280px,rgba(3,27,71,0.07) 320px,rgba(3,27,71,0.025) 360px,rgba(3,27,71,0) 400px),#fff",
@@ -9656,7 +9766,7 @@
               },
               {
                 "file": "src/components/business-identity.css",
-                "line": 737,
+                "line": 763,
                 "selector": "#gg2#gg2#gg2[data-background-variant=\"blueprint-continuum\"] .svc-root",
                 "property": "--card",
                 "value": "#f1f3f8",
@@ -9720,6 +9830,33 @@
           }
         }
       },
+      "rgb-f3f6fc": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9529411764705882,
+            0.9647058823529412,
+            0.9882352941176471
+          ],
+          "alpha": 1
+        },
+        "$description": "Declared in a site source; may be a fallback or overridden rule.",
+        "$extensions": {
+          "gg.layout": {
+            "sourceReferences": [
+              {
+                "file": "src/components/business-identity.css",
+                "line": 665,
+                "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+                "property": "background",
+                "value": "#f3f6fc",
+                "literal": "#f3f6fc"
+              }
+            ]
+          }
+        }
+      },
       "rgb-f0f1f4": {
         "$type": "color",
         "$value": {
@@ -9737,7 +9874,7 @@
             "sourceReferences": [
               {
                 "file": "src/components/business-identity.css",
-                "line": 686,
+                "line": 712,
                 "selector": "#gg2 .artisan-review-visual-note",
                 "property": "background",
                 "value": "#f0f1f4",

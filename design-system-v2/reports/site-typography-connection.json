@@ -2932,6 +2932,69 @@
     },
     {
       "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-head h2",
+      "property": "text-transform",
+      "sourceValue": "uppercase",
+      "token": "siteTypography.text-transform-f87af515bf"
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-head h2",
+      "property": "font-kerning",
+      "sourceValue": "normal",
+      "token": "siteTypography.font-kerning-45de577d76"
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-head p",
+      "property": "font-size",
+      "sourceValue": "17px",
+      "token": "siteTypography.font-size-5048280b31"
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-head p",
+      "property": "line-height",
+      "sourceValue": "1.55",
+      "token": "siteTypography.line-height-a94b0c43af"
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket b",
+      "property": "font-size",
+      "sourceValue": "16px",
+      "token": "siteTypography.font-size-f925a4f4bb"
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket b",
+      "property": "font-weight",
+      "sourceValue": "600",
+      "token": "siteTypography.font-weight-56c796ff80"
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket b",
+      "property": "line-height",
+      "sourceValue": "1.35",
+      "token": "siteTypography.line-height-2b630df36c"
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx b",
+      "property": "font-weight",
+      "sourceValue": "600",
+      "token": "siteTypography.font-weight-56c796ff80"
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-demo",
+      "property": "font-size",
+      "sourceValue": "12px",
+      "token": "siteTypography.font-size-2bf5d31cd7"
+    },
+    {
+      "file": "src/components/business-identity.css",
       "selector": "#gg2#gg2.is-artisan .stage>.row>.tag",
       "property": "font",
       "sourceValue": "500 10px/1.3 var(--font-mono,monospace)",
@@ -5217,6 +5280,216 @@
       "token": "siteTypography.letter-spacing-5759b4b51a"
     },
     {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-head .meta",
+      "property": "font-size",
+      "sourceValue": "10px",
+      "token": "siteTypography.font-size-13039c122d"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-head .meta",
+      "property": "letter-spacing",
+      "sourceValue": ".16em",
+      "token": "siteTypography.letter-spacing-1fa7ec6cf2"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-head h3",
+      "property": "font-size",
+      "sourceValue": "19px",
+      "token": "siteTypography.font-size-4de18197b5"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-head h3",
+      "property": "line-height",
+      "sourceValue": "1.2",
+      "token": "siteTypography.line-height-dd73ba63c5"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-head h3",
+      "property": "font-kerning",
+      "sourceValue": "normal",
+      "token": "siteTypography.font-kerning-45de577d76"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-head p",
+      "property": "font-size",
+      "sourceValue": "12px",
+      "token": "siteTypography.font-size-2bf5d31cd7"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-head p",
+      "property": "line-height",
+      "sourceValue": "1.45",
+      "token": "siteTypography.line-height-1690ad8bd4"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-badge",
+      "property": "font-size",
+      "sourceValue": "10px",
+      "token": "siteTypography.font-size-13039c122d"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-badge",
+      "property": "letter-spacing",
+      "sourceValue": ".08em",
+      "token": "siteTypography.letter-spacing-1c87915ae8"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-tools button,#gg2 .idea-tools label",
+      "property": "font-size",
+      "sourceValue": "11px",
+      "token": "siteTypography.font-size-25adad3fdf"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-tools button,#gg2 .idea-tools label",
+      "property": "font-weight",
+      "sourceValue": "600",
+      "token": "siteTypography.font-weight-56c796ff80"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-tools button,#gg2 .idea-tools label",
+      "property": "line-height",
+      "sourceValue": "1.2",
+      "token": "siteTypography.line-height-dd73ba63c5"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-board .idea-arch-label",
+      "property": "font-size",
+      "sourceValue": "8px",
+      "token": "siteTypography.font-size-51e521519a"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-board .idea-arch-label",
+      "property": "font-weight",
+      "sourceValue": "600",
+      "token": "siteTypography.font-weight-56c796ff80"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-board .idea-arch-label",
+      "property": "letter-spacing",
+      "sourceValue": "2px",
+      "token": "siteTypography.letter-spacing-b0aa9129c9"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-image::after",
+      "property": "font-size",
+      "sourceValue": "10px",
+      "token": "siteTypography.font-size-13039c122d"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-adjust label",
+      "property": "font-size",
+      "sourceValue": "11px",
+      "token": "siteTypography.font-size-25adad3fdf"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-foot",
+      "property": "font-size",
+      "sourceValue": "11px",
+      "token": "siteTypography.font-size-25adad3fdf"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-studio-foot",
+      "property": "line-height",
+      "sourceValue": "1.4",
+      "token": "siteTypography.line-height-0731f37062"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-entry h3",
+      "property": "font-size",
+      "sourceValue": "19px",
+      "token": "siteTypography.font-size-4de18197b5"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-entry h3",
+      "property": "line-height",
+      "sourceValue": "1.15",
+      "token": "siteTypography.line-height-bb5bd40de2"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-entry h3",
+      "property": "font-kerning",
+      "sourceValue": "normal",
+      "token": "siteTypography.font-kerning-45de577d76"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-entry p",
+      "property": "font-size",
+      "sourceValue": "12px",
+      "token": "siteTypography.font-size-2bf5d31cd7"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-entry p",
+      "property": "line-height",
+      "sourceValue": "1.4",
+      "token": "siteTypography.line-height-0731f37062"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-entry button",
+      "property": "font-size",
+      "sourceValue": "12px",
+      "token": "siteTypography.font-size-2bf5d31cd7"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-entry button",
+      "property": "font-weight",
+      "sourceValue": "700",
+      "token": "siteTypography.font-weight-f7a6b4dd0c"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-entry small",
+      "property": "font-size",
+      "sourceValue": "10px",
+      "token": "siteTypography.font-size-13039c122d"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-image.is-placeholder button",
+      "property": "font-size",
+      "sourceValue": "19px",
+      "token": "siteTypography.font-size-4de18197b5"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-image.is-placeholder button span",
+      "property": "font-size",
+      "sourceValue": "12px",
+      "token": "siteTypography.font-size-2bf5d31cd7"
+    },
+    {
+      "file": "src/components/idea-studio.css",
+      "selector": "#gg2 .idea-image.is-placeholder button span",
+      "property": "font-weight",
+      "sourceValue": "700",
+      "token": "siteTypography.font-weight-f7a6b4dd0c"
+    },
+    {
       "file": "src/components/link.css",
       "selector": ".gg-link--cad,#gg2 .gg-footer .gg-link--cad",
       "property": "line-height",
@@ -7049,6 +7322,20 @@
       "property": "font-size",
       "sourceValue": "13px",
       "token": "siteTypography.font-size-f37b3c4d52"
+    },
+    {
+      "file": "src/frame.html",
+      "selector": "#gg2 .ct-root .ct-sub2 small",
+      "property": "letter-spacing",
+      "sourceValue": ".08em",
+      "token": "siteTypography.letter-spacing-1c87915ae8"
+    },
+    {
+      "file": "src/frame.html",
+      "selector": "#gg2 .ct-root .ct-sub2 small",
+      "property": "text-transform",
+      "sourceValue": "uppercase",
+      "token": "siteTypography.text-transform-f87af515bf"
     },
     {
       "file": "src/frame.html",
@@ -11452,7 +11739,7 @@
     "src/components/academy.css": 14,
     "src/components/academy.js": 261,
     "src/components/big-numbers.css": 17,
-    "src/components/business-identity.css": 152,
+    "src/components/business-identity.css": 161,
     "src/components/cases-carousel.css": 15,
     "src/components/cases-carousel.js": 2,
     "src/components/closing-cta.js": 196,
@@ -11462,13 +11749,14 @@
     "src/components/hero-grillz.css": 4,
     "src/components/home-hero.css": 43,
     "src/components/home-loader.css": 11,
+    "src/components/idea-studio.css": 30,
     "src/components/link.css": 1,
     "src/components/media-cursor.css": 3,
     "src/components/navigation.css": 8,
     "src/components/selected-work.css": 51,
     "src/components/selected-work.js": 2,
     "src/components/sound.css": 5,
-    "src/frame.html": 694,
+    "src/frame.html": 696,
     "design-system-v2/components.css": 91,
     "design-system-v2/tags/tags.css": 13,
     "design-system-v2/alerts/alerts.css": 7,

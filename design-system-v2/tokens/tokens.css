@@ -1231,6 +1231,7 @@
   --gg-site-typography-font-4cd4340bed: 800 18px/1.4 var(--gg-cad-font-pixel-family,var(--gg-cad-font-pixel-family),monospace);
   --gg-site-typography-font-50d3074b4f: 500 11px/1 var(--gg-font-family-mono);
   --gg-site-typography-font-844545cdde: 500 12px/1 var(--gg-font-family-mono);
+  --gg-site-typography-letter-spacing-b0aa9129c9: 2px;
 }
 [data-gg-mode="admin"] {
   --gg-color-bg-page: var(--gg-color-neutral-950);

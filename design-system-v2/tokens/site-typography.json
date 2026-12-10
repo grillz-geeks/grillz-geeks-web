@@ -3784,6 +3784,17 @@
           "sourceValue": "500 12px/1 var(--gg-font-family-mono)"
         }
       }
+    },
+    "letter-spacing-b0aa9129c9": {
+      "$type": "string",
+      "$value": "2px",
+      "$description": "Exact layout declaration; CSS expressions and local variables retained.",
+      "$extensions": {
+        "gg.layout": {
+          "property": "letter-spacing",
+          "sourceValue": "2px"
+        }
+      }
     }
   }
 }

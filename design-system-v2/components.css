@@ -111,6 +111,7 @@ html{overflow-x:clip}
 .gg-option--lg{min-height:var(--gg-size-button-lg);font-size:var(--gg-font-size-17)}
 .gg-option:hover:not(:disabled),.gg-option.is-hover{border-color:var(--gg-color-focus)}
 .gg-option[aria-checked="true"],.gg-option.is-selected{background:var(--gg-color-text-primary);color:var(--gg-color-bg-page)}
+/* Source shared by DS examples and the layout build: radio, checkbox and switch. */
 .gg-radio-card{display:grid;grid-template-columns:auto minmax(var(--gg-space-0),1fr);align-items:start;gap:var(--gg-space-3);padding:var(--gg-space-5);border:var(--gg-border-hairline) solid var(--gg-color-border-strong);border-radius:var(--gg-radius-24);background:var(--gg-color-bg-surface);cursor:pointer}
 .gg-radio-card--lg{padding:var(--gg-space-6)}
 .gg-radio-card__title{display:block;font-size:var(--gg-font-size-17)}
@@ -201,6 +202,7 @@ input.gg-radio__control:focus-visible:not(:checked),.gg-radio.is-focus input.gg-
 .gg-switch--reduced[data-pressed] .gg-switch__thumb{width:var(--gg-switch-thumb)}
 .gg-switch--reduced[data-pressed][aria-checked="true"] .gg-switch__thumb{transform:translateX(var(--gg-switch-travel))}
 @media (prefers-reduced-motion:reduce){.gg-switch__track,.gg-switch__thumb{transition:none}.gg-switch__thumb{animation:none!important}.gg-switch:not(:disabled)[data-pressed] .gg-switch__thumb{width:var(--gg-switch-thumb)}.gg-switch:not(:disabled)[data-pressed][aria-checked="true"] .gg-switch__thumb{transform:translateX(var(--gg-switch-travel))}}
+
 .gg-segmented,.gg-tabs__list,.gg-header__nav{position:relative;display:flex;flex-wrap:wrap;gap:var(--gg-space-1);padding:var(--gg-space-1);border:var(--gg-border-hairline) solid var(--gg-color-border-strong);border-radius:var(--gg-radius-full);isolation:isolate;background:var(--gg-color-bg-page)}
 .gg-segmented__indicator,.gg-tabs__indicator,.gg-header__indicator{position:absolute;z-index:var(--gg-layer-base);left:var(--gg-space-1);top:var(--gg-space-1);width:var(--gg-indicator-width,var(--gg-space-0));height:var(--gg-indicator-height,var(--gg-size-button-sm));transform:translate(var(--gg-indicator-x,var(--gg-space-0)),var(--gg-indicator-y,var(--gg-space-0)));border-radius:var(--gg-radius-full);background:var(--gg-color-text-primary);transition:transform var(--gg-motion-soft-duration) var(--gg-motion-soft-easing),width var(--gg-motion-soft-duration) var(--gg-motion-soft-easing);pointer-events:none}
 .gg-segmented__option,.gg-tabs__tab,.gg-header__link{position:relative;z-index:var(--gg-layer-raised);display:inline-flex;align-items:center;justify-content:center;gap:var(--gg-space-2);min-height:var(--gg-size-control-min);padding:var(--gg-space-2) var(--gg-space-4);border:var(--gg-border-none);border-radius:var(--gg-radius-full);background:var(--gg-color-alpha-clear);color:var(--gg-color-text-secondary);text-decoration:none}

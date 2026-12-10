@@ -1,7 +1,7 @@
 [
   {
     "file": "src/frame.html",
-    "sha256": "b62d8b132d78a3b07f538974163c116a9e2d33284eb716e0fb2a08d17d1a85d9"
+    "sha256": "e17ac4c4eb3eaf25fe49396c49a1ec65cfbe6da3b79ce976e1fdbdfa3ad130b0"
   },
   {
     "file": "reference/about-preview.html",
@@ -105,7 +105,7 @@
   },
   {
     "file": "src/components/business-identity.css",
-    "sha256": "d79ec0b9419622aa83c63de81d28006f807edec818397c31f82b3ce931f467ce"
+    "sha256": "8768238e76d613b1fdf5639a191af242ea918d15c311a64a71098b4376abfd47"
   },
   {
     "file": "src/components/cases-carousel.css",
@@ -132,6 +132,10 @@
     "sha256": "4da0d02163ee3d65a47a3f37e028610c692c868378e33084bde556a71aa00f24"
   },
   {
+    "file": "src/components/idea-studio.css",
+    "sha256": "6cea4c6f2f011c2bb1469c4f717948b2e982ae909035f2435c5e6e8b0bda7b57"
+  },
+  {
     "file": "src/components/link.css",
     "sha256": "6b76643639bbf8e118af275716cb597d3715a0805060d4bd421a02b1dac94b4a"
   },
@@ -153,7 +157,7 @@
   },
   {
     "file": "src/components/selection-controls.css",
-    "sha256": "f98734971157ecd60ba28c6b13f904730f6d251800bc1928ad40ece59a09f114"
+    "sha256": "f639466726e44299600358404574bd16b742f50ab06cb557b62c6e2171cc5751"
   },
   {
     "file": "src/components/sound.css",

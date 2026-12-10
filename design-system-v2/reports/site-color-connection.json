@@ -1,5 +1,5 @@
 {
-  "css": 3080,
+  "css": 2779,
   "js": 39,
   "svg": 27,
   "files": {
@@ -23,7 +23,7 @@
     "src/components/hero-grillz.css": 1,
     "src/components/home-hero.css": 1,
     "src/components/closing-cta.js": 1,
-    "design-system-v2/components.css": 4,
+    "design-system-v2/components.css": 1,
     "design-system-v2/tags/tags.css": 2,
     "src/components/selection-controls.css": 1,
     "src/components/link.css": 1,

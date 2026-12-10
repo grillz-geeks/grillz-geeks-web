@@ -15,9 +15,9 @@
 }
 :is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) label.gg-layout-selection{position:relative;display:inline-flex;align-items:center;gap:12px}
 :is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection input[type=checkbox]{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
-:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection .gg-checkbox__box{box-sizing:border-box;flex:0 0 20px;margin:0}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection .gg-checkbox__box{box-sizing:border-box;margin:0}
 :is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .gg-layout-selection .gg-checkbox__box svg{display:block;width:75%;height:75%}
-:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator{display:block;box-sizing:border-box;flex:0 0 20px;width:20px;height:20px;padding:0;margin:0;opacity:1}
+:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator{display:block;box-sizing:border-box;padding:0;margin:0;opacity:1}
 :is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator::before,:is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator::after{content:none}
 :is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio]:focus-visible .gg-radio-indicator{box-shadow:0 0 0 4px color-mix(in srgb,var(--gg-color-accent) 40%,transparent)}
 :is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) .artisan-radio[data-gg-selection=radio]{display:flex;align-items:center;gap:12px}

@@ -12524,7 +12524,7 @@
       "file": "src/components/business-identity.css",
       "selector": "#gg2 .ct-root .ct-volume-tiers",
       "property": "grid-template-columns",
-      "value": "repeat(4,minmax(0,1fr))",
+      "value": "repeat(2,minmax(0,1fr))",
       "kind": "grid",
       "context": "Configurador e pedidos",
       "responsive": true,
@@ -12544,7 +12544,7 @@
       "file": "src/components/business-identity.css",
       "selector": "#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier",
       "property": "gap",
-      "value": "0",
+      "value": "2px",
       "kind": "spacing",
       "context": "Configurador e pedidos",
       "responsive": false,
@@ -12554,7 +12554,7 @@
       "file": "src/components/business-identity.css",
       "selector": "#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier",
       "property": "padding",
-      "value": "18px 14px",
+      "value": "14px 16px",
       "kind": "spacing",
       "context": "Configurador e pedidos",
       "responsive": false,
@@ -12574,7 +12574,7 @@
       "file": "src/components/business-identity.css",
       "selector": "#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier",
       "property": "min-height",
-      "value": "142px",
+      "value": "78px",
       "kind": "dimensions",
       "context": "Configurador e pedidos",
       "responsive": false,
@@ -12692,9 +12692,401 @@
     },
     {
       "file": "src/components/business-identity.css",
-      "selector": "#gg2 .ct-root .ct-volume-tiers",
+      "selector": "#gg2#gg2 .ct-root.is-sent .ct-body",
+      "property": "min-height",
+      "value": "0",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root.is-sent .ct-body",
+      "property": "padding",
+      "value": "clamp(32px,6vw,88px) var(--pad) clamp(64px,8vw,120px)",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": [
+        "--pad"
+      ]
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root.is-sent .ct-formcard",
+      "property": "width",
+      "value": "min(100%,980px)",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root.is-sent .ct-formcard",
+      "property": "margin-inline",
+      "value": "auto",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation",
+      "property": "gap",
+      "value": "0",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation",
+      "property": "padding",
+      "value": "clamp(24px,4vw,56px)",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation::before",
+      "property": "right",
+      "value": "0",
+      "kind": "position",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation::before",
+      "property": "top",
+      "value": "0",
+      "kind": "position",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation::before",
+      "property": "width",
+      "value": "38%",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation::before",
+      "property": "height",
+      "value": "45%",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-head",
+      "property": "gap",
+      "value": "20px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-head",
+      "property": "padding-bottom",
+      "value": "clamp(28px,4vw,48px)",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-icon",
+      "property": "width",
+      "value": "72px",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-icon",
+      "property": "height",
+      "value": "72px",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-icon svg",
+      "property": "width",
+      "value": "48px",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-icon svg",
+      "property": "height",
+      "value": "48px",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-head h2",
+      "property": "margin",
+      "value": "0",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-head p",
+      "property": "margin",
+      "value": "0",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-head p",
+      "property": "max-width",
+      "value": "56ch",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
       "property": "grid-template-columns",
-      "value": "repeat(2,minmax(0,1fr))",
+      "value": "repeat(3,minmax(0,1fr))",
+      "kind": "grid",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+      "property": "gap",
+      "value": "20px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+      "property": "width",
+      "value": "100%",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+      "property": "margin",
+      "value": "0",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+      "property": "padding",
+      "value": "24px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket div",
+      "property": "min-width",
+      "value": "0",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket div",
+      "property": "gap",
+      "value": "10px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-next",
+      "property": "margin-top",
+      "value": "clamp(32px,5vw,56px)",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-section-label",
+      "property": "padding-bottom",
+      "value": "20px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx",
+      "property": "grid-template-columns",
+      "value": "48px minmax(0,1fr) auto",
+      "kind": "grid",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx",
+      "property": "gap",
+      "value": "20px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx",
+      "property": "padding",
+      "value": "20px 0",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx .ct-n",
+      "property": "width",
+      "value": "32px",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx .ct-n",
+      "property": "height",
+      "value": "32px",
+      "kind": "dimensions",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-actions",
+      "property": "gap",
+      "value": "12px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-actions",
+      "property": "margin-top",
+      "value": "clamp(28px,4vw,48px)",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-demo",
+      "property": "margin",
+      "value": "24px 0 0",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation-demo",
+      "property": "padding-top",
+      "value": "16px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+      "property": "grid-template-columns",
+      "value": "1fr",
+      "kind": "grid",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket div+div",
+      "property": "padding-top",
+      "value": "14px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/components/business-identity.css",
+      "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx",
+      "property": "grid-template-columns",
+      "value": "36px minmax(0,1fr)",
       "kind": "grid",
       "context": "Configurador e pedidos",
       "responsive": true,
@@ -15338,26 +15730,6 @@
     },
     {
       "file": "src/frame.html",
-      "selector": "SVG / estilo inline",
-      "property": "padding-bottom",
-      "value": "14px",
-      "kind": "spacing",
-      "context": "Compartilhado",
-      "responsive": false,
-      "references": []
-    },
-    {
-      "file": "src/frame.html",
-      "selector": "SVG / estilo inline",
-      "property": "gap",
-      "value": "12px",
-      "kind": "spacing",
-      "context": "Compartilhado",
-      "responsive": false,
-      "references": []
-    },
-    {
-      "file": "src/frame.html",
       "selector": "#gg2 .ct-root",
       "property": "--pad",
       "value": "clamp(16px,2.6vw,44px)",
@@ -16727,6 +17099,16 @@
       "selector": "#gg2 .ct-root .ct-sub2",
       "property": "margin-bottom",
       "value": "-6px",
+      "kind": "spacing",
+      "context": "Configurador e pedidos",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/frame.html",
+      "selector": "#gg2 .ct-root .ct-sub2 small",
+      "property": "margin-left",
+      "value": "8px",
       "kind": "spacing",
       "context": "Configurador e pedidos",
       "responsive": false,
@@ -35525,7 +35907,7 @@
       "file": "src/frame.html",
       "selector": "#gg2 .gg-footer-mega__frame",
       "property": "padding-inline",
-      "value": "6px",
+      "value": "18px",
       "kind": "spacing",
       "context": "Footer",
       "responsive": false,
@@ -35567,6 +35949,26 @@
       "property": "margin",
       "value": "0",
       "kind": "spacing",
+      "context": "Footer",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/frame.html",
+      "selector": "#gg2 .gg-footer-mega__solid",
+      "property": "left",
+      "value": "0",
+      "kind": "position",
+      "context": "Footer",
+      "responsive": false,
+      "references": []
+    },
+    {
+      "file": "src/frame.html",
+      "selector": "#gg2 .gg-footer-mega__solid",
+      "property": "top",
+      "value": "0",
+      "kind": "position",
       "context": "Footer",
       "responsive": false,
       "references": []
@@ -37216,6 +37618,36 @@
       "selector": "SVG / estilo inline",
       "property": "width",
       "value": "${Math.round(value*100)}%",
+      "kind": "dimensions",
+      "context": "Compartilhado",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/frame.html",
+      "selector": "SVG / estilo inline",
+      "property": "left",
+      "value": "${idea.x}%",
+      "kind": "position",
+      "context": "Compartilhado",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/frame.html",
+      "selector": "SVG / estilo inline",
+      "property": "top",
+      "value": "${idea.y}%",
+      "kind": "position",
+      "context": "Compartilhado",
+      "responsive": true,
+      "references": []
+    },
+    {
+      "file": "src/frame.html",
+      "selector": "SVG / estilo inline",
+      "property": "width",
+      "value": "${idea.scale}%",
       "kind": "dimensions",
       "context": "Compartilhado",
       "responsive": true,
@@ -46527,26 +46959,6 @@
     {
       "file": "src/components/selection-controls.css",
       "selector": ":is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator",
-      "property": "width",
-      "value": "20px",
-      "kind": "dimensions",
-      "context": "Compartilhado",
-      "responsive": false,
-      "references": []
-    },
-    {
-      "file": "src/components/selection-controls.css",
-      "selector": ":is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator",
-      "property": "height",
-      "value": "20px",
-      "kind": "dimensions",
-      "context": "Compartilhado",
-      "responsive": false,
-      "references": []
-    },
-    {
-      "file": "src/components/selection-controls.css",
-      "selector": ":is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator",
       "property": "padding",
       "value": "0",
       "kind": "spacing",
@@ -47364,11 +47776,21 @@
     },
     {
       "px": 2,
-      "occurrences": 28,
+      "occurrences": 29,
       "applications": [
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2#gg2 .industry-start-page .industry-design-teeth",
+          "property": "gap",
+          "value": "2px",
+          "kind": "spacing",
+          "context": "Configurador e pedidos",
+          "responsive": false,
+          "references": []
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier",
           "property": "gap",
           "value": "2px",
           "kind": "spacing",
@@ -47411,16 +47833,6 @@
           "selector": ".viz-controls > .form-label",
           "property": "gap",
           "value": "2px 12px",
-          "kind": "spacing",
-          "context": "Compartilhado",
-          "responsive": false,
-          "references": []
-        },
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .prototype-badge",
-          "property": "padding",
-          "value": "2px 10px",
           "kind": "spacing",
           "context": "Compartilhado",
           "responsive": false,
@@ -47628,7 +48040,7 @@
     },
     {
       "px": 6,
-      "occurrences": 74,
+      "occurrences": 73,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -47760,7 +48172,7 @@
     },
     {
       "px": 8,
-      "occurrences": 186,
+      "occurrences": 187,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -47895,7 +48307,7 @@
     },
     {
       "px": 10,
-      "occurrences": 138,
+      "occurrences": 139,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -48271,7 +48683,7 @@
     },
     {
       "px": 16,
-      "occurrences": 172,
+      "occurrences": 174,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -48429,7 +48841,7 @@
     },
     {
       "px": 20,
-      "occurrences": 95,
+      "occurrences": 100,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -48580,7 +48992,7 @@
     },
     {
       "px": 24,
-      "occurrences": 147,
+      "occurrences": 150,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -48712,7 +49124,7 @@
     },
     {
       "px": 28,
-      "occurrences": 48,
+      "occurrences": 50,
       "applications": [
         {
           "file": "src/components/academy.css",
@@ -48828,7 +49240,7 @@
     },
     {
       "px": 32,
-      "occurrences": 25,
+      "occurrences": 27,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -49206,7 +49618,7 @@
     },
     {
       "px": 48,
-      "occurrences": 12,
+      "occurrences": 14,
       "applications": [
         {
           "file": "src/components/academy.js",
@@ -49272,7 +49684,7 @@
     },
     {
       "px": 56,
-      "occurrences": 8,
+      "occurrences": 10,
       "applications": [
         {
           "file": "src/components/academy.css",
@@ -49315,23 +49727,23 @@
           "references": []
         },
         {
-          "file": "src/frame.html",
-          "selector": "#gg2 .svc-root .svc-import",
-          "property": "margin-top",
-          "value": "clamp(36px,5vh,56px)",
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation",
+          "property": "padding",
+          "value": "clamp(24px,4vw,56px)",
           "kind": "spacing",
-          "context": "Compartilhado",
+          "context": "Configurador e pedidos",
           "responsive": true,
           "references": []
         },
         {
-          "file": "src/frame.html",
-          "selector": "#gg2[data-background-variant=\"blueprint-continuum\"] .gg-footer-mega",
-          "property": "margin",
-          "value": "8px 0 56px",
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-next",
+          "property": "margin-top",
+          "value": "clamp(32px,5vw,56px)",
           "kind": "spacing",
-          "context": "Footer",
-          "responsive": false,
+          "context": "Configurador e pedidos",
+          "responsive": true,
           "references": []
         }
       ]
@@ -49374,7 +49786,7 @@
     },
     {
       "px": 64,
-      "occurrences": 13,
+      "occurrences": 14,
       "applications": [
         {
           "file": "src/components/academy.js",
@@ -49407,6 +49819,18 @@
           "references": []
         },
         {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root.is-sent .ct-body",
+          "property": "padding",
+          "value": "clamp(32px,6vw,88px) var(--pad) clamp(64px,8vw,120px)",
+          "kind": "spacing",
+          "context": "Configurador e pedidos",
+          "responsive": true,
+          "references": [
+            "--pad"
+          ]
+        },
+        {
           "file": "src/frame.html",
           "selector": "#gg2 .svc-root .svc-hero",
           "property": "gap",
@@ -49427,16 +49851,6 @@
           "references": [
             "--pad"
           ]
-        },
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .svc-root .svc-shead",
-          "property": "gap",
-          "value": "clamp(24px,4vw,64px)",
-          "kind": "spacing",
-          "context": "Compartilhado",
-          "responsive": true,
-          "references": []
         }
       ]
     },
@@ -49644,8 +50058,20 @@
     },
     {
       "px": 88,
-      "occurrences": 1,
+      "occurrences": 2,
       "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root.is-sent .ct-body",
+          "property": "padding",
+          "value": "clamp(32px,6vw,88px) var(--pad) clamp(64px,8vw,120px)",
+          "kind": "spacing",
+          "context": "Configurador e pedidos",
+          "responsive": true,
+          "references": [
+            "--pad"
+          ]
+        },
         {
           "file": "src/frame.html",
           "selector": "#gg2.is-artisan .stage",
@@ -49824,7 +50250,7 @@
     },
     {
       "px": 120,
-      "occurrences": 6,
+      "occurrences": 7,
       "applications": [
         {
           "file": "src/components/academy.js",
@@ -49847,6 +50273,18 @@
           "context": "Academy e cursos",
           "responsive": false,
           "references": []
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root.is-sent .ct-body",
+          "property": "padding",
+          "value": "clamp(32px,6vw,88px) var(--pad) clamp(64px,8vw,120px)",
+          "kind": "spacing",
+          "context": "Configurador e pedidos",
+          "responsive": true,
+          "references": [
+            "--pad"
+          ]
         },
         {
           "file": "src/frame.html",
@@ -49877,18 +50315,6 @@
           "selector": ".gemsWide",
           "property": "margin",
           "value": "120px var(--pad) 0",
-          "kind": "spacing",
-          "context": "Compartilhado",
-          "responsive": false,
-          "references": [
-            "--pad"
-          ]
-        },
-        {
-          "file": "src/components/closing-cta.js",
-          "selector": ".res",
-          "property": "padding",
-          "value": "160px var(--pad) 120px",
           "kind": "spacing",
           "context": "Compartilhado",
           "responsive": false,
@@ -50108,7 +50534,7 @@
       "property": "min-width",
       "value": "0",
       "kind": "dimensions",
-      "count": 111,
+      "count": 112,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -50218,6 +50644,11 @@
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket div",
           "context": "Configurador e pedidos"
         },
         {
@@ -50710,7 +51141,7 @@
       "property": "margin",
       "value": "0",
       "kind": "spacing",
-      "count": 135,
+      "count": 138,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -50880,6 +51311,21 @@
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2#gg2 .industry-summary .artisan-price-caption",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-head h2",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-head p",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
           "context": "Configurador e pedidos"
         },
         {
@@ -51916,7 +52362,7 @@
       "property": "width",
       "value": "100%",
       "kind": "dimensions",
-      "count": 168,
+      "count": 169,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -52156,6 +52602,11 @@
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2#gg2 .ct-root .ct-submit>div",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
           "context": "Configurador e pedidos"
         },
         {
@@ -53392,6 +53843,11 @@
         },
         {
           "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-actions",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
           "selector": "#gg2#gg2.is-artisan .artisan-fang-toggle",
           "context": "Configurador e pedidos"
         },
@@ -53418,11 +53874,6 @@
         {
           "file": "src/frame.html",
           "selector": "#gg2 .svc-root .svc-import div",
-          "context": "Compartilhado"
-        },
-        {
-          "file": "src/frame.html",
-          "selector": "SVG / estilo inline",
           "context": "Compartilhado"
         },
         {
@@ -54410,7 +54861,7 @@
       "property": "width",
       "value": "48px",
       "kind": "dimensions",
-      "count": 10,
+      "count": 11,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -54431,6 +54882,11 @@
           "file": "src/components/business-identity.css",
           "selector": "#gg2 .bz-arrow",
           "context": "Compartilhado"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-icon svg",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/frame.html",
@@ -54468,7 +54924,7 @@
       "property": "height",
       "value": "48px",
       "kind": "dimensions",
-      "count": 11,
+      "count": 12,
       "applications": [
         {
           "file": "src/components/selected-work.css",
@@ -54489,6 +54945,11 @@
           "file": "src/components/business-identity.css",
           "selector": "#gg2 .bz-arrow",
           "context": "Compartilhado"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-icon svg",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/frame.html",
@@ -56091,7 +56552,7 @@
       "property": "left",
       "value": "0",
       "kind": "position",
-      "count": 65,
+      "count": 66,
       "applications": [
         {
           "file": "src/components/media-cursor.css",
@@ -56251,6 +56712,11 @@
         {
           "file": "src/frame.html",
           "selector": "#gg2 .gg-footer-mega .gg-cad-corners::after",
+          "context": "Footer"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .gg-footer-mega__solid",
           "context": "Footer"
         },
         {
@@ -56424,7 +56890,7 @@
       "property": "top",
       "value": "0",
       "kind": "position",
-      "count": 52,
+      "count": 54,
       "applications": [
         {
           "file": "src/components/media-cursor.css",
@@ -56507,6 +56973,11 @@
           "context": "Academy e cursos"
         },
         {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation::before",
+          "context": "Configurador e pedidos"
+        },
+        {
           "file": "src/frame.html",
           "selector": "#gg2 .svc-root .svc-site",
           "context": "Compartilhado"
@@ -56554,6 +57025,11 @@
         {
           "file": "src/frame.html",
           "selector": "#gg2 .gg-footer-mega__dim",
+          "context": "Footer"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .gg-footer-mega__solid",
           "context": "Footer"
         },
         {
@@ -57425,7 +57901,7 @@
       "property": "gap",
       "value": "20px",
       "kind": "spacing",
-      "count": 27,
+      "count": 30,
       "applications": [
         {
           "file": "src/components/cases-carousel.css",
@@ -57480,6 +57956,21 @@
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2 .industry-review-heading",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-head",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx",
           "context": "Configurador e pedidos"
         },
         {
@@ -57581,7 +58072,7 @@
       "property": "width",
       "value": "32px",
       "kind": "dimensions",
-      "count": 10,
+      "count": 11,
       "applications": [
         {
           "file": "src/components/cases-carousel.css",
@@ -57592,6 +58083,11 @@
           "file": "src/components/academy.js",
           "selector": ".buybar .cta i",
           "context": "Academy e cursos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx .ct-n",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/frame.html",
@@ -57639,7 +58135,7 @@
       "property": "height",
       "value": "32px",
       "kind": "dimensions",
-      "count": 10,
+      "count": 11,
       "applications": [
         {
           "file": "src/components/cases-carousel.css",
@@ -57650,6 +58146,11 @@
           "file": "src/components/academy.js",
           "selector": ".buybar .cta i",
           "context": "Academy e cursos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx .ct-n",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/frame.html",
@@ -57995,7 +58496,7 @@
       "property": "gap",
       "value": "10px",
       "kind": "spacing",
-      "count": 54,
+      "count": 55,
       "applications": [
         {
           "file": "src/components/cases-carousel.css",
@@ -58055,6 +58556,11 @@
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2#gg2#gg2[data-background-variant=\"blueprint-continuum\"] .industry-import-page .industry-start-back",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket div",
           "context": "Configurador e pedidos"
         },
         {
@@ -59014,7 +59520,7 @@
       "property": "padding",
       "value": "24px",
       "kind": "spacing",
-      "count": 10,
+      "count": 11,
       "applications": [
         {
           "file": "src/components/academy.css",
@@ -59025,6 +59531,11 @@
           "file": "src/components/academy.js",
           "selector": ".ipad-preview svg",
           "context": "Academy e cursos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/frame.html",
@@ -59311,7 +59822,7 @@
       "property": "right",
       "value": "0",
       "kind": "position",
-      "count": 35,
+      "count": 36,
       "applications": [
         {
           "file": "src/components/academy.js",
@@ -59337,6 +59848,11 @@
           "file": "src/components/academy.js",
           "selector": ".outcome-chapter::before",
           "context": "Academy e cursos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation::before",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/components/business-identity.css",
@@ -59494,12 +60010,17 @@
       "property": "height",
       "value": "72px",
       "kind": "dimensions",
-      "count": 6,
+      "count": 7,
       "applications": [
         {
           "file": "src/components/academy.js",
           "selector": ".site",
           "context": "Academy e cursos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-icon",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/frame.html",
@@ -62197,7 +62718,7 @@
       "property": "grid-template-columns",
       "value": "1fr",
       "kind": "grid",
-      "count": 27,
+      "count": 28,
       "applications": [
         {
           "file": "src/components/academy.js",
@@ -62242,6 +62763,11 @@
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2 .batch-pricing-layout",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
           "context": "Configurador e pedidos"
         },
         {
@@ -64612,7 +65138,7 @@
       "property": "min-height",
       "value": "0",
       "kind": "dimensions",
-      "count": 48,
+      "count": 49,
       "applications": [
         {
           "file": "src/components/academy.js",
@@ -64667,6 +65193,11 @@
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2#gg2 .batch-clear-link",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root.is-sent .ct-body",
           "context": "Configurador e pedidos"
         },
         {
@@ -65612,7 +66143,7 @@
       "property": "width",
       "value": "20px",
       "kind": "dimensions",
-      "count": 21,
+      "count": 20,
       "applications": [
         {
           "file": "src/components/academy.js",
@@ -65713,11 +66244,6 @@
           "file": "design-system-v2/components.css",
           "selector": ".gg-checkbox__box",
           "context": "Compartilhado"
-        },
-        {
-          "file": "src/components/selection-controls.css",
-          "selector": ":is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator",
-          "context": "Compartilhado"
         }
       ]
     },
@@ -65725,7 +66251,7 @@
       "property": "height",
       "value": "20px",
       "kind": "dimensions",
-      "count": 23,
+      "count": 22,
       "applications": [
         {
           "file": "src/components/academy.js",
@@ -65836,11 +66362,6 @@
           "file": "design-system-v2/components.css",
           "selector": ".gg-checkbox__box",
           "context": "Compartilhado"
-        },
-        {
-          "file": "src/components/selection-controls.css",
-          "selector": ":is(#gg2#gg2#gg2#gg2#gg2,.gg-selection-light) [data-gg-selection=radio] .gg-radio-indicator",
-          "context": "Compartilhado"
         }
       ]
     },
@@ -65943,7 +66464,7 @@
         },
         {
           "file": "src/components/business-identity.css",
-          "selector": "#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation",
           "context": "Configurador e pedidos"
         },
         {
@@ -66930,12 +67451,17 @@
       "property": "padding-top",
       "value": "14px",
       "kind": "spacing",
-      "count": 4,
+      "count": 5,
       "applications": [
         {
           "file": "src/components/academy.js",
           "selector": ".meta div",
           "context": "Academy e cursos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket div+div",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/frame.html",
@@ -67214,12 +67740,17 @@
       "property": "grid-template-columns",
       "value": "repeat(3,minmax(0,1fr))",
       "kind": "grid",
-      "count": 9,
+      "count": 10,
       "applications": [
         {
           "file": "src/components/academy.js",
           "selector": ".outcome-chapter ol",
           "context": "Academy e cursos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-ticket",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/frame.html",
@@ -68104,12 +68635,17 @@
       "property": "max-width",
       "value": "56ch",
       "kind": "dimensions",
-      "count": 1,
+      "count": 2,
       "applications": [
         {
           "file": "src/components/academy.js",
           "selector": "SVG / estilo inline",
           "context": "Academy e cursos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-head p",
+          "context": "Configurador e pedidos"
         }
       ]
     },
@@ -68850,12 +69386,17 @@
       "property": "margin",
       "value": "24px 0 0",
       "kind": "spacing",
-      "count": 2,
+      "count": 3,
       "applications": [
         {
           "file": "src/components/footer.css",
           "selector": "#gg2 .footer-brand p",
           "context": "Footer"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-demo",
+          "context": "Configurador e pedidos"
         },
         {
           "file": "src/frame.html",
@@ -70416,11 +70957,16 @@
       "property": "gap",
       "value": "2px",
       "kind": "spacing",
-      "count": 12,
+      "count": 13,
       "applications": [
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2#gg2 .industry-start-page .industry-design-teeth",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier",
           "context": "Configurador e pedidos"
         },
         {
@@ -71140,11 +71686,16 @@
       "property": "padding-top",
       "value": "16px",
       "kind": "spacing",
-      "count": 2,
+      "count": 3,
       "applications": [
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2 .batch-receipt .batch-receipt-total",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-demo",
           "context": "Configurador e pedidos"
         },
         {
@@ -71397,44 +71948,31 @@
       ]
     },
     {
-      "property": "grid-template-columns",
-      "value": "repeat(4,minmax(0,1fr))",
-      "kind": "grid",
-      "count": 3,
-      "applications": [
-        {
-          "file": "src/components/business-identity.css",
-          "selector": "#gg2 .ct-root .ct-volume-tiers",
-          "context": "Configurador e pedidos"
-        },
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .quad",
-          "context": "Compartilhado"
-        },
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .artisan-metal-grid .artisan-option-list,#gg2 .artisan-tile .artisan-style-grid",
-          "context": "Configurador e pedidos"
-        }
-      ]
-    },
-    {
       "property": "padding",
-      "value": "18px 14px",
+      "value": "14px 16px",
       "kind": "spacing",
-      "count": 1,
+      "count": 3,
       "applications": [
         {
           "file": "src/components/business-identity.css",
           "selector": "#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier",
           "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .note",
+          "context": "Compartilhado"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .project-drawer-body textarea",
+          "context": "Compartilhado"
         }
       ]
     },
     {
       "property": "min-height",
-      "value": "142px",
+      "value": "78px",
       "kind": "dimensions",
       "count": 1,
       "applications": [
@@ -71531,6 +72069,218 @@
         {
           "file": "src/frame.html",
           "selector": "#gg2 .artisan-fang-control",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "padding",
+      "value": "clamp(32px,6vw,88px) var(--pad) clamp(64px,8vw,120px)",
+      "kind": "spacing",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root.is-sent .ct-body",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "width",
+      "value": "min(100%,980px)",
+      "kind": "dimensions",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root.is-sent .ct-formcard",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "margin-inline",
+      "value": "auto",
+      "kind": "spacing",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root.is-sent .ct-formcard",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "padding",
+      "value": "clamp(24px,4vw,56px)",
+      "kind": "spacing",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "width",
+      "value": "38%",
+      "kind": "dimensions",
+      "count": 2,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation::before",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .industry-demo-document",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "height",
+      "value": "45%",
+      "kind": "dimensions",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation::before",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "padding-bottom",
+      "value": "clamp(28px,4vw,48px)",
+      "kind": "spacing",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-head",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "width",
+      "value": "72px",
+      "kind": "dimensions",
+      "count": 4,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-icon",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .artisan-step-panel .artisan-option-circle",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .artisan-rail",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .artisan-field-knob",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "margin-top",
+      "value": "clamp(32px,5vw,56px)",
+      "kind": "spacing",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-next",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "padding-bottom",
+      "value": "20px",
+      "kind": "spacing",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-section-label",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "grid-template-columns",
+      "value": "48px minmax(0,1fr) auto",
+      "kind": "grid",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "padding",
+      "value": "20px 0",
+      "kind": "spacing",
+      "count": 3,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .batch-review-overview",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .batch-review-confirm",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "margin-top",
+      "value": "clamp(28px,4vw,48px)",
+      "kind": "spacing",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation-actions",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "grid-template-columns",
+      "value": "36px minmax(0,1fr)",
+      "kind": "grid",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/components/business-identity.css",
+          "selector": "#gg2#gg2 .ct-root .ct-confirmation .ct-nx",
           "context": "Configurador e pedidos"
         }
       ]
@@ -72981,19 +73731,6 @@
       ]
     },
     {
-      "property": "padding-bottom",
-      "value": "14px",
-      "kind": "spacing",
-      "count": 1,
-      "applications": [
-        {
-          "file": "src/frame.html",
-          "selector": "SVG / estilo inline",
-          "context": "Compartilhado"
-        }
-      ]
-    },
-    {
       "property": "padding",
       "value": "clamp(40px,7vh,80px) var(--pad) clamp(28px,4vh,44px)",
       "kind": "spacing",
@@ -73420,6 +74157,24 @@
         {
           "file": "src/frame.html",
           "selector": "#gg2 .ct-root .ct-sub2",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
+      "property": "margin-left",
+      "value": "8px",
+      "kind": "spacing",
+      "count": 2,
+      "applications": [
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .ct-root .ct-sub2 small",
+          "context": "Configurador e pedidos"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .batch-name svg",
           "context": "Configurador e pedidos"
         }
       ]
@@ -75122,24 +75877,6 @@
       ]
     },
     {
-      "property": "padding",
-      "value": "20px 0",
-      "kind": "spacing",
-      "count": 2,
-      "applications": [
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .batch-review-overview",
-          "context": "Configurador e pedidos"
-        },
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .batch-review-confirm",
-          "context": "Configurador e pedidos"
-        }
-      ]
-    },
-    {
       "property": "gap",
       "value": "16px 32px",
       "kind": "spacing",
@@ -75406,6 +76143,24 @@
       ]
     },
     {
+      "property": "grid-template-columns",
+      "value": "repeat(4,minmax(0,1fr))",
+      "kind": "grid",
+      "count": 2,
+      "applications": [
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .quad",
+          "context": "Compartilhado"
+        },
+        {
+          "file": "src/frame.html",
+          "selector": "#gg2 .artisan-metal-grid .artisan-option-list,#gg2 .artisan-tile .artisan-style-grid",
+          "context": "Configurador e pedidos"
+        }
+      ]
+    },
+    {
       "property": "padding-left",
       "value": "18px",
       "kind": "spacing",
@@ -75464,24 +76219,6 @@
           "file": "src/components/home-hero.css",
           "selector": "#gg2.is-home .header",
           "context": "Header e navegação"
-        }
-      ]
-    },
-    {
-      "property": "padding",
-      "value": "14px 16px",
-      "kind": "spacing",
-      "count": 2,
-      "applications": [
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .note",
-          "context": "Compartilhado"
-        },
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .project-drawer-body textarea",
-          "context": "Compartilhado"
         }
       ]
     },
@@ -76578,19 +77315,6 @@
     },
     {
       "property": "width",
-      "value": "38%",
-      "kind": "dimensions",
-      "count": 1,
-      "applications": [
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .industry-demo-document",
-          "context": "Configurador e pedidos"
-        }
-      ]
-    },
-    {
-      "property": "width",
       "value": "60%",
       "kind": "dimensions",
       "count": 1,
@@ -77289,19 +78013,6 @@
         {
           "file": "src/frame.html",
           "selector": "#gg2 .batch-card-top + .batch-card-heading",
-          "context": "Configurador e pedidos"
-        }
-      ]
-    },
-    {
-      "property": "margin-left",
-      "value": "8px",
-      "kind": "spacing",
-      "count": 1,
-      "applications": [
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .batch-name svg",
           "context": "Configurador e pedidos"
         }
       ]
@@ -79077,29 +79788,6 @@
       ]
     },
     {
-      "property": "width",
-      "value": "72px",
-      "kind": "dimensions",
-      "count": 3,
-      "applications": [
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .artisan-step-panel .artisan-option-circle",
-          "context": "Configurador e pedidos"
-        },
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .artisan-rail",
-          "context": "Configurador e pedidos"
-        },
-        {
-          "file": "src/frame.html",
-          "selector": "#gg2 .artisan-field-knob",
-          "context": "Configurador e pedidos"
-        }
-      ]
-    },
-    {
       "property": "gap",
       "value": "24px 10px",
       "kind": "spacing",
@@ -80692,7 +81380,7 @@
     },
     {
       "property": "padding-inline",
-      "value": "6px",
+      "value": "18px",
       "kind": "spacing",
       "count": 1,
       "applications": [
@@ -81352,6 +82040,45 @@
     {
       "property": "width",
       "value": "${Math.round(value*100)}%",
+      "kind": "dimensions",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/frame.html",
+          "selector": "SVG / estilo inline",
+          "context": "Compartilhado"
+        }
+      ]
+    },
+    {
+      "property": "left",
+      "value": "${idea.x}%",
+      "kind": "position",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/frame.html",
+          "selector": "SVG / estilo inline",
+          "context": "Compartilhado"
+        }
+      ]
+    },
+    {
+      "property": "top",
+      "value": "${idea.y}%",
+      "kind": "position",
+      "count": 1,
+      "applications": [
+        {
+          "file": "src/frame.html",
+          "selector": "SVG / estilo inline",
+          "context": "Compartilhado"
+        }
+      ]
+    },
+    {
+      "property": "width",
+      "value": "${idea.scale}%",
       "kind": "dimensions",
       "count": 1,
       "applications": [
@@ -85581,13 +86308,13 @@
     }
   ],
   "summary": {
-    "declarations": 4657,
-    "uniqueValues": 1474,
+    "declarations": 4698,
+    "uniqueValues": 1486,
     "byKind": {
-      "spacing": 1806,
-      "dimensions": 1821,
-      "grid": 224,
-      "position": 774,
+      "spacing": 1826,
+      "dimensions": 1833,
+      "grid": 227,
+      "position": 780,
       "custom": 32
     }
   }

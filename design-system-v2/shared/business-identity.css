@@ -630,9 +630,9 @@
 
 #gg2#gg2#gg2[data-background-variant="blueprint-continuum"] #gg2-main>.ct-root .ct-rs[aria-checked="true"]{background:linear-gradient(rgba(12,34,102,.06),rgba(12,34,102,.06)),#fff}
 
-/* Approved volume-discount comparison cards. */
-#gg2 .ct-root .ct-volume-tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;padding:18px 14px;min-width:0;min-height:142px;border:1.5px solid #c6cee3;border-radius:18px;box-shadow:none;background:#fff;color:#0c2266;text-align:left;text-transform:none;letter-spacing:normal;font-family:inherit;white-space:normal}
+/* Monthly volume choices in the contact brief. */
+#gg2 .ct-root .ct-volume-tiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;padding:14px 16px;min-width:0;min-height:78px;border:1.5px solid #c6cee3;border-radius:18px;box-shadow:none;background:#fff;color:#0c2266;text-align:left;text-transform:none;letter-spacing:normal;font-family:inherit;white-space:normal}
 #gg2#gg2#gg2 .ct-root .ct-op.ct-volume-tier[aria-checked=true]{background:#0c2266;border:2px solid #0c2266;color:#fff}
 #gg2 .ct-root .ct-volume-range{font-size:14px;font-weight:700}
 #gg2 .ct-root .ct-volume-discount{font-size:32px;line-height:1.2;letter-spacing:-1px;margin:18px 0 2px}
@@ -649,6 +649,32 @@
 #gg2 .ct-root .ct-volume-next b{color:#0c2266;font-weight:700}
 @media(max-width:1100px){#gg2 .ct-root .ct-volume-tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){#gg2 .ct-root .ct-volume-next{flex-direction:column}}
+
+/* Contact confirmation follows the same light, navy and CAD language as the form. */
+#gg2#gg2 .ct-root.is-sent .ct-hero,#gg2#gg2 .ct-root.is-sent .ct-aside{display:none}
+#gg2#gg2 .ct-root.is-sent .ct-body{display:block;min-height:0;padding:clamp(32px,6vw,88px) var(--pad) clamp(64px,8vw,120px)}
+#gg2#gg2 .ct-root.is-sent .ct-formcard{width:min(100%,980px);margin-inline:auto}
+#gg2#gg2 .ct-root .ct-confirmation{position:relative;display:grid;gap:0;overflow:hidden;padding:clamp(24px,4vw,56px);border:1px solid rgba(12,34,102,.18);border-top:6px solid #efb941;border-radius:24px;background:#fff;color:#0c2266;box-shadow:0 24px 64px rgba(12,34,102,.12)}
+#gg2#gg2 .ct-root .ct-confirmation::before{content:"";position:absolute;right:0;top:0;width:38%;height:45%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(239,185,65,.15));opacity:.8}
+#gg2#gg2 .ct-root .ct-confirmation-head{position:relative;display:grid;justify-items:start;gap:20px;padding-bottom:clamp(28px,4vw,48px)}
+#gg2#gg2 .ct-root .ct-confirmation-kicker{color:#53618a}
+#gg2#gg2 .ct-root .ct-confirmation-icon{display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:#d6e8ff;color:#0c2266}
+#gg2#gg2 .ct-root .ct-confirmation-icon svg{display:block;width:48px;height:48px}
+#gg2#gg2 .ct-root .ct-confirmation-head h2{margin:0;font-family:var(--gg-type-display-lg-font-family);font-size:var(--gg-type-display-lg-font-size);font-weight:var(--gg-type-display-lg-font-weight);line-height:var(--gg-type-display-lg-line-height);letter-spacing:var(--gg-type-display-lg-letter-spacing);text-transform:uppercase;color:#0c2266}
+#gg2#gg2 .ct-root .ct-confirmation-head p{margin:0;max-width:56ch;font-size:17px;line-height:1.55;color:#53618a}
+#gg2#gg2 .ct-root .ct-confirmation .ct-ticket{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;width:100%;box-sizing:border-box;margin:0;padding:24px;border:1px solid #c6cee3;border-radius:18px;background:#f3f6fc;color:#0c2266}
+#gg2#gg2 .ct-root .ct-confirmation .ct-ticket div{min-width:0;gap:10px}
+#gg2#gg2 .ct-root .ct-confirmation .ct-ticket b{font-size:16px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+#gg2#gg2 .ct-root .ct-confirmation .ct-ticket .ct-lbl{color:#53618a}
+#gg2#gg2 .ct-root .ct-confirmation .ct-next{margin-top:clamp(32px,5vw,56px)}
+#gg2#gg2 .ct-root .ct-confirmation-section-label{display:block;padding-bottom:20px;color:#53618a}
+#gg2#gg2 .ct-root .ct-confirmation .ct-nx{grid-template-columns:48px minmax(0,1fr) auto;gap:20px;padding:20px 0;border-top:1px solid #c6cee3;color:#0c2266}
+#gg2#gg2 .ct-root .ct-confirmation .ct-nx .ct-n{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#d6e8ff;color:#0c2266}
+#gg2#gg2 .ct-root .ct-confirmation .ct-nx b{font-size:var(--gg-type-heading-md-font-size);font-weight:600}
+#gg2#gg2 .ct-root .ct-confirmation .ct-nx small,#gg2#gg2 .ct-root .ct-confirmation .ct-nx .ct-when{color:#53618a}
+#gg2#gg2 .ct-root .ct-confirmation-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(28px,4vw,48px)}
+#gg2#gg2 .ct-root .ct-confirmation-demo{margin:24px 0 0;padding-top:16px;border-top:1px solid #c6cee3;color:#53618a;font-size:12px}
+@media(max-width:700px){#gg2#gg2 .ct-root .ct-confirmation .ct-ticket{grid-template-columns:1fr}#gg2#gg2 .ct-root .ct-confirmation .ct-ticket div+div{padding-top:14px;border-top:1px solid #c6cee3}#gg2#gg2 .ct-root .ct-confirmation .ct-nx{grid-template-columns:36px minmax(0,1fr)}#gg2#gg2 .ct-root .ct-confirmation .ct-nx .ct-when{grid-column:2}#gg2#gg2 .ct-root .ct-confirmation-actions>*{flex:1 1 100%}}
 
 #gg2#gg2.is-artisan .artisan-order-back{background:transparent;color:#fff;border:2px solid #fff;box-shadow:none;--gg-color-text-primary:#fff;--gg-cad-guide:#fff}
 #gg2.is-artisan .artisan-order-back .gg-button__arrow{order:-1;transform:rotate(225deg)}

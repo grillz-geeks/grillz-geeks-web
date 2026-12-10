@@ -765,17 +765,17 @@
         },
         {
           "file": "src/components/business-identity.css",
-          "line": 655,
+          "line": 681,
           "excerpt": "m:rotate(225deg)} #gg2.is-artisan .artisan-chip-next svg{display:block;margin:auto}  /* Reserve the side rail's 72px width"
         },
         {
           "file": "src/components/business-identity.css",
-          "line": 678,
+          "line": 704,
           "excerpt": "-align:right} #gg2#gg2.is-artisan .artisan-chip-price{white-space:normal;overflow-wrap:anywhere;line-height:1.4} #gg2#gg2."
         },
         {
           "file": "src/components/business-identity.css",
-          "line": 679,
+          "line": 705,
           "excerpt": "g2.is-artisan .artisan-step-panel .artisan-chip-next,#gg2#gg2.is-artisan .artisan-step-panel .artisan-chip-next:disabled{b"
         }
       ],
@@ -961,17 +961,17 @@
       "sourceEvidence": [
         {
           "file": "src/frame.html",
-          "line": 4336,
+          "line": 4352,
           "excerpt": "ue,area=false}={})=>`<label class=\"ct-field\" id=\"ct-w-${id}\">${area?`<textarea id=\"ct-${id}\" name=\"${id}\" placeholder="
         },
         {
           "file": "src/frame.html",
-          "line": 4401,
+          "line": 4450,
           "excerpt": ".key==='Enter'&&e.target.matches('.ct-field input')){e.preventDefault();form.dispatchEvent(new Event('submit',{bubbles"
         },
         {
           "file": "src/frame.html",
-          "line": 4402,
+          "line": 4451,
           "excerpt": "e,cancelable:true}))}};    ctAll('.ct-field input,.ct-field textarea').forEach(input=>input.oninput=()=>{state[input.n"
         },
         {
@@ -1720,7 +1720,7 @@
         },
         {
           "file": "src/components/business-identity.css",
-          "line": 672,
+          "line": 698,
           "excerpt": "g2.is-artisan .artisan-teeth-base .artisan-radio{min-width:0;max-width:100%;white-space:normal;padding:10px 8px;text-align:"
         },
         {
@@ -1891,9 +1891,9 @@
       "sharedImplementation": {
         "status": "shared",
         "sources": [
-          "shared/selection-controls.js",
+          "selection/controls.css",
           "shared/selection-controls.css",
-          "components.template.css"
+          "shared/selection-controls.js"
         ]
       },
       "inheritedTokens": [
@@ -2377,9 +2377,9 @@
       "sharedImplementation": {
         "status": "shared",
         "sources": [
-          "shared/selection-controls.js",
+          "selection/controls.css",
           "shared/selection-controls.css",
-          "components.template.css"
+          "shared/selection-controls.js"
         ]
       },
       "inheritedTokens": [
@@ -6079,8 +6079,18 @@
         },
         {
           "file": "src/components/business-identity.css",
-          "line": 660,
+          "line": 686,
           "excerpt": "}  #gg2#gg2.is-artisan .stage>.row>.tag{border:2px solid rgba(255,255,255,.8);border-radius:999px;background:trans"
+        },
+        {
+          "file": "src/components/idea-studio.css",
+          "line": 6,
+          "excerpt": "ine-height:1.45} #gg2 .idea-studio-badge{padding:5px 8px;border:1px solid #bbcae0;border-radius:99px;white-space:no"
+        },
+        {
+          "file": "src/components/idea-studio.css",
+          "line": 30,
+          "excerpt": "ad{display:block}#gg2 .idea-studio-badge{display:inline-block;margin-top:8px}#gg2 .idea-board{aspect-ratio:1.3}#gg2"
         },
         {
           "file": "src/components/navigation.css",
@@ -6182,17 +6192,17 @@
       "sourceEvidence": [
         {
           "file": "src/frame.html",
-          "line": 4605,
+          "line": 4654,
           "excerpt": "r(--muted)}#gg2 .admin-ui .aq-page .av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-item"
         },
         {
           "file": "src/frame.html",
-          "line": 4615,
+          "line": 4664,
           "excerpt": "3px}#gg2 .admin-ui .aq-page .owner .av{width:24px;height:24px;font-size:10px}#gg2 .admin-ui .aq-page .steps{displ"
         },
         {
           "file": "src/frame.html",
-          "line": 4615,
+          "line": 4664,
           "excerpt": "center}#gg2 .admin-ui .aq-page .cl .av{width:44px;height:44px;font-size:13px}#gg2 .admin-ui .aq-page .cl div{disp"
         },
         {
@@ -6451,12 +6461,12 @@
         },
         {
           "file": "src/components/business-identity.css",
-          "line": 706,
+          "line": 732,
           "excerpt": "an-dock[data-config-step=\"review\"] .table-wrap tbody tr:last-child td{border-bottom:0} #gg2 .artisan-dock[data-confi"
         },
         {
           "file": "src/components/business-identity.css",
-          "line": 707,
+          "line": 733,
           "excerpt": "an-dock[data-config-step=\"review\"] .table-wrap{border-bottom:0} #gg2 .artisan-review-discount-note{flex-basis:100%;m"
         }
       ],
@@ -7307,6 +7317,21 @@
           "excerpt": "(23vw,180px) + 40px);transform:translateX(-50%);font:500 12px/1 var(--gg-font-family-mono);letter-spacing:.16em;c"
         },
         {
+          "file": "src/components/idea-studio.css",
+          "line": 21,
+          "excerpt": "0%;top:50%;width:32%;transform:translate(-50%,-50%);border:1.5px dashed #ecb948;border-radius:5px;cursor:grab;tou"
+        },
+        {
+          "file": "src/components/idea-studio.css",
+          "line": 24,
+          "excerpt": "eft:50%;bottom:-21px;transform:translateX(-50%);white-space:nowrap;padding:2px 5px;background:#102e61;color:#fff;"
+        },
+        {
+          "file": "src/components/idea-studio.css",
+          "line": 45,
+          "excerpt": "dth:22px;height:22px;transform:translate(-50%,-50%);border:2px solid #fff;border-radius:50%;background:#173e8540;"
+        },
+        {
           "file": "src/components/link.css",
           "line": 9,
           "excerpt": "-gg-link-label-x,0%);transform:translate(var(--gg-link-label-shift,0%),-50%)} /* Compact, symmetric corners scale"
@@ -7435,17 +7460,17 @@
       "sourceEvidence": [
         {
           "file": "src/frame.html",
-          "line": 4506,
+          "line": 4555,
           "excerpt": "`,'vs. semana passada',spark(D.meta.spark.new,'var(--s-done)')],    ['prod','Em produção',prod.length,'',`<span clas"
         },
         {
           "file": "src/frame.html",
-          "line": 4507,
+          "line": 4556,
           "excerpt": "n>`,'Design + revisão',spark(D.meta.spark.prod,'var(--s-design)')],    ['wait','Aguardando aprovação',wait.length,''"
         },
         {
           "file": "src/frame.html",
-          "line": 4508,
+          "line": 4557,
           "excerpt": "`,'GG-105 · Northside',spark(D.meta.spark.wait,'var(--s-approve)')],    ['late','Atrasados',lateP.length,'',`<span c"
         },
         {
@@ -7596,7 +7621,7 @@
         },
         {
           "file": "src/frame.html",
-          "line": 4035,
+          "line": 4058,
           "excerpt": "zed pricing data. const artisanFangHistory=new WeakMap(); function fangHistory(){let history=artisanFangHistory.get(s"
         },
         {
@@ -8793,17 +8818,17 @@
       "sourceEvidence": [
         {
           "file": "src/frame.html",
-          "line": 5021,
+          "line": 5070,
           "excerpt": "pt> <script> (() => {   if (window.GGTooltip || window.FloatingUIDOM == null) {     return;   }   const { autoUpdate, c"
         },
         {
           "file": "src/frame.html",
-          "line": 5045,
+          "line": 5094,
           "excerpt": "MENT_NODE       ? target.closest(\"[data-tooltip]\")       : null;   const containsTarget = (trigger, target) =>     target?"
         },
         {
           "file": "src/frame.html",
-          "line": 5050,
+          "line": 5099,
           "excerpt": "gger) =>     trigger.getAttribute(\"data-tooltip\")?.trim() ?? \"\";   const getPlacement = (trigger) => {     const placement"
         }
       ],
@@ -10321,6 +10346,11 @@
           "excerpt": ".batch-pricing-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);gap:48px;margin-top:20px;align-items:start} #gg2 .batch-receipt dl{margin"
         },
         {
+          "file": "src/components/idea-studio.css",
+          "line": 25,
+          "excerpt": "px} #gg2 .idea-adjust{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 18px 0} #gg2 .idea-adjust label{display:grid;gap:4px;font-size:11px;colo"
+        },
+        {
           "file": "src/components/navigation.css",
           "line": 53,
           "excerpt": ".is-home .header{position:relative;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 20px;min-height:72px;z-index:30;}  #gg2.is-artisan > .paper"
@@ -10857,6 +10887,21 @@
           "excerpt": "ht:100%;white-space:nowrap} @media(max-width:520px){#gg2 .gg-home-loader__mark{width:72vw}#gg2 .gg-home-loader__status{t"
         },
         {
+          "file": "src/components/idea-studio.css",
+          "line": 30,
+          "excerpt": "-foot strong{color:#254777} @media(max-width:700px){#gg2 .idea-studio-head{display:block}#gg2 .idea-studio-badge{display"
+        },
+        {
+          "file": "src/components/idea-studio.css",
+          "line": 36,
+          "excerpt": "nset:3vh 3vw;width:min(920px,94vw);max-width:94vw;max-height:94vh;margin:auto;padding:0;border:0;border-radius:20px;back"
+        },
+        {
+          "file": "src/components/idea-studio.css",
+          "line": 42,
+          "excerpt": "io-head{padding-right:60px} @media(max-width:700px){#gg2 .idea-dialog{inset:1vh 1vw;width:98vw;max-width:98vw;max-height"
+        },
+        {
           "file": "src/components/navigation.css",
           "line": 4,
           "excerpt": "content:center;justify-self:center;max-width:none;gap:24px;} #gg2 .header .header-account {justify-self:end;} @media(max"
@@ -11244,6 +11289,11 @@
           "file": "src/components/business-identity.css",
           "line": 648,
           "excerpt": "x;margin-top:24px;padding-top:20px;border-top:1px solid #c6cee3;font-size:12px;color:#53618a} #gg2 .ct-root .ct-volume-next "
+        },
+        {
+          "file": "src/components/business-identity.css",
+          "line": 671,
+          "excerpt": ",1fr) auto;gap:20px;padding:20px 0;border-top:1px solid #c6cee3;color:#0c2266} #gg2#gg2 .ct-root .ct-confirmation .ct-nx .ct"
         },
         {
           "file": "src/components/footer.css",
@@ -12057,12 +12107,12 @@
         },
         {
           "file": "src/frame.html",
-          "line": 4011,
-          "excerpt": "opcionais')}</section>`;} function artisanStyleContent({withStones=true}={}){  const styles=batchEditor?['Polished/Solid','Pineap"
+          "line": 4034,
+          "excerpt": "style.top=idea.y+'%';});  function artisanStyleContent({withStones=true}={}){  const styles=batchEditor?['Polished/Solid','Pineap"
         },
         {
           "file": "src/frame.html",
-          "line": 4015,
+          "line": 4038,
           "excerpt": "'Logo'].includes(current('style'))?styleLogoUpload():''}${current('style')==='Enamel'?field('Cor do esmalte','enamel',current"
         }
       ],
@@ -12164,7 +12214,7 @@
         },
         {
           "file": "src/frame.html",
-          "line": 4254,
+          "line": 4277,
           "excerpt": "=true;  try{   const changed=await revealCustomSelection(origin,()=>{    if(path==='design'){root.dispatchEvent(new CustomEvent('gg"
         }
       ],
@@ -12343,17 +12393,17 @@
       "sourceEvidence": [
         {
           "file": "src/frame.html",
-          "line": 4783,
+          "line": 4832,
           "excerpt": "rks'})}`;break; case 'case':html=`<gg-case-study case-id=\"${escape(s.selectedWorkId||'case-1')}\"></gg-case-study>`;break; c"
         },
         {
           "file": "src/frame.html",
-          "line": 4783,
+          "line": 4832,
           "excerpt": "pe(s.selectedWorkId||'case-1')}\"></gg-case-study>`;break; case 'cad':html=`<section class=\"section\">${head('Industry / Serv"
         },
         {
           "file": "src/frame.html",
-          "line": 5928,
+          "line": 5973,
           "excerpt": "variant=\"blueprint-continuum\"]:has(gg-case-study) .header{position:relative;z-index:3;background:transparent!important;back"
         }
       ],
@@ -12460,17 +12510,17 @@
       "sourceEvidence": [
         {
           "file": "src/frame.html",
-          "line": 6262,
+          "line": 6307,
           "excerpt": "ta o cursor do sistema */ #gg2#gg2.gg-cad-cursor-on gg-about-gallery .ag-lightbox,#gg2#gg2.gg-cad-cursor-on gg-about-galler"
         },
         {
           "file": "src/frame.html",
-          "line": 6262,
+          "line": 6307,
           "excerpt": "bout-gallery .ag-lightbox,#gg2#gg2.gg-cad-cursor-on gg-about-gallery .ag-lightbox *{cursor:auto!important;} #gg2#gg2.gg-cad"
         },
         {
           "file": "src/frame.html",
-          "line": 6263,
+          "line": 6308,
           "excerpt": "*{cursor:auto!important;} #gg2#gg2.gg-cad-cursor-on gg-about-gallery .ag-lightbox .ag-lightbox-close{cursor:pointer!importa"
         }
       ],
@@ -13035,17 +13085,17 @@
       "sourceEvidence": [
         {
           "file": "src/frame.html",
-          "line": 5817,
+          "line": 5862,
           "excerpt": " stickers da Grillz Geeks */ #gg2 .gg-acad-loader{position:absolute;left:0;right:0;z-index:2147480000;overflow:hidden;pointe"
         },
         {
           "file": "src/frame.html",
-          "line": 5820,
+          "line": 5865,
           "excerpt": "4,1);will-change:transform;} #gg2 .gg-acad-loader.is-out{transform:translateY(-101%);} #gg2 .gg-acad-loader__grain{position:"
         },
         {
           "file": "src/frame.html",
-          "line": 5821,
+          "line": 5866,
           "excerpt": "ransform:translateY(-101%);} #gg2 .gg-acad-loader__grain{position:absolute;inset:-50%;opacity:.22;mix-blend-mode:screen;poin"
         },
         {
@@ -13154,7 +13204,7 @@
       "sourceEvidence": [
         {
           "file": "src/frame.html",
-          "line": 4796,
+          "line": 4845,
           "excerpt": "ent.dispatchEvent(new CustomEvent('gg-sound-route',{detail:{page:s.page}})); root.classList.toggle('is-artisan-name',s"
         },
         {
