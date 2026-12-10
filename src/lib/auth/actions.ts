@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getUserRole } from "@/lib/auth/role";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -21,7 +22,10 @@ async function siteOrigin() {
 
 export async function signIn(formData: FormData) {
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({
+  const {
+    data: { user },
+    error,
+  } = await supabase.auth.signInWithPassword({
     email: String(formData.get("email")),
     password: String(formData.get("password")),
   });
@@ -30,7 +34,10 @@ export async function signIn(formData: FormData) {
     return { error: error.message };
   }
 
-  redirect("/app/projects");
+  // client cai em /app/projects; employee e admin caem em /admin
+  // (ver "Login e cargos" no CLAUDE.md).
+  const role = user ? await getUserRole(supabase, user.id) : "client";
+  redirect(role === "client" ? "/app/projects" : "/admin");
 }
 
 export async function signUp(formData: FormData) {
