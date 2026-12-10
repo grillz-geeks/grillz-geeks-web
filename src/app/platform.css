@@ -67,6 +67,9 @@
   --sidebar-ring: var(--gold);
 
   font-family: var(--font-sans), sans-serif;
+
+  /* títulos de Card (shadcn/ui) usam Archivo Black automaticamente */
+  --font-heading: var(--f-display);
 }
 
 .platform-shell .font-display {

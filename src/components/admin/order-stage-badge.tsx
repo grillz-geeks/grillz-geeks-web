@@ -1,20 +1,20 @@
-import { Badge } from "@/components/ui/badge";
+import { ToneBadge } from "@/components/platform/tone-badge";
+import type { StatusTone } from "@/components/platform/status-tone";
 import { ORDER_STAGES, type OrderStage } from "@/lib/mock/admin";
 
-const VARIANT_BY_STAGE: Record<OrderStage, "default" | "secondary" | "outline" | "destructive"> =
-  {
-    newRequest: "outline",
-    inDesign: "secondary",
-    awaitingApproval: "secondary",
-    needsRevision: "destructive",
-    delivered: "default",
-    archived: "outline",
-  };
+export const TONE_BY_STAGE: Record<OrderStage, StatusTone> = {
+  newRequest: "new",
+  inDesign: "design",
+  awaitingApproval: "review",
+  needsRevision: "late",
+  delivered: "done",
+  archived: "muted",
+};
 
 const LABEL_BY_STAGE = Object.fromEntries(
   ORDER_STAGES.map((stage) => [stage.value, stage.label]),
 ) as Record<OrderStage, string>;
 
 export function OrderStageBadge({ stage }: { stage: OrderStage }) {
-  return <Badge variant={VARIANT_BY_STAGE[stage]}>{LABEL_BY_STAGE[stage]}</Badge>;
+  return <ToneBadge tone={TONE_BY_STAGE[stage]}>{LABEL_BY_STAGE[stage]}</ToneBadge>;
 }

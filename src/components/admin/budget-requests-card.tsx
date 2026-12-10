@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Check, CaretDown, PencilSimple, X } from "@phosphor-icons/react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { ToneBadge } from "@/components/platform/tone-badge";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,13 +32,13 @@ function RequestRow({
 }) {
   const statusBadge =
     request.status === "approved" ? (
-      <Badge>Sent to client</Badge>
+      <ToneBadge tone="done">Sent to client</ToneBadge>
     ) : request.status === "rejected" ? (
-      <Badge variant="destructive">Rejected</Badge>
+      <ToneBadge tone="late">Rejected</ToneBadge>
     ) : null;
 
   return (
-    <div className="flex flex-1 flex-wrap items-start justify-between gap-2 rounded-md border p-3">
+    <div className="flex flex-1 flex-wrap items-start justify-between gap-2 rounded-2xl border border-(--sidebar-border) bg-(--lav)/40 p-3">
       <div className="min-w-0 space-y-1.5">
         <div>
           <p className="text-sm font-medium">{request.client}</p>

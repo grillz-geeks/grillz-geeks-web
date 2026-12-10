@@ -1,16 +1,14 @@
-import { Badge } from "@/components/ui/badge";
+import { ToneBadge } from "@/components/platform/tone-badge";
+import type { StatusTone } from "@/components/platform/status-tone";
 import type { OrderPaymentStatus } from "@/lib/mock/admin";
 
-const STATUS_CONFIG: Record<
-  OrderPaymentStatus,
-  { label: string; variant: "default" | "secondary" | "destructive" }
-> = {
-  paid: { label: "Paid", variant: "default" },
-  pending: { label: "Pending", variant: "secondary" },
-  overdue: { label: "Overdue", variant: "destructive" },
+const STATUS_CONFIG: Record<OrderPaymentStatus, { label: string; tone: StatusTone }> = {
+  paid: { label: "Paid", tone: "done" },
+  pending: { label: "Pending", tone: "approve" },
+  overdue: { label: "Overdue", tone: "late" },
 };
 
 export function OrderPaymentStatusBadge({ status }: { status: OrderPaymentStatus }) {
-  const { label, variant } = STATUS_CONFIG[status];
-  return <Badge variant={variant}>{label}</Badge>;
+  const { label, tone } = STATUS_CONFIG[status];
+  return <ToneBadge tone={tone}>{label}</ToneBadge>;
 }

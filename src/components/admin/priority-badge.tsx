@@ -1,6 +1,6 @@
-import { Badge } from "@/components/ui/badge";
+import { ToneBadge } from "@/components/platform/tone-badge";
 
 export function PriorityBadge({ priority }: { priority: "urgent" | "normal" }) {
   if (priority === "normal") return null;
-  return <Badge variant="destructive">Urgent</Badge>;
+  return <ToneBadge tone="late">Urgent</ToneBadge>;
 }

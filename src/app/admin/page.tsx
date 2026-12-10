@@ -1,7 +1,15 @@
+import {
+  Clock,
+  CurrencyCircleDollar,
+  Hourglass,
+  Package,
+  Warning,
+} from "@phosphor-icons/react/ssr";
 import { redirect } from "next/navigation";
 import { BudgetRequestsCard } from "@/components/admin/budget-requests-card";
 import { OrderStageBadge } from "@/components/admin/order-stage-badge";
 import { ProductionBoard } from "@/components/admin/production-board";
+import { BentoTile } from "@/components/platform/bento-tile";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import {
@@ -60,63 +68,26 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-6 p-8">
       <div>
-        <h1 className="text-2xl font-semibold">Dashboard</h1>
+        <h1 className="font-display text-2xl text-(--navy-ink)">Dashboard</h1>
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_1fr] lg:items-stretch">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Awaiting approval
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{awaitingApproval}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Overdue payments
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{overdue}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Orders in production
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{inProduction}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Revenue this month
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{formatCurrency(revenueThisMonth)}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Avg. turnaround
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">
-                {avgTurnaround === null ? "—" : `${avgTurnaround}d`}
-              </p>
-            </CardContent>
-          </Card>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-2 lg:grid-cols-1">
+          <BentoTile
+            tone="navy"
+            className="col-span-2 lg:col-span-1"
+            icon={CurrencyCircleDollar}
+            label="Revenue this month"
+            value={formatCurrency(revenueThisMonth)}
+          />
+          <BentoTile icon={Hourglass} label="Awaiting approval" value={String(awaitingApproval)} />
+          <BentoTile icon={Warning} label="Overdue payments" value={String(overdue)} />
+          <BentoTile icon={Package} label="Orders in production" value={String(inProduction)} />
+          <BentoTile
+            icon={Clock}
+            label="Avg. turnaround"
+            value={avgTurnaround === null ? "—" : `${avgTurnaround}d`}
+          />
         </div>
 
         {isEmployee ? (
@@ -147,7 +118,7 @@ export default async function AdminDashboardPage() {
       </div>
 
       <div className="space-y-3">
-        <h2 className="text-lg font-semibold">Production</h2>
+        <h2 className="font-display text-lg text-(--navy-ink)">Production</h2>
         <ProductionBoard title="Single" segment="single" orders={orders} />
         <ProductionBoard title="Recurrent" segment="recurrent" orders={orders} />
       </div>
