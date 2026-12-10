@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { signUp } from "@/lib/auth/actions";
 import { FormField } from "./form-field";
 import { SubmitButton } from "./submit-button";
 
@@ -16,29 +16,20 @@ export function RegisterForm() {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError(null);
+    setLoading(true);
 
     const formData = new FormData(event.currentTarget);
-    const password = String(formData.get("password"));
-    const confirmPassword = String(formData.get("confirmPassword"));
+    const result = await signUp(formData);
 
-    if (password !== confirmPassword) {
+    setLoading(false);
+
+    if (result?.error === "passwordMismatch") {
       setError(t("Register.passwordMismatch"));
       return;
     }
 
-    setLoading(true);
-    const supabase = createClient();
-    const { error } = await supabase.auth.signUp({
-      email: String(formData.get("email")),
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/auth/confirm?next=/app/projects`,
-      },
-    });
-    setLoading(false);
-
-    if (error) {
-      setError(error.message || t("genericError"));
+    if (result?.error) {
+      setError(result.error || t("genericError"));
       return;
     }
 

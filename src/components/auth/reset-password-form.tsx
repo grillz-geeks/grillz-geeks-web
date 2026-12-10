@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { updatePassword } from "@/lib/auth/actions";
 import { FormField } from "./form-field";
 import { SubmitButton } from "./submit-button";
 
@@ -19,15 +19,12 @@ export function ResetPasswordForm() {
     setLoading(true);
 
     const formData = new FormData(event.currentTarget);
-    const supabase = createClient();
-    const { error } = await supabase.auth.updateUser({
-      password: String(formData.get("newPassword")),
-    });
+    const result = await updatePassword(formData);
 
     setLoading(false);
 
-    if (error) {
-      setError(error.message || t("genericError"));
+    if (result?.error) {
+      setError(result.error || t("genericError"));
       return;
     }
 

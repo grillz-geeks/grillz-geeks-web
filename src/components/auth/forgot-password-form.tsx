@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { requestPasswordReset } from "@/lib/auth/actions";
 import { FormField } from "./form-field";
 import { SubmitButton } from "./submit-button";
 
@@ -17,10 +17,7 @@ export function ForgotPasswordForm() {
     setLoading(true);
 
     const formData = new FormData(event.currentTarget);
-    const supabase = createClient();
-    await supabase.auth.resetPasswordForEmail(String(formData.get("email")), {
-      redirectTo: `${window.location.origin}/auth/confirm?next=/reset-password`,
-    });
+    await requestPasswordReset(formData);
 
     setLoading(false);
     // Mostramos a mesma mensagem de sucesso mesmo se o email não existir
