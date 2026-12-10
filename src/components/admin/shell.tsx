@@ -6,8 +6,7 @@ import {
   Gauge,
   Receipt,
   UsersThree,
-} from "@phosphor-icons/react";
-import Image from "next/image";
+} from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
 import { Mascot } from "@/components/platform/mascot";
 import { NavLink } from "@/components/platform/nav-link";
@@ -38,6 +37,14 @@ const NAV_ITEMS = [
   { href: "/admin/company", label: "Company", icon: Buildings, roles: ["admin"] },
 ] as const;
 
+/**
+ * Casca da Área administrativa — markup e classes literais do artefato
+ * Admin aprovado pela Thais (.app-shell / .sidebar / .sidebar-header /
+ * .sidebar-nav / .px-edge / .mascot / .main / .page), ver
+ * src/app/admin/admin-theme.css. O artefato original tem um seletor
+ * de "viewing as" (pra testar os 3 perfis sem precisar logar de
+ * verdade) que não existe aqui porque já temos login real.
+ */
 export function AdminShell({
   email,
   role,
@@ -55,18 +62,18 @@ export function AdminShell({
   const name = displayNameFromEmail(email);
 
   return (
-    <div className="platform-shell flex h-screen bg-background text-foreground">
-      <aside className="relative flex w-64 shrink-0 flex-col overflow-hidden border-r border-(--sidebar-border) bg-(--sidebar)">
-        <div className="flex items-center gap-2 px-5 py-5">
-          <Image src="/brand/logo-mark.svg" alt="Grillz Geeks" width={32} height={26} />
-          <span className="font-display text-sm text-(--navy-ink)">GRILLZ GEEKS</span>
+    <div className="admin-shell app-shell" data-view={role === "admin" ? "admin" : "collab"}>
+      <aside className="sidebar">
+        <div className="sidebar-header">
+          {/* eslint-disable-next-line @next/next/no-img-element -- precisa ser um <img class="logo"> de verdade pro CSS literal do artefato (.sidebar-header .logo) bater */}
+          <img className="logo" src="/brand/logo-mark.svg" alt="Grillz Geeks" />
+          <div className="sidebar-user-info">
+            <p className="sidebar-user-name">{name}</p>
+            <p className="sidebar-user-email">{email}</p>
+          </div>
         </div>
 
-        <p className="px-5 pb-2 font-mono-platform text-[11px] tracking-wide text-(--navy-ink)/40">
-          [ menu ]
-        </p>
-
-        <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3">
+        <nav className="sidebar-nav">
           {navItems.map((item) => (
             <NavLink
               key={item.href}
@@ -78,7 +85,7 @@ export function AdminShell({
           ))}
         </nav>
 
-        <div className="h-16 shrink-0 px-3">
+        <div className="px-edge" data-px data-mode="corner">
           <PixelEdge
             mode="corner"
             cols={11}
@@ -91,18 +98,12 @@ export function AdminShell({
           />
         </div>
 
-        <div className="border-t border-(--sidebar-border) p-4">
-          <Mascot />
-        </div>
+        <Mascot />
       </aside>
 
-      <main className="flex-1 overflow-y-auto">
-        <Topbar
-          crumb={activeItem?.label ?? "Dashboard"}
-          userName={name}
-          userSubtitle={role === "admin" ? "Admin" : "Employee"}
-        />
-        {children}
+      <main className="main">
+        <Topbar userName={name} userSubtitle={role === "admin" ? "Admin" : "Employee"} />
+        <div className="page">{children}</div>
       </main>
     </div>
   );

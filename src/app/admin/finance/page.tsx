@@ -30,7 +30,7 @@ function MyPayouts({ email }: { email: string }) {
   const payout = collaborator ? mockCollaboratorPayouts[collaborator.id] : undefined;
 
   return (
-    <div className="space-y-6 p-8">
+    <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">My payouts</h1>
         <p className="text-muted-foreground">
@@ -136,7 +136,7 @@ export default async function AdminFinancePage() {
     .reduce((s, o) => s + o.paymentAmount, 0);
 
   return (
-    <div className="space-y-6 p-8">
+    <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Invoices</h1>
         <p className="text-muted-foreground">Financial overview, receivables and invoice documents.</p>

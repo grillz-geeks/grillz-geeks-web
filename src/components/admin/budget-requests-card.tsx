@@ -1,28 +1,27 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, Check, CaretDown, PencilSimple, X } from "@phosphor-icons/react";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ToneBadge } from "@/components/platform/tone-badge";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "@/components/ui/sheet";
+import { File } from "@phosphor-icons/react/dist/ssr";
+import { Badge } from "@/components/platform/badge";
+import { BentoTile } from "@/components/platform/bento-tile";
 import type { MockBudgetRequest } from "@/lib/mock/admin";
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "BRL" }).format(value);
 }
 
+function daysSince(dateStr: string) {
+  return Math.floor((Date.now() - new Date(dateStr).getTime()) / 86400000);
+}
+
+/**
+ * Card de um orçamento recebido, dentro da gaveta "All budget requests"
+ * (.bq / .bq-head / .bq-meta / .bq-sum / .bq-foot, classes literais do
+ * artefato aprovado). O artefato também mostra uma miniatura da arcada
+ * com as peças pedidas (.bq-prev) — isso ainda não foi portado (é um
+ * gerador de SVG 3D parecido com o do PixelEdge, só que bem maior) e
+ * fica pra uma tarefa separada.
+ */
 function RequestRow({
   request,
   onDecide,
@@ -30,58 +29,66 @@ function RequestRow({
   request: MockBudgetRequest;
   onDecide: (id: string, status: "approved" | "rejected") => void;
 }) {
-  const statusBadge =
-    request.status === "approved" ? (
-      <ToneBadge tone="done">Sent to client</ToneBadge>
-    ) : request.status === "rejected" ? (
-      <ToneBadge tone="late">Rejected</ToneBadge>
-    ) : null;
+  const pending = request.status === "pending";
+  const age = daysSince(request.receivedAt);
+  const stale = pending && age > 7;
 
   return (
-    <div className="flex flex-1 flex-wrap items-start justify-between gap-2 rounded-2xl border border-(--sidebar-border) bg-(--lav)/40 p-3">
-      <div className="min-w-0 space-y-1.5">
+    <article className={stale ? "bq stale" : "bq"}>
+      <header className="bq-head">
         <div>
-          <p className="text-sm font-medium">{request.client}</p>
-          <p className="text-xs text-muted-foreground">{request.summary}</p>
+          <h4>{request.client}</h4>
+          <div className="bq-meta">
+            <span className="bq-src">{request.source === "site" ? "Website" : "Manual"}</span>
+            <span>{request.receivedAt}</span>
+          </div>
         </div>
-        <Badge variant="outline">{request.source === "site" ? "Website" : "Manual"}</Badge>
-      </div>
-      <div className="shrink-0 space-y-2 text-right">
+        {pending ? (
+          <span className={stale ? "bq-age late" : "bq-age"}>
+            {stale ? `${age} days waiting` : age === 0 ? "Today" : `${age}d ago`}
+          </span>
+        ) : null}
+      </header>
+      <p className="bq-sum">{request.summary}</p>
+      <footer className="bq-foot">
         <div>
-          <p className="text-sm font-medium">{formatCurrency(request.value)}</p>
-          <p className="text-xs text-muted-foreground">{request.receivedAt}</p>
+          <small>Estimate</small>
+          <b>{formatCurrency(request.value)}</b>
         </div>
-        {statusBadge ?? (
-          <DropdownMenu>
-            <DropdownMenuTrigger
-              render={
-                <button type="button" className="inline-flex items-center gap-1 text-sm font-medium text-primary">
-                  Actions
-                  <CaretDown className="size-3.5" />
-                </button>
-              }
-            />
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => onDecide(request.id, "approved")}>
-                <Check />
-                Approve &amp; send
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <PencilSimple />
-                Review
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => onDecide(request.id, "rejected")}>
-                <X />
+        <div className="bq-act">
+          {request.status === "approved" ? (
+            <Badge tone="done">Sent to client</Badge>
+          ) : request.status === "rejected" ? (
+            <Badge tone="late">Rejected</Badge>
+          ) : (
+            <>
+              <button type="button" className="btn btn-sm bq-approve" onClick={() => onDecide(request.id, "approved")}>
+                Approve
+              </button>
+              <button type="button" className="btn btn-sm btn-outline">
+                Edit
+              </button>
+              <button
+                type="button"
+                className="btn btn-sm btn-ghost bq-rej"
+                onClick={() => onDecide(request.id, "rejected")}
+              >
                 Reject
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        )}
-      </div>
-    </div>
+              </button>
+            </>
+          )}
+        </div>
+      </footer>
+    </article>
   );
 }
 
+/**
+ * Tile "Budget requests" do dashboard + a gaveta que abre com todos os
+ * pedidos (.drawer-overlay / .drawer-panel, classes literais). No
+ * artefato aprovado não existe uma lista separada de orçamentos na
+ * tela — só esse tile (que muda de cor conforme o estado) e a gaveta.
+ */
 export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[] }) {
   const [items, setItems] = useState(requests);
   const [open, setOpen] = useState(false);
@@ -90,44 +97,40 @@ export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[]
     setItems((current) => current.map((r) => (r.id === id ? { ...r, status } : r)));
   }
 
-  const visible = items.slice(0, 3);
+  const pending = items.filter((r) => r.status === "pending");
+  const oldest = pending.reduce((max, r) => Math.max(max, daysSince(r.receivedAt)), 0);
+  const tone = pending.length === 0 ? "done" : oldest > 7 ? "late" : "approve";
+  const sub = pending.length === 0 ? "All caught up" : oldest > 7 ? `Oldest waiting ${oldest} days` : "Awaiting your review";
 
   return (
     <>
-      <Card className="flex-1 p-0">
-        <CardHeader className="flex-row items-center gap-2 space-y-0 pt-4">
-          <CardTitle className="text-base">Budget requests</CardTitle>
-          <Badge variant="secondary" className="rounded-full">
-            {items.length}
-          </Badge>
-        </CardHeader>
-        <CardContent className="flex flex-1 flex-col gap-2.5 pb-4">
-          {visible.map((request) => (
-            <RequestRow key={request.id} request={request} onDecide={decide} />
-          ))}
-          {items.length > 3 && (
-            <button
-              type="button"
-              onClick={() => setOpen(true)}
-              className="inline-flex w-fit items-center gap-1 text-sm font-medium text-primary"
-            >
-              See all
-              <ArrowRight className="size-3.5" />
-            </button>
-          )}
-        </CardContent>
-      </Card>
+      <BentoTile
+        tone={tone}
+        icon={File}
+        label="Budget requests"
+        value={pending.length}
+        sub={sub}
+        goLabel="View all"
+        onClick={() => setOpen(true)}
+      />
 
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent className="flex flex-col gap-3 overflow-y-auto p-6">
-          <SheetHeader className="p-0">
-            <SheetTitle>All budget requests</SheetTitle>
-          </SheetHeader>
-          {items.map((request) => (
-            <RequestRow key={request.id} request={request} onDecide={decide} />
-          ))}
-        </SheetContent>
-      </Sheet>
+      <div className="drawer-overlay" hidden={!open} onClick={() => setOpen(false)}>
+        <div className="drawer-panel" onClick={(e) => e.stopPropagation()}>
+          <div className="drawer-header">
+            <h2 className="card-title" style={{ fontSize: 18 }}>
+              All budget requests
+            </h2>
+            <button type="button" className="icon-only" aria-label="Close" onClick={() => setOpen(false)}>
+              ×
+            </button>
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+            {items.map((request) => (
+              <RequestRow key={request.id} request={request} onDecide={decide} />
+            ))}
+          </div>
+        </div>
+      </div>
     </>
   );
 }

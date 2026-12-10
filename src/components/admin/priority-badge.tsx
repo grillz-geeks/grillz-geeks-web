@@ -1,6 +1,7 @@
-import { ToneBadge } from "@/components/platform/tone-badge";
+import { Badge } from "@/components/platform/badge";
 
+/** Igual ao priorityBadge() do artefato: só mostra algo quando é urgente. */
 export function PriorityBadge({ priority }: { priority: "urgent" | "normal" }) {
   if (priority === "normal") return null;
-  return <ToneBadge tone="late">Urgent</ToneBadge>;
+  return <Badge variant="destructive">Urgent</Badge>;
 }

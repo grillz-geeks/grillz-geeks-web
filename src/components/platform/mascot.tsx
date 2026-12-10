@@ -1,14 +1,14 @@
-import Image from "next/image";
-
 /**
- * Mascote da sidebar, com legenda escrita à mão (fonte Caveat) — parte do
- * visual novo da plataforma aprovado pela Thais (ver CLAUDE.md).
+ * Mascote da sidebar (.mascot, classe literal do artefato aprovado).
+ * O artefato tem uma regra CSS pra uma legenda manuscrita (.mascot .cap,
+ * fonte Caveat) mas ela não é usada no HTML final de nenhum dos dois
+ * artefatos aprovados — por isso não renderizamos nenhuma legenda aqui.
  */
-export function Mascot({ caption = "let's make smiles!" }: { caption?: string }) {
+export function Mascot() {
   return (
-    <div className="flex items-end gap-2">
-      <Image src="/brand/mascot.png" alt="" width={48} height={50} className="shrink-0" />
-      <p className="font-caveat text-lg leading-none text-(--navy) -rotate-6">{caption}</p>
+    <div className="mascot" aria-hidden="true">
+      {/* eslint-disable-next-line @next/next/no-img-element -- imagem decorativa pequena, sem necessidade de otimização do next/image */}
+      <img alt="" src="/brand/mascot.png" />
     </div>
   );
 }

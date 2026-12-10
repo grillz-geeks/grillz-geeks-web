@@ -13,8 +13,9 @@ const geistMono = Geist_Mono({
 
 /**
  * Fontes da plataforma logada (visual "PLATFORM SKIN v2", ver CLAUDE.md).
- * Só são usadas dentro de .platform-shell (src/app/platform.css) — o
- * site público continua com a Manrope acima.
+ * Só são usadas dentro de .admin-shell / .client-shell (CSS literal dos
+ * artefatos, em src/app/admin/admin-theme.css e src/app/app/client-theme.css)
+ * — o site público continua com a Manrope acima.
  */
 const archivoBlack = Archivo_Black({
   variable: "--font-archivo-black",

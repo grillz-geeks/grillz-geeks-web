@@ -9,21 +9,16 @@ type NavLinkProps = {
   active: boolean;
 };
 
-/** Item de navegação da sidebar, com ponto dourado quando ativo. */
+/**
+ * Item de navegação da sidebar — classes literais do artefato
+ * (.nav-link / .nav-link.active). O ponto dourado de "ativo" vem do
+ * CSS (::after em .nav-link.active), não precisa desenhar aqui.
+ */
 export function NavLink({ href, label, icon: Icon, active }: NavLinkProps) {
   return (
-    <Link
-      href={href}
-      className={cn(
-        "relative flex items-center gap-2.5 rounded-full px-4 py-2.5 text-sm font-medium transition-colors",
-        active
-          ? "bg-(--navy) text-white"
-          : "text-(--navy-ink)/70 hover:bg-(--lav-2) hover:text-(--navy-ink)",
-      )}
-    >
-      <Icon className="size-4 shrink-0" />
-      <span className="truncate">{label}</span>
-      {active ? <span className="nav-active-dot ml-auto size-1.5 shrink-0 rounded-full" /> : null}
+    <Link href={href} className={cn("nav-link", active && "active")}>
+      <Icon className="icon size-4 shrink-0" />
+      <span className="nav-label truncate">{label}</span>
     </Link>
   );
 }

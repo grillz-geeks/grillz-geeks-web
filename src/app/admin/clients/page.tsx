@@ -18,9 +18,9 @@ export default async function AdminClientsPage() {
   if (currentUser?.role !== "admin") redirect("/admin");
 
   return (
-    <div className="space-y-6 p-8">
+    <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold">Clients</h1>
+        <h1 className="font-display text-2xl text-(--navy-ink)">Clients</h1>
         <p className="text-sm text-muted-foreground">
           Everyone who has requested a budget or placed an order.
         </p>
@@ -30,11 +30,11 @@ export default async function AdminClientsPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Client</TableHead>
-              <TableHead>Segment</TableHead>
-              <TableHead>Orders</TableHead>
-              <TableHead>Total spent</TableHead>
-              <TableHead>Last activity</TableHead>
+              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Client</TableHead>
+              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Segment</TableHead>
+              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Orders</TableHead>
+              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Total spent</TableHead>
+              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Last activity</TableHead>
               <TableHead />
             </TableRow>
           </TableHeader>

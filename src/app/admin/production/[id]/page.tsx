@@ -37,7 +37,7 @@ export default async function OrderDetailPage({
   }
 
   return (
-    <div className="space-y-6 p-8">
+    <div className="space-y-6">
       <div>
         <BackLink href="/admin" label="Back to production" />
         <div className="mt-2 flex flex-wrap items-center gap-3">

@@ -2,8 +2,8 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Botão redondo de ícone da topbar (notificações, etc.), com um ponto
- * dourado opcional pra indicar novidade.
+ * Botão redondo de ícone da topbar (.roundbtn / .dot, classes literais
+ * do artefato aprovado — ver src/app/admin/admin-theme.css).
  */
 export function RoundIconButton({
   className,
@@ -11,21 +11,9 @@ export function RoundIconButton({
   ...props
 }: ComponentProps<"button"> & { showDot?: boolean }) {
   return (
-    <button
-      type="button"
-      className={cn(
-        "relative flex size-9 shrink-0 items-center justify-center rounded-full border border-(--sidebar-border) bg-white text-(--navy) transition-colors hover:bg-(--lav-2)",
-        className,
-      )}
-      {...props}
-    >
+    <button type="button" className={cn("roundbtn", className)} {...props}>
       {props.children}
-      {showDot ? (
-        <i
-          aria-hidden="true"
-          className="absolute top-1 right-1 size-2 rounded-full bg-(--gold) ring-2 ring-white"
-        />
-      ) : null}
+      {showDot ? <i aria-hidden="true" className="dot" /> : null}
     </button>
   );
 }

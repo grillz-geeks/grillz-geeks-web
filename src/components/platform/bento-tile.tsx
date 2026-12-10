@@ -1,39 +1,56 @@
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import type { ComponentType } from "react";
 import { cn } from "@/lib/utils";
 
 type BentoTileProps = {
   label: string;
-  value: string;
+  value: string | number;
+  sub?: string;
   icon?: ComponentType<{ className?: string }>;
-  tone?: "default" | "navy";
+  tone?: "plain" | "navy" | "approve" | "late" | "design" | "done" | "review" | "wide";
+  goLabel?: string;
+  onClick?: () => void;
   className?: string;
 };
 
-/** Cartão "bento" de KPI (Dashboard), no visual novo da plataforma. */
-export function BentoTile({ label, value, icon: Icon, tone = "default", className }: BentoTileProps) {
-  const isNavy = tone === "navy";
-  return (
-    <div
-      className={cn(
-        "noise-block relative flex flex-col justify-between gap-4 overflow-hidden rounded-3xl p-5",
-        isNavy ? "bg-(--navy) text-white" : "border border-(--sidebar-border) bg-card text-card-foreground",
-        className,
-      )}
-    >
-      <div className="flex items-start justify-between gap-2">
-        <p
-          className={cn(
-            "font-mono-platform text-xs",
-            isNavy ? "text-white/70" : "text-muted-foreground",
-          )}
-        >
-          {label}
-        </p>
+/**
+ * Tile "bento" de KPI — markup e classes literais do artefato aprovado
+ * (.tile / .tile-top / .k / .ico / .v / .sub, ver
+ * src/app/admin/admin-theme.css). Quando tem `onClick`, vira um botão
+ * com a setinha ".tile-go" que aparece no hover (usado no tile de
+ * "Budget requests", que abre a gaveta com todos os pedidos).
+ */
+export function BentoTile({ label, value, sub, icon: Icon, tone = "plain", goLabel, onClick, className }: BentoTileProps) {
+  const content = (
+    <>
+      <div className="tile-top">
+        <span className="k">{label}</span>
         {Icon ? (
-          <Icon className={cn("size-4", isNavy ? "text-(--gold)" : "text-(--navy)/60")} />
+          <span className="ico">
+            <Icon className="icon" />
+          </span>
         ) : null}
       </div>
-      <p className={cn("font-display text-3xl", isNavy ? "text-(--gold)" : "text-(--navy)")}>{value}</p>
-    </div>
+      <div>
+        <div className="v">{value}</div>
+        {sub ? <div className="sub">{sub}</div> : null}
+      </div>
+      {goLabel ? (
+        <span className="tile-go">
+          {goLabel}
+          <ArrowRight className="icon" />
+        </span>
+      ) : null}
+    </>
   );
+
+  if (onClick) {
+    return (
+      <button type="button" className={cn("tile", tone, "tile-btn", className)} onClick={onClick}>
+        {content}
+      </button>
+    );
+  }
+
+  return <div className={cn("tile", tone, className)}>{content}</div>;
 }

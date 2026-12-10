@@ -1,13 +1,7 @@
 "use client";
 
-import { CaretDown, SignOut } from "@phosphor-icons/react";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
+import { SignOut } from "@phosphor-icons/react/dist/ssr";
+import { useId, useState } from "react";
 import { signOut } from "@/lib/auth/actions";
 
 function initialsFromName(name: string) {
@@ -18,42 +12,43 @@ function initialsFromName(name: string) {
 }
 
 /**
- * Pílula de usuário da topbar: avatar + nome/email, com um menu simples
- * (por enquanto só "Log out" — o painel completo, com troca de visão
- * etc., é uma tarefa separada).
+ * Pílula de usuário da topbar (.userwrap / .userpill / .usermenu,
+ * classes literais do artefato aprovado). O menu por enquanto só tem
+ * "Log out" — o painel completo (troca de visão etc.) é uma tarefa
+ * separada (ver task #30).
  */
 export function UserPill({ name, subtitle }: { name: string; subtitle: string }) {
+  const [open, setOpen] = useState(false);
+  const menuId = useId();
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <button
-            type="button"
-            className="flex h-9 items-center gap-2 rounded-full border border-(--sidebar-border) bg-white pr-3 pl-1 text-left"
-          >
-            <Avatar>
-              <AvatarFallback className="bg-(--navy) font-mono-platform text-xs text-white">
-                {initialsFromName(name)}
-              </AvatarFallback>
-            </Avatar>
-            <span className="min-w-0">
-              <span className="block truncate text-xs font-semibold leading-tight text-(--navy-ink)">
-                {name}
-              </span>
-              <span className="block truncate text-[11px] leading-tight text-(--navy-ink)/55">
-                {subtitle}
-              </span>
-            </span>
-            <CaretDown className="size-3 shrink-0 text-(--navy-ink)/50" />
-          </button>
-        }
-      />
-      <DropdownMenuContent align="end" className="w-48">
-        <DropdownMenuItem onClick={() => signOut()}>
-          <SignOut />
+    <div className="userwrap">
+      <button
+        type="button"
+        className="userpill"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={menuId}
+        onClick={() => setOpen((v) => !v)}
+        onBlur={() => setOpen(false)}
+      >
+        <span className="av">{initialsFromName(name)}</span>
+        <div>
+          <b>{name}</b>
+          <small>{subtitle}</small>
+        </div>
+      </button>
+      <div id={menuId} className="usermenu" role="menu" hidden={!open}>
+        <button
+          type="button"
+          className="dropdown-item"
+          onMouseDown={(e) => e.preventDefault()}
+          onClick={() => signOut()}
+        >
+          <SignOut className="icon" />
           Log out
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+        </button>
+      </div>
+    </div>
   );
 }
