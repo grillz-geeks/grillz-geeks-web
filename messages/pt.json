@@ -119,7 +119,22 @@
     "title": "Academy — Matrícula"
   },
   "DesignYourGrillzPage": {
-    "title": "Monte Seu Grillz"
+    "title": "Monte Seu Grillz",
+    "intro": "Escolha os dentes, o estilo e o metal — nosso designer confirma o preço final no seu orçamento.",
+    "notesLabel": "Observações (opcional)",
+    "notesPlaceholder": "Mais alguma coisa que devemos saber…",
+    "reviewCta": "Revisar",
+    "reviewTitle": "Revise seu briefing",
+    "teethLabel": "Dentes",
+    "finishLabel": "Metal · acabamento · pedras",
+    "priceLabel": "Preço estimado",
+    "priceCustom": "Sem prévia de preço · arte personalizada é orçada pelo nosso designer",
+    "nameLabel": "Nome",
+    "emailLabel": "E-mail",
+    "backCta": "Voltar ao seletor",
+    "submitCta": "Solicitar orçamento",
+    "doneTitle": "Solicitação enviada ✓",
+    "doneBody": "Vamos preparar um orçamento e retornar em breve."
   },
   "DesignYourClientsGrillzPage": {
     "title": "Monte o Grillz do Seu Cliente"

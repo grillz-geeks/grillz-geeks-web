@@ -1,32 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useReducer, useState, type FormEvent } from "react";
 import { Upload, SlidersHorizontal } from "@phosphor-icons/react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { ToothSelector } from "./tooth-selector";
+import { estimate, money } from "@/lib/ggx/design-estimate";
+import { INITIAL_SELECTOR_STATE, selectorReducer } from "@/lib/ggx/tooth-selector-state";
 
 type Mode = "describe" | "upload" | "selector";
-
-const STYLE_GROUPS = [
-  { label: "Basic styles", options: ["Plain", "Open Face", "Bar", "Filler"] },
-  { label: "Simple customs", options: ["Lettering", "Logo", "Flame", "Tribal"] },
-  {
-    label: "Complex customs",
-    options: [
-      "Stone Inlay",
-      "Single Stone",
-      "Iced Out",
-      "Iced Out Solitaire",
-      "Iced out stone inlay",
-      "Mosaic Setting",
-      "Sculpted",
-      "Filigree Ornaments",
-    ],
-  },
-];
 
 /**
  * Formulário ainda não ligado ao banco de dados — por enquanto só
@@ -35,11 +19,20 @@ const STYLE_GROUPS = [
 export function NewProjectForm() {
   const [mode, setMode] = useState<Mode>("describe");
   const [submitted, setSubmitted] = useState(false);
+  const [reviewing, setReviewing] = useState(false);
+  const [selector, dispatch] = useReducer(selectorReducer, INITIAL_SELECTOR_STATE);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (mode === "selector" && !reviewing) {
+      setReviewing(true);
+      return;
+    }
     setSubmitted(true);
   }
+
+  const teeth = selector.top.length + selector.bot.length + Object.keys(selector.gaps).length;
+  const est = estimate(selector);
 
   if (submitted) {
     return (
@@ -126,58 +119,9 @@ export function NewProjectForm() {
         </>
       )}
 
-      {mode === "selector" && (
+      {mode === "selector" && !reviewing && (
         <>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="space-y-1.5">
-              <Label>Arch</Label>
-              <Select defaultValue="top">
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="top">Top</SelectItem>
-                  <SelectItem value="bottom">Bottom</SelectItem>
-                  <SelectItem value="both">Top &amp; Bottom</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <Label>Style</Label>
-              <Select>
-                <SelectTrigger>
-                  <SelectValue placeholder="Choose a style" />
-                </SelectTrigger>
-                <SelectContent>
-                  {STYLE_GROUPS.map((group) => (
-                    <div key={group.label}>
-                      <p className="px-2 py-1.5 text-xs font-medium text-muted-foreground">
-                        {group.label}
-                      </p>
-                      {group.options.map((option) => (
-                        <SelectItem key={option} value={option}>
-                          {option}
-                        </SelectItem>
-                      ))}
-                    </div>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <Label>Stones</Label>
-              <Select defaultValue="none">
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="none">No stones</SelectItem>
-                  <SelectItem value="zirconia">Zirconia</SelectItem>
-                  <SelectItem value="diamond">Diamond</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-          </div>
+          <ToothSelector state={selector} dispatch={dispatch} />
           <div className="space-y-1.5">
             <Label htmlFor="selector-notes">Notes (optional)</Label>
             <Textarea
@@ -190,8 +134,41 @@ export function NewProjectForm() {
         </>
       )}
 
+      {mode === "selector" && reviewing && (
+        <div className="max-w-xl rounded-lg border bg-card p-6 text-sm">
+          <p className="font-medium">Review your brief</p>
+          <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+            <div>
+              <dt className="text-xs text-muted-foreground">Teeth</dt>
+              <dd>{teeth || "—"}</dd>
+            </div>
+            <div>
+              <dt className="text-xs text-muted-foreground">Metal · finish · stones</dt>
+              <dd>
+                {selector.metal} · {selector.finish} · {selector.stones}
+              </dd>
+            </div>
+            <div className="col-span-2">
+              <dt className="text-xs text-muted-foreground">Estimated price</dt>
+              <dd>
+                {est.custom
+                  ? "No price preview · custom artwork is quoted by our head designer"
+                  : est.f + est.d
+                    ? `${est.lo === est.hi ? money(est.lo) : `${money(est.lo)} – ${money(est.hi)}`} · confirmed by our head designer`
+                    : "—"}
+              </dd>
+            </div>
+          </dl>
+          <Button type="button" variant="outline" className="mt-4" onClick={() => setReviewing(false)}>
+            Back to selector
+          </Button>
+        </div>
+      )}
+
       <div className="flex gap-3">
-        <Button type="submit">Submit request</Button>
+        <Button type="submit" disabled={mode === "selector" && !reviewing && teeth === 0 && selector.imgs.length === 0 && selector.texts.length === 0}>
+          {mode === "selector" && !reviewing ? "Review" : "Submit request"}
+        </Button>
         <Button
           nativeButton={false}
           type="button"

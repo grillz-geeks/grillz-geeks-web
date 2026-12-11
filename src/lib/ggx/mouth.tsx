@@ -18,7 +18,7 @@ export const METAL_PALETTE: Record<ArchMetal, [string, string, string]> = {
   gum: ["#a94560", "#e68a98", "#f6b3bd"],
 };
 
-export type ArchSide = { n: number; m: ArchMetal; s?: boolean | number };
+export type ArchSide = { n: number; m: ArchMetal; s?: boolean | number; idx?: number[] };
 
 export type ArchArt = {
   strokes?: { c: string; w: number; d: string }[];
@@ -128,7 +128,7 @@ export function MouthSvg({ config, zoom = 0, className }: { config: MouthConfig;
         const lo = Math.floor((n - c) / 2);
         const hi = lo + c - 1;
         return row.map((t, i) => {
-          const on = !!p && i >= lo && i <= hi;
+          const on = !!p && (p.idx ? p.idx.indexOf(i) > -1 : i >= lo && i <= hi);
           return (
             <g key={side + i} transform={`translate(${t.dx || 0} 0)`}>
               <path d={t.o} fill="#0c2266" />

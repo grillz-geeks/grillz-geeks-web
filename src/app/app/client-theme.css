@@ -1790,6 +1790,8 @@
 
 .client-shell .wz-left .selmap .sm-stage svg#sm-svg { width: 100%; height: 100%; }
 
+.client-shell .selmap .sm-stage { background: #d3d6dc; border-radius: 22px; padding: 16px 0 72px; }
+
 .client-shell .wz-grid > form { min-width: 0; }
 
 @media (max-width: 1000px) { .client-shell .wz-grid { grid-template-columns: 1fr; }
@@ -1851,3 +1853,203 @@
 .client-shell .rowmenu .icon { font-size: 16px; }
 
 .client-shell::selection { background: var(--gold-l); color: var(--navy); }
+
+/* ===== Seletor "Design it" (handoff/arcada) — porte literal de selector.css + arch.css ===== */
+.client-shell .ds-tabs { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.client-shell .ds-tabs button { border: 0; background: var(--lav); color: var(--navy); font: inherit; font-size: 12.5px; font-weight: 700; padding: 6px 14px; border-radius: 999px; cursor: pointer; }
+.client-shell .ds-tabs button.on { background: var(--navy); color: #fff; }
+.client-shell .ds-tabs .cmp { margin-left: auto; background: #fff; box-shadow: 0 0 0 1px rgba(12,34,102,.15); }
+.client-shell .ds-cap { font-size: 12.5px; font-weight: 600; margin: 0 0 8px; color: var(--navy); }
+.client-shell .ds-arches { display: flex; gap: 8px; align-items: flex-end; justify-content: center; padding: 20px 10px 10px; pointer-events: none; }
+.client-shell .ds-a { display: flex; flex-direction: column; align-items: center; }
+.client-shell .ds .ds-scene { width: 230px; height: 190px; perspective: 1100px; }
+.client-shell .ds-l { font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
+.client-shell .ds.small { min-height: 130px; }
+.client-shell .ds.small .ds-scene { width: 120px; height: 100px; }
+.client-shell .ds.small .bp-arch { transform: scale(1.9) rotateX(50deg); }
+.client-shell .ds-cmp { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+.client-shell .ds-tools { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.client-shell .chipsel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.client-shell .chipsel button { border: 0; font: inherit; font-size: 13px; font-weight: 600; padding: 8px 14px 8px 10px; border-radius: 999px; background: #fff; color: var(--navy); box-shadow: 0 0 0 1px rgba(12,34,102,.14); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.client-shell .chipsel button.on { background: var(--navy); color: #fff; box-shadow: none; }
+.client-shell .chipsel .dotm { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+.client-shell .ds-split { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 18px; align-items: start; }
+
+@media (max-width: 1100px) {.client-shell .ds-split { grid-template-columns: 1fr; }
+ }
+.client-shell .mouth { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 8px rgba(12,34,102,.18)); }
+.client-shell .ds .ds-scene { width: min(100%, 400px); height: auto; }
+.client-shell .ds.small .ds-scene { width: 190px; height: auto; }
+.client-shell .ds-arches { padding: 16px 10px 8px; }
+.client-shell .ds-a { width: 100%; align-items: center; }
+.client-shell .wz-steps { display: flex; gap: 8px; flex-wrap: wrap; }
+.client-shell .wz-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px rgba(12,34,102,.09); font-size: 13px; font-weight: 700; color: var(--muted-foreground); }
+.client-shell .wz-pill i { font-style: normal; width: 24px; height: 24px; border-radius: 50%; background: var(--muted); display: grid; place-items: center; font-size: 12px; }
+.client-shell .wz-pill.on { background: var(--navy); color: #fff; }
+.client-shell .wz-pill.on i { background: #fff; color: var(--navy); }
+.client-shell .wz-pill.done i { background: var(--gold); color: var(--navy); }
+.client-shell .wz-nav { display: flex; gap: 10px; align-items: center; }
+.client-shell .wz-err { color: #b3361f; font-size: 13px; font-weight: 600; }
+.client-shell .selmap { background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(12,34,102,.09); padding: 16px; }
+.client-shell .selmap-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.client-shell .selmap-bar .sm-sp { flex: 1; }
+.client-shell .selmap-bar .cnt { flex-basis: 100%; }
+.client-shell .selmap-bar .btn { height: 34px; }
+.client-shell .selmap svg { width: 100%; height: auto; display: block; touch-action: none; user-select: none; -webkit-user-select: none; }
+.client-shell .selmap .tooth { fill: #eef1fb; stroke: rgba(12,34,102,.25); stroke-width: 1.5; cursor: pointer; transition: fill .12s; }
+.client-shell .selmap .tooth:hover { fill: #dfe5f7; }
+.client-shell .selmap .tooth.on.s3 { fill: #9fb0ee; stroke: #0c2266; }
+.client-shell .selmap .brush { display: inline-flex; gap: 2px; background: var(--muted); padding: 3px; border-radius: 999px; }
+.client-shell .selmap .brush button { border: 0; background: transparent; padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 12.5px; font-weight: 700; color: var(--muted-foreground); cursor: pointer; }
+.client-shell .selmap .brush button.on { background: var(--navy); color: #fff; }
+.client-shell .sm-est { margin-top: 12px; padding: 14px 16px; border-radius: 16px; background: #f5e8b9; color: #5a4300; font-size: 13.5px; }
+.client-shell .sm-est b { font-size: 18px; color: var(--navy); }
+.client-shell .sm-est small { display: block; margin-top: 4px; opacity: .85; }
+.client-shell .selmap .tooth.on { fill: #e4b85c; stroke: #0c2266; stroke-width: 2; }
+.client-shell .selmap .tnum { font-family: var(--f-mono); font-size: 10px; fill: rgba(12,34,102,.45); pointer-events: none; }
+.client-shell .selmap .tooth.sel { stroke: #4d7cff; stroke-width: 3; }
+.client-shell .selmap .tooth.sel:not(.on) { fill: #cfdcff; }
+.client-shell .selmap svg.gapmode .tg { opacity: .5; }
+.client-shell .selmap .gslot { fill: transparent; stroke: none; cursor: pointer; }
+.client-shell .selmap svg.gapmode .gs:not(.has) .gslot { stroke: #4d7cff; stroke-width: 2; stroke-dasharray: 6 4; fill: rgba(77,124,255,.1); }
+.client-shell .selmap .gprev { opacity: 0; transition: opacity .1s; }
+.client-shell .selmap .gs:not(.has):hover .gprev { opacity: .75; }
+.client-shell .selmap .gbar { pointer-events: none; }
+.client-shell .selmap .gs.has { filter: drop-shadow(1px 2px 1.5px rgba(30,40,70,.4)); }
+.client-shell .selmap svg.painting .gs, .client-shell .selmap svg.notool .gs { pointer-events: none; }
+.client-shell .chipsel button:disabled { opacity: .35; pointer-events: none; }
+.client-shell .selmap .pt { fill: #0c2266; stroke: #fff; stroke-width: 2; cursor: pointer; }
+.client-shell .selmap.addmode svg { cursor: crosshair; }
+.client-shell .selmap .hint { font-size: 12.5px; color: var(--muted-foreground); margin: 6px 0 0; }
+.client-shell .selmap .cnt { font-family: var(--f-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); font-weight: 700; }
+.client-shell .np-site .wz-pill { border: 1.5px solid var(--navy); box-shadow: none; }
+.client-shell .selmap .tooth-o { fill: #0c2266; pointer-events: none; }
+.client-shell .selmap .tooth-h { fill: #6fa0ff; opacity: 0; pointer-events: none; transition: opacity .12s; }
+.client-shell .selmap .tooth:hover + .tooth-h { opacity: .3; }
+.client-shell .selmap .sm-badge { position: absolute; top: 14px; left: 14px; z-index: 2; background: #fff; border-radius: 999px; padding: 7px 14px; box-shadow: 0 4px 14px rgba(12,34,102,.12), 0 0 0 1px rgba(12,34,102,.08); flex-basis: auto; }
+.client-shell .selmap .tooth { fill: #fff; stroke: none; }
+.client-shell .selmap .tooth:hover { fill: #dfe5f7; }
+.client-shell .selmap .tooth.on { fill: #e4b85c; stroke: #0c2266; stroke-width: 10px; stroke-linejoin: round; }
+.client-shell .selmap .tooth.on.s3 { fill: #9fb0ee; }
+.client-shell .selmap .tnum { font-size: 36px; }
+.client-shell .selmap .tooth.on { stroke: none; }
+.client-shell .selmap .tooth-o.on { display: none; }
+.client-shell .selmap svg.has-sel .tooth:not(.on), .client-shell .selmap svg.has-sel .tooth-o:not(.on) { opacity: .8; }
+.client-shell .selmap #sm-glow { pointer-events: none; }
+.client-shell .ds .ds-scene { width: min(100%, 720px); height: auto; }
+.client-shell .ds.small .ds-scene { width: 260px; height: auto; }
+.client-shell .mail-ba .mouth { width: 100%; }
+.client-shell .ds-arches { width: 100%; box-sizing: border-box; padding-left: 24px; padding-right: 24px; }
+.client-shell .ds-a { flex: 1 1 auto; min-width: 0; width: 100%; }
+.client-shell .selmap .sm-opt { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.client-shell .selmap .sm-lbl { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
+.client-shell .selmap .sw { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(12,34,102,.3); cursor: pointer; padding: 0; }
+.client-shell .selmap .sw-all { position: relative; overflow: hidden; background: conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.client-shell .selmap .sw-all input { position: absolute; inset: -6px; width: 40px; height: 40px; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.client-shell .selmap .sw.on { box-shadow: 0 0 0 2px var(--navy); }
+.client-shell .selmap .sm-t { width: 180px; height: 34px; }
+.client-shell .selmap .sm-grp { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; }
+.client-shell .selmap .sm-pop input[type=range]:not(.cp-h) { -webkit-appearance: none; appearance: none; width: 110px; height: 6px; border-radius: 999px; outline: none; margin: 0; cursor: pointer; background: linear-gradient(var(--navy), var(--navy)) 0 / var(--p, 50%) 100% no-repeat, #dfe4f4; }
+.client-shell .selmap .sm-pop input[type=range]:not(.cp-h)::-webkit-slider-runnable-track { height: 6px; background: transparent; }
+.client-shell .selmap .sm-pop input[type=range]:not(.cp-h)::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); box-shadow: 0 1px 4px rgba(12,34,102,.25); }
+.client-shell .selmap .sm-pop input[type=range]:not(.cp-h)::-moz-range-track { height: 6px; background: transparent; }
+.client-shell .selmap .sm-pop input[type=range]:not(.cp-h)::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); }
+.client-shell .selmap .fsel { position: relative; display: inline-block; }
+.client-shell .selmap .fsel-b { display: inline-flex; align-items: center; justify-content: space-between; gap: 8px; width: 170px; height: 34px; padding: 0 12px; border: 1.5px solid #dfe4f4; border-radius: 999px; background: #fff; color: var(--navy); font-size: 15px; cursor: pointer; }
+.client-shell .selmap .fsel-b span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.client-shell .selmap .fsel-b svg { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.client-shell .selmap .fsel-l { position: absolute; bottom: calc(100% + 8px); left: 0; z-index: 8; width: 220px; max-height: 200px; overflow-y: auto; background: #fff; border-radius: 14px; padding: 6px; box-shadow: 0 14px 32px rgba(12,34,102,.22), 0 0 0 1px rgba(12,34,102,.1); }
+.client-shell .selmap .fsel-l[hidden] { display: none; }
+.client-shell .selmap .fsel-l button { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 7px 10px; border-radius: 10px; font-size: 16px; color: var(--navy); cursor: pointer; }
+.client-shell .selmap .fsel-l button:hover { background: #eef1fb; }
+.client-shell .selmap .fsel-l button.on { background: var(--navy); color: #fff; }
+.client-shell .selmap.brushmode svg { cursor: crosshair; }
+.client-shell .selmap.textmode svg { cursor: text; }
+.client-shell .selmap .tooth:hover { fill: #fff; }
+.client-shell .wz-prev { max-width: 100%; margin-bottom: 16px; }
+.client-shell .wz-prev .mouth { max-width: 760px; }
+.client-shell .wz-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.client-shell .wz-head .wz-steps { margin: 0; flex-wrap: nowrap; }
+.client-shell .wz-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 24px; align-items: stretch; }
+.client-shell .main:has(.wz-grid) { overflow: hidden; }
+.client-shell .wz-grid { overflow: hidden; }
+.client-shell .wz-left { min-width: 0; height: 100%; }
+.client-shell .wz-grid > form { height: 100%; overflow-y: auto; padding-bottom: 4px; }
+.client-shell .wz-left .selmap { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+.client-shell .wz-left .selmap .sm-stage { flex: 1; min-height: 0; background: #d3d6dc; border-radius: 22px; }
+.client-shell .wz-left .selmap .sm-stage svg#sm-svg { width: 100%; height: 100%; }
+.client-shell .wz-grid > form { min-width: 0; }
+
+@media (max-width: 1000px) {.client-shell .wz-grid { grid-template-columns: 1fr; }
+ }
+.client-shell .selmap .sm-stage { position: relative; }
+.client-shell .selmap .cp { position: relative; display: inline-flex; }
+.client-shell .selmap .cp-btn { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--navy); cursor: pointer; padding: 0; }
+.client-shell .selmap .cp-panel { position: absolute; bottom: calc(100% + 10px); left: 0; z-index: 6; width: 220px; background: #fff; border-radius: 18px; padding: 12px; box-shadow: 0 14px 32px rgba(12,34,102,.22), 0 0 0 1px rgba(12,34,102,.1); }
+.client-shell .selmap .cp-panel[hidden] { display: none; }
+.client-shell .selmap .cp-sv { position: relative; height: 130px; border-radius: 12px; cursor: crosshair; touch-action: none; background-image: linear-gradient(to top, #000, rgba(0,0,0,0)), linear-gradient(to right, #fff, rgba(255,255,255,0)); box-shadow: inset 0 0 0 1px rgba(12,34,102,.12); }
+.client-shell .selmap .cp-k { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--navy), 0 2px 6px rgba(0,0,0,.3); pointer-events: none; }
+.client-shell .selmap .cp-h { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; margin: 12px 0 2px; border-radius: 999px; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); outline: none; }
+.client-shell .selmap .cp-h::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); cursor: pointer; }
+.client-shell .selmap .cp-h::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); cursor: pointer; }
+.client-shell .selmap .sm-dock { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; }
+.client-shell .selmap .sm-dock .sm-tools { position: relative; z-index: 2; left: auto; bottom: auto; transform: none; }
+.client-shell .selmap .sm-pop { position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); z-index: 1; width: max-content; max-width: 600px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: #fff; border-radius: 16px; padding: 12px 14px; box-shadow: 0 12px 28px rgba(12,34,102,.18), 0 0 0 1px rgba(12,34,102,.08); }
+.client-shell .selmap .ink-in { width: 44px; height: 34px; border: 0; padding: 0; background: none; cursor: pointer; }
+.client-shell .selmap .sm-opt { display: none; }
+.client-shell .selmap .sm-tools { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 4px; align-items: center; background: #fff; border-radius: 16px; padding: 6px; box-shadow: 0 10px 28px rgba(12,34,102,.2), 0 0 0 1px rgba(12,34,102,.08); }
+.client-shell .selmap .tb { width: 40px; height: 40px; border: 0; border-radius: 11px; background: transparent; display: grid; place-items: center; cursor: pointer; color: var(--navy); padding: 0; }
+.client-shell .selmap .tb:hover { background: var(--muted); }
+.client-shell .selmap .tb.on { background: var(--navy); color: #fff; }
+.client-shell .selmap .tb svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.client-shell .selmap .tsep { width: 1px; height: 22px; background: rgba(12,34,102,.15); margin: 0 4px; }
+
+
+.client-shell body[data-view="client"] .sidebar-nav::before { content: "[ client ]"; }
+.client-shell { --radius: 1rem; }
+.client-shell /* arcada frontal */
+.mouth { width: 100%; height: auto; display: block; filter: drop-shadow(0 6px 8px rgba(12,34,102,.18)); }
+.client-shell .bp-scene { perspective: none; }
+.client-shell .bp .bp-scene, .client-shell .bp-scene.bp-mouth { width: 100%; height: auto; display: block; }
+.client-shell .ds .ds-scene { width: min(100%, 400px); height: auto; }
+.client-shell .ds.small .ds-scene { width: 190px; height: auto; }
+.client-shell .ds-arches { padding: 16px 10px 8px; }
+.client-shell .ds-a { width: 100%; align-items: center; }
+.client-shell .usermenu:not([hidden]) { transform-origin: 88% 0; animation: npJelly .7s cubic-bezier(.3,.6,.4,1) both; }
+
+@media (prefers-reduced-motion: reduce) {.client-shell .usermenu:not([hidden]) { animation: none !important; }
+ }
+.client-shell /* arcada 2D (molde da plataforma) */
+.selmap .tooth-o { fill: #0c2266; pointer-events: none; }
+.client-shell .selmap .tooth-h { fill: #6fa0ff; opacity: 0; pointer-events: none; transition: opacity .12s; }
+.client-shell .selmap .tooth:hover + .tooth-h { opacity: .3; }
+.client-shell .selmap .sm-badge { position: absolute; top: 14px; left: 14px; z-index: 2; background: #fff; border-radius: 999px; padding: 7px 14px; box-shadow: 0 4px 14px rgba(12,34,102,.12), 0 0 0 1px rgba(12,34,102,.08); flex-basis: auto; }
+.client-shell .selmap .tooth { fill: #fff; stroke: none; }
+.client-shell .selmap .tooth:hover { fill: #dfe5f7; }
+.client-shell .selmap .tooth.on { fill: #e4b85c; stroke: #0c2266; stroke-width: 10px; stroke-linejoin: round; }
+.client-shell .selmap .tooth.on.s3 { fill: #9fb0ee; }
+.client-shell .selmap .tnum { font-size: 36px; }
+.client-shell /* selecionado: sem stroke, .client-shell brilho azul por tras; nao selecionados a 80% */
+.selmap .tooth.on { stroke: none; }
+.client-shell .selmap .tooth-o.on { display: none; }
+.client-shell .selmap svg.has-sel .tooth:not(.on), .client-shell .selmap svg.has-sel .tooth-o:not(.on) { opacity: .8; }
+.client-shell .selmap #sm-glow { pointer-events: none; }
+.client-shell /* arcada 2D larga: mais espaco nos previews */
+.ds .ds-scene { width: min(100%, 720px); height: auto; }
+.client-shell .ds.small .ds-scene { width: 260px; height: auto; }
+.client-shell .mail-ba .mouth { width: 100%; }
+.client-shell .ds-arches { width: 100%; box-sizing: border-box; padding-left: 24px; padding-right: 24px; }
+.client-shell .ds-a { flex: 1 1 auto; min-width: 0; width: 100%; }
+.client-shell .selmap .sm-opt { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.client-shell .selmap .sm-lbl { font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-foreground); }
+.client-shell .selmap .sw { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(12,34,102,.3); cursor: pointer; padding: 0; }
+.client-shell .selmap .sw-all { position: relative; overflow: hidden; background: conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.client-shell .selmap .sw-all input { position: absolute; inset: -6px; width: 40px; height: 40px; opacity: 0; cursor: pointer; border: 0; padding: 0; }
+.client-shell .selmap .sw.on { box-shadow: 0 0 0 2px var(--navy); }
+.client-shell .selmap .sm-t { width: 180px; height: 34px; }
+.client-shell .selmap .sm-grp { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none; }
+.client-shell .selmap .sm-pop input[type=range]:not(.cp-h) { -webkit-appearance: none; appearance: none; width: 110px; height: 6px; border-radius: 999px; outline: none; margin: 0; cursor: pointer; background: linear-gradient(var(--navy), var(--navy)) 0 / var(--p, 50%) 100% no-repeat, #dfe4f4; }
+.client-shell .selmap .sm-pop input[type=range]:not(.cp-h)::-webkit-slider-runnable-track { height: 6px; background: transparent; }
+.client-shell .selmap .sm-pop input[type=range]:not(.cp-h)::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); box-shadow: 0 1px 4px rgba(12,34,102,.25); }
+
+

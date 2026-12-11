@@ -119,7 +119,22 @@
     "title": "Academy — Enroll"
   },
   "DesignYourGrillzPage": {
-    "title": "Design Your Grillz"
+    "title": "Design Your Grillz",
+    "intro": "Pick the teeth, the style and the metal — our head designer confirms the final price in your budget.",
+    "notesLabel": "Notes (optional)",
+    "notesPlaceholder": "Anything else we should know…",
+    "reviewCta": "Review",
+    "reviewTitle": "Review your brief",
+    "teethLabel": "Teeth",
+    "finishLabel": "Metal · finish · stones",
+    "priceLabel": "Estimated price",
+    "priceCustom": "No price preview · custom artwork is quoted by our head designer",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "backCta": "Back to selector",
+    "submitCta": "Request a quote",
+    "doneTitle": "Request submitted ✓",
+    "doneBody": "We will prepare a budget and get back to you soon."
   },
   "DesignYourClientsGrillzPage": {
     "title": "Design Your Client's Grillz"

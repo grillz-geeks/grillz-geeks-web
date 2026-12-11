@@ -1,12 +1,11 @@
 import { getTranslations } from "next-intl/server";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { DesignYourGrillzView } from "@/components/site/design-your-grillz-view";
 
 export async function generateMetadata() {
   const t = await getTranslations("DesignYourGrillzPage");
   return { title: t("title") };
 }
 
-export default async function Page() {
-  const t = await getTranslations("DesignYourGrillzPage");
-  return <PlaceholderPage path="/design-your-grillz" title={t("title")} />;
+export default function Page() {
+  return <DesignYourGrillzView />;
 }
