@@ -450,16 +450,23 @@ export type MockCollaborator = {
   email: string;
   /** null = usa DEFAULT_COLLABORATOR_PERCENTAGE */
   percentage: number | null;
+  /** Capacidade em dentes simultâneos (pedidos em andamento). null = usa DEFAULT_COLLABORATOR_CAPACITY. */
+  capacity?: number | null;
 };
 
 export const DEFAULT_COLLABORATOR_PERCENTAGE = 30;
+export const DEFAULT_COLLABORATOR_CAPACITY = 30;
 
 export const mockCollaborators: MockCollaborator[] = [
-  { id: "jean", name: "Jean Lima", email: "jean@grillzgeeks.com", percentage: 35 },
-  { id: "paula", name: "Paula Nogueira", email: "paula@grillzgeeks.com", percentage: null },
+  { id: "jean", name: "Jean Lima", email: "jean@grillzgeeks.com", percentage: 35, capacity: 20 },
+  { id: "paula", name: "Paula Nogueira", email: "paula@grillzgeeks.com", percentage: null, capacity: 10 },
   { id: "thiago", name: "Thiago Alves", email: "thiago@grillzgeeks.com", percentage: null },
   { id: "ingrid", name: "Ingrid Castro", email: "ingrid@grillzgeeks.com", percentage: 25 },
 ];
+
+export function collaboratorCapacity(collaborator: MockCollaborator) {
+  return collaborator.capacity ?? DEFAULT_COLLABORATOR_CAPACITY;
+}
 
 export function getMockCollaborator(id: string) {
   return mockCollaborators.find((c) => c.id === id);
