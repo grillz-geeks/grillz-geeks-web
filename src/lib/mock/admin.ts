@@ -434,11 +434,14 @@ export function clientStats(client: MockClient) {
   const totalSpent = orders
     .filter((o) => o.paymentStatus === "paid")
     .reduce((sum, o) => sum + o.paymentAmount, 0);
+  const balanceDue = orders
+    .filter((o) => o.paymentStatus !== "paid")
+    .reduce((sum, o) => sum + o.paymentAmount, 0);
   const lastActivity = orders
     .map((o) => o.receivedAt)
     .sort()
     .at(-1);
-  return { totalOrders: orders.length, totalSpent, lastActivity: lastActivity ?? "—" };
+  return { totalOrders: orders.length, totalSpent, balanceDue, lastActivity: lastActivity ?? "—", orders };
 }
 
 export type MockCollaborator = {

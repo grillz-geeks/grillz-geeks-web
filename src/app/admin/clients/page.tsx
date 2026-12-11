@@ -1,9 +1,8 @@
 import { CaretRight } from "@phosphor-icons/react/dist/ssr";
-import Link from "next/link";
 import { redirect } from "next/navigation";
+import { ClickableRow } from "@/components/admin/clickable-row";
+import { NewProjectPanel } from "@/components/admin/new-project-panel";
 import { SegmentBadge } from "@/components/admin/segment-badge";
-import { Card } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { clientStats, mockClients } from "@/lib/mock/admin";
 
@@ -13,58 +12,51 @@ function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "BRL" }).format(value);
 }
 
+/**
+ * Clients — markup e classes literais do artefato Admin aprovado
+ * (.gg-table, ver src/app/admin/admin-theme.css).
+ */
 export default async function AdminClientsPage() {
   const currentUser = await getCurrentUser();
   if (currentUser?.role !== "admin") redirect("/admin");
 
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="font-display text-2xl text-(--navy-ink)">Clients</h1>
-        <p className="text-sm text-muted-foreground">
-          Everyone who has requested a budget or placed an order.
-        </p>
-      </div>
+    <>
+      <NewProjectPanel clients={mockClients.map((client) => ({ id: client.id, name: client.name }))} />
 
-      <Card className="p-0">
-        <Table>
-          <TableHeader>
-            <TableRow>
-              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Client</TableHead>
-              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Segment</TableHead>
-              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Orders</TableHead>
-              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Total spent</TableHead>
-              <TableHead className="font-mono-platform text-[11px] tracking-wide uppercase">Last activity</TableHead>
-              <TableHead />
-            </TableRow>
-          </TableHeader>
-          <TableBody>
+      <div className="card p0">
+        <table className="gg-table">
+          <thead>
+            <tr>
+              <th>Client</th>
+              <th>Segment</th>
+              <th>Orders</th>
+              <th>Total spent</th>
+              <th>Last activity</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
             {mockClients.map((client) => {
               const stats = clientStats(client);
               return (
-                <TableRow key={client.id} className="cursor-pointer">
-                  <TableCell>
-                    <Link href={`/admin/clients/${client.id}`} className="block font-medium">
-                      {client.name}
-                    </Link>
-                  </TableCell>
-                  <TableCell>
+                <ClickableRow key={client.id} href={`/admin/clients/${client.id}`}>
+                  <td style={{ fontWeight: 600 }}>{client.name}</td>
+                  <td>
                     <SegmentBadge segment={client.segment} />
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">{stats.totalOrders}</TableCell>
-                  <TableCell className="text-muted-foreground">
-                    {formatCurrency(stats.totalSpent)}
-                  </TableCell>
-                  <TableCell className="text-muted-foreground">{stats.lastActivity}</TableCell>
-                  <TableCell className="text-right">
-                    <CaretRight className="size-4 text-muted-foreground" />
-                  </TableCell>
-                </TableRow>
+                  </td>
+                  <td className="muted">{stats.totalOrders}</td>
+                  <td className="muted">{formatCurrency(stats.totalSpent)}</td>
+                  <td className="muted">{stats.lastActivity}</td>
+                  <td style={{ textAlign: "right" }}>
+                    <CaretRight className="icon muted" />
+                  </td>
+                </ClickableRow>
               );
             })}
-          </TableBody>
-        </Table>
-      </Card>
-    </div>
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
