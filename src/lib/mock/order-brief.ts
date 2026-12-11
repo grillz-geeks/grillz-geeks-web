@@ -9,7 +9,7 @@
  * de fallback a partir da lista de itens do pedido.
  */
 import type { MockOrder } from "./admin";
-import type { ArchMetal, MouthConfig } from "../ggx/mouth";
+import type { ArchArt, ArchMetal, MouthConfig } from "../ggx/mouth";
 
 export type OrderBriefArch = "Top" | "Bottom" | "Top & Bottom";
 export type OrderBriefRefKind = "drawing" | "upload" | "mockup";
@@ -58,7 +58,28 @@ export function briefOf(order: MockOrder): OrderBrief {
   };
 }
 
-/** Monta a config da arcada (metal/contagem/pedra) a partir da ficha — porte de `orderMouth`. */
+/** Estrela dourada usada como "foto enviada pelo cliente" — porte literal de `SPARK`. */
+const SPARK =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 4L61 38L96 50L61 62L50 96L39 62L4 50L39 38Z" fill="#e4b85c" stroke="#0c2266" stroke-width="5" stroke-linejoin="round"/></svg>',
+  );
+
+/** Arte padrão por tipo de referência quando o pedido não tem `art` próprio — porte literal de `DEFART`. */
+const DEFART: Partial<Record<OrderBriefRefKind, ArchArt>> = {
+  drawing: {
+    strokes: [
+      { c: "#0c2266", w: 16, d: "M 640 300 C 740 250, 850 350, 960 300 S 1180 250, 1330 320" },
+      { c: "#e4b85c", w: 14, d: "M 720 540 Q 1000 620 1290 540" },
+    ],
+  },
+  upload: {
+    imgs: [{ src: SPARK, x: 800, y: 447, w: 150, h: 150 }],
+    texts: [{ t: "Loja", font: "Pacifico", size: 100, c: "#0c2266", x: 1170, y: 447 }],
+  },
+};
+
+/** Monta a config da arcada (metal/contagem/pedra/arte) a partir da ficha — porte de `orderMouth`. */
 export function briefMouthConfig(brief: OrderBrief): MouthConfig {
   const metal: ArchMetal = /rose/i.test(brief.metal) ? "rose" : /silver/i.test(brief.metal) ? "silver" : "gold";
   const stone = brief.stones !== "None";
@@ -67,6 +88,7 @@ export function briefMouthConfig(brief: OrderBrief): MouthConfig {
   const config: MouthConfig = {};
   if (brief.arch === "Top" || both) config.top = { n: per, m: metal, s: stone };
   if (brief.arch === "Bottom" || both) config.bottom = { n: per, m: metal, s: stone };
+  config.art = DEFART[brief.ref] ?? null;
   return config;
 }
 

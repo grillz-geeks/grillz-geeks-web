@@ -28,7 +28,7 @@ export function OrderMeasurementsCard({
         <p className="card-description">Pick which of {clientName}&apos;s saved profiles this order uses.</p>
       </div>
 
-      <div className="field" style={{ margin: "0 0 12px", maxWidth: 320 }}>
+      <div className="fld" style={{ margin: "0 0 12px", maxWidth: 320 }}>
         <select
           className="input"
           value={selectedId}

@@ -20,10 +20,52 @@ export const METAL_PALETTE: Record<ArchMetal, [string, string, string]> = {
 
 export type ArchSide = { n: number; m: ArchMetal; s?: boolean | number };
 
+export type ArchArt = {
+  strokes?: { c: string; w: number; d: string }[];
+  imgs?: { src: string; x: number; y: number; w: number; h: number }[];
+  texts?: { t: string; font: string; size: number; b?: boolean; i?: boolean; u?: boolean; c: string; x: number; y: number }[];
+};
+
 export type MouthConfig = {
   top?: ArchSide;
   bottom?: ArchSide;
+  /** Traço/PNG/texto do cliente sobre a arcada — porte de `artLayer`. */
+  art?: ArchArt | null;
 };
+
+/** Camada de arte opcional sobre a arcada (traço à mão, PNG enviado, texto) — porte literal de `artLayer`. */
+function ArtLayer({ art }: { art?: ArchArt | null }) {
+  if (!art) return null;
+  return (
+    <>
+      {(art.strokes ?? []).map((s, i) => (
+        <path key={`s${i}`} d={s.d} fill="none" stroke={s.c} strokeWidth={s.w} strokeLinecap="round" strokeLinejoin="round" />
+      ))}
+      {(art.imgs ?? []).map((m, i) => (
+        <image key={`i${i}`} href={m.src} x={m.x - m.w / 2} y={m.y - m.h / 2} width={m.w} height={m.h} preserveAspectRatio="xMidYMid meet" />
+      ))}
+      {(art.texts ?? []).map((t, i) => (
+        <text
+          key={`t${i}`}
+          x={t.x}
+          y={t.y}
+          textAnchor="middle"
+          dominantBaseline="central"
+          style={{
+            fontFamily: `'${String(t.font).replace(/['"<>]/g, "")}', sans-serif`,
+            fontSize: t.size,
+            fontWeight: t.b ? 700 : 400,
+            fontStyle: t.i ? "italic" : "normal",
+            textDecoration: t.u ? "underline" : "none",
+          }}
+          fill={t.c}
+        >
+          {t.t}
+        </text>
+      ))}
+    </>
+  );
+}
 
 /**
  * `zoom`: quando > 0, recorta só os dentes do meio (como nas miniaturas
@@ -117,6 +159,7 @@ export function MouthSvg({ config, zoom = 0, className }: { config: MouthConfig;
           );
         });
       })}
+      <ArtLayer art={config.art} />
     </svg>
   );
 }

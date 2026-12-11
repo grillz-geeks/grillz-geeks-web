@@ -12,7 +12,6 @@ export function useGgToast() {
 
   useEffect(() => {
     if (!message) return;
-    setLeaving(false);
     const outTimer = setTimeout(() => setLeaving(true), 2400);
     const removeTimer = setTimeout(() => setMessage(null), 2900);
     return () => {
@@ -22,6 +21,7 @@ export function useGgToast() {
   }, [message]);
 
   function toast(msg: string) {
+    setLeaving(false);
     setMessage(msg);
   }
 

@@ -16,9 +16,17 @@ const PCT_REASONS = ["", "Urgent", "Rework", "Special deal", "Other"];
 export function OrderAssignmentCard({
   collaboratorId,
   collaboratorPercentage: initialPercentage,
+  disabled,
+  badge,
+  onSaved,
 }: {
   collaboratorId: string | null;
   collaboratorPercentage: number | null;
+  /** Desabilitado quando o pedido já tem uma divisão por dente salva (ver OrderSplitCard). */
+  disabled?: boolean;
+  /** "Awaiting acceptance" / "Accepted" ao lado do título — ver acceptBadge no artefato. */
+  badge?: React.ReactNode;
+  onSaved?: (collaboratorId: string | null, percentage: number | null) => void;
 }) {
   const [selectedId, setSelectedId] = useState(collaboratorId ?? "");
   const [percentage, setPercentage] = useState(initialPercentage?.toString() ?? "");
@@ -52,12 +60,14 @@ export function OrderAssignmentCard({
     setSaved(true);
     setDirty(false);
     setTimeout(() => setSaved(false), 1500);
+    onSaved?.(selectedId || null, selectedId && percentage ? Number(percentage) : null);
   }
 
   return (
     <div className="card">
-      <div className="card-header">
+      <div className="card-header" style={{ flexDirection: "row", alignItems: "center" }}>
         <p className="card-title">Assignment</p>
+        {badge ? <span style={{ marginLeft: 8 }}>{badge}</span> : null}
       </div>
 
       <div className="field" style={{ maxWidth: 260 }}>
@@ -68,6 +78,7 @@ export function OrderAssignmentCard({
           id="order-collaborator"
           className="input"
           value={selectedId}
+          disabled={disabled}
           onChange={(e) => handleSelect(e.target.value)}
         >
           <option value="">— None —</option>

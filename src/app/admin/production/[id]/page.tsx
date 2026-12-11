@@ -1,13 +1,14 @@
+import { redirect } from "next/navigation";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/admin/back-link";
 import { OrderActionsMenu } from "@/components/admin/order-actions-menu";
-import { OrderAssignmentCard } from "@/components/admin/order-assignment-card";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
 import { OrderStageBadge } from "@/components/admin/order-stage-badge";
 import { PriorityBadge } from "@/components/admin/priority-badge";
 import { SegmentBadge } from "@/components/admin/segment-badge";
-import { TimelineImageSlot } from "@/components/admin/timeline-image-slot";
-import { getMockOrder, mockOrders } from "@/lib/mock/admin";
+import { OrderWorkspace, type Viewer } from "@/components/admin/order-workspace";
+import { getCurrentUser } from "@/lib/auth/current-user";
+import { getMockCollaboratorByEmail, getMockOrder, mockClients, mockOrders } from "@/lib/mock/admin";
 
 export function generateStaticParams() {
   return mockOrders.map((order) => ({ id: order.id }));
@@ -24,19 +25,13 @@ function formatCurrency(value: number) {
 }
 
 /**
- * Detalhe do pedido — markup e classes literais do artefato Admin
- * aprovado (.detail-grid / .timeline, ver admin-theme.css).
- *
- * O artefato tem uma versão bem mais completa dessa tela (ficha de
- * preço por dente, divisão do pedido entre vários colaboradores,
- * aceite/recusa pelo colaborador, cobrança por etapas e um quadro de
- * revisão de design com "pins" sobre a imagem) — isso depende do
- * mesmo gerador de arcada dentária (SVG) do configurador Custom
- * Grillz do site público, que ainda está parado esperando a Thais.
- * Por ora só portamos a versão mais simples (que já existia): dados
- * do pedido, atribuição de colaborador, itens e linha do tempo —
- * avisar a Thais e perguntar se quer a versão completa como próxima
- * etapa.
+ * Detalhe do pedido — markup e classes literais do artefato Admin aprovado
+ * (.detail-grid / .ficha / .ds-* / .feed / .pay-*, ver admin-theme.css).
+ * O restante do artefato (ficha de preço por dente, divisão do pedido,
+ * aceite/recusa, feed de atividade, revisão de design com pins e cobrança
+ * em duas etapas) fica em `OrderWorkspace` — tudo com dados fictícios,
+ * nada salvo de verdade ainda (mesma regra do resto da Área administrativa
+ * nesta fase).
  */
 export default async function OrderDetailPage({
   params,
@@ -49,6 +44,16 @@ export default async function OrderDetailPage({
   if (!order) {
     notFound();
   }
+
+  const currentUser = await getCurrentUser();
+  if (!currentUser) redirect("/login");
+
+  const client = mockClients.find((c) => c.name === order.client) ?? null;
+
+  const viewer: Viewer =
+    currentUser.role === "employee"
+      ? { role: "employee", name: getMockCollaboratorByEmail(currentUser.email)?.name ?? currentUser.email, collaboratorId: getMockCollaboratorByEmail(currentUser.email)?.id ?? null }
+      : { role: "admin", name: "Studio" };
 
   return (
     <>
@@ -103,11 +108,6 @@ export default async function OrderDetailPage({
         </dl>
       </div>
 
-      <OrderAssignmentCard
-        collaboratorId={order.collaboratorId}
-        collaboratorPercentage={order.collaboratorPercentage}
-      />
-
       <div className="card">
         <div className="card-header">
           <p className="card-title">Items</p>
@@ -126,28 +126,7 @@ export default async function OrderDetailPage({
         )}
       </div>
 
-      <div className="card">
-        <div className="card-header">
-          <p className="card-title">Timeline</p>
-        </div>
-        <ul className="timeline">
-          {order.timeline.map((event, index) => (
-            <li key={event.date} className="timeline-item">
-              <div className="timeline-dot-col">
-                <div className="timeline-dot" />
-                {index < order.timeline.length - 1 ? <div className="timeline-line" /> : null}
-              </div>
-              <div className="timeline-body">
-                <div>
-                  <p className="timeline-label">{event.label}</p>
-                  <p className="timeline-date">{event.date}</p>
-                </div>
-                <TimelineImageSlot />
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+      <OrderWorkspace order={order} client={client} viewer={viewer} />
     </>
   );
 }
