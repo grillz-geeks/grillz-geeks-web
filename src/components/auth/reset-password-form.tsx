@@ -33,12 +33,12 @@ export function ResetPasswordForm() {
 
   if (success) {
     return (
-      <div className="space-y-4 rounded border border-neutral-200 bg-neutral-50 p-4 text-sm">
+      <div className="space-y-4 rounded-2xl border border-(--site-border) bg-(--site-mist) p-4 text-sm">
         <div>
-          <p className="font-medium">{t("ResetPassword.successTitle")}</p>
-          <p className="mt-1 text-neutral-600">{t("ResetPassword.successBody")}</p>
+          <p className="font-medium text-(--site-navy)">{t("ResetPassword.successTitle")}</p>
+          <p className="mt-1 text-(--site-text-secondary)">{t("ResetPassword.successBody")}</p>
         </div>
-        <Link href="/login" className="font-medium text-neutral-900 hover:underline">
+        <Link href="/login" className="font-semibold text-(--site-navy) hover:underline">
           {t("ResetPassword.goToLogin")}
         </Link>
       </div>

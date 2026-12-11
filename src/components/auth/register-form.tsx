@@ -38,9 +38,9 @@ export function RegisterForm() {
 
   if (success) {
     return (
-      <div className="rounded border border-neutral-200 bg-neutral-50 p-4 text-sm">
-        <p className="font-medium">{t("Register.successTitle")}</p>
-        <p className="mt-1 text-neutral-600">{t("Register.successBody")}</p>
+      <div className="rounded-2xl border border-(--site-border) bg-(--site-mist) p-4 text-sm">
+        <p className="font-medium text-(--site-navy)">{t("Register.successTitle")}</p>
+        <p className="mt-1 text-(--site-text-secondary)">{t("Register.successBody")}</p>
       </div>
     );
   }
@@ -70,9 +70,9 @@ export function RegisterForm() {
           {loading ? t("Register.submitting") : t("Register.submit")}
         </SubmitButton>
       </form>
-      <p className="text-sm text-neutral-500">
+      <p className="text-sm text-(--site-text-secondary)">
         {t("Register.haveAccount")}{" "}
-        <Link href="/login" className="font-medium text-neutral-900 hover:underline">
+        <Link href="/login" className="font-semibold text-(--site-navy) hover:underline">
           {t("Register.signIn")}
         </Link>
       </p>
