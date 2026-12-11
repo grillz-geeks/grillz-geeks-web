@@ -6,14 +6,13 @@ import {
   Gauge,
   Receipt,
   UsersThree,
-} from "@phosphor-icons/react";
-import Image from "next/image";
-import Link from "next/link";
+} from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
-import { SignOutButton } from "@/components/client-area/sign-out-button";
-import { Separator } from "@/components/ui/separator";
+import { Mascot } from "@/components/platform/mascot";
+import { NavLink } from "@/components/platform/nav-link";
+import { PixelEdge } from "@/components/platform/pixel-edge";
+import { Topbar } from "@/components/platform/topbar";
 import type { UserRole } from "@/lib/auth/role";
-import { cn } from "@/lib/utils";
 
 /**
  * Ainda não temos um campo de "nome" de verdade salvo. Por enquanto,
@@ -38,6 +37,14 @@ const NAV_ITEMS = [
   { href: "/admin/company", label: "Company", icon: Buildings, roles: ["admin"] },
 ] as const;
 
+/**
+ * Casca da Área administrativa — markup e classes literais do artefato
+ * Admin aprovado pela Thais (.app-shell / .sidebar / .sidebar-header /
+ * .sidebar-nav / .px-edge / .mascot / .main / .page), ver
+ * src/app/admin/admin-theme.css. O artefato original tem um seletor
+ * de "viewing as" (pra testar os 3 perfis sem precisar logar de
+ * verdade) que não existe aqui porque já temos login real.
+ */
 export function AdminShell({
   email,
   role,
@@ -49,52 +56,55 @@ export function AdminShell({
 }) {
   const pathname = usePathname();
   const navItems = NAV_ITEMS.filter((item) => (item.roles as readonly string[]).includes(role));
+  const activeItem = navItems.find((item) =>
+    item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href),
+  );
+  const name = displayNameFromEmail(email);
 
   return (
-    <div className="flex h-screen">
-      <aside className="flex w-56 shrink-0 flex-col overflow-y-auto border-r bg-sidebar p-4">
-        <div className="flex flex-col items-center gap-2 px-2 py-3 text-center">
-          <Image src="/brand/logo-mark.svg" alt="Grillz Geeks" width={96} height={78} />
-          <Separator className="w-full" />
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">
-              {displayNameFromEmail(email)}
-            </p>
-            <p className="truncate text-xs text-muted-foreground leading-tight">{email}</p>
+    <div className="admin-shell app-shell" data-view={role === "admin" ? "admin" : "collab"}>
+      <aside className="sidebar">
+        <div className="sidebar-header">
+          {/* eslint-disable-next-line @next/next/no-img-element -- precisa ser um <img class="logo"> de verdade pro CSS literal do artefato (.sidebar-header .logo) bater */}
+          <img className="logo" src="/brand/logo-mark.svg" alt="Grillz Geeks" />
+          <div className="sidebar-user-info">
+            <p className="sidebar-user-name">{name}</p>
+            <p className="sidebar-user-email">{email}</p>
           </div>
         </div>
 
-        <Separator className="my-3" />
-
-        <nav className="flex flex-1 flex-col gap-1">
-          {navItems.map((item) => {
-            const active =
-              item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                )}
-              >
-                <Icon className="size-4" />
-                {item.href === "/admin/finance" && role === "employee" ? "My payouts" : item.label}
-              </Link>
-            );
-          })}
+        <nav className="sidebar-nav">
+          {navItems.map((item) => (
+            <NavLink
+              key={item.href}
+              href={item.href}
+              icon={item.icon}
+              active={item === activeItem}
+              label={item.href === "/admin/finance" && role === "employee" ? "My payouts" : item.label}
+            />
+          ))}
         </nav>
 
-        <div className="px-2">
-          <SignOutButton variant="ghost" className="w-full justify-start" />
+        <div className="px-edge" data-px data-mode="corner">
+          <PixelEdge
+            mode="corner"
+            cols={11}
+            rows={6}
+            size={24}
+            fill="#0c2266"
+            accent="#0c2266"
+            seed={14}
+            solid={false}
+          />
         </div>
+
+        <Mascot />
       </aside>
 
-      <main className="flex-1 overflow-y-auto">{children}</main>
+      <main className="main">
+        <Topbar userName={name} userSubtitle={role === "admin" ? "Admin" : "Employee"} />
+        <div className="page">{children}</div>
+      </main>
     </div>
   );
 }

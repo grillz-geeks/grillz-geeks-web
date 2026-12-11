@@ -61,7 +61,7 @@ export default async function AdminProjectsPage() {
   const archived = mockOrders.filter((order) => order.stage === "archived");
 
   return (
-    <div className="space-y-6 p-8">
+    <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Project history</h1>
         <p className="text-muted-foreground">

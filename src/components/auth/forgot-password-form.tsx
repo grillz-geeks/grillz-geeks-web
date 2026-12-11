@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { requestPasswordReset } from "@/lib/auth/actions";
 import { FormField } from "./form-field";
 import { SubmitButton } from "./submit-button";
 
@@ -17,10 +17,7 @@ export function ForgotPasswordForm() {
     setLoading(true);
 
     const formData = new FormData(event.currentTarget);
-    const supabase = createClient();
-    await supabase.auth.resetPasswordForEmail(String(formData.get("email")), {
-      redirectTo: `${window.location.origin}/auth/confirm?next=/reset-password`,
-    });
+    await requestPasswordReset(formData);
 
     setLoading(false);
     // Mostramos a mesma mensagem de sucesso mesmo se o email não existir
@@ -30,9 +27,9 @@ export function ForgotPasswordForm() {
 
   if (success) {
     return (
-      <div className="rounded border border-neutral-200 bg-neutral-50 p-4 text-sm">
-        <p className="font-medium">{t("ForgotPassword.successTitle")}</p>
-        <p className="mt-1 text-neutral-600">{t("ForgotPassword.successBody")}</p>
+      <div className="rounded-2xl border border-(--site-border) bg-(--site-mist) p-4 text-sm">
+        <p className="font-medium text-(--site-navy)">{t("ForgotPassword.successTitle")}</p>
+        <p className="mt-1 text-(--site-text-secondary)">{t("ForgotPassword.successBody")}</p>
       </div>
     );
   }
@@ -45,8 +42,8 @@ export function ForgotPasswordForm() {
           {loading ? t("ForgotPassword.submitting") : t("ForgotPassword.submit")}
         </SubmitButton>
       </form>
-      <p className="text-sm text-neutral-500">
-        <Link href="/login" className="font-medium text-neutral-900 hover:underline">
+      <p className="text-sm text-(--site-text-secondary)">
+        <Link href="/login" className="font-semibold text-(--site-navy) hover:underline">
           {t("ForgotPassword.backToLogin")}
         </Link>
       </p>

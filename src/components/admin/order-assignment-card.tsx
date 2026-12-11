@@ -1,36 +1,52 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { collaboratorPercentage, mockCollaborators } from "@/lib/mock/admin";
 
+const PCT_REASONS = ["", "Urgent", "Rework", "Special deal", "Other"];
+
+/**
+ * Atribuição de colaborador — markup e classes literais do artefato
+ * (.field / .input / .text-link). O artefato tem % de perfil separada
+ * por segmento (single/recurrent) por colaborador; aqui a gente
+ * mantém o modelo mais simples que já existia (uma % só por
+ * colaborador, com override por pedido) — CLAUDE.md não descreve a
+ * separação por segmento, por isso não foi portada.
+ */
 export function OrderAssignmentCard({
   collaboratorId,
   collaboratorPercentage: initialPercentage,
+  disabled,
+  badge,
+  onSaved,
 }: {
   collaboratorId: string | null;
   collaboratorPercentage: number | null;
+  /** Desabilitado quando o pedido já tem uma divisão por dente salva (ver OrderSplitCard). */
+  disabled?: boolean;
+  /** "Awaiting acceptance" / "Accepted" ao lado do título — ver acceptBadge no artefato. */
+  badge?: React.ReactNode;
+  onSaved?: (collaboratorId: string | null, percentage: number | null) => void;
 }) {
   const [selectedId, setSelectedId] = useState(collaboratorId ?? "");
   const [percentage, setPercentage] = useState(initialPercentage?.toString() ?? "");
+  const [reason, setReason] = useState("");
   const [error, setError] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [dirty, setDirty] = useState(false);
 
-  function handleSelect(id: string | null) {
-    setSelectedId(id ?? "");
+  const selectedCollaborator = mockCollaborators.find((c) => c.id === selectedId) ?? null;
+  const profilePercentage = selectedCollaborator ? collaboratorPercentage(selectedCollaborator) : null;
+  const isCustom = profilePercentage !== null && percentage !== "" && Number(percentage) !== profilePercentage;
+
+  function handleSelect(id: string) {
+    setSelectedId(id);
     setSaved(false);
-    if (id && !percentage) {
+    setDirty(true);
+    if (id) {
       const collaborator = mockCollaborators.find((c) => c.id === id);
       if (collaborator) setPercentage(String(collaboratorPercentage(collaborator)));
+      setReason("");
     }
   }
 
@@ -42,56 +58,110 @@ export function OrderAssignmentCard({
     setError(false);
     // Dados fictícios — não salva nada de verdade ainda.
     setSaved(true);
+    setDirty(false);
     setTimeout(() => setSaved(false), 1500);
+    onSaved?.(selectedId || null, selectedId && percentage ? Number(percentage) : null);
   }
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="text-base">Assignment</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        <div className="max-w-xs space-y-1.5">
-          <Label>Collaborator</Label>
-          <Select value={selectedId} onValueChange={handleSelect}>
-            <SelectTrigger>
-              <SelectValue placeholder="— None —" />
-            </SelectTrigger>
-            <SelectContent>
-              {mockCollaborators.map((c) => (
-                <SelectItem key={c.id} value={c.id}>
-                  {c.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </div>
+    <div className="card">
+      <div className="card-header" style={{ flexDirection: "row", alignItems: "center" }}>
+        <p className="card-title">Assignment</p>
+        {badge ? <span style={{ marginLeft: 8 }}>{badge}</span> : null}
+      </div>
 
-        {selectedId && (
-          <div className="max-w-40 space-y-1.5">
-            <Label>% for collaborator</Label>
+      <div className="field" style={{ maxWidth: 260 }}>
+        <label className="label" htmlFor="order-collaborator">
+          Employee
+        </label>
+        <select
+          id="order-collaborator"
+          className="input"
+          value={selectedId}
+          disabled={disabled}
+          onChange={(e) => handleSelect(e.target.value)}
+        >
+          <option value="">— None —</option>
+          {mockCollaborators.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {selectedId ? (
+        <div className="field" style={{ maxWidth: 420 }}>
+          <label className="label">% for employee on this project</label>
+          <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
             <input
+              className="input"
               type="number"
               min={0}
               max={100}
+              step={1}
+              style={{ width: 100, textAlign: "center" }}
               value={percentage}
               onChange={(e) => {
                 setPercentage(e.target.value);
                 setSaved(false);
+                setDirty(true);
               }}
-              className="flex h-9 w-full rounded-md border bg-transparent px-3 py-1 text-sm shadow-xs outline-none"
             />
+            <select
+              className="input"
+              style={{ width: 150 }}
+              aria-label="Reason"
+              value={reason}
+              onChange={(e) => {
+                setReason(e.target.value);
+                setDirty(true);
+              }}
+            >
+              {PCT_REASONS.map((r) => (
+                <option key={r} value={r}>
+                  {r || "Reason (optional)"}
+                </option>
+              ))}
+            </select>
           </div>
-        )}
+          {profilePercentage !== null ? (
+            <p className="text-xs muted" style={{ marginTop: 6 }}>
+              {isCustom ? (
+                <>
+                  <b style={{ color: "var(--navy)" }}>Custom for this project</b> · profile % is {profilePercentage}%
+                  {" · "}
+                  <button
+                    type="button"
+                    className="text-link"
+                    onClick={() => {
+                      setPercentage(String(profilePercentage));
+                      setReason("");
+                      setDirty(true);
+                    }}
+                  >
+                    use profile %
+                  </button>
+                </>
+              ) : (
+                `Profile %: ${profilePercentage}%.`
+              )}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
 
-        {error && (
-          <p className="text-sm text-destructive">
-            Inform the collaborator percentage before saving.
-          </p>
-        )}
+      {error ? (
+        <p className="text-xs" style={{ color: "var(--destructive)", marginTop: 6 }}>
+          Inform the employee percentage before saving.
+        </p>
+      ) : null}
 
-        <Button onClick={handleSave}>{saved ? "Saved ✓" : "Save changes"}</Button>
-      </CardContent>
-    </Card>
+      {dirty ? (
+        <button type="button" className="btn btn-default" style={{ marginTop: 10, alignSelf: "flex-start" }} onClick={handleSave}>
+          {saved ? "Saved ✓" : "Save changes"}
+        </button>
+      ) : null}
+    </div>
   );
 }

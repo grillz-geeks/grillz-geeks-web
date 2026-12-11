@@ -1,4 +1,4 @@
-import { Geist_Mono, Manrope } from "next/font/google";
+import { Archivo_Black, Caveat, Geist_Mono, IBM_Plex_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -8,6 +8,30 @@ const manrope = Manrope({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+/**
+ * Fontes da plataforma logada (visual "PLATFORM SKIN v2", ver CLAUDE.md).
+ * Só são usadas dentro de .admin-shell / .client-shell (CSS literal dos
+ * artefatos, em src/app/admin/admin-theme.css e src/app/app/client-theme.css)
+ * — o site público continua com a Manrope acima.
+ */
+const archivoBlack = Archivo_Black({
+  variable: "--font-archivo-black",
+  weight: "400",
+  subsets: ["latin"],
+});
+
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
+  weight: ["400", "500", "600"],
+  subsets: ["latin"],
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
+  weight: "700",
   subsets: ["latin"],
 });
 
@@ -29,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${manrope.variable} ${geistMono.variable} ${archivoBlack.variable} ${ibmPlexMono.variable} ${caveat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">{children}</body>
     </html>

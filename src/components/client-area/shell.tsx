@@ -1,17 +1,15 @@
 "use client";
 
-import { CreditCard, Folder, Gear } from "@phosphor-icons/react";
-import Image from "next/image";
-import Link from "next/link";
+import { CreditCard, Folder, Plus } from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
-import { SignOutButton } from "@/components/client-area/sign-out-button";
-import { Separator } from "@/components/ui/separator";
-import { cn } from "@/lib/utils";
+import { Mascot } from "@/components/platform/mascot";
+import { NavLink } from "@/components/platform/nav-link";
+import { PixelEdge } from "@/components/platform/pixel-edge";
+import { Topbar } from "@/components/platform/topbar";
 
 /**
- * Ainda não temos um campo de "nome" de verdade salvo (ver /app/account).
- * Por enquanto, mostramos um nome derivado do email só para a tela não
- * ficar vazia — trocar quando o perfil estiver ligado ao banco de dados.
+ * Ainda não temos um campo de "nome" de verdade salvo. Por enquanto,
+ * mostramos um nome derivado do email só para a tela não ficar vazia.
  */
 function displayNameFromEmail(email: string) {
   const [localPart] = email.split("@");
@@ -26,63 +24,59 @@ function displayNameFromEmail(email: string) {
 
 const NAV_ITEMS = [
   { href: "/app/projects", label: "My projects", icon: Folder },
+  { href: "/app/projects/new", label: "New order", icon: Plus },
   { href: "/app/payments", label: "Payments", icon: CreditCard },
-  { href: "/app/account", label: "Account", icon: Gear },
 ];
 
-export function ClientAreaShell({
-  email,
-  children,
-}: {
-  email: string;
-  children: React.ReactNode;
-}) {
+/**
+ * Casca da Área do cliente — markup e classes literais do artefato
+ * Client Area aprovado pela Thais (.app-shell / .sidebar / .sidebar-header /
+ * .sidebar-nav / .px-edge / .mascot / .main / .page), ver
+ * src/app/app/client-theme.css.
+ */
+export function ClientAreaShell({ email, children }: { email: string; children: React.ReactNode }) {
   const pathname = usePathname();
+  const activeItem = NAV_ITEMS.find((item) => pathname.startsWith(item.href));
+  const name = displayNameFromEmail(email);
 
   return (
-    <div className="flex h-screen">
-      <aside className="flex w-56 shrink-0 flex-col overflow-y-auto border-r bg-sidebar p-4">
-        <div className="flex flex-col items-center gap-2 px-2 py-3 text-center">
-          <Image src="/brand/logo-mark.svg" alt="Grillz Geeks" width={96} height={78} />
-          <Separator className="w-full" />
-          <div className="min-w-0">
-            <p className="truncate text-sm font-semibold leading-tight">
-              {displayNameFromEmail(email)}
-            </p>
-            <p className="truncate text-xs text-muted-foreground leading-tight">{email}</p>
+    <div className="client-shell app-shell" data-view="client">
+      <aside className="sidebar">
+        <div className="sidebar-header">
+          {/* eslint-disable-next-line @next/next/no-img-element -- precisa ser um <img class="logo"> de verdade pro CSS literal do artefato (.sidebar-header .logo) bater */}
+          <img className="logo" src="/brand/logo-mark.svg" alt="Grillz Geeks" />
+          <div className="sidebar-user-info">
+            <p className="sidebar-user-name">{name}</p>
+            <p className="sidebar-user-email">{email}</p>
           </div>
         </div>
 
-        <Separator className="my-3" />
-
-        <nav className="flex flex-1 flex-col gap-1">
-          {NAV_ITEMS.map((item) => {
-            const active = pathname.startsWith(item.href);
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex items-center gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                  active
-                    ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                    : "text-sidebar-foreground/70 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                )}
-              >
-                <Icon className="size-4" />
-                {item.label}
-              </Link>
-            );
-          })}
+        <nav className="sidebar-nav">
+          {NAV_ITEMS.map((item) => (
+            <NavLink key={item.href} href={item.href} icon={item.icon} active={item === activeItem} label={item.label} />
+          ))}
         </nav>
 
-        <div className="px-2">
-          <SignOutButton variant="ghost" className="w-full justify-start" />
+        <div className="px-edge" data-px data-mode="corner">
+          <PixelEdge
+            mode="corner"
+            cols={11}
+            rows={6}
+            size={24}
+            fill="#0c2266"
+            accent="#0c2266"
+            seed={14}
+            solid={false}
+          />
         </div>
+
+        <Mascot />
       </aside>
 
-      <main className="flex-1 overflow-y-auto">{children}</main>
+      <main className="main">
+        <Topbar userName={name} userSubtitle="Client" />
+        <div className="page">{children}</div>
+      </main>
     </div>
   );
 }

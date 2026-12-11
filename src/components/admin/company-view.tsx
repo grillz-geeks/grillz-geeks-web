@@ -224,7 +224,7 @@ function ProcessTable({ sla }: { sla: Record<string, string> }) {
 
 export function CompanyView() {
   return (
-    <div className="space-y-6 p-8">
+    <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-semibold">Company</h1>
         <p className="text-muted-foreground">Pricing and process settings used across the platform.</p>

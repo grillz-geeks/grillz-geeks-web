@@ -2,14 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
-import { Link, useRouter } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { Link } from "@/i18n/navigation";
+import { signIn } from "@/lib/auth/actions";
 import { FormField } from "./form-field";
 import { SubmitButton } from "./submit-button";
 
 export function LoginForm() {
   const t = useTranslations("Auth");
-  const router = useRouter();
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -19,21 +18,13 @@ export function LoginForm() {
     setLoading(true);
 
     const formData = new FormData(event.currentTarget);
-    const supabase = createClient();
-    const { error } = await supabase.auth.signInWithPassword({
-      email: String(formData.get("email")),
-      password: String(formData.get("password")),
-    });
+    const result = await signIn(formData);
 
     setLoading(false);
 
-    if (error) {
-      setError(error.message || t("genericError"));
-      return;
+    if (result?.error) {
+      setError(result.error || t("genericError"));
     }
-
-    router.push("/app/projects");
-    router.refresh();
   }
 
   return (
@@ -52,13 +43,13 @@ export function LoginForm() {
           {loading ? t("Login.submitting") : t("Login.submit")}
         </SubmitButton>
       </form>
-      <div className="flex items-center justify-between text-sm text-neutral-500">
-        <Link href="/forgot-password" className="hover:underline">
+      <div className="flex items-center justify-between text-sm text-(--site-text-secondary)">
+        <Link href="/forgot-password" className="hover:text-(--site-navy) hover:underline">
           {t("Login.forgotPassword")}
         </Link>
         <span>
           {t("Login.noAccount")}{" "}
-          <Link href="/register" className="font-medium text-neutral-900 hover:underline">
+          <Link href="/register" className="font-semibold text-(--site-navy) hover:underline">
             {t("Login.createAccount")}
           </Link>
         </span>

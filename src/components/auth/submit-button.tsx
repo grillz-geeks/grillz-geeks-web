@@ -7,7 +7,7 @@ export function SubmitButton({
   return (
     <button
       type="submit"
-      className="w-full rounded bg-neutral-900 px-3 py-2 text-sm font-medium text-white transition-opacity disabled:opacity-50"
+      className="w-full rounded-full bg-(--site-navy) px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-50"
       {...buttonProps}
     >
       {children}

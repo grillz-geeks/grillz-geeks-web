@@ -1,0 +1,42 @@
+/**
+ * Tema visual do site público (marketing), só para src/app/[locale]/.
+ * Não afeta a plataforma logada (/app, /admin), que continua com o
+ * tema azul/branco sem amarelo definido em src/app/globals.css.
+ *
+ * Cores e fontes vêm do design-system-v2/ (tokens/site-colors.json e
+ * tokens/SITE-TYPOGRAPHY.md), que é o material de referência enviado
+ * para o visual final do site público.
+ */
+
+@font-face {
+  font-family: "Code Pro Black LC";
+  src: url("/fonts/code-pro-black-lc.woff") format("woff");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Code Pro Bold LC";
+  src: url("/fonts/code-pro-bold-lc.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --site-navy: #0c2266;
+  --site-blueprint: #051d4b;
+  --site-white: #ffffff;
+  --site-yellow: #efb941;
+  --site-yellow-light: #f1dc9c;
+  --site-mist: #f3f7ff;
+  --site-ice: #d6e8ff;
+  --site-ice-border: #b5d1f6;
+  --site-slate: #a8b5d4;
+  --site-slate-light: #c4ceE4;
+  --site-text-secondary: #53618a;
+  --site-border: #c6cee3;
+
+  --font-site-display: "Code Pro Black LC", "Code Pro Bold LC", var(--font-sans), sans-serif;
+}

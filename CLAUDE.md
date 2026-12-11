@@ -105,17 +105,19 @@ Rotas protegidas em `/admin/...` (`src/app/admin/`, **fora** do `[locale]`, mesm
 
 ## Identidade visual e design system
 
-A identidade visual já existe: **azul e branco**, baseada na logo (azul principal `#0c2266`), **sem amarelo na plataforma**. A fonte é **Manrope** (Google Fonts).
+**(Atualizado em 2026-12-10 — troca de identidade visual aprovada pela Thais.)** A plataforma (Área do cliente + Área administrativa) passou a usar o visual **"PLATFORM SKIN v2"**: fundo lavanda (`--lav #eceffb`), navy (`#0c2266`) e **dourado** (`--gold #e4b85c`) como cor de destaque, títulos em **Archivo Black**, labels/mono em **IBM Plex Mono**, cartões em formato "bento" com cantos bem arredondados, textura de ruído sutil nos blocos navy, e uma mascote com legenda em **Caveat** (fonte manuscrita) no rodapé da sidebar. Isso **substitui** a regra antiga de "azul e branco, sem amarelo" — guardada abaixo só como contexto histórico. Referência viva: dois artefatos aprovados por ela (Admin e Área do cliente), reconstruídos em código a partir de dezembro/2026 (ver tarefas de reconstrução em andamento).
 
-Os componentes de interface vêm do **shadcn/ui** (`src/components/ui/`), configurados em `components.json`. As cores ficam como tokens CSS em `src/app/globals.css` (formato `oklch`), todos derivados do azul da marca — por isso tudo combina entre si automaticamente. Para ver tudo isso aplicado, visite `/style-guide` (página interna, não faz parte do site — só para conferência visual).
+~~A identidade visual já existe: **azul e branco**, baseada na logo (azul principal `#0c2266`), **sem amarelo na plataforma**. A fonte é **Manrope** (Google Fonts).~~ *(regra antiga, substituída acima)*
 
-As logos (SVG) ficam em `public/brand/`: `logo-mark.svg` (símbolo azul/branco, usado na plataforma) e `logo-full.svg` (versão colorida com amarelo, não usar na plataforma).
+Os componentes de interface vêm do **shadcn/ui** (`src/components/ui/`), configurados em `components.json`. As cores ficam como tokens CSS em `src/app/globals.css` (formato `oklch`/hex) — ajustar os tokens para o novo visual (lavanda/navy/dourado) em vez de remover o shadcn. Para ver tudo isso aplicado, visite `/style-guide` (página interna, não faz parte do site — só para conferência visual; atualizar depois da troca de tema).
+
+As logos (SVG) ficam em `public/brand/`: `logo-mark.svg` (símbolo azul/branco) e `logo-full.svg` (versão colorida com amarelo). Com o novo visual, o dourado **volta a aparecer na plataforma** — `logo-full.svg` pode voltar a ser considerado onde fizer sentido (verificar com a Thais em caso de dúvida pontual, mas a regra geral de "nunca amarelo" não vale mais).
 
 **Regra importante**: sempre que precisar de um componente de interface novo (botão, modal, dropdown, checkbox, etc.), **buscar no shadcn/ui** (`npx shadcn@latest add <componente>`) em vez de escrever do zero. Só criar um componente customizado quando o shadcn realmente não tiver nada parecido. Atenção: este projeto usa o shadcn com **Base UI** (não Radix) — para um `Button` virar outro elemento (ex: um link), usa-se `render={<Link ... />}` + `nativeButton={false}`, não o `asChild` do Radix.
 
 ### design-system-v2/
 
-A pasta `design-system-v2/` na raiz do repositório é um design system de referência (tokens DTCG, componentes, documentação) com dois modos: `site` (claro, com dourado) e `admin` (escuro). **Não é usado pela plataforma** — a Área do cliente e a Área administrativa continuam no modo claro, azul, sem amarelo, como descrito acima. É material de consulta/inspiração de padrões de componente, não um dark mode adotado. Fica fora do lint/typecheck (`eslint.config.mjs`, `tsconfig.json`).
+A pasta `design-system-v2/` na raiz do repositório é o design system de referência (tokens DTCG, componentes, documentação) com dois modos: `site` (claro, com dourado — já usado no site público, ver "Home" acima) e `admin` (escuro — ainda não usado; a plataforma logada adotou o modo **claro** com dourado como destaque, não o modo escuro). Fica fora do lint/typecheck (`eslint.config.mjs`, `tsconfig.json`), mas agora é a referência ativa para reconstruir a plataforma (não é mais "só inspiração").
 
 ## Ainda não decidido
 

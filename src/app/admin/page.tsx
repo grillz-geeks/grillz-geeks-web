@@ -1,8 +1,9 @@
+import { Clock, Package, Warning } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
 import { BudgetRequestsCard } from "@/components/admin/budget-requests-card";
 import { OrderStageBadge } from "@/components/admin/order-stage-badge";
 import { ProductionBoard } from "@/components/admin/production-board";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { BentoTile } from "@/components/platform/bento-tile";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import {
   getMockCollaboratorByEmail,
@@ -12,10 +13,6 @@ import {
 } from "@/lib/mock/admin";
 
 export const metadata = { title: "Dashboard" };
-
-function formatCurrency(value: number) {
-  return new Intl.NumberFormat("en-US", { style: "currency", currency: "BRL" }).format(value);
-}
 
 function averageTurnaroundDays(orders: MockOrder[]) {
   const completed = orders.filter(
@@ -32,6 +29,20 @@ function averageTurnaroundDays(orders: MockOrder[]) {
   return Math.round(totalDays / completed.length);
 }
 
+/**
+ * Dashboard — markup e classes literais do artefato Admin aprovado
+ * (.hero / .bento / .board-block, ver src/app/admin/admin-theme.css).
+ *
+ * O CSS final do artefato esconde a faixa de destaque, o selo "Studio"
+ * e os botões do .hero (display:none!important) — só o título "Hey,
+ * {nome}" e a data ficam visíveis, por isso não renderizamos esse
+ * markup morto aqui.
+ *
+ * O quadro de produção também mudou: o artefato tem UM quadro só (com
+ * os cartões coloridos por segmento + legenda), não dois quadros
+ * separados Single/Recurrent como o CLAUDE.md descrevia antes — avisar
+ * a Thais dessa mudança.
+ */
 export default async function AdminDashboardPage() {
   const currentUser = await getCurrentUser();
   if (!currentUser) redirect("/login");
@@ -41,15 +52,13 @@ export default async function AdminDashboardPage() {
   const orders = isEmployee
     ? mockOrders.filter((order) => order.collaboratorId === collaborator?.id)
     : mockOrders;
+  const firstName = (collaborator?.name ?? "Felipe").split(" ")[0];
 
   const inProduction = orders.filter(
     (order) => order.stage !== "newRequest" && order.stage !== "delivered" && order.stage !== "archived",
   ).length;
   const awaitingApproval = orders.filter((order) => order.stage === "awaitingApproval").length;
   const overdue = orders.filter((order) => order.paymentStatus === "overdue").length;
-  const revenueThisMonth = orders
-    .filter((order) => order.paymentStatus === "paid")
-    .reduce((sum, order) => sum + order.paymentAmount, 0);
   const avgTurnaround = averageTurnaroundDays(orders);
 
   const upcomingDeadlines = orders
@@ -57,100 +66,66 @@ export default async function AdminDashboardPage() {
     .slice()
     .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
 
+  const heroDate = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+  });
+
   return (
-    <div className="space-y-6 p-8">
-      <div>
-        <h1 className="text-2xl font-semibold">Dashboard</h1>
+    <>
+      <section className="hero">
+        <h1>
+          Hey, <span>{firstName}</span>
+        </h1>
+        <span className="hero-date">{heroDate}</span>
+      </section>
+
+      <div className={isEmployee ? "bento" : "bento b5"}>
+        <BentoTile tone="approve" icon={Warning} label="Awaiting approval" value={awaitingApproval} sub="Clients reviewing designs" />
+        {isEmployee ? null : <BudgetRequestsCard requests={mockBudgetRequests} />}
+        <BentoTile tone="late" icon={Warning} label="Overdue payments" value={overdue} sub="Needs follow-up" />
+        <BentoTile tone="plain" icon={Package} label="In production" value={inProduction} sub="Orders on the bench" />
+        <BentoTile
+          tone="plain"
+          icon={Clock}
+          label="Avg. turnaround"
+          value={avgTurnaround === null ? "—" : `${avgTurnaround}d`}
+          sub="Request to delivery"
+        />
       </div>
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[280px_1fr] lg:items-stretch">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Awaiting approval
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{awaitingApproval}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Overdue payments
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{overdue}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Orders in production
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{inProduction}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Revenue this month
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">{formatCurrency(revenueThisMonth)}</p>
-            </CardContent>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                Avg. turnaround
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <p className="text-2xl font-semibold">
-                {avgTurnaround === null ? "—" : `${avgTurnaround}d`}
-              </p>
-            </CardContent>
-          </Card>
+      <div className={isEmployee ? "dash-grid" : "dash-grid solo"}>
+        <div className="dash-main">
+          <ProductionBoard orders={orders} />
         </div>
-
         {isEmployee ? (
-          <Card className="p-0">
-            <CardHeader className="pt-4">
-              <CardTitle className="text-base">Your next deadlines</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-2 pb-4">
+          <aside className="dash-rail">
+            <div className="card">
+              <p className="card-title">Your next deadlines</p>
               {upcomingDeadlines.length === 0 ? (
-                <p className="text-sm text-muted-foreground">No upcoming deadlines.</p>
+                <p className="text-sm muted">No upcoming deadlines.</p>
               ) : (
-                upcomingDeadlines.map((order) => (
-                  <div key={order.id} className="flex items-center justify-between gap-3 py-1">
-                    <div className="flex items-center gap-2">
-                      <span className="text-sm font-medium">{order.orderNumber}</span>
-                      <span className="text-sm text-muted-foreground">{order.client}</span>
-                      <OrderStageBadge stage={order.stage} />
-                    </div>
-                    <span className="text-sm text-muted-foreground">{order.dueDate}</span>
-                  </div>
-                ))
+                <ul className="divide-y">
+                  {upcomingDeadlines.map((order) => (
+                    <li
+                      key={order.id}
+                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "8px 0" }}
+                    >
+                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <span style={{ fontWeight: 600 }}>{order.orderNumber}</span>
+                        <span className="muted">{order.client}</span>
+                        <OrderStageBadge stage={order.stage} />
+                      </div>
+                      <span className="text-sm muted">{order.dueDate}</span>
+                    </li>
+                  ))}
+                </ul>
               )}
-            </CardContent>
-          </Card>
-        ) : (
-          <BudgetRequestsCard requests={mockBudgetRequests} />
-        )}
+            </div>
+          </aside>
+        ) : null}
       </div>
-
-      <div className="space-y-3">
-        <h2 className="text-lg font-semibold">Production</h2>
-        <ProductionBoard title="Single" segment="single" orders={orders} />
-        <ProductionBoard title="Recurrent" segment="recurrent" orders={orders} />
-      </div>
-    </div>
+    </>
   );
 }

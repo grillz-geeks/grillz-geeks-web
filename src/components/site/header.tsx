@@ -1,0 +1,62 @@
+import { ArrowUpRight, List } from "@phosphor-icons/react/dist/ssr";
+import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { Link } from "@/i18n/navigation";
+import { LocalePicker } from "@/components/site/locale-picker";
+
+const NAV_ITEMS = [
+  { href: "/custom-grillz", key: "orderGrillz" },
+  { href: "/academy", key: "academy" },
+  { href: "/works", key: "works" },
+  { href: "/about", key: "about" },
+] as const;
+
+export function SiteHeader() {
+  const t = useTranslations("Common.header");
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-(--site-blueprint)/95 text-white backdrop-blur">
+      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-6 lg:px-10">
+        <Link href="/" className="flex shrink-0 items-center gap-2">
+          <Image
+            src="/brand/logo-mark.svg"
+            alt="Grillz Geeks"
+            width={36}
+            height={36}
+            className="h-9 w-9"
+          />
+        </Link>
+
+        <nav className="hidden items-center gap-8 text-sm font-medium tracking-wide text-white/90 lg:flex">
+          {NAV_ITEMS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="transition-colors hover:text-(--site-yellow)"
+            >
+              {t(item.key)}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <LocalePicker />
+          <Link
+            href="/login"
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
+          >
+            {t("account")}
+            <ArrowUpRight className="size-4" />
+          </Link>
+          <button
+            type="button"
+            aria-label={t("menu")}
+            className="rounded-full border border-white/30 p-2 text-white lg:hidden"
+          >
+            <List className="size-5" />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
