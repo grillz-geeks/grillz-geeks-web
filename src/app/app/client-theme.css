@@ -57,7 +57,7 @@
 
 
   
-  .client-shell .app-shell { display: flex; height: 100vh; min-height: 560px; }
+  .client-shell.app-shell { display: flex; height: 100vh; min-height: 560px; }
 
   .client-shell .sidebar {
     width: 224px;
@@ -418,7 +418,7 @@
 
 
 
-.client-shell .app-shell { padding: 0; gap: 0; height: 100vh; }
+.client-shell.app-shell { padding: 0; gap: 0; height: 100vh; }
 
 .client-shell .sidebar {
   position: relative; width: 252px; padding: 0; gap: 0;
@@ -616,7 +616,7 @@
  .client-shell .searchpill { display: none; }
 }
 
-@media (max-width: 760px) { .client-shell .app-shell { flex-direction: column; height: auto; }
+@media (max-width: 760px) { .client-shell.app-shell { flex-direction: column; height: auto; }
  .client-shell .sidebar { width: auto; }
  .client-shell .px-edge { height: 44px; }
 }
