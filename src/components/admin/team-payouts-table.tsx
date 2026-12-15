@@ -1,10 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Upload } from "@phosphor-icons/react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Upload } from "@phosphor-icons/react/dist/ssr";
+import { Badge } from "@/components/platform/badge";
 import {
   collaboratorOwedAmount,
   collaboratorPercentage,
@@ -31,18 +29,18 @@ export function TeamPayoutsTable() {
   }
 
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Collaborator</TableHead>
-          <TableHead>Orders</TableHead>
-          <TableHead>Completed</TableHead>
-          <TableHead>%</TableHead>
-          <TableHead>Owed</TableHead>
-          <TableHead />
-        </TableRow>
-      </TableHeader>
-      <TableBody>
+    <table className="gg-table">
+      <thead>
+        <tr>
+          <th>Collaborator</th>
+          <th>Orders</th>
+          <th>Completed</th>
+          <th>%</th>
+          <th>Owed</th>
+          <th />
+        </tr>
+      </thead>
+      <tbody>
         {mockCollaborators.map((collaborator) => {
           const orders = ordersForCollaborator(collaborator.id);
           const completed = orders.filter(
@@ -50,28 +48,26 @@ export function TeamPayoutsTable() {
           );
           const payout = payouts[collaborator.id] ?? { status: "pending" };
           return (
-            <TableRow key={collaborator.id}>
-              <TableCell className="font-medium">{collaborator.name}</TableCell>
-              <TableCell className="text-muted-foreground">{orders.length}</TableCell>
-              <TableCell className="text-muted-foreground">{completed.length}</TableCell>
-              <TableCell className="text-muted-foreground">
-                {collaboratorPercentage(collaborator)}%
-              </TableCell>
-              <TableCell>{formatCurrency(collaboratorOwedAmount(collaborator.id))}</TableCell>
-              <TableCell className="text-right">
+            <tr key={collaborator.id}>
+              <td style={{ fontWeight: 600 }}>{collaborator.name}</td>
+              <td className="muted">{orders.length}</td>
+              <td className="muted">{completed.length}</td>
+              <td className="muted">{collaboratorPercentage(collaborator)}%</td>
+              <td>{formatCurrency(collaboratorOwedAmount(collaborator.id))}</td>
+              <td style={{ textAlign: "right" }}>
                 {payout.status === "paid" ? (
-                  <Badge>Paid on {payout.paidAt}</Badge>
+                  <Badge tone="done">Paid on {payout.paidAt}</Badge>
                 ) : (
-                  <Button size="sm" variant="outline" onClick={() => payViaStripe(collaborator.id)}>
-                    <Upload />
+                  <button type="button" className="btn btn-sm btn-outline" onClick={() => payViaStripe(collaborator.id)}>
+                    <Upload className="icon" />
                     Pay via Stripe
-                  </Button>
+                  </button>
                 )}
-              </TableCell>
-            </TableRow>
+              </td>
+            </tr>
           );
         })}
-      </TableBody>
-    </Table>
+      </tbody>
+    </table>
   );
 }

@@ -1,17 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { File, CheckCircle, Upload } from "@phosphor-icons/react";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { CheckCircle, File, Upload } from "@phosphor-icons/react/dist/ssr";
+import { Badge } from "@/components/platform/badge";
 import type { MockInvoiceFiles, MockOrder } from "@/lib/mock/admin";
 
 function FileCell({ name }: { name: string | null }) {
-  if (!name) return <span className="text-muted-foreground">—</span>;
+  if (!name) return <span className="muted">—</span>;
   return (
-    <span className="inline-flex items-center gap-1.5">
-      <File className="size-4 text-muted-foreground" />
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>
+      <File className="icon muted" />
       {name}
     </span>
   );
@@ -41,58 +39,58 @@ export function InvoiceDocumentsTable({
   }
 
   return (
-    <Table>
-      <TableHeader>
-        <TableRow>
-          <TableHead>Order #</TableHead>
-          <TableHead>Client</TableHead>
-          <TableHead>Invoice</TableHead>
-          <TableHead>Proof of payment</TableHead>
-          <TableHead />
-        </TableRow>
-      </TableHeader>
-      <TableBody>
+    <table className="gg-table">
+      <thead>
+        <tr>
+          <th>Order #</th>
+          <th>Client</th>
+          <th>Invoice</th>
+          <th>Proof of payment</th>
+          <th />
+        </tr>
+      </thead>
+      <tbody>
         {orders.map((order) => {
           const entry = files[order.id] ?? { invoiceFile: null, proofFile: null };
           let action: React.ReactNode;
           if (!entry.invoiceFile) {
             action = (
-              <Button size="sm" variant="outline" onClick={() => uploadInvoice(order.id)}>
-                <Upload />
+              <button type="button" className="btn btn-sm btn-outline" onClick={() => uploadInvoice(order.id)}>
+                <Upload className="icon" />
                 Upload invoice
-              </Button>
+              </button>
             );
           } else if (!entry.proofFile) {
             action = (
-              <Button size="sm" variant="outline" onClick={() => uploadProof(order.id)}>
-                <Upload />
-                Upload invoice
-              </Button>
+              <button type="button" className="btn btn-sm btn-outline" onClick={() => uploadProof(order.id)}>
+                <Upload className="icon" />
+                Upload proof
+              </button>
             );
           } else {
             action = (
-              <Badge>
-                <CheckCircle />
+              <Badge tone="done">
+                <CheckCircle className="icon" />
                 Paid
               </Badge>
             );
           }
 
           return (
-            <TableRow key={order.id}>
-              <TableCell className="text-muted-foreground">{order.orderNumber}</TableCell>
-              <TableCell className="font-medium">{order.client}</TableCell>
-              <TableCell>
+            <tr key={order.id}>
+              <td className="muted">{order.orderNumber}</td>
+              <td style={{ fontWeight: 600 }}>{order.client}</td>
+              <td>
                 <FileCell name={entry.invoiceFile} />
-              </TableCell>
-              <TableCell>
+              </td>
+              <td>
                 <FileCell name={entry.proofFile} />
-              </TableCell>
-              <TableCell className="text-right">{action}</TableCell>
-            </TableRow>
+              </td>
+              <td style={{ textAlign: "right" }}>{action}</td>
+            </tr>
           );
         })}
-      </TableBody>
-    </Table>
+      </tbody>
+    </table>
   );
 }
