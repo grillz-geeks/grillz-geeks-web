@@ -12,6 +12,10 @@ export type ProjectStatus =
   | "delivered"
   | "archived";
 
+export type ApprovalStatus = "pending" | "approved" | "changesRequested";
+
+export type DocumentStatus = "available" | "pendingDeletion";
+
 export type MockProject = {
   id: string;
   name: string;
@@ -19,8 +23,8 @@ export type MockProject = {
   updatedAt: string;
   briefing: string;
   timeline: { date: string; label: string }[];
-  tasks: { id: string; label: string }[];
-  documents: { id: string; name: string }[];
+  approvals: { id: string; arch: string; label: string; status: ApprovalStatus }[];
+  documents: { id: string; name: string; status: DocumentStatus }[];
 };
 
 export const mockProjects: MockProject[] = [
@@ -36,8 +40,11 @@ export const mockProjects: MockProject[] = [
       { date: "2026-10-22", label: "Primeiro sketch enviado" },
       { date: "2026-10-28", label: "Aguardando aprovação do design" },
     ],
-    tasks: [{ id: "1", label: "Aprovar design enviado em 28/10" }],
-    documents: [{ id: "1", name: "sketch-v1.pdf" }],
+    approvals: [
+      { id: "1", arch: "Top arch", label: "Approve design sent on 10/28", status: "pending" },
+      { id: "2", arch: "Bottom arch", label: "Approve design sent on 10/28", status: "pending" },
+    ],
+    documents: [{ id: "1", name: "sketch-v1.pdf", status: "available" }],
   },
   {
     id: "loja-exemplo-colecao",
@@ -50,8 +57,8 @@ export const mockProjects: MockProject[] = [
       { date: "2026-10-10", label: "Produção iniciada" },
       { date: "2026-10-25", label: "Em produção — etapa de acabamento" },
     ],
-    tasks: [],
-    documents: [{ id: "1", name: "briefing-colecao.pdf" }],
+    approvals: [],
+    documents: [{ id: "1", name: "briefing-colecao.pdf", status: "available" }],
   },
   {
     id: "grillz-aniversario",
@@ -64,10 +71,10 @@ export const mockProjects: MockProject[] = [
       { date: "2026-08-20", label: "Produção concluída" },
       { date: "2026-09-12", label: "Entregue" },
     ],
-    tasks: [],
+    approvals: [],
     documents: [
-      { id: "1", name: "foto-final.jpg" },
-      { id: "2", name: "nota-fiscal.pdf" },
+      { id: "1", name: "foto-final.jpg", status: "available" },
+      { id: "2", name: "nota-fiscal.pdf", status: "available" },
     ],
   },
   {
@@ -77,7 +84,7 @@ export const mockProjects: MockProject[] = [
     updatedAt: "2026-10-30",
     briefing: "Ainda sem briefing definido, cliente enviou só referências soltas.",
     timeline: [{ date: "2026-10-30", label: "Solicitação recebida" }],
-    tasks: [],
+    approvals: [],
     documents: [],
   },
 ];

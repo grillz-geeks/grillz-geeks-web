@@ -6,21 +6,7 @@ import { Mascot } from "@/components/platform/mascot";
 import { NavLink } from "@/components/platform/nav-link";
 import { PixelEdge } from "@/components/platform/pixel-edge";
 import { Topbar } from "@/components/platform/topbar";
-
-/**
- * Ainda não temos um campo de "nome" de verdade salvo. Por enquanto,
- * mostramos um nome derivado do email só para a tela não ficar vazia.
- */
-function displayNameFromEmail(email: string) {
-  const [localPart] = email.split("@");
-  if (!localPart) return email;
-  return localPart
-    .replace(/[._-]+/g, " ")
-    .split(" ")
-    .filter(Boolean)
-    .map((part) => part[0].toUpperCase() + part.slice(1))
-    .join(" ");
-}
+import { displayNameFromEmail } from "@/lib/display-name";
 
 const NAV_ITEMS = [
   { href: "/app/projects", label: "My projects", icon: Folder },
