@@ -1,19 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
 import {
   DEFAULT_COLLABORATOR_PERCENTAGE,
   ORDER_STAGES,
@@ -33,72 +20,123 @@ const PROCESS_STAGES = ORDER_STAGES.filter(
 function SaveButton() {
   const [saved, setSaved] = useState(false);
   return (
-    <Button
-      className="mt-2 w-fit"
+    <button
+      type="button"
+      className="btn btn-default"
+      style={{ width: "fit-content" }}
       onClick={() => {
         setSaved(true);
         setTimeout(() => setSaved(false), 1500);
       }}
     >
       {saved ? "Saved ✓" : "Save changes"}
-    </Button>
+    </button>
+  );
+}
+
+/** Sub-abas Single/Recurrent(/Collaborator %) — pílula pequena (.th-tabs). */
+function SubTabs<T extends string>({
+  value,
+  onChange,
+  options,
+}: {
+  value: T;
+  onChange: (v: T) => void;
+  options: { value: T; label: string }[];
+}) {
+  return (
+    <div className="th-tabs" style={{ marginBottom: 16 }}>
+      {options.map((opt) => (
+        <button
+          key={opt.value}
+          type="button"
+          className={opt.value === value ? "on" : ""}
+          onClick={() => onChange(opt.value)}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
   );
 }
 
 function PricingTable({ rows }: { rows: ToothPricingRow[] }) {
   const [prices, setPrices] = useState(rows);
 
+  function update(id: string, patch: Partial<ToothPricingRow>) {
+    setPrices((current) => current.map((r) => (r.id === id ? { ...r, ...patch } : r)));
+  }
+
   return (
-    <div className="space-y-4">
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       {CATEGORIES.map((category) => (
-        <Card key={category} className="p-0">
-          <div className="border-b px-4 py-3 text-sm font-semibold">{category}</div>
-          <CardContent className="p-0">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead className="w-44">Style</TableHead>
-                  <TableHead>Description</TableHead>
-                  <TableHead className="w-36">Price per tooth</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {prices
-                  .filter((row) => row.category === category)
-                  .map((row) => (
-                    <TableRow key={row.id}>
-                      <TableCell>{row.style}</TableCell>
-                      <TableCell className="text-sm text-muted-foreground">
-                        {row.description}
-                      </TableCell>
-                      <TableCell>
-                        {row.priceMax ? (
-                          <span className="text-sm">
-                            ${row.price}–${row.priceMax}
-                          </span>
-                        ) : (
-                          <Input
+        <div key={category} className="card p0 cat-card">
+          <div className="cat-head">
+            <span className="cat-name">{category}</span>
+          </div>
+          <table className="settings-table">
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Description</th>
+                <th>Price per tooth</th>
+              </tr>
+            </thead>
+            <tbody>
+              {prices
+                .filter((row) => row.category === category)
+                .map((row) => (
+                  <tr key={row.id}>
+                    <td>
+                      <input
+                        className="input"
+                        data-style
+                        value={row.style}
+                        onChange={(e) => update(row.id, { style: e.target.value })}
+                      />
+                    </td>
+                    <td>
+                      <input
+                        className="input"
+                        data-desc
+                        value={row.description}
+                        onChange={(e) => update(row.id, { description: e.target.value })}
+                      />
+                    </td>
+                    <td className="price-cell">
+                      {row.priceMax != null ? (
+                        <div
+                          className="price-range"
+                          style={{ display: "flex", alignItems: "center", gap: 6, justifyContent: "center" }}
+                        >
+                          <input
+                            className="input price-in"
                             type="number"
-                            className="w-24 text-center"
                             value={row.price}
-                            onChange={(e) =>
-                              setPrices((current) =>
-                                current.map((r) =>
-                                  r.id === row.id
-                                    ? { ...r, price: Number(e.target.value) || 0 }
-                                    : r,
-                                ),
-                              )
-                            }
+                            onChange={(e) => update(row.id, { price: Number(e.target.value) || 0 })}
                           />
-                        )}
-                      </TableCell>
-                    </TableRow>
-                  ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+                          <span className="muted">–</span>
+                          <input
+                            className="input price-in"
+                            type="number"
+                            value={row.priceMax}
+                            onChange={(e) => update(row.id, { priceMax: Number(e.target.value) || 0 })}
+                          />
+                        </div>
+                      ) : (
+                        <input
+                          className="input price-in"
+                          type="number"
+                          value={row.price}
+                          onChange={(e) => update(row.id, { price: Number(e.target.value) || 0 })}
+                        />
+                      )}
+                    </td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
       ))}
       <SaveButton />
     </div>
@@ -112,74 +150,71 @@ function CollaboratorPercentTab() {
   );
 
   return (
-    <div className="space-y-4">
-      <div className="max-w-xs space-y-1.5">
-        <Label>Default percentage (applies unless overridden below)</Label>
-        <Input
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div style={{ maxWidth: 320 }}>
+        <label className="muted" style={{ display: "block", fontSize: 13, marginBottom: 6 }}>
+          Default percentage (applies unless overridden below)
+        </label>
+        <input
+          className="input"
           type="number"
           value={defaultPct}
           onChange={(e) => setDefaultPct(Number(e.target.value) || 0)}
         />
       </div>
-      <Card className="p-0">
-        <CardContent className="p-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Collaborator</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead className="w-28">% received</TableHead>
-                <TableHead />
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {mockCollaborators.map((collaborator) => {
-                const override = overrides[collaborator.id];
-                const effective = override ?? defaultPct;
-                return (
-                  <TableRow key={collaborator.id}>
-                    <TableCell className="font-medium">{collaborator.name}</TableCell>
-                    <TableCell className="text-sm text-muted-foreground">
-                      {collaborator.email}
-                    </TableCell>
-                    <TableCell>
-                      <Input
-                        type="number"
-                        className="w-20 text-center"
-                        value={effective}
-                        onChange={(e) =>
-                          setOverrides((current) => ({
-                            ...current,
-                            [collaborator.id]: Number(e.target.value) || 0,
-                          }))
+      <div className="card p0">
+        <table className="settings-table">
+          <thead>
+            <tr>
+              <th>Collaborator</th>
+              <th>Email</th>
+              <th>% received</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {mockCollaborators.map((collaborator) => {
+              const override = overrides[collaborator.id];
+              const effective = override ?? defaultPct;
+              return (
+                <tr key={collaborator.id}>
+                  <td style={{ fontWeight: 600 }}>{collaborator.name}</td>
+                  <td className="muted">{collaborator.email}</td>
+                  <td className="price-cell">
+                    <input
+                      className="input price-in"
+                      type="number"
+                      value={effective}
+                      onChange={(e) =>
+                        setOverrides((current) => ({
+                          ...current,
+                          [collaborator.id]: Number(e.target.value) || 0,
+                        }))
+                      }
+                    />
+                  </td>
+                  <td className="row-acts">
+                    {override != null ? (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-ghost"
+                        onClick={() =>
+                          setOverrides((current) => ({ ...current, [collaborator.id]: null }))
                         }
-                      />
-                    </TableCell>
-                    <TableCell>
-                      {override != null ? (
-                        <button
-                          type="button"
-                          className="text-sm font-medium text-primary"
-                          onClick={() =>
-                            setOverrides((current) => ({ ...current, [collaborator.id]: null }))
-                          }
-                        >
-                          Reset to default
-                        </button>
-                      ) : (
-                        <span className="text-xs text-muted-foreground">Using default</span>
-                      )}
-                    </TableCell>
-                  </TableRow>
-                );
-              })}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
-      <p className="text-xs text-muted-foreground">
-        This feeds the Team payouts section in Invoices.
-      </p>
+                      >
+                        Reset to default
+                      </button>
+                    ) : (
+                      <span className="muted" style={{ fontSize: 12 }}>Using default</span>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted" style={{ fontSize: 12 }}>This feeds the Team payouts section in Invoices.</p>
       <SaveButton />
     </div>
   );
@@ -188,88 +223,106 @@ function CollaboratorPercentTab() {
 function ProcessTable({ sla }: { sla: Record<string, string> }) {
   const [rows, setRows] = useState(sla);
   return (
-    <div className="space-y-4">
-      <Card className="p-0">
-        <CardContent className="p-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Stage</TableHead>
-                <TableHead>SLA</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {PROCESS_STAGES.map((stage) => (
-                <TableRow key={stage.value}>
-                  <TableCell>{stage.label}</TableCell>
-                  <TableCell>
-                    <Input
-                      className="max-w-56"
-                      value={rows[stage.value] ?? ""}
-                      onChange={(e) =>
-                        setRows((current) => ({ ...current, [stage.value]: e.target.value }))
-                      }
-                    />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+    <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="card p0">
+        <table className="settings-table">
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>SLA</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PROCESS_STAGES.map((stage) => (
+              <tr key={stage.value}>
+                <td style={{ fontWeight: 600 }}>{stage.label}</td>
+                <td>
+                  <input
+                    className="input"
+                    value={rows[stage.value] ?? ""}
+                    onChange={(e) =>
+                      setRows((current) => ({ ...current, [stage.value]: e.target.value }))
+                    }
+                  />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <SaveButton />
     </div>
   );
 }
 
+type PricingTab = "single" | "recurrent" | "collaborators";
+type ProcessTab = "single" | "recurrent";
+
+/**
+ * Company — markup e classes literais do artefato Admin aprovado
+ * (.page-title / .tabs-list / .th-tabs / .card.p0.cat-card / .cat-head
+ * / .settings-table / .price-range, ver admin-theme.css).
+ */
 export function CompanyView() {
+  const [section, setSection] = useState<"pricing" | "process">("pricing");
+  const [pricingTab, setPricingTab] = useState<PricingTab>("single");
+  const [processTab, setProcessTab] = useState<ProcessTab>("single");
+
   return (
-    <div className="space-y-6">
+    <>
       <div>
-        <h1 className="text-2xl font-semibold">Company</h1>
-        <p className="text-muted-foreground">Pricing and process settings used across the platform.</p>
+        <h1 className="page-title">Company</h1>
+        <p className="muted">Pricing and process settings used across the platform.</p>
       </div>
 
-      <Tabs defaultValue="pricing">
-        <TabsList>
-          <TabsTrigger value="pricing">Pricing</TabsTrigger>
-          <TabsTrigger value="process">Process</TabsTrigger>
-        </TabsList>
+      <div className="tabs-list">
+        <button
+          type="button"
+          className={`tabs-trigger${section === "pricing" ? " active" : ""}`}
+          onClick={() => setSection("pricing")}
+        >
+          Pricing
+        </button>
+        <button
+          type="button"
+          className={`tabs-trigger${section === "process" ? " active" : ""}`}
+          onClick={() => setSection("process")}
+        >
+          Process
+        </button>
+      </div>
 
-        <TabsContent value="pricing">
-          <Tabs defaultValue="single">
-            <TabsList className="mb-4">
-              <TabsTrigger value="single">Single</TabsTrigger>
-              <TabsTrigger value="recurrent">Recurrent</TabsTrigger>
-              <TabsTrigger value="collaborators">Collaborator %</TabsTrigger>
-            </TabsList>
-            <TabsContent value="single">
-              <PricingTable rows={TOOTH_PRICING_SINGLE} />
-            </TabsContent>
-            <TabsContent value="recurrent">
-              <PricingTable rows={TOOTH_PRICING_RECURRENT} />
-            </TabsContent>
-            <TabsContent value="collaborators">
-              <CollaboratorPercentTab />
-            </TabsContent>
-          </Tabs>
-        </TabsContent>
-
-        <TabsContent value="process">
-          <Tabs defaultValue="single">
-            <TabsList className="mb-4">
-              <TabsTrigger value="single">Single</TabsTrigger>
-              <TabsTrigger value="recurrent">Recurrent</TabsTrigger>
-            </TabsList>
-            <TabsContent value="single">
-              <ProcessTable sla={STAGE_SLA_SINGLE} />
-            </TabsContent>
-            <TabsContent value="recurrent">
-              <ProcessTable sla={STAGE_SLA_RECURRENT} />
-            </TabsContent>
-          </Tabs>
-        </TabsContent>
-      </Tabs>
-    </div>
+      <div style={{ marginTop: 16 }}>
+        {section === "pricing" ? (
+          <>
+            <SubTabs
+              value={pricingTab}
+              onChange={setPricingTab}
+              options={[
+                { value: "single", label: "Single" },
+                { value: "recurrent", label: "Recurrent" },
+                { value: "collaborators", label: "Collaborator %" },
+              ]}
+            />
+            {pricingTab === "single" ? <PricingTable rows={TOOTH_PRICING_SINGLE} /> : null}
+            {pricingTab === "recurrent" ? <PricingTable rows={TOOTH_PRICING_RECURRENT} /> : null}
+            {pricingTab === "collaborators" ? <CollaboratorPercentTab /> : null}
+          </>
+        ) : (
+          <>
+            <SubTabs
+              value={processTab}
+              onChange={setProcessTab}
+              options={[
+                { value: "single", label: "Single" },
+                { value: "recurrent", label: "Recurrent" },
+              ]}
+            />
+            {processTab === "single" ? <ProcessTable sla={STAGE_SLA_SINGLE} /> : null}
+            {processTab === "recurrent" ? <ProcessTable sla={STAGE_SLA_RECURRENT} /> : null}
+          </>
+        )}
+      </div>
+    </>
   );
 }
