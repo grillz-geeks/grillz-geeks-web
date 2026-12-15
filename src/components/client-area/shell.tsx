@@ -36,7 +36,13 @@ const NAV_ITEMS = [
  */
 export function ClientAreaShell({ email, children }: { email: string; children: React.ReactNode }) {
   const pathname = usePathname();
-  const activeItem = NAV_ITEMS.find((item) => pathname.startsWith(item.href));
+  // Ordena do href mais específico pro mais genérico antes de achar o
+  // primeiro que bate — senão "/app/projects" (My projects) sempre
+  // ganhava de "/app/projects/new" (New order), já que os dois começam
+  // igual e o .find original parava no primeiro item do array.
+  const activeItem = [...NAV_ITEMS]
+    .sort((a, b) => b.href.length - a.href.length)
+    .find((item) => pathname.startsWith(item.href));
   const name = displayNameFromEmail(email);
 
   return (
