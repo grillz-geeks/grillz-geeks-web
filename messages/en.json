@@ -153,11 +153,9 @@
     "confirmPasswordLabel": "Confirm password",
     "genericError": "Something went wrong. Please try again.",
     "Login": {
-      "title": "Log in",
+      "title": "Internal platform",
       "submit": "Log in",
       "submitting": "Logging in…",
-      "noAccount": "Don't have an account?",
-      "createAccount": "Create one",
       "forgotPassword": "Forgot your password?"
     },
     "Register": {

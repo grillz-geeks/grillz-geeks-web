@@ -153,11 +153,9 @@
     "confirmPasswordLabel": "Confirmar senha",
     "genericError": "Algo deu errado. Tente novamente.",
     "Login": {
-      "title": "Entrar",
+      "title": "Plataforma interna",
       "submit": "Entrar",
       "submitting": "Entrando…",
-      "noAccount": "Não tem uma conta?",
-      "createAccount": "Criar conta",
       "forgotPassword": "Esqueceu sua senha?"
     },
     "Register": {

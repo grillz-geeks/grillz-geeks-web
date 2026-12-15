@@ -43,16 +43,10 @@ export function LoginForm() {
           {loading ? t("Login.submitting") : t("Login.submit")}
         </SubmitButton>
       </form>
-      <div className="flex items-center justify-between text-sm text-(--site-text-secondary)">
+      <div className="text-center text-sm text-(--site-text-secondary)">
         <Link href="/forgot-password" className="hover:text-(--site-navy) hover:underline">
           {t("Login.forgotPassword")}
         </Link>
-        <span>
-          {t("Login.noAccount")}{" "}
-          <Link href="/register" className="font-semibold text-(--site-navy) hover:underline">
-            {t("Login.createAccount")}
-          </Link>
-        </span>
       </div>
     </div>
   );
