@@ -30,12 +30,7 @@ export type OrderBrief = {
   brief: string;
 };
 
-const ORDER_BRIEFS: Record<string, OrderBrief> = {
-  "1234": { flat: 9, d3: 3, teeth: 12, arch: "Top & Bottom", metal: "Gold", finish: "Mirror", stones: "Zirconia", via: "Selector", ref: "upload", refs: 3, brief: "Collection capsule for a brand launch. Clean lines, warm gold, small stones on the canines." },
-  "1235": { flat: 4, d3: 2, teeth: 6, arch: "Top", metal: "Silver", finish: "Mirror", stones: "None", via: "Described in text", ref: "mockup", refs: 2, brief: "Infinity symbol across the front six, minimalist, silver with mirror finish." },
-  "1236": { flat: 4, d3: 0, teeth: 4, arch: "Top", metal: "Silver", finish: "Matte", stones: "None", via: "Selector", ref: "drawing", refs: 0, brief: "" },
-  "1240": { flat: 1, d3: 1, teeth: 2, arch: "Bottom", metal: "Rose gold", finish: "Satin", stones: "Diamond", via: "Described in text", ref: "mockup", refs: 1, brief: "Two bottom fangs, rose gold, one small diamond each." },
-};
+const ORDER_BRIEFS: Record<string, OrderBrief> = {};
 
 export function briefOf(order: MockOrder): OrderBrief {
   const defined = ORDER_BRIEFS[order.id];

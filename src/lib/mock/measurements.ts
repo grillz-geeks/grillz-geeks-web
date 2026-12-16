@@ -43,10 +43,7 @@ export function moldImage(i: number) {
   return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
 }
 
-const recurrentProfiles: MeasurementProfile[] = [
-  { id: "m1", name: "Owner — main set", up: "48", lo: "44", ht: "9", date: "2026-09-12", mold: "Received", notes: "Impression from the first order.", imgs: [{ src: moldImage(0), name: "mold-1.jpg" }, { src: moldImage(1), name: "mold-2.jpg" }] },
-  { id: "m2", name: "Model — campaign shoot", up: "46", lo: "42", ht: "8", date: "2026-10-04", mold: "Digital scan", notes: "Used for the lookbook pieces.", imgs: [{ src: moldImage(2), name: "scan-front.jpg" }] },
-];
+const recurrentProfiles: MeasurementProfile[] = [];
 
 export function measurementProfilesFor(client: MockClient): MeasurementProfile[] {
   return client.segment === "recurrent" ? recurrentProfiles : [];
