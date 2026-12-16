@@ -2056,3 +2056,14 @@
 .client-shell .selmap .sm-pop input[type=range]:not(.cp-h)::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; background: #fff; border: 3px solid var(--navy); box-shadow: 0 1px 4px rgba(12,34,102,.25); }
 
 
+
+/* Correções QA "Design it": sombra dos gaps mais reta (sem parecer de lado) e dock de ferramentas do lado do seletor, não em cima dos dentes — só vira a barra de baixo (original) na tela bem estreita. */
+.client-shell .selmap .gs.has { filter: drop-shadow(0 1.5px 1px rgba(30,40,70,.35)); }
+.client-shell .selmap .sm-canvas { position: relative; }
+@media (min-width: 721px) {
+  .client-shell .selmap .sm-stage { display: flex; align-items: stretch; gap: 12px; padding: 16px; }
+  .client-shell .selmap .sm-canvas { flex: 1; min-width: 0; }
+  .client-shell .selmap .sm-dock { position: relative; left: auto; bottom: auto; transform: none; flex: none; align-self: center; }
+  .client-shell .selmap .sm-tools { flex-direction: column; }
+  .client-shell .selmap .sm-pop { left: auto; right: calc(100% + 10px); bottom: auto; top: 50%; transform: translateY(-50%); flex-direction: column; align-items: stretch; max-width: 220px; }
+}

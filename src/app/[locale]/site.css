@@ -334,3 +334,14 @@
 .site-gg-button__circle { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 999px; background: #fff; color: var(--site-navy); transition: transform 150ms cubic-bezier(.25,.1,.25,1); }
 .site-gg-button:is(:hover, :focus-visible):not(:disabled) .site-gg-button__circle { transform: rotate(45deg); }
 .site-gg-button:disabled .site-gg-button__circle { background: #e3e6ee; color: #9aa3bd; }
+
+/* Correções QA "Design it": sombra dos gaps mais reta (sem parecer de lado) e dock de ferramentas do lado do seletor, não em cima dos dentes — só vira a barra de baixo (original) na tela bem estreita. */
+.np-site .selmap .gs.has { filter: drop-shadow(0 1.5px 1px rgba(30,40,70,.35)); }
+.np-site .selmap .sm-canvas { position: relative; }
+@media (min-width: 721px) {
+  .np-site .selmap .sm-stage { display: flex; align-items: stretch; gap: 12px; padding: 16px; }
+  .np-site .selmap .sm-canvas { flex: 1; min-width: 0; }
+  .np-site .selmap .sm-dock { position: relative; left: auto; bottom: auto; transform: none; flex: none; align-self: center; }
+  .np-site .selmap .sm-tools { flex-direction: column; }
+  .np-site .selmap .sm-pop { left: auto; right: calc(100% + 10px); bottom: auto; top: 50%; transform: translateY(-50%); flex-direction: column; align-items: stretch; max-width: 220px; }
+}

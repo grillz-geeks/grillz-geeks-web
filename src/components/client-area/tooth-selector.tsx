@@ -316,6 +316,7 @@ export function ToothSelector({ state, dispatch }: { state: ToothSelectorState; 
         )}
       </div>
 
+      {(state.fam === "pave" || state.fam === "icedtips") && (
       <div className="fld">
         <label>Stones</label>
         <div className="chipsel">
@@ -326,8 +327,10 @@ export function ToothSelector({ state, dispatch }: { state: ToothSelectorState; 
           ))}
         </div>
       </div>
+      )}
 
       <div className="sm-stage">
+      <div className="sm-canvas">
         <span className="cnt sm-badge">
           {state.top.length + state.bot.length} teeth
           {state.strokes.length ? ` · ${state.strokes.length} drawing${state.strokes.length === 1 ? "" : "s"}` : ""}
@@ -438,6 +441,7 @@ export function ToothSelector({ state, dispatch }: { state: ToothSelectorState; 
             </g>
           ))}
         </svg>
+      </div>
         <ToolDock state={state} dispatch={dispatch} onPngUpload={onPngUpload} />
       </div>
       <p className="hint">
@@ -471,7 +475,7 @@ function ToothG({ row, i, t, n, state, dispatch }: { row: "top" | "bot"; i: numb
       <path className={`tooth${on ? ` on${k3d ? " s3" : ""}` : ""}${isSel ? " sel" : ""}`} data-r={row} data-i={i} d={t.i} />
       <path className="tooth-h" d={t.i} />
       {on && variant && <SpriteOverlay t={t} row={row} i={i} n={n} variant={variant} state={state} />}
-      <text className="tnum" x={t.x + (t.dx || 0)} y={row === "top" ? t.y - t.h / 2 - 14 : t.y + t.h / 2 + 34} textAnchor="middle">
+      <text className="tnum" x={t.x} y={row === "top" ? t.y - t.h / 2 - 14 : t.y + t.h / 2 + 34} textAnchor="middle">
         {i + 1}
       </text>
     </g>
@@ -494,7 +498,14 @@ function SpriteOverlay({ t, row, i, n, variant, state }: { t: ArchTooth; row: "t
   const key = toothKey(row, i);
   const enamel = state.ena[key];
   const openfaceMatch = /^openface_(\w+)$/.exec(variant);
-  const OB = 0.04;
+  // As fotos de cada variante no atlas já vêm com a silhueta de capa
+  // arredondada e um pouco de borda/fundo transparente ao redor — como os
+  // dentes reais (`t.i`) têm formato diferente (mais pontudo nos caninos,
+  // por exemplo), um overscan pequeno deixava esse fundo/borda aparecendo
+  // como "sobra" sem textura nas pontas do dente. 0.22 estica a imagem
+  // além do contorno visível o suficiente pra cobrir até os dentes mais
+  // pontudos sem distorcer demais o padrão.
+  const OB = 0.22;
   const bx = t.x - t.w / 2;
   const by = t.y - t.h / 2;
   const bw = t.w;
@@ -666,7 +677,14 @@ function ToolDock({ state, dispatch, onPngUpload }: { state: ToothSelectorState;
             ["text", "Text"],
           ] as const
         ).map(([tool, label]) => (
-          <button key={tool} type="button" className={`tb${state.tool === tool ? " on" : ""}`} title={label} aria-label={label} onClick={() => dispatch({ type: "set-tool", tool })}>
+          <button
+            key={tool}
+            type="button"
+            className={`tb${state.tool === tool ? " on" : ""}`}
+            title={label}
+            aria-label={label}
+            onClick={() => dispatch({ type: "set-tool", tool: state.tool === tool ? "teeth" : tool })}
+          >
             <ToolIcon name={tool} />
           </button>
         ))}

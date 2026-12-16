@@ -107,16 +107,19 @@ for (const k of OPENFACE_LIKE) {
 
 /**
  * No handoff, `GGX_SPR`/`GGX_SPR2` tem dois formatos diferentes de atlas
- * conforme a variante: as "clássicas" (polished/honeycomb/pave/...) guardam
- * trincas (x, w, h) com y implícito 0; as "open face"/thin rim/iced tips
- * (tabela `N` do `styles-sprites.js`) guardam quadras reais (x, y, w, h).
- * O código original do `GGX_ADDOV` lê sempre em passo 4 — o que funciona
- * por acaso para as primeiras posições das variantes clássicas e produz
- * lixo (ou nada, silenciosamente) nas demais. Aqui diferenciamos os dois
- * formatos explicitamente em vez de reproduzir esse bug.
+ * conforme a variante: as "clássicas" (honeycomb/pave/...) guardam trincas
+ * (x, w, h) com y implícito 0; as "open face"/thin rim/iced tips (tabela
+ * `N` do `styles-sprites.js`) guardam quadras reais (x, y, w, h). "Polished"
+ * também usa quadras reais — tem override próprio em `SPR2` (crop mais
+ * justo, com y real) nesse mesmo formato de 4 números, embora não seja
+ * "open face". O código original do `GGX_ADDOV` lê sempre em passo 4 — o
+ * que funciona por acaso para as primeiras posições das variantes
+ * clássicas e produz lixo (ou nada, silenciosamente) nas demais. Aqui
+ * diferenciamos os formatos explicitamente em vez de reproduzir esse bug.
  */
+const STRIDE4_VARIANTS = new Set([...OPENFACE_LIKE, "polished"]);
 export function atlasStride(variant: string): 3 | 4 {
-  return OPENFACE_LIKE.includes(variant) ? 4 : 3;
+  return STRIDE4_VARIANTS.has(variant) ? 4 : 3;
 }
 
 /** `GGX_SPR2` (hit-area/crop mais justo) — diamond_cut/etc herdados não usados aqui; polished tem o seu próprio. */
