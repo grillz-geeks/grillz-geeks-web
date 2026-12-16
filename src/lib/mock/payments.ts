@@ -21,7 +21,7 @@ export const mockPayments: MockPayment[] = [
   {
     id: "1",
     projectId: "anel-infinity",
-    projectName: "Grillz infinito — topo e fundo",
+    projectName: "Infinity grillz — top & bottom",
     amount: 850,
     currency: "BRL",
     status: "due",
@@ -30,7 +30,7 @@ export const mockPayments: MockPayment[] = [
   {
     id: "2",
     projectId: "primeiro-contato",
-    projectName: "Primeiro contato — a definir estilo",
+    projectName: "First contact — style to be defined",
     amount: 450,
     currency: "BRL",
     status: "overdue",
@@ -39,7 +39,7 @@ export const mockPayments: MockPayment[] = [
   {
     id: "3",
     projectId: "loja-exemplo-colecao",
-    projectName: "Loja Exemplo — coleção cápsula",
+    projectName: "Example Store — capsule collection",
     amount: 4200,
     currency: "BRL",
     status: "paid",
@@ -49,7 +49,7 @@ export const mockPayments: MockPayment[] = [
   {
     id: "4",
     projectId: "grillz-aniversario",
-    projectName: "Grillz de aniversário",
+    projectName: "Birthday grillz",
     amount: 1200,
     currency: "BRL",
     status: "paid",

@@ -75,7 +75,7 @@ const DEFART: Partial<Record<OrderBriefRefKind, ArchArt>> = {
   },
   upload: {
     imgs: [{ src: SPARK, x: 800, y: 447, w: 150, h: 150 }],
-    texts: [{ t: "Loja", font: "Pacifico", size: 100, c: "#0c2266", x: 1170, y: 447 }],
+    texts: [{ t: "Store", font: "Pacifico", size: 100, c: "#0c2266", x: 1170, y: 447 }],
   },
 };
 

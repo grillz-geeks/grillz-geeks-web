@@ -33,8 +33,8 @@ export function seedDesign(order: MockOrder): OrderDesign | null {
   if (NO_DESIGN_STAGES.includes(order.stage)) return null;
 
   const text = (order.project + " " + order.items.map((i) => i.label).join(" ")).toLowerCase();
-  const metal: ArchMetal = /ros[eé]/.test(text) ? "rose" : /prata|silver/.test(text) ? "silver" : "gold";
-  const both = /topo e fundo|duplo|completo|cole[çc][aã]o|campanha|c[aá]psula/.test(text);
+  const metal: ArchMetal = /rose/.test(text) ? "rose" : /silver/.test(text) ? "silver" : "gold";
+  const both = /top & bottom|double|full grillz|collection|campaign|capsule|kit/.test(text);
 
   function arches(n: number, s: boolean): DesignArch[] {
     const a: DesignArch[] = [{ a: "top", n, m: metal, s }];
