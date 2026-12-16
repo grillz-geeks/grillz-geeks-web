@@ -1,4 +1,4 @@
-import { Receipt } from "@phosphor-icons/react/dist/ssr";
+import { Package, Receipt } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
 import { ClickableRow } from "@/components/admin/clickable-row";
 import { InvoiceDocumentsTable } from "@/components/admin/invoice-documents-table";
@@ -6,6 +6,7 @@ import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status
 import { TeamPayoutsTable } from "@/components/admin/team-payouts-table";
 import { Badge } from "@/components/platform/badge";
 import { BentoTile } from "@/components/platform/bento-tile";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import {
   billableOrders,
@@ -77,7 +78,7 @@ function MyPayouts({ email }: { email: string }) {
         <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Completed orders</h2>
         <div className="card p0">
           {completed.length === 0 ? (
-            <p className="text-sm muted" style={{ padding: 16 }}>No completed orders yet.</p>
+            <ListEmptyState icon={Package} title="No completed orders yet." />
           ) : (
             <table className="gg-table">
               <thead>
@@ -176,8 +177,8 @@ export default async function AdminFinancePage() {
             <tbody>
               {orders.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="muted" style={{ padding: 20 }}>
-                    No receivables yet.
+                  <td colSpan={5} style={{ padding: 0 }}>
+                    <ListEmptyState icon={Receipt} title="No receivables yet." />
                   </td>
                 </tr>
               ) : (

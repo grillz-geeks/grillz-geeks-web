@@ -5,6 +5,7 @@ import { useState } from "react";
 import { PaymentStatusBadge } from "@/components/client-area/payment-status-badge";
 import { GgModal } from "@/components/platform/gg-modal";
 import { useGgToast } from "@/components/platform/gg-toast";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import type { MockPayment } from "@/lib/mock/payments";
 
 function formatCurrency(amount: number) {
@@ -104,8 +105,8 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
           <tbody>
             {payments.length === 0 ? (
               <tr>
-                <td colSpan={5} className="muted" style={{ padding: 20 }}>
-                  No payments yet.
+                <td colSpan={5} style={{ padding: 0 }}>
+                  <ListEmptyState icon={CreditCard} title="No payments yet." />
                 </td>
               </tr>
             ) : (

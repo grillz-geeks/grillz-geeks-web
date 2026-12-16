@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowsClockwise, ChatCircle, Image as ImageIcon, Receipt, Users } from "@phosphor-icons/react/dist/ssr";
+import { ArrowsClockwise, ChatCircle, Clock, Image as ImageIcon, Receipt, Users } from "@phosphor-icons/react/dist/ssr";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { ACTIVITY_FILTERS, matchesActivityFilter, type ActivityEntry, type ActivityType } from "@/lib/mock/order-activity";
 
 const ICON_BY_TYPE: Record<ActivityType, typeof ArrowsClockwise> = {
@@ -59,7 +60,7 @@ export function OrderActivityFeedCard({ activity }: { activity: ActivityEntry[] 
           })}
         </ul>
       ) : (
-        <p className="text-sm muted">Nothing here yet.</p>
+        <ListEmptyState icon={Clock} title="Nothing here yet." />
       )}
     </div>
   );

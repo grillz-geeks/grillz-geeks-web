@@ -5,6 +5,7 @@ import { File } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/platform/badge";
 import { BentoTile } from "@/components/platform/bento-tile";
 import { GgModal } from "@/components/platform/gg-modal";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import type { BudgetPiece, MockBudgetRequest } from "@/lib/mock/admin";
 import { MouthSvg } from "@/lib/ggx/mouth";
 
@@ -221,7 +222,7 @@ export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[]
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {items.length === 0 ? (
-              <p className="text-sm muted">No budget requests yet.</p>
+              <ListEmptyState icon={File} title="No budget requests yet." />
             ) : (
               items.map((request) => (
                 <RequestRow key={request.id} request={request} onDecide={decide} onEdit={setEditing} />

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { CheckCircle, File, Upload } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/platform/badge";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import type { MockInvoiceFiles, MockOrder } from "@/lib/mock/admin";
 
 function FileCell({ name }: { name: string | null }) {
@@ -52,8 +53,8 @@ export function InvoiceDocumentsTable({
       <tbody>
         {orders.length === 0 ? (
           <tr>
-            <td colSpan={5} className="muted" style={{ padding: 20 }}>
-              No invoice documents yet.
+            <td colSpan={5} style={{ padding: 0 }}>
+              <ListEmptyState icon={File} title="No invoice documents yet." />
             </td>
           </tr>
         ) : (

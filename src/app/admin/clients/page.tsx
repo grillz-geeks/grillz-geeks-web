@@ -1,8 +1,9 @@
-import { CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { CaretRight, UsersThree } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
 import { ClickableRow } from "@/components/admin/clickable-row";
 import { NewProjectPanel } from "@/components/admin/new-project-panel";
 import { SegmentBadge } from "@/components/admin/segment-badge";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { clientStats, mockClients } from "@/lib/mock/admin";
 
@@ -39,8 +40,8 @@ export default async function AdminClientsPage() {
           <tbody>
             {mockClients.length === 0 ? (
               <tr>
-                <td colSpan={6} className="muted" style={{ padding: 20 }}>
-                  No clients yet.
+                <td colSpan={6} style={{ padding: 0 }}>
+                  <ListEmptyState icon={UsersThree} title="No clients yet." description="Clients show up here once they request a budget or place an order." />
                 </td>
               </tr>
             ) : (

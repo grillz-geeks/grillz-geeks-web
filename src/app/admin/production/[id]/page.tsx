@@ -1,6 +1,8 @@
+import { Package } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/admin/back-link";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { OrderActionsMenu } from "@/components/admin/order-actions-menu";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
 import { OrderStageBadge } from "@/components/admin/order-stage-badge";
@@ -113,7 +115,7 @@ export default async function OrderDetailPage({
           <p className="card-title">Items</p>
         </div>
         {order.items.length === 0 ? (
-          <p className="text-sm muted">No items on this order yet.</p>
+          <ListEmptyState icon={Package} title="No items on this order yet." />
         ) : (
           <ul className="divide-y">
             {order.items.map((item) => (

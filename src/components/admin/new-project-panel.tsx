@@ -1,7 +1,8 @@
 "use client";
 
-import { Plus } from "@phosphor-icons/react/dist/ssr";
+import { Plus, UsersThree } from "@phosphor-icons/react/dist/ssr";
 import { useEffect, useRef, useState } from "react";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 
 type ClientOption = { id: string; name: string };
 
@@ -54,7 +55,7 @@ export function NewProjectPanel({ clients }: { clients: ClientOption[] }) {
                 <p className="card-title">New project</p>
                 <p className="card-description">Create a project on behalf of a client.</p>
               </div>
-              <p className="muted text-sm">No clients yet — add one first.</p>
+              <ListEmptyState icon={UsersThree} title="No clients yet." description="Add a client first." />
             </>
           ) : createdFor ? (
             <>

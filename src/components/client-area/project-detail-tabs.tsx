@@ -10,6 +10,7 @@ import {
   Trash,
 } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/platform/badge";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import type { ApprovalStatus, MockProject } from "@/lib/mock/projects";
 
 type Tab = "overview" | "documents";
@@ -131,9 +132,7 @@ export function ProjectDetailTabs({ project }: { project: MockProject }) {
       {tab === "documents" && (
         <div className="card p0" style={{ marginTop: 16 }}>
           {documents.length === 0 ? (
-            <p className="text-sm muted" style={{ padding: 16 }}>
-              No documents released for download yet.
-            </p>
+            <ListEmptyState icon={File} title="No documents released for download yet." />
           ) : (
             <>
               <ul className="divide-y">

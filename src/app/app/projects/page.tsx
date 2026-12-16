@@ -2,6 +2,7 @@ import { CaretRight, CreditCard, Folder } from "@phosphor-icons/react/dist/ssr";
 import { ClickableRow } from "@/components/admin/clickable-row";
 import { ProjectStatusBadge } from "@/components/client-area/project-status-badge";
 import { BentoTile } from "@/components/platform/bento-tile";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { displayNameFromEmail } from "@/lib/display-name";
 import { mockPayments } from "@/lib/mock/payments";
@@ -86,7 +87,7 @@ export default async function ClientProjectsPage() {
                   <Badge>{cards.length}</Badge>
                 </div>
                 {cards.length === 0 ? (
-                  <p className="text-xs muted">Nothing here.</p>
+                  <ListEmptyState icon={Folder} title="Nothing here." className="border-none p-2 gap-1" />
                 ) : (
                   cards.map(({ project, flow }) => {
                     const left = timeLeftText(flow);
@@ -125,8 +126,8 @@ export default async function ClientProjectsPage() {
           <tbody>
             {past.length === 0 ? (
               <tr>
-                <td colSpan={4} className="muted" style={{ textAlign: "center", padding: 28 }}>
-                  No completed projects yet.
+                <td colSpan={4} style={{ padding: 0 }}>
+                  <ListEmptyState icon={Folder} title="No completed projects yet." />
                 </td>
               </tr>
             ) : (

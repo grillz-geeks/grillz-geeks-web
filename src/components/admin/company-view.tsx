@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Trash, Plus, CaretUp, CaretDown } from "@phosphor-icons/react/dist/ssr";
+import { Trash, Plus, CaretUp, CaretDown, UsersThree } from "@phosphor-icons/react/dist/ssr";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import {
   DEFAULT_COLLABORATOR_PERCENTAGE_SINGLE,
   DEFAULT_COLLABORATOR_PERCENTAGE_RECURRENT,
@@ -238,8 +239,8 @@ function CollaboratorPercentTab() {
           <tbody>
             {mockCollaborators.length === 0 ? (
               <tr>
-                <td colSpan={5} className="muted" style={{ padding: 20 }}>
-                  No collaborators yet.
+                <td colSpan={5} style={{ padding: 0 }}>
+                  <ListEmptyState icon={UsersThree} title="No collaborators yet." />
                 </td>
               </tr>
             ) : (

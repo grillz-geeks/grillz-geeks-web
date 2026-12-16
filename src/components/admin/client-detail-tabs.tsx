@@ -1,10 +1,12 @@
 "use client";
 
+import { CreditCard, Package } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
 import { ClickableRow } from "@/components/admin/clickable-row";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
 import { OrderStageBadge } from "@/components/admin/order-stage-badge";
 import { MeasurementsEditor } from "@/components/client-area/measurements-editor";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import type { MockClient, MockOrder } from "@/lib/mock/admin";
 import { measurementProfilesFor } from "@/lib/mock/measurements";
 
@@ -114,7 +116,7 @@ export function ClientDetailTabs({
 
         {tab === "orders" ? (
           stats.orders.length === 0 ? (
-            <p className="text-sm muted">No orders from this client yet.</p>
+            <ListEmptyState icon={Package} title="No orders from this client yet." />
           ) : (
             <div className="card p0">
               <table className="gg-table">
@@ -147,7 +149,7 @@ export function ClientDetailTabs({
 
         {tab === "payments" ? (
           stats.orders.length === 0 ? (
-            <p className="text-sm muted">No payments from this client yet.</p>
+            <ListEmptyState icon={CreditCard} title="No payments from this client yet." />
           ) : (
             <div className="card p0">
               <table className="gg-table">

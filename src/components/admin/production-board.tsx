@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Badge } from "@/components/platform/badge";
 import { PriorityBadge } from "@/components/admin/priority-badge";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { ORDER_STAGES, type MockOrder } from "@/lib/mock/admin";
 
 const DOT_VAR_BY_STAGE: Record<string, string> = {
@@ -61,7 +62,7 @@ export function ProductionBoard({ orders }: { orders: MockOrder[] }) {
               </div>
               <div className="kanban-cards">
                 {stageOrders.length === 0 ? (
-                  <p className="text-xs muted">No orders here.</p>
+                  <ListEmptyState icon={Package} title="No orders here." className="border-none p-2 gap-1" />
                 ) : (
                   stageOrders.map((order) => (
                     <Link

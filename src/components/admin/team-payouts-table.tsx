@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Upload } from "@phosphor-icons/react/dist/ssr";
+import { UsersThree, Upload } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/platform/badge";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import {
   collaboratorOwedAmount,
   collaboratorPercentage,
@@ -43,8 +44,8 @@ export function TeamPayoutsTable() {
       <tbody>
         {mockCollaborators.length === 0 ? (
           <tr>
-            <td colSpan={6} className="muted" style={{ padding: 20 }}>
-              No collaborators yet.
+            <td colSpan={6} style={{ padding: 0 }}>
+              <ListEmptyState icon={UsersThree} title="No collaborators yet." />
             </td>
           </tr>
         ) : (

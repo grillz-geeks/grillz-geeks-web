@@ -1,14 +1,16 @@
 "use client";
 
+import { Package } from "@phosphor-icons/react/dist/ssr";
 import { useState } from "react";
 import { ClickableRow } from "@/components/admin/clickable-row";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import type { MockOrder } from "@/lib/mock/admin";
 
 type Tab = "delivered" | "archived";
 
 function OrdersTable({ orders }: { orders: MockOrder[] }) {
   if (orders.length === 0) {
-    return <p className="muted" style={{ padding: 20 }}>Nothing here yet.</p>;
+    return <ListEmptyState icon={Package} title="Nothing here yet." className="border-none" />;
   }
 
   return (

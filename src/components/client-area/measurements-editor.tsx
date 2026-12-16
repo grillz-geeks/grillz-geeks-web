@@ -1,9 +1,11 @@
 "use client";
 
+import { Ruler } from "@phosphor-icons/react";
 import { useRef, useState } from "react";
 import { Badge } from "@/components/platform/badge";
 import { GgModal } from "@/components/platform/gg-modal";
 import { useGgToast } from "@/components/platform/gg-toast";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { moldImage } from "@/lib/mock/measurements";
 import type { MeasurementProfile } from "@/lib/mock/measurements";
 
@@ -107,17 +109,11 @@ export function MeasurementsEditor({ initialProfiles }: { initialProfiles: Measu
 
   if (profiles.length === 0 && !isNew) {
     return (
-      <div className="card">
-        <p className="text-sm muted">No measurements recorded yet.</p>
-        <button
-          type="button"
-          className="btn btn-default"
-          style={{ marginTop: 10, alignSelf: "flex-start" }}
-          onClick={() => selectProfile("__new")}
-        >
+      <ListEmptyState icon={Ruler} title="No measurements recorded yet.">
+        <button type="button" className="btn btn-default" onClick={() => selectProfile("__new")}>
           Add measurements
         </button>
-      </div>
+      </ListEmptyState>
     );
   }
 

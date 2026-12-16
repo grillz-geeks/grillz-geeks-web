@@ -1,3 +1,5 @@
+import { UsersThree } from "@phosphor-icons/react/dist/ssr";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { briefOf } from "@/lib/mock/order-brief";
 import { collaboratorCapacity, mockCollaborators, type MockOrder } from "@/lib/mock/admin";
 
@@ -39,7 +41,7 @@ export function TeamWorkloadSection({ orders }: { orders: MockOrder[] }) {
         {!overCount && !limitCount && team.length > 0 ? <span className="wl-chip ok">Everyone has room</span> : null}
       </div>
       {team.length === 0 ? (
-        <p className="muted text-sm">No collaborators yet.</p>
+        <ListEmptyState icon={UsersThree} title="No collaborators yet." />
       ) : (
       <div className="wl-grid">
         {team.map(({ collaborator, teeth, capacity, over, atLimit, orderCount }) => {

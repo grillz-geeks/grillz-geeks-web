@@ -1,7 +1,8 @@
 "use client";
 
-import { PencilSimple, Trash } from "@phosphor-icons/react";
+import { PencilSimple, Trash, UsersThree } from "@phosphor-icons/react";
 import { useState, type FormEvent } from "react";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 
 type Teammate = { id: string; email: string };
 type RowMode = "view" | "edit" | "confirm-delete";
@@ -34,7 +35,7 @@ export function TeamSection() {
   return (
     <div className="card-content">
       {teammates.length === 0 ? (
-        <p className="text-sm muted">No teammates added yet.</p>
+        <ListEmptyState icon={UsersThree} title="No teammates added yet." />
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {teammates.map((teammate) => {

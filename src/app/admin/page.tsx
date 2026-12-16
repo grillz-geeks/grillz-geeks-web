@@ -5,6 +5,7 @@ import { MyTasksBoard } from "@/components/admin/my-tasks-board";
 import { ProductionBoard } from "@/components/admin/production-board";
 import { TeamWorkloadSection } from "@/components/admin/team-workload-section";
 import { BentoTile } from "@/components/platform/bento-tile";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import {
   getMockCollaboratorByEmail,
@@ -80,7 +81,7 @@ export default async function AdminDashboardPage() {
         {collaborator ? (
           <MyTasksBoard collaborator={collaborator} orders={orders} />
         ) : (
-          <p className="text-sm muted">No orders assigned to your account yet.</p>
+          <ListEmptyState icon={Package} title="No orders assigned to your account yet." />
         )}
       </>
     );
