@@ -6,6 +6,8 @@ import { getCurrentUser } from "@/lib/auth/current-user";
 import { displayNameFromEmail } from "@/lib/display-name";
 import { mockPayments } from "@/lib/mock/payments";
 import { mockProjects } from "@/lib/mock/projects";
+import { PROCESS_STAGES, PROJECT_FLOW, slaText, timeLeftText } from "@/lib/mock/project-flow";
+import { Badge } from "@/components/platform/badge";
 
 export const metadata = { title: "My projects" };
 
@@ -23,8 +25,8 @@ function formatCurrency(value: number) {
  * (mesmo padrão do Dashboard admin, ver src/app/admin/page.tsx).
  *
  * O artefato não tem mais o quadro kanban de projetos em andamento
- * (CLAUDE.md ainda descreve a versão antiga) — a lista principal
- * agora é só "Past projects" (entregues/arquivados).
+ * (CLAUDE.md ainda descreve a versão antiga) — em vez disso tem o
+ * "Process board" abaixo (.pb-sec), uma coluna por etapa do processo.
  */
 export default async function ClientProjectsPage() {
   const currentUser = await getCurrentUser();
@@ -62,6 +64,45 @@ export default async function ClientProjectsPage() {
         <BentoTile tone="approve" icon={Folder} label="Awaiting approval" value={awaitingApproval} sub="Needs your review" />
         <BentoTile tone="plain" icon={Folder} label="In progress" value={inProduction} sub="On the bench" />
       </div>
+
+      <section className="pb-sec">
+        <div className="sec-head">
+          <span className="eyebrow">[ Process ]</span>
+          <h2 className="sec-title">Where your projects are</h2>
+          <p className="text-sm muted" style={{ marginTop: 4 }}>
+            Follow each project through the process and see the time left until it moves on.
+          </p>
+        </div>
+        <div className="pb-grid">
+          {PROCESS_STAGES.map((stage, stageIndex) => {
+            const cards = mockProjects
+              .map((project) => ({ project, flow: PROJECT_FLOW[project.id] }))
+              .filter((x): x is { project: (typeof mockProjects)[number]; flow: NonNullable<(typeof PROJECT_FLOW)[string]> } => x.flow?.cur === stageIndex);
+            return (
+              <div className="pb-col" key={stage.key}>
+                <div className="pb-head">
+                  <b>{stage.label}</b>
+                  <small>{slaText(stage)}</small>
+                  <Badge>{cards.length}</Badge>
+                </div>
+                {cards.length === 0 ? (
+                  <p className="text-xs muted">Nothing here.</p>
+                ) : (
+                  cards.map(({ project, flow }) => {
+                    const left = timeLeftText(flow);
+                    return (
+                      <div className="pb-card" key={project.id}>
+                        <p>{project.name}</p>
+                        <em className={left.late ? "late" : ""}>{left.text}</em>
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            );
+          })}
+        </div>
+      </section>
 
       <div className="sec-head" style={{ margin: "6px 0 0" }}>
         <span className="eyebrow">[ Projects ]</span>
