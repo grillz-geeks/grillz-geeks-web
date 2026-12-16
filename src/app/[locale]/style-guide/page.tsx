@@ -192,7 +192,7 @@ export default function StyleGuidePage() {
           <TableBody>
             <TableRow>
               <TableCell>#1234</TableCell>
-              <TableCell>Loja Exemplo</TableCell>
+              <TableCell>Cliente Exemplo</TableCell>
               <TableCell>
                 <Badge variant="secondary">Em produção</Badge>
               </TableCell>
