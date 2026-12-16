@@ -1793,7 +1793,7 @@
 
 .client-shell .wz-left .selmap .sm-stage svg#sm-svg { width: 100%; height: 100%; }
 
-.client-shell .selmap .sm-stage { background: #d3d6dc; border-radius: 22px; padding: 16px 0 72px; }
+.client-shell .selmap .sm-stage { background: #d3d6dc; border-radius: 22px; padding: 16px 0 104px; }
 
 .client-shell .wz-grid > form { min-width: 0; }
 
