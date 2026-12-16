@@ -220,9 +220,13 @@ export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[]
             </button>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-            {items.map((request) => (
-              <RequestRow key={request.id} request={request} onDecide={decide} onEdit={setEditing} />
-            ))}
+            {items.length === 0 ? (
+              <p className="text-sm muted">No budget requests yet.</p>
+            ) : (
+              items.map((request) => (
+                <RequestRow key={request.id} request={request} onDecide={decide} onEdit={setEditing} />
+              ))
+            )}
           </div>
         </div>
       </div>

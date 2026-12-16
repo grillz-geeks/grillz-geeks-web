@@ -50,7 +50,14 @@ export function InvoiceDocumentsTable({
         </tr>
       </thead>
       <tbody>
-        {orders.map((order) => {
+        {orders.length === 0 ? (
+          <tr>
+            <td colSpan={5} className="muted" style={{ padding: 20 }}>
+              No invoice documents yet.
+            </td>
+          </tr>
+        ) : (
+          orders.map((order) => {
           const entry = files[order.id] ?? { invoiceFile: null, proofFile: null };
           let action: React.ReactNode;
           if (!entry.invoiceFile) {
@@ -89,7 +96,8 @@ export function InvoiceDocumentsTable({
               <td style={{ textAlign: "right" }}>{action}</td>
             </tr>
           );
-        })}
+          })
+        )}
       </tbody>
     </table>
   );

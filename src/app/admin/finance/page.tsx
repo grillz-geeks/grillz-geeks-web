@@ -171,17 +171,25 @@ export default async function AdminFinancePage() {
               </tr>
             </thead>
             <tbody>
-              {orders.map((order) => (
-                <ClickableRow key={order.id} href={`/admin/production/${order.id}`}>
-                  <td style={{ fontWeight: 600 }}>{order.client}</td>
-                  <td className="muted">{order.receivedAt}</td>
-                  <td>{formatCurrency(order.paymentAmount)}</td>
-                  <td className="muted">{order.orderNumber}</td>
-                  <td>
-                    <OrderPaymentStatusBadge status={order.paymentStatus} />
+              {orders.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="muted" style={{ padding: 20 }}>
+                    No receivables yet.
                   </td>
-                </ClickableRow>
-              ))}
+                </tr>
+              ) : (
+                orders.map((order) => (
+                  <ClickableRow key={order.id} href={`/admin/production/${order.id}`}>
+                    <td style={{ fontWeight: 600 }}>{order.client}</td>
+                    <td className="muted">{order.receivedAt}</td>
+                    <td>{formatCurrency(order.paymentAmount)}</td>
+                    <td className="muted">{order.orderNumber}</td>
+                    <td>
+                      <OrderPaymentStatusBadge status={order.paymentStatus} />
+                    </td>
+                  </ClickableRow>
+                ))
+              )}
             </tbody>
           </table>
         </div>

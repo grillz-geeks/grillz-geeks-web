@@ -179,45 +179,53 @@ function CollaboratorPercentTab() {
             </tr>
           </thead>
           <tbody>
-            {mockCollaborators.map((collaborator) => {
-              const override = overrides[collaborator.id];
-              const effective = override ?? defaultPct;
-              return (
-                <tr key={collaborator.id}>
-                  <td style={{ fontWeight: 600 }}>{collaborator.name}</td>
-                  <td className="muted">{collaborator.email}</td>
-                  <td className="price-cell">
-                    <input
-                      className="input price-in"
-                      type="number"
-                      aria-label={`Percentage for ${collaborator.name}`}
-                      value={effective}
-                      onChange={(e) =>
-                        setOverrides((current) => ({
-                          ...current,
-                          [collaborator.id]: Number(e.target.value) || 0,
-                        }))
-                      }
-                    />
-                  </td>
-                  <td className="row-acts">
-                    {override != null ? (
-                      <button
-                        type="button"
-                        className="btn btn-sm btn-ghost"
-                        onClick={() =>
-                          setOverrides((current) => ({ ...current, [collaborator.id]: null }))
+            {mockCollaborators.length === 0 ? (
+              <tr>
+                <td colSpan={4} className="muted" style={{ padding: 20 }}>
+                  No collaborators yet.
+                </td>
+              </tr>
+            ) : (
+              mockCollaborators.map((collaborator) => {
+                const override = overrides[collaborator.id];
+                const effective = override ?? defaultPct;
+                return (
+                  <tr key={collaborator.id}>
+                    <td style={{ fontWeight: 600 }}>{collaborator.name}</td>
+                    <td className="muted">{collaborator.email}</td>
+                    <td className="price-cell">
+                      <input
+                        className="input price-in"
+                        type="number"
+                        aria-label={`Percentage for ${collaborator.name}`}
+                        value={effective}
+                        onChange={(e) =>
+                          setOverrides((current) => ({
+                            ...current,
+                            [collaborator.id]: Number(e.target.value) || 0,
+                          }))
                         }
-                      >
-                        Reset to default
-                      </button>
-                    ) : (
-                      <span className="muted" style={{ fontSize: 12 }}>Using default</span>
-                    )}
-                  </td>
-                </tr>
-              );
-            })}
+                      />
+                    </td>
+                    <td className="row-acts">
+                      {override != null ? (
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-ghost"
+                          onClick={() =>
+                            setOverrides((current) => ({ ...current, [collaborator.id]: null }))
+                          }
+                        >
+                          Reset to default
+                        </button>
+                      ) : (
+                        <span className="muted" style={{ fontSize: 12 }}>Using default</span>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })
+            )}
           </tbody>
         </table>
       </div>

@@ -48,7 +48,15 @@ export function NewProjectPanel({ clients }: { clients: ClientOption[] }) {
 
       {open ? (
         <div className="card">
-          {createdFor ? (
+          {clients.length === 0 ? (
+            <>
+              <div className="card-header">
+                <p className="card-title">New project</p>
+                <p className="card-description">Create a project on behalf of a client.</p>
+              </div>
+              <p className="muted text-sm">No clients yet — add one first.</p>
+            </>
+          ) : createdFor ? (
             <>
               <p style={{ fontWeight: 600 }}>Project created for {createdFor} ✓</p>
               <p className="text-sm muted">It now shows up on the production board as a new request.</p>

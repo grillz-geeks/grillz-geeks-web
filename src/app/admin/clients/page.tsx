@@ -37,23 +37,31 @@ export default async function AdminClientsPage() {
             </tr>
           </thead>
           <tbody>
-            {mockClients.map((client) => {
-              const stats = clientStats(client);
-              return (
-                <ClickableRow key={client.id} href={`/admin/clients/${client.id}`}>
-                  <td style={{ fontWeight: 600 }}>{client.name}</td>
-                  <td>
-                    <SegmentBadge segment={client.segment} />
-                  </td>
-                  <td className="muted">{stats.totalOrders}</td>
-                  <td className="muted">{formatCurrency(stats.totalSpent)}</td>
-                  <td className="muted">{stats.lastActivity}</td>
-                  <td style={{ textAlign: "right" }}>
-                    <CaretRight className="icon muted" />
-                  </td>
-                </ClickableRow>
-              );
-            })}
+            {mockClients.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="muted" style={{ padding: 20 }}>
+                  No clients yet.
+                </td>
+              </tr>
+            ) : (
+              mockClients.map((client) => {
+                const stats = clientStats(client);
+                return (
+                  <ClickableRow key={client.id} href={`/admin/clients/${client.id}`}>
+                    <td style={{ fontWeight: 600 }}>{client.name}</td>
+                    <td>
+                      <SegmentBadge segment={client.segment} />
+                    </td>
+                    <td className="muted">{stats.totalOrders}</td>
+                    <td className="muted">{formatCurrency(stats.totalSpent)}</td>
+                    <td className="muted">{stats.lastActivity}</td>
+                    <td style={{ textAlign: "right" }}>
+                      <CaretRight className="icon muted" />
+                    </td>
+                  </ClickableRow>
+                );
+              })
+            )}
           </tbody>
         </table>
       </div>

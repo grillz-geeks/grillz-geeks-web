@@ -36,8 +36,11 @@ export function TeamWorkloadSection({ orders }: { orders: MockOrder[] }) {
         <h2 className="sec-title">Team workload</h2>
         {overCount ? <span className="wl-chip over">{overCount} over capacity</span> : null}
         {limitCount ? <span className="wl-chip limit">{limitCount} at limit</span> : null}
-        {!overCount && !limitCount ? <span className="wl-chip ok">Everyone has room</span> : null}
+        {!overCount && !limitCount && team.length > 0 ? <span className="wl-chip ok">Everyone has room</span> : null}
       </div>
+      {team.length === 0 ? (
+        <p className="muted text-sm">No collaborators yet.</p>
+      ) : (
       <div className="wl-grid">
         {team.map(({ collaborator, teeth, capacity, over, atLimit, orderCount }) => {
           const pct = Math.min(100, Math.round((teeth / capacity) * 100));
@@ -57,6 +60,7 @@ export function TeamWorkloadSection({ orders }: { orders: MockOrder[] }) {
           );
         })}
       </div>
+      )}
     </div>
   );
 }
