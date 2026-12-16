@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import type { MockOrder } from "@/lib/mock/admin";
-import { GgModal } from "./gg-modal";
+import { GgModal } from "@/components/platform/gg-modal";
 
 export type PayStatus = "paid" | "sent" | "overdue" | "scheduled";
 export type PayPlan = { dep: PayStatus; bal: PayStatus };

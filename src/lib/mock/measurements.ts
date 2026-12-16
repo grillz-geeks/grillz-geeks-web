@@ -51,3 +51,6 @@ const recurrentProfiles: MeasurementProfile[] = [
 export function measurementProfilesFor(client: MockClient): MeasurementProfile[] {
   return client.segment === "recurrent" ? recurrentProfiles : [];
 }
+
+/** Perfis fictícios para a tela "Account details" (ver src/components/client-area/measurements-editor.tsx). */
+export const defaultMeasurementProfiles: MeasurementProfile[] = recurrentProfiles;

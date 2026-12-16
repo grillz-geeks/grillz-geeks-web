@@ -1,15 +1,8 @@
 import { LanguagePicker } from "@/components/client-area/language-picker";
+import { MeasurementsEditor } from "@/components/client-area/measurements-editor";
+import { PasswordCard } from "@/components/client-area/password-card";
 import { TeamSection } from "@/components/client-area/team-section";
-import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
+import { defaultMeasurementProfiles } from "@/lib/mock/measurements";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
@@ -26,76 +19,53 @@ export default async function ClientAccountPage() {
     : undefined;
 
   return (
-    <div className="max-w-2xl space-y-6 p-8">
-      <h1 className="text-2xl font-semibold">Account details</h1>
+    <>
+      <h1 className="page-title">Account details</h1>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Profile</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="account-name">Name</Label>
-            <Input id="account-name" name="name" />
+      <div className="card">
+        <div className="card-header">
+          <p className="card-title">Profile</p>
+        </div>
+        <div className="card-content">
+          <div className="field">
+            <label className="label">Name</label>
+            <input className="input" name="name" />
           </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="account-email">Email</Label>
-            <Input
-              id="account-email"
-              name="email"
-              type="email"
-              defaultValue={userEmail ?? ""}
-              disabled
-            />
+          <div className="field">
+            <label className="label">Email</label>
+            <input className="input" name="email" type="email" defaultValue={userEmail ?? ""} disabled />
           </div>
-          <Button type="button">Save changes</Button>
-        </CardContent>
-      </Card>
+          <button type="button" className="btn btn-default" style={{ width: "fit-content" }}>
+            Save changes
+          </button>
+        </div>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Password</CardTitle>
-          <CardDescription>Change the password you use to log in.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-1.5">
-            <Label htmlFor="current-password">Current password</Label>
-            <Input id="current-password" name="currentPassword" type="password" />
-          </div>
-          <div className="space-y-1.5">
-            <Label htmlFor="new-password">New password</Label>
-            <Input id="new-password" name="newPassword" type="password" />
-          </div>
-          <Button type="button">Update password</Button>
-        </CardContent>
-      </Card>
+      <PasswordCard />
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Language</CardTitle>
-          <CardDescription>
-            The platform is in English by default. Pick another language and
-            we translate the screen automatically (powered by Google
-            Translate — not reviewed by a human, so quality varies by
+      <div className="card">
+        <div className="card-header">
+          <p className="card-title">Language</p>
+          <p className="card-description">
+            The platform is in English by default. Pick another language and we translate the screen
+            automatically (powered by Google Translate — not reviewed by a human, so quality varies by
             language).
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
+          </p>
+        </div>
+        <div className="card-content">
           <LanguagePicker />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle className="text-base">Team</CardTitle>
-          <CardDescription>
-            People who can also approve budgets and designs for this account.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <TeamSection />
-        </CardContent>
-      </Card>
-    </div>
+      <MeasurementsEditor initialProfiles={defaultMeasurementProfiles} />
+
+      <div className="card">
+        <div className="card-header">
+          <p className="card-title">Team</p>
+          <p className="card-description">People who can also approve budgets and designs for this account.</p>
+        </div>
+        <TeamSection />
+      </div>
+    </>
   );
 }

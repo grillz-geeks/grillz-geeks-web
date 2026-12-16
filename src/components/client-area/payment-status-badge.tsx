@@ -1,22 +1,19 @@
-import { Badge } from "@/components/ui/badge";
+import { Badge } from "@/components/platform/badge";
 import type { PaymentStatus } from "@/lib/mock/payments";
 
 const STATUS_CONFIG: Record<
   PaymentStatus,
-  { label: string; variant: "default" | "secondary" | "outline" }
+  { label: string; variant: "default" | "secondary" | "destructive"; tone: "done" | "approve" | "late" }
 > = {
-  paid: { label: "Paid", variant: "default" },
-  due: { label: "Due", variant: "secondary" },
-  overdue: { label: "Overdue", variant: "outline" },
+  paid: { label: "Paid", variant: "default", tone: "done" },
+  due: { label: "Due", variant: "secondary", tone: "approve" },
+  overdue: { label: "Overdue", variant: "destructive", tone: "late" },
 };
 
 export function PaymentStatusBadge({ status }: { status: PaymentStatus }) {
-  const { label, variant } = STATUS_CONFIG[status];
+  const { label, variant, tone } = STATUS_CONFIG[status];
   return (
-    <Badge
-      variant={variant}
-      className={status === "overdue" ? "border-destructive/40 text-destructive" : undefined}
-    >
+    <Badge variant={variant} tone={tone}>
       {label}
     </Badge>
   );

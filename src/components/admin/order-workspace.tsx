@@ -15,8 +15,8 @@ import { OrderBillingCard, seedPayPlan } from "./order-billing-card";
 import { OrderMoodboardCard } from "./order-moodboard-card";
 import { OrderMeasurementsCard } from "./order-measurements-card";
 import { OrderActivityFeedCard } from "./order-activity-feed-card";
-import { GgModal } from "./gg-modal";
-import { useGgToast } from "./gg-toast";
+import { GgModal } from "@/components/platform/gg-modal";
+import { useGgToast } from "@/components/platform/gg-toast";
 
 /** Pedidos que nascem "aguardando aceite" no artefato aprovado — os demais já atribuídos entram como aceitos. */
 const SEED_PENDING_ACCEPT_IDS = ["1242", "1220", "1243"];
