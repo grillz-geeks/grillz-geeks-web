@@ -30,6 +30,24 @@ export type MockNotification = {
   href?: string;
 };
 
-export const clientNotifications: MockNotification[] = [];
+export const clientNotifications: MockNotification[] = [
+  {
+    id: "test-notification-client",
+    kind: "info",
+    title: "Welcome to Grillz Geeks",
+    body: "This is a test notification.",
+    time: "2026-12-15",
+    group: "new",
+  },
+];
 
-export const adminNotifications: MockNotification[] = [];
+export const adminNotifications: MockNotification[] = [
+  {
+    id: "test-notification-admin",
+    kind: "assign",
+    title: "Order assigned",
+    body: "Test Order (GG-TEST-001) assigned to Test Collaborator.",
+    time: "2026-12-15",
+    group: "new",
+  },
+];

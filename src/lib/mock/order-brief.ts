@@ -30,7 +30,21 @@ export type OrderBrief = {
   brief: string;
 };
 
-const ORDER_BRIEFS: Record<string, OrderBrief> = {};
+const ORDER_BRIEFS: Record<string, OrderBrief> = {
+  "test-order": {
+    flat: 10,
+    d3: 0,
+    teeth: 10,
+    arch: "Top",
+    metal: "Gold",
+    finish: "Mirror",
+    stones: "None",
+    via: "Selector",
+    ref: "drawing",
+    refs: 1,
+    brief: "Plain top caps, yellow gold, mirror finish.",
+  },
+};
 
 export function briefOf(order: MockOrder): OrderBrief {
   const defined = ORDER_BRIEFS[order.id];

@@ -18,7 +18,9 @@ export const PROCESS_STAGES: ProcessStage[] = [
 
 export type ProjectFlow = { cur: number; since: number };
 
-export const PROJECT_FLOW: Record<string, ProjectFlow> = {};
+export const PROJECT_FLOW: Record<string, ProjectFlow> = {
+  "test-order": { cur: 1, since: 2 },
+};
 
 export function slaText(stage: ProcessStage): string {
   return stage.sla ? `SLA · ${stage.sla} business day${stage.sla === 1 ? "" : "s"}` : "—";

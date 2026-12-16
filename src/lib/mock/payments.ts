@@ -17,4 +17,14 @@ export type MockPayment = {
   paidAt?: string;
 };
 
-export const mockPayments: MockPayment[] = [];
+export const mockPayments: MockPayment[] = [
+  {
+    id: "test-payment",
+    projectId: "test-order",
+    projectName: "Test Order",
+    amount: 180,
+    currency: "BRL",
+    status: "due",
+    dueDate: "2026-12-22",
+  },
+];

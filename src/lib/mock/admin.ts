@@ -51,7 +51,25 @@ export type MockOrder = {
   timeline: { date: string; label: string }[];
 };
 
-export const mockOrders: MockOrder[] = [];
+export const mockOrders: MockOrder[] = [
+  {
+    id: "test-order",
+    orderNumber: "GG-TEST-001",
+    client: "Test Client",
+    project: "Test Order",
+    stage: "inDesign",
+    priority: "normal",
+    paymentStatus: "pending",
+    paymentAmount: 180,
+    receivedAt: "2026-12-14",
+    dueDate: "2026-12-22",
+    segment: "single",
+    collaboratorId: "test-collaborator",
+    collaboratorPercentage: 30,
+    items: [{ id: "test-order-item-1", label: "Top 10 — Plain caps" }],
+    timeline: [{ date: "2026-12-14", label: "Request received" }],
+  },
+];
 
 export function getMockOrder(id: string) {
   return mockOrders.find((order) => order.id === id);
@@ -71,7 +89,18 @@ export type MockBudgetRequest = {
   pieces?: BudgetPiece[];
 };
 
-export const mockBudgetRequests: MockBudgetRequest[] = [];
+export const mockBudgetRequests: MockBudgetRequest[] = [
+  {
+    id: "test-budget-request",
+    client: "Test Client",
+    summary: "Full top grillz, plain caps, yellow gold.",
+    value: 180,
+    receivedAt: "2026-12-15",
+    source: "manual",
+    status: "pending",
+    pieces: [{ side: "top", teeth: 10, metal: "gold" }],
+  },
+];
 
 export type MockActivity = {
   id: string;
@@ -79,7 +108,9 @@ export type MockActivity = {
   timestamp: string;
 };
 
-export const mockRecentActivity: MockActivity[] = [];
+export const mockRecentActivity: MockActivity[] = [
+  { id: "test-activity-1", label: "Test Client submitted a new order.", timestamp: "2026-12-14" },
+];
 
 export type MockClient = {
   id: string;
@@ -91,7 +122,17 @@ export type MockClient = {
   notes: string;
 };
 
-export const mockClients: MockClient[] = [];
+export const mockClients: MockClient[] = [
+  {
+    id: "test-client",
+    name: "Test Client",
+    email: "test.client@example.com",
+    phone: "+1 555-0100",
+    segment: "single",
+    firstContact: "2026-12-14",
+    notes: "",
+  },
+];
 
 export function getMockClient(id: string) {
   return mockClients.find((client) => client.id === id);
@@ -131,7 +172,16 @@ export const DEFAULT_COLLABORATOR_PERCENTAGE_SINGLE = 30;
 export const DEFAULT_COLLABORATOR_PERCENTAGE_RECURRENT = 30;
 export const DEFAULT_COLLABORATOR_CAPACITY = 30;
 
-export const mockCollaborators: MockCollaborator[] = [];
+export const mockCollaborators: MockCollaborator[] = [
+  {
+    id: "test-collaborator",
+    name: "Test Collaborator",
+    email: "test.collaborator@example.com",
+    percentageSingle: null,
+    percentageRecurrent: null,
+    capacity: null,
+  },
+];
 
 export function collaboratorCapacity(collaborator: MockCollaborator) {
   return collaborator.capacity ?? DEFAULT_COLLABORATOR_CAPACITY;

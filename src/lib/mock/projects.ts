@@ -27,7 +27,21 @@ export type MockProject = {
   documents: { id: string; name: string; status: DocumentStatus }[];
 };
 
-export const mockProjects: MockProject[] = [];
+export const mockProjects: MockProject[] = [
+  {
+    id: "test-order",
+    name: "Test Order",
+    status: "inProduction",
+    updatedAt: "2026-12-15",
+    briefing: "10 top teeth, plain caps, yellow gold.",
+    timeline: [
+      { date: "2026-12-14", label: "Request received" },
+      { date: "2026-12-15", label: "3D model in progress" },
+    ],
+    approvals: [{ id: "test-approval-1", arch: "Top", label: "Top arch design", status: "pending" }],
+    documents: [{ id: "test-document-1", name: "Design preview.pdf", status: "available" }],
+  },
+];
 
 export function getMockProject(id: string) {
   return mockProjects.find((project) => project.id === id);
