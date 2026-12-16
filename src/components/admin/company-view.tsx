@@ -45,7 +45,7 @@ function SubTabs<T extends string>({
   options: { value: T; label: string }[];
 }) {
   return (
-    <div className="th-tabs" style={{ marginBottom: 16 }}>
+    <div className="th-tabs" style={{ marginBottom: 0 }}>
       {options.map((opt) => (
         <button
           key={opt.value}
@@ -79,7 +79,7 @@ function PricingTable({ rows }: { rows: ToothPricingRow[] }) {
               <tr>
                 <th>Style</th>
                 <th>Description</th>
-                <th>Price per tooth</th>
+                <th>Price</th>
               </tr>
             </thead>
             <tbody>
@@ -267,12 +267,13 @@ type PricingTab = "single" | "recurrent" | "collaborators";
 type ProcessTab = "single" | "recurrent";
 
 /**
- * Company — markup e classes literais do artefato Admin aprovado
- * (.page-title / .tabs-list / .th-tabs / .card.p0.cat-card / .cat-head
- * / .settings-table / .price-range, ver admin-theme.css).
+ * Company — markup e classes literais do artefato Admin aprovado:
+ * Pricing e Process são dois cartões (.card) sempre visíveis, cada um com
+ * eyebrow "[ 01 ]"/"[ 02 ]" + .sec-title, e sub-abas (.th-tabs) na mesma
+ * linha do título (.sec-head.sh-row > .head-nav) — não uma troca de aba
+ * no topo da página, ver admin-theme.css.
  */
 export function CompanyView() {
-  const [section, setSection] = useState<"pricing" | "process">("pricing");
   const [pricingTab, setPricingTab] = useState<PricingTab>("single");
   const [processTab, setProcessTab] = useState<ProcessTab>("single");
 
@@ -283,26 +284,13 @@ export function CompanyView() {
         <p className="muted">Pricing and process settings used across the platform.</p>
       </div>
 
-      <div className="tabs-list">
-        <button
-          type="button"
-          className={`tabs-trigger${section === "pricing" ? " active" : ""}`}
-          onClick={() => setSection("pricing")}
-        >
-          Pricing
-        </button>
-        <button
-          type="button"
-          className={`tabs-trigger${section === "process" ? " active" : ""}`}
-          onClick={() => setSection("process")}
-        >
-          Process
-        </button>
-      </div>
-
-      <div style={{ marginTop: 16 }}>
-        {section === "pricing" ? (
-          <>
+      <section className="card">
+        <div className="sec-head sh-row">
+          <div>
+            <span className="eyebrow">[ 01 ]</span>
+            <h2 className="sec-title">Pricing</h2>
+          </div>
+          <div className="head-nav">
             <SubTabs
               value={pricingTab}
               onChange={setPricingTab}
@@ -312,12 +300,20 @@ export function CompanyView() {
                 { value: "collaborators", label: "Collaborator %" },
               ]}
             />
-            {pricingTab === "single" ? <PricingTable rows={TOOTH_PRICING_SINGLE} /> : null}
-            {pricingTab === "recurrent" ? <PricingTable rows={TOOTH_PRICING_RECURRENT} /> : null}
-            {pricingTab === "collaborators" ? <CollaboratorPercentTab /> : null}
-          </>
-        ) : (
-          <>
+          </div>
+        </div>
+        {pricingTab === "single" ? <PricingTable rows={TOOTH_PRICING_SINGLE} /> : null}
+        {pricingTab === "recurrent" ? <PricingTable rows={TOOTH_PRICING_RECURRENT} /> : null}
+        {pricingTab === "collaborators" ? <CollaboratorPercentTab /> : null}
+      </section>
+
+      <section className="card">
+        <div className="sec-head sh-row">
+          <div>
+            <span className="eyebrow">[ 02 ]</span>
+            <h2 className="sec-title">Process</h2>
+          </div>
+          <div className="head-nav">
             <SubTabs
               value={processTab}
               onChange={setProcessTab}
@@ -326,11 +322,11 @@ export function CompanyView() {
                 { value: "recurrent", label: "Recurrent" },
               ]}
             />
-            {processTab === "single" ? <ProcessTable sla={STAGE_SLA_SINGLE} /> : null}
-            {processTab === "recurrent" ? <ProcessTable sla={STAGE_SLA_RECURRENT} /> : null}
-          </>
-        )}
-      </div>
+          </div>
+        </div>
+        {processTab === "single" ? <ProcessTable sla={STAGE_SLA_SINGLE} /> : null}
+        {processTab === "recurrent" ? <ProcessTable sla={STAGE_SLA_RECURRENT} /> : null}
+      </section>
     </>
   );
 }
