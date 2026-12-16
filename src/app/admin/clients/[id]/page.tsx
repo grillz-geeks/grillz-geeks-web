@@ -6,6 +6,12 @@ import { SegmentBadge } from "@/components/admin/segment-badge";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { clientStats, getMockClient } from "@/lib/mock/admin";
 
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = await params;
+  const client = getMockClient(id);
+  return { title: client ? client.name : "Client not found" };
+}
+
 export default async function AdminClientDetailPage({
   params,
 }: {
