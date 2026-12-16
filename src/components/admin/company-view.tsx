@@ -41,18 +41,20 @@ function SaveButton() {
   );
 }
 
-/** Dropdown único Single/Recurrent, compartilhado entre Pricing e Process. */
+/** Dropdown único Single/Recurrent, compartilhado entre Pricing e Process (um só, não um por seção). */
 function SegmentSelect({
+  id,
   value,
   onChange,
 }: {
+  id: string;
   value: OrderSegment;
   onChange: (v: OrderSegment) => void;
 }) {
   return (
     <select
+      id={id}
       className="input"
-      aria-label="Segment"
       style={{ width: "fit-content" }}
       value={value}
       onChange={(e) => onChange(e.target.value as OrderSegment)}
@@ -198,7 +200,7 @@ function CollaboratorPercentTab() {
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
         <div style={{ maxWidth: 260 }}>
-          <label className="muted" htmlFor="company-default-pct-single" style={{ display: "block", fontSize: 13, marginBottom: 6 }}>
+          <label className="label" htmlFor="company-default-pct-single" style={{ display: "block", marginBottom: 6 }}>
             Default % — Single orders
           </label>
           <input
@@ -210,7 +212,7 @@ function CollaboratorPercentTab() {
           />
         </div>
         <div style={{ maxWidth: 260 }}>
-          <label className="muted" htmlFor="company-default-pct-recurrent" style={{ display: "block", fontSize: 13, marginBottom: 6 }}>
+          <label className="label" htmlFor="company-default-pct-recurrent" style={{ display: "block", marginBottom: 6 }}>
             Default % — Recurrent orders
           </label>
           <input
@@ -423,9 +425,11 @@ function toProcessRows(sla: Record<string, string>): ProcessStageRow[] {
 /**
  * Company — markup e classes literais do artefato Admin aprovado:
  * Pricing e Process são dois cartões (.card) sempre visíveis, cada um com
- * eyebrow "[ 01 ]"/"[ 02 ]" + .sec-title, e um único dropdown de segmento
- * (Single/Recurrent) compartilhado entre as duas seções — ver admin-theme.css.
- * Collaborator % é uma terceira seção independente do dropdown de segmento.
+ * eyebrow "[ 01 ]"/"[ 02 ]" + .sec-title. O dropdown de segmento
+ * (Single/Recurrent) é ÚNICO — fica no cabeçalho da página, não um por
+ * seção — e controla Pricing e Process ao mesmo tempo (pedido da Thais:
+ * trocar os dois segment control por um só dropdown). Collaborator % é
+ * uma terceira seção independente do dropdown de segmento.
  */
 export function CompanyView() {
   const [segment, setSegment] = useState<OrderSegment>("single");
@@ -438,20 +442,23 @@ export function CompanyView() {
 
   return (
     <>
-      <div>
-        <h1 className="page-title">Company</h1>
-        <p className="muted">Pricing and process settings used across the platform.</p>
+      <div className="sec-head sh-row">
+        <div>
+          <h1 className="page-title">Company</h1>
+          <p className="muted">Pricing and process settings used across the platform.</p>
+        </div>
+        <div className="field" style={{ width: "fit-content" }}>
+          <label className="label" htmlFor="company-segment">
+            Segment
+          </label>
+          <SegmentSelect id="company-segment" value={segment} onChange={setSegment} />
+        </div>
       </div>
 
       <section className="card">
-        <div className="sec-head sh-row">
-          <div>
-            <span className="eyebrow">[ 01 ]</span>
-            <h2 className="sec-title">Pricing</h2>
-          </div>
-          <div className="head-nav">
-            <SegmentSelect value={segment} onChange={setSegment} />
-          </div>
+        <div className="sec-head">
+          <span className="eyebrow">[ 01 ]</span>
+          <h2 className="sec-title">Pricing</h2>
         </div>
         {segment === "single" ? (
           <PricingTable rows={pricingSingle} onChange={setPricingSingle} />
@@ -461,14 +468,9 @@ export function CompanyView() {
       </section>
 
       <section className="card">
-        <div className="sec-head sh-row">
-          <div>
-            <span className="eyebrow">[ 02 ]</span>
-            <h2 className="sec-title">Process</h2>
-          </div>
-          <div className="head-nav">
-            <SegmentSelect value={segment} onChange={setSegment} />
-          </div>
+        <div className="sec-head">
+          <span className="eyebrow">[ 02 ]</span>
+          <h2 className="sec-title">Process</h2>
         </div>
         {segment === "single" ? (
           <ProcessTable rows={processSingle} onChange={setProcessSingle} />
