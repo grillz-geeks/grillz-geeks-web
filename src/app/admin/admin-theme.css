@@ -360,7 +360,7 @@
   --secondary: #e6eafb;
   --secondary-foreground: var(--navy);
   --muted: #eef1fb;
-  --muted-foreground: #5d6a98;
+  --muted-foreground: #4a5886; /* escurecido em relação ao artefato (#5d6a98 dava 4.43:1, abaixo do AA 4.5:1 — achado de QA M4) */
   --accent: var(--lav-2);
   --accent-foreground: var(--navy);
   --destructive: #d4472f;
