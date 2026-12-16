@@ -1,4 +1,6 @@
+import { Receipt } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
+import { ClickableRow } from "@/components/admin/clickable-row";
 import { InvoiceDocumentsTable } from "@/components/admin/invoice-documents-table";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
 import { TeamPayoutsTable } from "@/components/admin/team-payouts-table";
@@ -12,6 +14,7 @@ import {
   getMockCollaboratorByEmail,
   mockCollaboratorPayouts,
   mockInvoiceFiles,
+  mockOrders,
   ordersForCollaborator,
 } from "@/lib/mock/admin";
 
@@ -27,6 +30,16 @@ const KPI_ROW: React.CSSProperties = {
   gap: 16,
 };
 
+/** As 3 caixas KPI são `.card` simples no artefato, não `.tile` bento. */
+function KpiCard({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="card">
+      <p className="card-title muted">{label}</p>
+      <p style={{ fontSize: 22, fontWeight: 650 }}>{value}</p>
+    </div>
+  );
+}
+
 function MyPayouts({ email }: { email: string }) {
   const collaborator = getMockCollaboratorByEmail(email);
   const orders = collaborator ? ordersForCollaborator(collaborator.id) : [];
@@ -40,17 +53,17 @@ function MyPayouts({ email }: { email: string }) {
         <h1 className="page-title">My payouts</h1>
         <p className="muted">
           Earnings from orders assigned to you
-          {collaborator ? ` (${collaboratorPercentage(collaborator)}% per order)` : ""}.
+          {collaborator ? ` (${collaboratorPercentage(collaborator)}% per order, unless adjusted for a project)` : ""}.
         </p>
       </div>
 
       <div style={KPI_ROW}>
-        <BentoTile label="Assigned orders" value={orders.length} />
-        <BentoTile label="Completed" value={completed.length} />
-        <BentoTile label="Total owed" value={formatCurrency(owed)} tone="navy" />
+        <KpiCard label="Assigned orders" value={orders.length} />
+        <KpiCard label="Completed" value={completed.length} />
+        <KpiCard label="Total owed" value={formatCurrency(owed)} />
       </div>
 
-      <div className="card" style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <div className="card" style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 16 }}>
         <p className="text-sm" style={{ margin: 0 }}>Payout status</p>
         <Badge tone={payout?.status === "paid" ? "done" : "approve"}>
           {payout?.status === "paid" ? `Paid on ${payout.paidAt}` : "Pending"}
@@ -58,10 +71,10 @@ function MyPayouts({ email }: { email: string }) {
       </div>
 
       <div>
-        <h2 className="card-title" style={{ fontSize: 18, marginBottom: 10 }}>Completed orders</h2>
+        <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Completed orders</h2>
         <div className="card p0">
           {completed.length === 0 ? (
-            <p className="muted" style={{ padding: 20 }}>No completed orders yet.</p>
+            <p className="text-sm muted" style={{ padding: 16 }}>No completed orders yet.</p>
           ) : (
             <table className="gg-table">
               <thead>
@@ -98,7 +111,9 @@ function MyPayouts({ email }: { email: string }) {
 
 /**
  * Invoices — markup e classes literais do artefato Admin aprovado
- * (.page-title / tiles bento / .gg-table, ver admin-theme.css).
+ * (.page-title / .tile.navy.rev-tile / .card simples pros 3 KPIs /
+ * .gg-table, ver admin-theme.css). As linhas de Receivables navegam
+ * pro detalhe do pedido igual ao artefato (tr.clickable).
  */
 export default async function AdminFinancePage() {
   const currentUser = await getCurrentUser();
@@ -116,6 +131,9 @@ export default async function AdminFinancePage() {
   const overdue = orders
     .filter((o) => o.paymentStatus === "overdue")
     .reduce((s, o) => s + o.paymentAmount, 0);
+  const revenueThisMonth = mockOrders
+    .filter((o) => o.paymentStatus === "paid")
+    .reduce((s, o) => s + o.paymentAmount, 0);
 
   return (
     <>
@@ -124,14 +142,23 @@ export default async function AdminFinancePage() {
         <p className="muted">Financial overview, receivables and invoice documents.</p>
       </div>
 
+      <BentoTile
+        tone="navy"
+        icon={Receipt}
+        label="Revenue this month"
+        value={formatCurrency(revenueThisMonth)}
+        sub="Paid orders only"
+        className="rev-tile"
+      />
+
       <div style={KPI_ROW}>
-        <BentoTile label="Paid" value={formatCurrency(paid)} tone="done" />
-        <BentoTile label="Pending" value={formatCurrency(pending)} tone="approve" />
-        <BentoTile label="Overdue" value={formatCurrency(overdue)} tone="late" />
+        <KpiCard label="Paid" value={formatCurrency(paid)} />
+        <KpiCard label="Pending" value={formatCurrency(pending)} />
+        <KpiCard label="Overdue" value={formatCurrency(overdue)} />
       </div>
 
       <div>
-        <h2 className="card-title" style={{ fontSize: 18, marginBottom: 10 }}>Receivables</h2>
+        <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Receivables</h2>
         <div className="card p0">
           <table className="gg-table">
             <thead>
@@ -145,7 +172,7 @@ export default async function AdminFinancePage() {
             </thead>
             <tbody>
               {orders.map((order) => (
-                <tr key={order.id}>
+                <ClickableRow key={order.id} href={`/admin/production/${order.id}`}>
                   <td style={{ fontWeight: 600 }}>{order.client}</td>
                   <td className="muted">{order.receivedAt}</td>
                   <td>{formatCurrency(order.paymentAmount)}</td>
@@ -153,7 +180,7 @@ export default async function AdminFinancePage() {
                   <td>
                     <OrderPaymentStatusBadge status={order.paymentStatus} />
                   </td>
-                </tr>
+                </ClickableRow>
               ))}
             </tbody>
           </table>
@@ -161,14 +188,14 @@ export default async function AdminFinancePage() {
       </div>
 
       <div>
-        <h2 className="card-title" style={{ fontSize: 18, marginBottom: 10 }}>Invoice documents</h2>
+        <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Invoice documents</h2>
         <div className="card p0">
           <InvoiceDocumentsTable orders={orders} invoiceFiles={mockInvoiceFiles} />
         </div>
       </div>
 
       <div>
-        <h2 className="card-title" style={{ fontSize: 18, marginBottom: 10 }}>Team payouts</h2>
+        <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Team payouts</h2>
         <div className="card p0">
           <TeamPayoutsTable />
         </div>

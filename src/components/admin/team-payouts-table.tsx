@@ -32,7 +32,7 @@ export function TeamPayoutsTable() {
     <table className="gg-table">
       <thead>
         <tr>
-          <th>Collaborator</th>
+          <th>Employee</th>
           <th>Orders</th>
           <th>Completed</th>
           <th>%</th>
