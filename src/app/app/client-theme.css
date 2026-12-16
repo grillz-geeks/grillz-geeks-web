@@ -619,6 +619,7 @@
 @media (max-width: 760px) { .client-shell.app-shell { flex-direction: column; height: auto; }
  .client-shell .sidebar { width: auto; }
  .client-shell .px-edge { height: 44px; }
+ .client-shell .tile.navy .v { font-size: 34px; }
 }
 
 

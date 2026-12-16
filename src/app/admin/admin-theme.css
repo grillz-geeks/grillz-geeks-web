@@ -594,6 +594,7 @@
 @media (max-width: 760px) { .admin-shell.app-shell { flex-direction: column; height: auto; }
  .admin-shell .sidebar { width: auto; }
  .admin-shell .px-edge { height: 44px; }
+ .admin-shell .tile.navy .v { font-size: 34px; }
 }
 
 

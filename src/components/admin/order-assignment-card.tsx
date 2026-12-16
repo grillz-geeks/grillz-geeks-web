@@ -110,7 +110,7 @@ export function OrderAssignmentCard({
             />
             <select
               className="input"
-              style={{ width: 150 }}
+              style={{ width: 180 }}
               aria-label="Reason"
               value={reason}
               onChange={(e) => {
