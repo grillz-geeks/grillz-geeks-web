@@ -4,19 +4,22 @@ import { useState } from "react";
 import { ClickableRow } from "@/components/admin/clickable-row";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
 import { OrderStageBadge } from "@/components/admin/order-stage-badge";
+import { MeasurementsEditor } from "@/components/client-area/measurements-editor";
 import type { MockClient, MockOrder } from "@/lib/mock/admin";
+import { measurementProfilesFor } from "@/lib/mock/measurements";
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "BRL" }).format(value);
 }
 
-type Tab = "data" | "orders" | "payments" | "timeline";
+type Tab = "data" | "orders" | "payments" | "timeline" | "measurements";
 
 const TABS: { value: Tab; label: string }[] = [
   { value: "data", label: "Data" },
   { value: "orders", label: "Projects & Orders" },
   { value: "payments", label: "Payments" },
   { value: "timeline", label: "Timeline" },
+  { value: "measurements", label: "Measurements & mold" },
 ];
 
 /**
@@ -172,6 +175,8 @@ export function ClientDetailTabs({
             </div>
           )
         ) : null}
+
+        {tab === "measurements" ? <MeasurementsEditor initialProfiles={measurementProfilesFor(client)} /> : null}
 
         {tab === "timeline" ? (
           <div className="card">
