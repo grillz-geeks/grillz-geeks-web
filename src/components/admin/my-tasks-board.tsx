@@ -57,7 +57,7 @@ export function MyTasksBoard({ collaborator, orders }: { collaborator: MockColla
   const done = orders.filter((order) => order.stage === "delivered" || order.stage === "archived");
 
   function share(order: MockOrder) {
-    const pct = order.collaboratorPercentage ?? collaboratorPercentage(collaborator);
+    const pct = order.collaboratorPercentage ?? collaboratorPercentage(collaborator, order.segment);
     return (order.paymentAmount * pct) / 100;
   }
 

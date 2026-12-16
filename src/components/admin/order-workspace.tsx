@@ -75,6 +75,7 @@ export function OrderWorkspace({ order, client, viewer }: { order: MockOrder; cl
       <OrderAssignmentCard
         collaboratorId={assignment.collaboratorId}
         collaboratorPercentage={assignment.percentage}
+        segment={order.segment}
         disabled={!!parts && parts.length > 0}
         badge={
           assignment.collaboratorId ? (

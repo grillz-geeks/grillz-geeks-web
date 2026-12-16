@@ -1,27 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import { collaboratorPercentage, mockCollaborators } from "@/lib/mock/admin";
+import { collaboratorPercentage, mockCollaborators, type OrderSegment } from "@/lib/mock/admin";
 
 const PCT_REASONS = ["", "Urgent", "Rework", "Special deal", "Other"];
 
 /**
  * Atribuição de colaborador — markup e classes literais do artefato
- * (.field / .input / .text-link). O artefato tem % de perfil separada
- * por segmento (single/recurrent) por colaborador; aqui a gente
- * mantém o modelo mais simples que já existia (uma % só por
- * colaborador, com override por pedido) — CLAUDE.md não descreve a
- * separação por segmento, por isso não foi portada.
+ * (.field / .input / .text-link). A % de perfil agora é separada por
+ * segmento (single/recurrent) do próprio pedido, igual ao artefato
+ * (ver Company → Pricing → Collaborator %).
  */
 export function OrderAssignmentCard({
   collaboratorId,
   collaboratorPercentage: initialPercentage,
+  segment,
   disabled,
   badge,
   onSaved,
 }: {
   collaboratorId: string | null;
   collaboratorPercentage: number | null;
+  /** Segmento do pedido — decide qual % de perfil (single/recurrent) o colaborador usa. */
+  segment: OrderSegment;
   /** Desabilitado quando o pedido já tem uma divisão por dente salva (ver OrderSplitCard). */
   disabled?: boolean;
   /** "Awaiting acceptance" / "Accepted" ao lado do título — ver acceptBadge no artefato. */
@@ -36,7 +37,7 @@ export function OrderAssignmentCard({
   const [dirty, setDirty] = useState(false);
 
   const selectedCollaborator = mockCollaborators.find((c) => c.id === selectedId) ?? null;
-  const profilePercentage = selectedCollaborator ? collaboratorPercentage(selectedCollaborator) : null;
+  const profilePercentage = selectedCollaborator ? collaboratorPercentage(selectedCollaborator, segment) : null;
   const isCustom = profilePercentage !== null && percentage !== "" && Number(percentage) !== profilePercentage;
 
   function handleSelect(id: string) {
@@ -45,7 +46,7 @@ export function OrderAssignmentCard({
     setDirty(true);
     if (id) {
       const collaborator = mockCollaborators.find((c) => c.id === id);
-      if (collaborator) setPercentage(String(collaboratorPercentage(collaborator)));
+      if (collaborator) setPercentage(String(collaboratorPercentage(collaborator, segment)));
       setReason("");
     }
   }

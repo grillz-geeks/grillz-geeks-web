@@ -84,7 +84,7 @@ export function OrderSplitCard({
     if (!draft) return;
     const result: SplitPart[] = draft.map((x) => {
       const collaborator = mockCollaborators.find((c) => c.id === x.collaboratorId);
-      const pct = x.percentage === "" ? (collaborator ? collaboratorPercentage(collaborator) : null) : Number(x.percentage);
+      const pct = x.percentage === "" ? (collaborator ? collaboratorPercentage(collaborator, order.segment) : null) : Number(x.percentage);
       return { collaboratorId: x.collaboratorId, teeth: Number(x.teeth), percentage: pct };
     });
     onSave(result);
@@ -104,7 +104,7 @@ export function OrderSplitCard({
         const prevTeeth = collaborator && collaborator.id === currentCollaboratorId && !parts ? totalTeeth : 0;
         const after = load ? load.teeth - prevTeeth + add : 0;
         const warn = load && after > load.capacity;
-        const profilePct = collaborator ? collaboratorPercentage(collaborator) : null;
+        const profilePct = collaborator ? collaboratorPercentage(collaborator, order.segment) : null;
         const isCustom = collaborator && row.percentage !== "" && Number(row.percentage) !== profilePct;
         return (
           <div key={i} style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap", marginTop: 10 }}>

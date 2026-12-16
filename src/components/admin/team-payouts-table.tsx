@@ -59,7 +59,9 @@ export function TeamPayoutsTable() {
                 <td style={{ fontWeight: 600 }}>{collaborator.name}</td>
                 <td className="muted">{orders.length}</td>
                 <td className="muted">{completed.length}</td>
-                <td className="muted">{collaboratorPercentage(collaborator)}%</td>
+                <td className="muted">
+                  {collaboratorPercentage(collaborator, "single")}% single · {collaboratorPercentage(collaborator, "recurrent")}% recurrent
+                </td>
                 <td>{formatCurrency(collaboratorOwedAmount(collaborator.id))}</td>
                 <td style={{ textAlign: "right" }}>
                   {payout.status === "paid" ? (

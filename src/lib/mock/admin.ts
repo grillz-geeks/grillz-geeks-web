@@ -120,13 +120,15 @@ export type MockCollaborator = {
   id: string;
   name: string;
   email: string;
-  /** null = usa DEFAULT_COLLABORATOR_PERCENTAGE */
-  percentage: number | null;
+  /** % por segmento — ver Company → Pricing → Collaborator %. null = usa o padrão daquele segmento. */
+  percentageSingle: number | null;
+  percentageRecurrent: number | null;
   /** Capacidade em dentes simultâneos (pedidos em andamento). null = usa DEFAULT_COLLABORATOR_CAPACITY. */
   capacity?: number | null;
 };
 
-export const DEFAULT_COLLABORATOR_PERCENTAGE = 30;
+export const DEFAULT_COLLABORATOR_PERCENTAGE_SINGLE = 30;
+export const DEFAULT_COLLABORATOR_PERCENTAGE_RECURRENT = 30;
 export const DEFAULT_COLLABORATOR_CAPACITY = 30;
 
 export const mockCollaborators: MockCollaborator[] = [];
@@ -159,8 +161,11 @@ export function getMockCollaboratorByEmail(email: string) {
   return mockCollaborators.find((c) => c.email === email);
 }
 
-export function collaboratorPercentage(collaborator: MockCollaborator) {
-  return collaborator.percentage ?? DEFAULT_COLLABORATOR_PERCENTAGE;
+/** % do colaborador num pedido — separada por segmento (ver Company → Pricing → Collaborator %). */
+export function collaboratorPercentage(collaborator: MockCollaborator, segment: OrderSegment) {
+  return segment === "single"
+    ? collaborator.percentageSingle ?? DEFAULT_COLLABORATOR_PERCENTAGE_SINGLE
+    : collaborator.percentageRecurrent ?? DEFAULT_COLLABORATOR_PERCENTAGE_RECURRENT;
 }
 
 export function ordersForCollaborator(id: string) {

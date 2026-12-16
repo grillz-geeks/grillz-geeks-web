@@ -53,7 +53,10 @@ function MyPayouts({ email }: { email: string }) {
         <h1 className="page-title">My payouts</h1>
         <p className="muted">
           Earnings from orders assigned to you
-          {collaborator ? ` (${collaboratorPercentage(collaborator)}% per order, unless adjusted for a project)` : ""}.
+          {collaborator
+            ? ` (${collaboratorPercentage(collaborator, "single")}% on single orders · ${collaboratorPercentage(collaborator, "recurrent")}% on recurrent orders, unless adjusted for a project)`
+            : ""}
+          .
         </p>
       </div>
 
