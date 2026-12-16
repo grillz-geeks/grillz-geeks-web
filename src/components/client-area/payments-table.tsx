@@ -102,7 +102,14 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
             </tr>
           </thead>
           <tbody>
-            {payments.map((payment) => (
+            {payments.length === 0 ? (
+              <tr>
+                <td colSpan={5} className="muted" style={{ padding: 20 }}>
+                  No payments yet.
+                </td>
+              </tr>
+            ) : (
+              payments.map((payment) => (
               <tr key={payment.id}>
                 <td style={{ fontWeight: 600 }}>{payment.projectName}</td>
                 <td>{formatCurrency(payment.amount)}</td>
@@ -131,7 +138,8 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
                   )}
                 </td>
               </tr>
-            ))}
+              ))
+            )}
           </tbody>
         </table>
       </div>
