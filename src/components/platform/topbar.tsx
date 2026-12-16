@@ -1,7 +1,7 @@
-import { Bell } from "@phosphor-icons/react/dist/ssr";
-import { RoundIconButton } from "@/components/platform/round-icon-button";
+import { NotificationsPanel } from "@/components/platform/notifications-panel";
 import { SearchPill } from "@/components/platform/search-pill";
 import { UserPill } from "@/components/platform/user-pill";
+import type { MockNotification } from "@/lib/mock/notifications";
 
 /**
  * Barra superior da plataforma (.topbar / .topbar-right, classes
@@ -12,18 +12,20 @@ import { UserPill } from "@/components/platform/user-pill";
 export function Topbar({
   userName,
   userSubtitle,
+  notifications,
+  accountHref,
 }: {
   userName: string;
   userSubtitle: string;
+  notifications: MockNotification[];
+  accountHref?: string;
 }) {
   return (
     <header className="topbar">
       <div className="topbar-right">
         <SearchPill placeholder="Search orders, clients…" />
-        <RoundIconButton showDot aria-label="Notifications">
-          <Bell className="icon" />
-        </RoundIconButton>
-        <UserPill name={userName} subtitle={userSubtitle} />
+        <NotificationsPanel items={notifications} />
+        <UserPill name={userName} subtitle={userSubtitle} accountHref={accountHref} />
       </div>
     </header>
   );
