@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * Página pública "Design your Grillz" — mesma tela/componente da aba
- * Selector de Novo projeto (`new-project-form.tsx`), como a Thais
- * confirmou ("a tela 'design your grillz' é igual a 'new order' da
- * plataforma"). Aqui é captação de lead (sem login): o envio só mostra
- * uma confirmação local, nada é salvo de verdade ainda.
+ * Página pública "Design your Grillz" — mesmo seletor "Design it" do
+ * passo "Teeth & finish" do fluxo New order (`new-order-flow.tsx`),
+ * como a Thais confirmou ("a tela 'design your grillz' é igual a 'new
+ * order' da plataforma"). Aqui é captação de lead (sem login): o envio
+ * só mostra uma confirmação local, nada é salvo de verdade ainda.
  */
 import { useReducer, useState } from "react";
 import { useTranslations } from "next-intl";
