@@ -4,6 +4,7 @@
  * aqui é real — substituir quando a Área administrativa for ligada ao
  * Supabase.
  */
+import type { ArchMetal } from "@/lib/ggx/mouth";
 
 export type OrderStage =
   | "newRequest"
@@ -367,6 +368,9 @@ export function getMockOrder(id: string) {
   return mockOrders.find((order) => order.id === id);
 }
 
+/** Uma peça (arcada) de um orçamento, pra miniatura 3D em .bq-prev (ver src/lib/ggx/mouth.tsx). */
+export type BudgetPiece = { side: "top" | "bottom"; teeth: number; metal: ArchMetal; stones?: boolean };
+
 export type MockBudgetRequest = {
   id: string;
   client: string;
@@ -375,15 +379,85 @@ export type MockBudgetRequest = {
   receivedAt: string;
   source: "site" | "manual";
   status: "pending" | "approved" | "rejected";
+  pieces?: BudgetPiece[];
 };
 
 export const mockBudgetRequests: MockBudgetRequest[] = [
-  { id: "1", client: "Carla Mendes", summary: "2 pieces — top & bottom, cubic zirconia", value: 1800, receivedAt: "2026-11-02", source: "site", status: "pending" },
-  { id: "2", client: "Studio B2B Example", summary: "4-piece collection for a campaign", value: 6200, receivedAt: "2026-11-01", source: "manual", status: "pending" },
-  { id: "3", client: "Rafael Souza", summary: "1 piece — top, silver", value: 650, receivedAt: "2026-10-31", source: "site", status: "pending" },
-  { id: "4", client: "Bianca Torres", summary: "Double grillz — top & bottom, rose gold", value: 2400, receivedAt: "2026-10-30", source: "site", status: "pending" },
-  { id: "5", client: "Example Store", summary: "Stock replenishment — silver line", value: 2100, receivedAt: "2026-10-29", source: "manual", status: "approved" },
-  { id: "6", client: "Pedro", summary: "Single piece — rose gold", value: 780, receivedAt: "2026-10-26", source: "site", status: "rejected" },
+  {
+    id: "1",
+    client: "Carla Mendes",
+    summary: "2 pieces — top & bottom, cubic zirconia",
+    value: 1800,
+    receivedAt: "2026-11-02",
+    source: "site",
+    status: "pending",
+    pieces: [
+      { side: "top", teeth: 8, metal: "gold", stones: true },
+      { side: "bottom", teeth: 8, metal: "gold", stones: true },
+    ],
+  },
+  {
+    id: "2",
+    client: "Studio B2B Example",
+    summary: "4-piece collection for a campaign",
+    value: 6200,
+    receivedAt: "2026-11-01",
+    source: "manual",
+    status: "pending",
+    pieces: [
+      { side: "top", teeth: 6, metal: "gold" },
+      { side: "bottom", teeth: 6, metal: "gold" },
+      { side: "top", teeth: 8, metal: "silver" },
+      { side: "bottom", teeth: 8, metal: "silver" },
+    ],
+  },
+  {
+    id: "3",
+    client: "Rafael Souza",
+    summary: "1 piece — top, silver",
+    value: 650,
+    receivedAt: "2026-10-31",
+    source: "site",
+    status: "pending",
+    pieces: [{ side: "top", teeth: 6, metal: "silver" }],
+  },
+  {
+    id: "4",
+    client: "Bianca Torres",
+    summary: "Double grillz — top & bottom, rose gold",
+    value: 2400,
+    receivedAt: "2026-10-30",
+    source: "site",
+    status: "pending",
+    pieces: [
+      { side: "top", teeth: 8, metal: "rose" },
+      { side: "bottom", teeth: 8, metal: "rose" },
+    ],
+  },
+  {
+    id: "5",
+    client: "Example Store",
+    summary: "Stock replenishment — silver line",
+    value: 2100,
+    receivedAt: "2026-10-29",
+    source: "manual",
+    status: "approved",
+    pieces: [
+      { side: "top", teeth: 6, metal: "silver" },
+      { side: "bottom", teeth: 6, metal: "silver" },
+      { side: "top", teeth: 8, metal: "silver" },
+    ],
+  },
+  {
+    id: "6",
+    client: "Pedro",
+    summary: "Single piece — rose gold",
+    value: 780,
+    receivedAt: "2026-10-26",
+    source: "site",
+    status: "rejected",
+    pieces: [{ side: "top", teeth: 6, metal: "rose" }],
+  },
 ];
 
 export type MockActivity = {
@@ -467,6 +541,15 @@ export const mockCollaborators: MockCollaborator[] = [
 export function collaboratorCapacity(collaborator: MockCollaborator) {
   return collaborator.capacity ?? DEFAULT_COLLABORATOR_CAPACITY;
 }
+
+/**
+ * Pedidos que nascem "aguardando aceite" no artefato aprovado — os demais
+ * já atribuídos entram como aceitos. Fica aqui (fora de um arquivo "use
+ * client") porque tanto a tela do pedido (order-workspace.tsx) quanto o
+ * Dashboard do colaborador (my-tasks-board.tsx, Server Component) usam a
+ * mesma lista.
+ */
+export const SEED_PENDING_ACCEPT_IDS = ["1242", "1220", "1243"];
 
 export function getMockCollaborator(id: string) {
   return mockCollaborators.find((c) => c.id === id);

@@ -1,8 +1,9 @@
 import { Clock, Package, Warning } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
 import { BudgetRequestsCard } from "@/components/admin/budget-requests-card";
-import { OrderStageBadge } from "@/components/admin/order-stage-badge";
+import { MyTasksBoard } from "@/components/admin/my-tasks-board";
 import { ProductionBoard } from "@/components/admin/production-board";
+import { TeamWorkloadSection } from "@/components/admin/team-workload-section";
 import { BentoTile } from "@/components/platform/bento-tile";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import {
@@ -61,16 +62,29 @@ export default async function AdminDashboardPage() {
   const overdue = orders.filter((order) => order.paymentStatus === "overdue").length;
   const avgTurnaround = averageTurnaroundDays(orders);
 
-  const upcomingDeadlines = orders
-    .filter((order) => order.stage !== "delivered" && order.stage !== "archived" && order.dueDate !== "—")
-    .slice()
-    .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
-
   const heroDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
     month: "long",
     day: "numeric",
   });
+
+  if (isEmployee) {
+    return (
+      <>
+        <section className="hero">
+          <h1>
+            Hey, <span>{firstName}</span>
+          </h1>
+          <span className="hero-date">{heroDate}</span>
+        </section>
+        {collaborator ? (
+          <MyTasksBoard collaborator={collaborator} orders={orders} />
+        ) : (
+          <p className="text-sm muted">No orders assigned to your account yet.</p>
+        )}
+      </>
+    );
+  }
 
   return (
     <>
@@ -81,9 +95,9 @@ export default async function AdminDashboardPage() {
         <span className="hero-date">{heroDate}</span>
       </section>
 
-      <div className={isEmployee ? "bento" : "bento b5"}>
+      <div className="bento b5">
         <BentoTile tone="approve" icon={Warning} label="Awaiting approval" value={awaitingApproval} sub="Clients reviewing designs" />
-        {isEmployee ? null : <BudgetRequestsCard requests={mockBudgetRequests} />}
+        <BudgetRequestsCard requests={mockBudgetRequests} />
         <BentoTile tone="late" icon={Warning} label="Overdue payments" value={overdue} sub="Needs follow-up" />
         <BentoTile tone="plain" icon={Package} label="In production" value={inProduction} sub="Orders on the bench" />
         <BentoTile
@@ -95,37 +109,13 @@ export default async function AdminDashboardPage() {
         />
       </div>
 
-      <div className={isEmployee ? "dash-grid" : "dash-grid solo"}>
+      <div className="dash-grid solo">
         <div className="dash-main">
           <ProductionBoard orders={orders} />
         </div>
-        {isEmployee ? (
-          <aside className="dash-rail">
-            <div className="card">
-              <p className="card-title">Your next deadlines</p>
-              {upcomingDeadlines.length === 0 ? (
-                <p className="text-sm muted">No upcoming deadlines.</p>
-              ) : (
-                <ul className="divide-y">
-                  {upcomingDeadlines.map((order) => (
-                    <li
-                      key={order.id}
-                      style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "8px 0" }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <span style={{ fontWeight: 600 }}>{order.orderNumber}</span>
-                        <span className="muted">{order.client}</span>
-                        <OrderStageBadge stage={order.stage} />
-                      </div>
-                      <span className="text-sm muted">{order.dueDate}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </aside>
-        ) : null}
       </div>
+
+      <TeamWorkloadSection orders={mockOrders} />
     </>
   );
 }

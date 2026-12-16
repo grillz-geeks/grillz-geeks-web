@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Badge } from "@/components/platform/badge";
-import { getMockCollaborator, type MockOrder } from "@/lib/mock/admin";
+import { getMockCollaborator, SEED_PENDING_ACCEPT_IDS, type MockOrder } from "@/lib/mock/admin";
 import { seedDesign, type DesignPin } from "@/lib/mock/design-review";
 import { seedActivity, type ActivityEntry } from "@/lib/mock/order-activity";
 import { measurementProfilesFor } from "@/lib/mock/measurements";
@@ -17,9 +17,6 @@ import { OrderMeasurementsCard } from "./order-measurements-card";
 import { OrderActivityFeedCard } from "./order-activity-feed-card";
 import { GgModal } from "@/components/platform/gg-modal";
 import { useGgToast } from "@/components/platform/gg-toast";
-
-/** Pedidos que nascem "aguardando aceite" no artefato aprovado — os demais já atribuídos entram como aceitos. */
-const SEED_PENDING_ACCEPT_IDS = ["1242", "1220", "1243"];
 
 export type Viewer =
   | { role: "admin"; name: string }
