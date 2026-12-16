@@ -134,8 +134,8 @@ export function MeasurementsEditor({ initialProfiles }: { initialProfiles: Measu
 
       <div className="me-bar">
         <div className="fld" style={{ flex: 1, margin: 0 }}>
-          <label>Profile</label>
-          <select value={selectedId} onChange={(e) => selectProfile(e.target.value)}>
+          <label htmlFor="me-profile">Profile</label>
+          <select id="me-profile" value={selectedId} onChange={(e) => selectProfile(e.target.value)}>
             {profiles.map((p) => (
               <option key={p.id} value={p.id}>
                 {p.name}
@@ -155,41 +155,41 @@ export function MeasurementsEditor({ initialProfiles }: { initialProfiles: Measu
       </div>
 
       <div className="fld">
-        <label>Profile name</label>
-        <input value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
+        <label htmlFor="me-name">Profile name</label>
+        <input id="me-name" value={draft.name} onChange={(e) => setDraft({ ...draft, name: e.target.value })} />
       </div>
       <div className="fld-2">
         <div className="fld">
-          <label>Upper arch width (mm)</label>
-          <input type="number" value={draft.up} onChange={(e) => setDraft({ ...draft, up: e.target.value })} />
+          <label htmlFor="me-up">Upper arch width (mm)</label>
+          <input id="me-up" type="number" value={draft.up} onChange={(e) => setDraft({ ...draft, up: e.target.value })} />
         </div>
         <div className="fld">
-          <label>Lower arch width (mm)</label>
-          <input type="number" value={draft.lo} onChange={(e) => setDraft({ ...draft, lo: e.target.value })} />
-        </div>
-      </div>
-      <div className="fld-2">
-        <div className="fld">
-          <label>Front tooth height (mm)</label>
-          <input type="number" value={draft.ht} onChange={(e) => setDraft({ ...draft, ht: e.target.value })} />
-        </div>
-        <div className="fld">
-          <label>Impression date</label>
-          <input type="date" value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} />
+          <label htmlFor="me-lo">Lower arch width (mm)</label>
+          <input id="me-lo" type="number" value={draft.lo} onChange={(e) => setDraft({ ...draft, lo: e.target.value })} />
         </div>
       </div>
       <div className="fld-2">
         <div className="fld">
-          <label>Mold status</label>
-          <select value={draft.mold} onChange={(e) => setDraft({ ...draft, mold: e.target.value })}>
+          <label htmlFor="me-ht">Front tooth height (mm)</label>
+          <input id="me-ht" type="number" value={draft.ht} onChange={(e) => setDraft({ ...draft, ht: e.target.value })} />
+        </div>
+        <div className="fld">
+          <label htmlFor="me-date">Impression date</label>
+          <input id="me-date" type="date" value={draft.date} onChange={(e) => setDraft({ ...draft, date: e.target.value })} />
+        </div>
+      </div>
+      <div className="fld-2">
+        <div className="fld">
+          <label htmlFor="me-mold">Mold status</label>
+          <select id="me-mold" value={draft.mold} onChange={(e) => setDraft({ ...draft, mold: e.target.value })}>
             {MOLD_OPTIONS.map((option) => (
               <option key={option}>{option}</option>
             ))}
           </select>
         </div>
         <div className="fld">
-          <label>Notes</label>
-          <input value={draft.notes} onChange={(e) => setDraft({ ...draft, notes: e.target.value })} />
+          <label htmlFor="me-notes">Notes</label>
+          <input id="me-notes" value={draft.notes} onChange={(e) => setDraft({ ...draft, notes: e.target.value })} />
         </div>
       </div>
 

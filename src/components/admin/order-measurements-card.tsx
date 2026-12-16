@@ -31,6 +31,7 @@ export function OrderMeasurementsCard({
       <div className="fld" style={{ margin: "0 0 12px", maxWidth: 320 }}>
         <select
           className="input"
+          aria-label="Measurement profile"
           value={selectedId}
           onChange={(e) => {
             setSelectedId(e.target.value);

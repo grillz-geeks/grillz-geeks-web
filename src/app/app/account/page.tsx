@@ -28,12 +28,12 @@ export default async function ClientAccountPage() {
         </div>
         <div className="card-content">
           <div className="field">
-            <label className="label">Name</label>
-            <input className="input" name="name" />
+            <label className="label" htmlFor="account-name">Name</label>
+            <input id="account-name" className="input" name="name" />
           </div>
           <div className="field">
-            <label className="label">Email</label>
-            <input className="input" name="email" type="email" defaultValue={userEmail ?? ""} disabled />
+            <label className="label" htmlFor="account-email">Email</label>
+            <input id="account-email" className="input" name="email" type="email" defaultValue={userEmail ?? ""} disabled />
           </div>
           <button type="button" className="btn btn-default" style={{ width: "fit-content" }}>
             Save changes

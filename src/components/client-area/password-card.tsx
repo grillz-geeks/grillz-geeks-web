@@ -24,12 +24,12 @@ export function PasswordCard() {
       </div>
       <div className="card-content">
         <div className="field">
-          <label className="label">Current password</label>
-          <input className="input" type="password" />
+          <label className="label" htmlFor="current-password">Current password</label>
+          <input id="current-password" className="input" type="password" />
         </div>
         <div className="field">
-          <label className="label">New password</label>
-          <input className="input" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+          <label className="label" htmlFor="new-password">New password</label>
+          <input id="new-password" className="input" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
           <ul className="pwd-reqs">
             {PWD_REQS.map((req) => {
               const met = req.test(newPassword);

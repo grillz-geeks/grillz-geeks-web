@@ -92,9 +92,10 @@ export function OrderAssignmentCard({
 
       {selectedId ? (
         <div className="field" style={{ maxWidth: 420 }}>
-          <label className="label">% for employee on this project</label>
+          <label className="label" htmlFor="order-collaborator-percentage">% for employee on this project</label>
           <div style={{ display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
             <input
+              id="order-collaborator-percentage"
               className="input"
               type="number"
               min={0}

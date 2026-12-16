@@ -91,6 +91,7 @@ function PricingTable({ rows }: { rows: ToothPricingRow[] }) {
                       <input
                         className="input"
                         data-style
+                        aria-label={`Style for ${row.style || "row"}`}
                         value={row.style}
                         onChange={(e) => update(row.id, { style: e.target.value })}
                       />
@@ -99,6 +100,7 @@ function PricingTable({ rows }: { rows: ToothPricingRow[] }) {
                       <input
                         className="input"
                         data-desc
+                        aria-label={`Description for ${row.style}`}
                         value={row.description}
                         onChange={(e) => update(row.id, { description: e.target.value })}
                       />
@@ -112,6 +114,7 @@ function PricingTable({ rows }: { rows: ToothPricingRow[] }) {
                           <input
                             className="input price-in"
                             type="number"
+                            aria-label={`Minimum price for ${row.style}`}
                             value={row.price}
                             onChange={(e) => update(row.id, { price: Number(e.target.value) || 0 })}
                           />
@@ -119,6 +122,7 @@ function PricingTable({ rows }: { rows: ToothPricingRow[] }) {
                           <input
                             className="input price-in"
                             type="number"
+                            aria-label={`Maximum price for ${row.style}`}
                             value={row.priceMax}
                             onChange={(e) => update(row.id, { priceMax: Number(e.target.value) || 0 })}
                           />
@@ -127,6 +131,7 @@ function PricingTable({ rows }: { rows: ToothPricingRow[] }) {
                         <input
                           className="input price-in"
                           type="number"
+                          aria-label={`Price for ${row.style}`}
                           value={row.price}
                           onChange={(e) => update(row.id, { price: Number(e.target.value) || 0 })}
                         />
@@ -152,10 +157,11 @@ function CollaboratorPercentTab() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
       <div style={{ maxWidth: 320 }}>
-        <label className="muted" style={{ display: "block", fontSize: 13, marginBottom: 6 }}>
+        <label className="muted" htmlFor="company-default-pct" style={{ display: "block", fontSize: 13, marginBottom: 6 }}>
           Default percentage (applies unless overridden below)
         </label>
         <input
+          id="company-default-pct"
           className="input"
           type="number"
           value={defaultPct}
@@ -184,6 +190,7 @@ function CollaboratorPercentTab() {
                     <input
                       className="input price-in"
                       type="number"
+                      aria-label={`Percentage for ${collaborator.name}`}
                       value={effective}
                       onChange={(e) =>
                         setOverrides((current) => ({
@@ -239,6 +246,7 @@ function ProcessTable({ sla }: { sla: Record<string, string> }) {
                 <td>
                   <input
                     className="input"
+                    aria-label={`SLA for ${stage.label}`}
                     value={rows[stage.value] ?? ""}
                     onChange={(e) =>
                       setRows((current) => ({ ...current, [stage.value]: e.target.value }))
