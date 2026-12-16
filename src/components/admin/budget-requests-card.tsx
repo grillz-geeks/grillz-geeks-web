@@ -4,7 +4,9 @@ import { useState } from "react";
 import { File } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/platform/badge";
 import { BentoTile } from "@/components/platform/bento-tile";
-import type { MockBudgetRequest } from "@/lib/mock/admin";
+import { GgModal } from "@/components/platform/gg-modal";
+import type { BudgetPiece, MockBudgetRequest } from "@/lib/mock/admin";
+import { MouthSvg } from "@/lib/ggx/mouth";
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "BRL" }).format(value);
@@ -14,20 +16,107 @@ function daysSince(dateStr: string) {
   return Math.floor((Date.now() - new Date(dateStr).getTime()) / 86400000);
 }
 
+const MAX_PREVIEWS = 3;
+
+function pieceLabel(piece: BudgetPiece) {
+  return `${piece.side === "top" ? "Top" : "Bottom"} · ${piece.teeth}`;
+}
+
+/** Miniaturas 3D das peças pedidas (.bq-prev / .bp / .bp-scene / .bp-lbl, classes literais do artefato aprovado). */
+function BudgetPiecePreviews({ pieces }: { pieces: BudgetPiece[] }) {
+  const shown = pieces.slice(0, MAX_PREVIEWS);
+  const overflow = pieces.length - shown.length;
+
+  return (
+    <div className="bq-prev">
+      {shown.map((piece, i) => (
+        <div key={i} className="bp">
+          <div className="bp-scene bp-mouth">
+            <MouthSvg config={{ [piece.side]: { n: piece.teeth, m: piece.metal, s: piece.stones } }} zoom={8} />
+          </div>
+          <span className="bp-lbl">{pieceLabel(piece)}</span>
+        </div>
+      ))}
+      {overflow > 0 ? <span className="bq-more-n">+{overflow}</span> : null}
+    </div>
+  );
+}
+
+function EditRequestModal({
+  request,
+  onClose,
+  onSave,
+}: {
+  request: MockBudgetRequest;
+  onClose: () => void;
+  onSave: (id: string, fields: { summary: string; value: number }) => void;
+}) {
+  const [summary, setSummary] = useState(request.summary);
+  const [value, setValue] = useState(String(request.value));
+
+  return (
+    <GgModal onClose={onClose}>
+      <h3>Edit budget request</h3>
+      <p className="text-sm muted">{request.client}</p>
+      <div className="field" style={{ marginTop: 12 }}>
+        <label className="label" htmlFor="bq-edit-summary">
+          Summary
+        </label>
+        <textarea
+          id="bq-edit-summary"
+          className="textarea"
+          rows={3}
+          value={summary}
+          onChange={(e) => setSummary(e.target.value)}
+        />
+      </div>
+      <div className="field" style={{ maxWidth: 200 }}>
+        <label className="label" htmlFor="bq-edit-value">
+          Estimate (R$)
+        </label>
+        <input
+          id="bq-edit-value"
+          type="number"
+          min={0}
+          step={1}
+          className="input"
+          value={value}
+          onChange={(e) => setValue(e.target.value)}
+        />
+      </div>
+      <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 16 }}>
+        <button type="button" className="btn btn-outline" onClick={onClose}>
+          Cancel
+        </button>
+        <button
+          type="button"
+          className="btn btn-default"
+          onClick={() => {
+            onSave(request.id, { summary, value: Number(value) || 0 });
+            onClose();
+          }}
+        >
+          Save
+        </button>
+      </div>
+    </GgModal>
+  );
+}
+
 /**
  * Card de um orçamento recebido, dentro da gaveta "All budget requests"
  * (.bq / .bq-head / .bq-meta / .bq-sum / .bq-foot, classes literais do
- * artefato aprovado). O artefato também mostra uma miniatura da arcada
- * com as peças pedidas (.bq-prev) — isso ainda não foi portado (é um
- * gerador de SVG 3D parecido com o do PixelEdge, só que bem maior) e
- * fica pra uma tarefa separada.
+ * artefato aprovado). Quando o pedido tem `pieces`, mostra também as
+ * miniaturas 3D das peças (.bq-prev, ver BudgetPiecePreviews acima).
  */
 function RequestRow({
   request,
   onDecide,
+  onEdit,
 }: {
   request: MockBudgetRequest;
   onDecide: (id: string, status: "approved" | "rejected") => void;
+  onEdit: (request: MockBudgetRequest) => void;
 }) {
   const pending = request.status === "pending";
   const age = daysSince(request.receivedAt);
@@ -50,6 +139,7 @@ function RequestRow({
         ) : null}
       </header>
       <p className="bq-sum">{request.summary}</p>
+      {request.pieces?.length ? <BudgetPiecePreviews pieces={request.pieces} /> : null}
       <footer className="bq-foot">
         <div>
           <small>Estimate</small>
@@ -65,7 +155,7 @@ function RequestRow({
               <button type="button" className="btn btn-sm bq-approve" onClick={() => onDecide(request.id, "approved")}>
                 Approve
               </button>
-              <button type="button" className="btn btn-sm btn-outline">
+              <button type="button" className="btn btn-sm btn-outline" onClick={() => onEdit(request)}>
                 Edit
               </button>
               <button
@@ -92,9 +182,14 @@ function RequestRow({
 export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[] }) {
   const [items, setItems] = useState(requests);
   const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState<MockBudgetRequest | null>(null);
 
   function decide(id: string, status: "approved" | "rejected") {
     setItems((current) => current.map((r) => (r.id === id ? { ...r, status } : r)));
+  }
+
+  function save(id: string, fields: { summary: string; value: number }) {
+    setItems((current) => current.map((r) => (r.id === id ? { ...r, ...fields } : r)));
   }
 
   const pending = items.filter((r) => r.status === "pending");
@@ -126,11 +221,13 @@ export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[]
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {items.map((request) => (
-              <RequestRow key={request.id} request={request} onDecide={decide} />
+              <RequestRow key={request.id} request={request} onDecide={decide} onEdit={setEditing} />
             ))}
           </div>
         </div>
       </div>
+
+      {editing ? <EditRequestModal request={editing} onClose={() => setEditing(null)} onSave={save} /> : null}
     </>
   );
 }
