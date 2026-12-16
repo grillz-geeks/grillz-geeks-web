@@ -1155,9 +1155,11 @@
 
 .admin-shell .fld { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
  .admin-shell .fld label { font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); }
- .admin-shell .fld input, .admin-shell .fld select, .admin-shell .fld textarea { border: 1px solid rgba(12,34,102,.15); border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 14px; color: var(--navy); background: #fff; }
+ .admin-shell .fld input, .admin-shell .fld select, .admin-shell .fld textarea { border: 1px solid rgba(12,34,102,.15); border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 14px; color: var(--navy); background: #fff; width: 100%; min-width: 0; box-sizing: border-box; }
 
-.admin-shell .fld-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.admin-shell .fld-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+@media (max-width: 760px) { .admin-shell .fld-2 { grid-template-columns: 1fr; }
+}
 
 .admin-shell .chipsel { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 

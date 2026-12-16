@@ -1090,9 +1090,11 @@
 
 .client-shell .fld { display: flex; flex-direction: column; gap: 4px; margin-top: 10px; }
  .client-shell .fld label { font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted-foreground); }
- .client-shell .fld input, .client-shell .fld select, .client-shell .fld textarea { border: 1px solid rgba(12,34,102,.15); border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 14px; color: var(--navy); background: #fff; }
+ .client-shell .fld input, .client-shell .fld select, .client-shell .fld textarea { border: 1px solid rgba(12,34,102,.15); border-radius: 12px; padding: 9px 12px; font: inherit; font-size: 14px; color: var(--navy); background: #fff; width: 100%; min-width: 0; box-sizing: border-box; }
 
-.client-shell .fld-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.client-shell .fld-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+@media (max-width: 760px) { .client-shell .fld-2 { grid-template-columns: 1fr; }
+}
 
 .client-shell .fld label.grp { margin-top: 2px; }
 
