@@ -59,14 +59,14 @@ export function ProjectHistoryTabs({
           className={`tabs-trigger${tab === "delivered" ? " active" : ""}`}
           onClick={() => setTab("delivered")}
         >
-          Delivered ({delivered.length})
+          Delivered <span className="badge badge-secondary">{delivered.length}</span>
         </button>
         <button
           type="button"
           className={`tabs-trigger${tab === "archived" ? " active" : ""}`}
           onClick={() => setTab("archived")}
         >
-          Archived ({archived.length})
+          Archived <span className="badge badge-secondary">{archived.length}</span>
         </button>
       </div>
 
