@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { LocalePicker } from "@/components/site/locale-picker";
+import { SiteCta } from "@/components/site/site-cta";
 
 const NAV_ITEMS = [
   { href: "/custom-grillz", key: "orderGrillz" },
@@ -42,13 +43,10 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-3">
           <LocalePicker />
-          <Link
-            href="/login"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
-          >
+          <SiteCta href="/login" variant="outline-light" size="sm">
             {t("account")}
             <ArrowUpRight className="size-4" />
-          </Link>
+          </SiteCta>
           <button
             type="button"
             aria-label={t("menu")}

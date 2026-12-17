@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { SiteCta } from "@/components/site/site-cta";
 
 export function Hero() {
   const t = useTranslations("AcademyPage.hero");
@@ -19,13 +19,9 @@ export function Hero() {
         <p className="fd mt-6 max-w-xl text-(--site-slate)" style={{ transitionDelay: "160ms" }}>
           {t("description")}
         </p>
-        <Link
-          href="/academy/courses"
-          className="fd mt-8 inline-flex w-fit items-center justify-center rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) hover:opacity-90"
-          style={{ transitionDelay: "240ms" }}
-        >
+        <SiteCta href="/academy/courses" className="fd mt-8" style={{ transitionDelay: "240ms" }}>
           {t("cta")}
-        </Link>
+        </SiteCta>
       </div>
     </section>
   );
@@ -55,12 +51,9 @@ export function CoursesSection() {
               <li>{t("ultimateCad.modules")}</li>
               <li>{t("ultimateCad.community")}</li>
             </ul>
-            <Link
-              href="/academy/courses/ultimate-cad-grillz"
-              className="mt-4 inline-flex w-fit items-center justify-center rounded-full bg-(--site-navy) px-6 py-3 text-sm font-bold text-white hover:opacity-90"
-            >
+            <SiteCta href="/academy/courses/ultimate-cad-grillz" variant="secondary" className="mt-4">
               {t("viewCourse")}
-            </Link>
+            </SiteCta>
           </div>
 
           <div
@@ -164,15 +157,14 @@ export function CommunitySection() {
         <p className="fd mt-4 text-(--site-slate)" style={{ transitionDelay: "80ms" }}>
           {t("description")}
         </p>
-        <a
+        <SiteCta
           href="https://grillzgeeks.podia.com"
-          target="_blank"
-          rel="noreferrer"
-          className="fd mt-8 inline-flex items-center justify-center rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) hover:opacity-90"
+          external
+          className="fd mt-8"
           style={{ transitionDelay: "160ms" }}
         >
           {t("cta")}
-        </a>
+        </SiteCta>
       </div>
     </section>
   );
@@ -221,13 +213,15 @@ export function FinalCta() {
         <p className="fd mt-3 text-(--site-text-secondary)" style={{ transitionDelay: "80ms" }}>
           {t("subheading")}
         </p>
-        <Link
+        <SiteCta
           href="/academy/courses"
-          className="fd mt-8 inline-flex items-center justify-center rounded-full bg-(--site-navy) px-8 py-4 text-sm font-bold text-white hover:opacity-90"
+          variant="secondary"
+          size="lg"
+          className="fd mt-8"
           style={{ transitionDelay: "160ms" }}
         >
           {t("cta")}
-        </Link>
+        </SiteCta>
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { useTranslations } from "next-intl";
+import { SiteCta } from "@/components/site/site-cta";
 
 const ABOUT_KEYS = ["wholesale", "retail", "academy", "other"] as const;
 const TEETH_KEYS = [
@@ -254,12 +255,9 @@ export function ProposalForm() {
             {tMessage("agreement")}
           </label>
 
-          <button
-            type="submit"
-            className="mt-2 inline-flex w-fit items-center justify-center rounded-full bg-(--site-navy) px-8 py-4 text-sm font-bold text-white hover:opacity-90"
-          >
+          <SiteCta type="submit" variant="secondary" size="lg" className="mt-2">
             {tMessage("submit")}
-          </button>
+          </SiteCta>
         </div>
       </form>
     </section>

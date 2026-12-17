@@ -1,6 +1,6 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import { SiteCta } from "@/components/site/site-cta";
 
 export function BrandSplit() {
   const t = useTranslations("HomePage.brandSplit");
@@ -25,12 +25,9 @@ export function BrandSplit() {
                 {t("wholesale.description")}
               </p>
             </div>
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex w-fit items-center justify-center rounded-full bg-(--site-navy) px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
-            >
+            <SiteCta href="/contact" variant="secondary" className="mt-8">
               {t("wholesale.cta")}
-            </Link>
+            </SiteCta>
           </article>
 
           <article
@@ -42,12 +39,9 @@ export function BrandSplit() {
               <h3 className="mt-2 text-2xl font-bold">{t("single.title")}</h3>
               <p className="mt-3 text-sm text-(--site-text-secondary)">{t("single.description")}</p>
             </div>
-            <Link
-              href="/custom-grillz"
-              className="mt-8 inline-flex w-fit items-center justify-center rounded-full border border-(--site-navy) px-6 py-3 text-sm font-semibold text-(--site-navy) hover:bg-(--site-navy) hover:text-white"
-            >
+            <SiteCta href="/custom-grillz" variant="outline" className="mt-8">
               {t("single.cta")}
-            </Link>
+            </SiteCta>
           </article>
         </div>
 

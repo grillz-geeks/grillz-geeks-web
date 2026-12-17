@@ -1,7 +1,6 @@
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import { SiteCta } from "@/components/site/site-cta";
 
 const STATS = [
   { number: "100", suffix: "+", key: "brands", code: "01" },
@@ -31,21 +30,12 @@ export function Hero() {
           </h1>
 
           <div className="fd mt-10 flex flex-wrap items-center gap-4" style={{ transitionDelay: "150ms" }}>
-            <Link
-              href="/custom-grillz"
-              className="inline-flex items-center gap-2 rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) transition-opacity hover:opacity-90"
-            >
+            <SiteCta href="/custom-grillz" icon>
               {t("ctaPrimary")}
-              <span className="flex size-6 items-center justify-center rounded-full bg-(--site-navy) text-(--site-yellow)">
-                <ArrowUpRight className="size-3.5" />
-              </span>
-            </Link>
-            <Link
-              href="/works"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:border-white"
-            >
+            </SiteCta>
+            <SiteCta href="/works" variant="outline-light">
               {t("ctaSecondary")}
-            </Link>
+            </SiteCta>
           </div>
         </div>
 

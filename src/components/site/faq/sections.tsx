@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { SiteCta } from "@/components/site/site-cta";
 import {
   Accordion,
   AccordionContent,
@@ -35,13 +35,9 @@ export function Hero() {
         <p className="fd mt-6 max-w-xl text-(--site-slate)" style={{ transitionDelay: "100ms" }}>
           {t("intro")}
         </p>
-        <Link
-          href="/contact"
-          className="fd mt-8 inline-flex w-fit items-center justify-center rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) hover:opacity-90"
-          style={{ transitionDelay: "180ms" }}
-        >
+        <SiteCta href="/contact" className="fd mt-8" style={{ transitionDelay: "180ms" }}>
           {t("cta")}
-        </Link>
+        </SiteCta>
       </div>
     </section>
   );

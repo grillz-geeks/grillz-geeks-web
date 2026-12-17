@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { SiteCta } from "@/components/site/site-cta";
 
 export function BackstageAndAcademy() {
   const t = useTranslations("HomePage.backstage");
@@ -26,12 +26,9 @@ export function BackstageAndAcademy() {
             {ta("line2")}
           </h2>
           <p className="max-w-md text-(--site-slate)">{ta("description")}</p>
-          <Link
-            href="/academy"
-            className="mt-2 inline-flex w-fit items-center justify-center gap-2 rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) transition-transform duration-300 ease-out hover:scale-[1.03] hover:opacity-90"
-          >
+          <SiteCta href="/academy" icon className="mt-2">
             {ta("cta")}
-          </Link>
+          </SiteCta>
         </div>
       </div>
     </section>
@@ -48,13 +45,15 @@ export function FinalCta() {
         <p className="fd mt-3 text-(--site-text-secondary)" style={{ transitionDelay: "80ms" }}>
           {t("subheading")}
         </p>
-        <Link
+        <SiteCta
           href="/custom-grillz"
-          className="fd mt-8 inline-flex items-center justify-center rounded-full bg-(--site-navy) px-8 py-4 text-sm font-bold text-white hover:opacity-90"
+          variant="secondary"
+          size="lg"
+          className="fd mt-8"
           style={{ transitionDelay: "160ms" }}
         >
           {t("cta")}
-        </Link>
+        </SiteCta>
       </div>
     </section>
   );
