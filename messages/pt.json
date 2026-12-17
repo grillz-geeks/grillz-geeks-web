@@ -28,6 +28,10 @@
       "skip": "PULAR ⏎",
       "loading": "CARREGANDO",
       "srStatus": "Loading"
+    },
+    "academyLoader": {
+      "word": "ACADEMY",
+      "loading": "Carregando"
     }
   },
   "HomePage": {

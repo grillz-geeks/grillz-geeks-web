@@ -22,9 +22,9 @@ export function SiteHeader() {
           <Image
             src="/brand/logo-mark.svg"
             alt="Grillz Geeks"
-            width={36}
-            height={36}
-            className="h-9 w-9"
+            width={64}
+            height={64}
+            className="h-11 w-11 lg:h-16 lg:w-16"
           />
         </Link>
 
