@@ -256,16 +256,30 @@
     }
   },
   "AcademyCoursesPage": {
-    "title": "Academy — Courses"
+    "title": "Academy — Courses",
+    "eyebrow": "Courses",
+    "headline": "Learn to design grillz from the people who do it every day"
   },
   "AcademyCourseUltimateCadPage": {
-    "title": "Ultimate CAD Grillz Course"
+    "title": "Ultimate CAD Grillz Course",
+    "eyebrow": "Academy course",
+    "description": "A full course on designing grillz in CAD, from your first file to a model a jeweler can produce — taught by our own head designer.",
+    "ctaEnroll": "Enroll on Podia",
+    "ctaDetails": "How enrollment works",
+    "backCta": "Back to courses"
   },
   "AcademyTestimonialsPage": {
-    "title": "Academy — Testimonials"
+    "title": "Academy — Testimonials",
+    "eyebrow": "Testimonials",
+    "headline": "What Academy students say"
   },
   "AcademyEnrollPage": {
-    "title": "Academy — Enroll"
+    "title": "Academy — Enroll",
+    "eyebrow": "Enroll",
+    "heading": "Ready to join the Ultimate CAD Grillz Course?",
+    "description": "Enrollment and all course content run on Podia, our course platform. You will be taken to Podia to complete your purchase and start learning.",
+    "cta": "Continue on Podia",
+    "backCta": "Back to course details"
   },
   "DesignYourGrillzPage": {
     "title": "Design Your Grillz",

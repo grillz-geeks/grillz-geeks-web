@@ -256,16 +256,30 @@
     }
   },
   "AcademyCoursesPage": {
-    "title": "Academy — Cursos"
+    "title": "Academy — Cursos",
+    "eyebrow": "Cursos",
+    "headline": "Aprenda a desenhar grillz com quem faz isso todos os dias"
   },
   "AcademyCourseUltimateCadPage": {
-    "title": "Curso Ultimate CAD Grillz"
+    "title": "Curso Ultimate CAD Grillz",
+    "eyebrow": "Curso da Academy",
+    "description": "Um curso completo de design de grillz em CAD, do seu primeiro arquivo até um modelo pronto pra um joalheiro produzir — ensinado pela nossa própria designer-chefe.",
+    "ctaEnroll": "Matricular-se na Podia",
+    "ctaDetails": "Como funciona a matrícula",
+    "backCta": "Voltar aos cursos"
   },
   "AcademyTestimonialsPage": {
-    "title": "Academy — Depoimentos"
+    "title": "Academy — Depoimentos",
+    "eyebrow": "Depoimentos",
+    "headline": "O que os alunos da Academy dizem"
   },
   "AcademyEnrollPage": {
-    "title": "Academy — Matrícula"
+    "title": "Academy — Matrícula",
+    "eyebrow": "Matrícula",
+    "heading": "Pronto pra entrar no Ultimate CAD Grillz Course?",
+    "description": "A matrícula e todo o conteúdo do curso rodam na Podia, nossa plataforma de cursos. Você vai ser direcionado pra Podia pra concluir a compra e começar a estudar.",
+    "cta": "Continuar na Podia",
+    "backCta": "Voltar aos detalhes do curso"
   },
   "DesignYourGrillzPage": {
     "title": "Monte Seu Grillz",
