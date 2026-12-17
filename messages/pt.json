@@ -76,6 +76,60 @@
       "description": "Aprenda o processo e as técnicas da Grillz Geeks.",
       "cta": "Conheça os cursos"
     },
+    "creationProcess": {
+      "heading": "Uma ideia. Cada etapa visível.",
+      "steps": {
+        "sketch": {
+          "title": "Tudo começa com um esboço.",
+          "description": "O briefing vira esboço: formas, pedras e proporções definidas antes de qualquer arquivo."
+        },
+        "scan": {
+          "title": "A arcada dentária vira dado.",
+          "description": "Uma moldagem ou scan 3D captura a boca do cliente. A peça inteira é construída em cima dela."
+        },
+        "model": {
+          "title": "A ideia toma forma.",
+          "description": "Modelado dente a dente sobre a arcada real: encaixe, espessura e cada cravação de pedra."
+        },
+        "gems": {
+          "title": "Cada pedra tem seu lugar e tamanho.",
+          "description": "O mapa define a forma e o tamanho de cada cravação, de 0,8 a 5 mm."
+        },
+        "render": {
+          "title": "Veja antes de existir.",
+          "description": "O render mostra metal, acabamento e pedras para aprovação. O peso é calculado para cada liga."
+        },
+        "delivery": {
+          "title": "A peça encontra o sorriso.",
+          "description": "Fabricada a partir do design aprovado, chega pronta para usar."
+        }
+      }
+    },
+    "selectedWork": {
+      "heading": "Um olhar sobre alguns dos nossos trabalhos recentes.",
+      "description": "Da forma ao acabamento, veja diferentes formas de criar um design de grillz.",
+      "viewAllCta": "Ver todos os trabalhos",
+      "items": {
+        "openFace": {
+          "tag": "Design personalizado",
+          "title": "Open face",
+          "description": "Design original.",
+          "slug": "open-face"
+        },
+        "pureForm": {
+          "tag": "Design CAD",
+          "title": "Forma pura",
+          "description": "Curvas precisas.",
+          "slug": "forma-pura"
+        },
+        "lightAndTexture": {
+          "tag": "Render",
+          "title": "Luz e textura",
+          "description": "Estudo de iluminação.",
+          "slug": "luz-e-textura"
+        }
+      }
+    },
     "finalCta": {
       "heading": "Pronto para começar seu próximo projeto?",
       "subheading": "Vamos criar algo inesquecível",

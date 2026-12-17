@@ -76,6 +76,60 @@
       "description": "Learn the Grillz Geeks process and techniques.",
       "cta": "Explore courses"
     },
+    "creationProcess": {
+      "heading": "One idea. Every step visible.",
+      "steps": {
+        "sketch": {
+          "title": "It all begins with a sketch.",
+          "description": "The brief becomes a sketch: shapes, stones and proportions defined before any file."
+        },
+        "scan": {
+          "title": "The dental arch becomes data.",
+          "description": "An impression or 3D scan captures the client's mouth. The whole piece is built around it."
+        },
+        "model": {
+          "title": "The idea takes shape.",
+          "description": "Modeled tooth by tooth on the actual arch: fit, thickness and every stone setting."
+        },
+        "gems": {
+          "title": "Each stone has its place and size.",
+          "description": "The map defines the shape and size of every setting, from 0.8 to 5 mm."
+        },
+        "render": {
+          "title": "See it before it exists.",
+          "description": "The render shows metal, finish and stones for approval. Weight is calculated for each alloy."
+        },
+        "delivery": {
+          "title": "The piece meets its smile.",
+          "description": "Manufactured from the approved design, it arrives ready to wear."
+        }
+      }
+    },
+    "selectedWork": {
+      "heading": "A look at some of our recent work.",
+      "description": "From shape to finish, explore different ways to create a grillz design.",
+      "viewAllCta": "View all work",
+      "items": {
+        "openFace": {
+          "tag": "Custom design",
+          "title": "Open face",
+          "description": "Original design.",
+          "slug": "open-face"
+        },
+        "pureForm": {
+          "tag": "CAD design",
+          "title": "Pure form",
+          "description": "Precise curves.",
+          "slug": "forma-pura"
+        },
+        "lightAndTexture": {
+          "tag": "Render",
+          "title": "Light and texture",
+          "description": "Lighting study.",
+          "slug": "luz-e-textura"
+        }
+      }
+    },
     "finalCta": {
       "heading": "Ready to start your next project?",
       "subheading": "Let's create something unforgettable",
