@@ -286,7 +286,22 @@
     "doneBody": "We will prepare a budget and get back to you soon."
   },
   "DesignYourClientsGrillzPage": {
-    "title": "Design Your Client's Grillz"
+    "title": "Design Your Client's Grillz",
+    "intro": "Pick the teeth, the style and the metal for your client — our head designer confirms the final price in your budget.",
+    "notesLabel": "Notes (optional)",
+    "notesPlaceholder": "Anything else we should know…",
+    "reviewCta": "Review",
+    "reviewTitle": "Review the brief",
+    "teethLabel": "Teeth",
+    "finishLabel": "Metal · finish · stones",
+    "priceLabel": "Estimated price",
+    "priceCustom": "No price preview · custom artwork is quoted by our head designer",
+    "nameLabel": "Your name",
+    "emailLabel": "Your email",
+    "backCta": "Back to selector",
+    "submitCta": "Request a quote",
+    "doneTitle": "Request submitted ✓",
+    "doneBody": "We will prepare a budget for your client and get back to you soon."
   },
   "AboutPage": {
     "title": "About",

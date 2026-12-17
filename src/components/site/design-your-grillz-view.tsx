@@ -6,6 +6,11 @@
  * como a Thais confirmou ("a tela 'design your grillz' é igual a 'new
  * order' da plataforma"). Aqui é captação de lead (sem login): o envio
  * só mostra uma confirmação local, nada é salvo de verdade ainda.
+ *
+ * A versão B2B ("Design your client's Grillz") reusa este mesmo
+ * componente, só trocando o namespace de tradução (`namespace`) — o
+ * seletor e o fluxo são idênticos, muda apenas o texto (falar do
+ * cliente final, não de "você").
  */
 import { useReducer, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -13,8 +18,12 @@ import { ToothSelector } from "@/components/client-area/tooth-selector";
 import { estimate, money } from "@/lib/ggx/design-estimate";
 import { INITIAL_SELECTOR_STATE, selectorReducer } from "@/lib/ggx/tooth-selector-state";
 
-export function DesignYourGrillzView() {
-  const t = useTranslations("DesignYourGrillzPage");
+export function DesignYourGrillzView({
+  namespace = "DesignYourGrillzPage",
+}: {
+  namespace?: "DesignYourGrillzPage" | "DesignYourClientsGrillzPage";
+}) {
+  const t = useTranslations(namespace);
   const [selector, dispatch] = useReducer(selectorReducer, INITIAL_SELECTOR_STATE);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

@@ -286,7 +286,22 @@
     "doneBody": "Vamos preparar um orçamento e retornar em breve."
   },
   "DesignYourClientsGrillzPage": {
-    "title": "Monte o Grillz do Seu Cliente"
+    "title": "Monte o Grillz do Seu Cliente",
+    "intro": "Escolha os dentes, o estilo e o metal para o seu cliente — nosso designer confirma o preço final no seu orçamento.",
+    "notesLabel": "Observações (opcional)",
+    "notesPlaceholder": "Mais alguma coisa que devemos saber…",
+    "reviewCta": "Revisar",
+    "reviewTitle": "Revise o briefing",
+    "teethLabel": "Dentes",
+    "finishLabel": "Metal · acabamento · pedras",
+    "priceLabel": "Preço estimado",
+    "priceCustom": "Sem prévia de preço · arte personalizada é orçada pelo nosso designer",
+    "nameLabel": "Seu nome",
+    "emailLabel": "Seu e-mail",
+    "backCta": "Voltar ao seletor",
+    "submitCta": "Solicitar orçamento",
+    "doneTitle": "Solicitação enviada ✓",
+    "doneBody": "Vamos preparar um orçamento para o seu cliente e retornar em breve."
   },
   "AboutPage": {
     "title": "Sobre",
