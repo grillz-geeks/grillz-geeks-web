@@ -24,6 +24,25 @@
   font-display: swap;
 }
 
+/* Fonte pixelada usada só no efeito "decode" dos botões (rótulo visual que
+   aparece embaralhando no hover) — extraída igual às Code Pro acima. */
+@font-face {
+  font-family: "Doto";
+  src: url("/fonts/doto-800-ext.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Doto";
+  src: url("/fonts/doto-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   --site-navy: #0c2266;
   --site-blueprint: #051d4b;
@@ -40,6 +59,12 @@
 
   --font-site-display: "Code Pro Black LC", "Code Pro Bold LC", var(--font-sans), sans-serif;
   --site-ease: cubic-bezier(.16, 1, .3, 1);
+
+  /* Efeito "decode" dos botões — ver .gg-cad-label abaixo e src/components/site/scramble-text.tsx */
+  --font-site-cad: "Doto", ui-monospace, Menlo, Consolas, monospace;
+  --site-cad-red: rgb(255 43 61 / 1);
+  --site-cad-cyan: rgb(25 227 255 / 1);
+  --site-cad-rx: .06em;
 }
 
 /*
@@ -358,20 +383,73 @@
 
 /* Botão real do design system (design-system-v2/components.css,
    .gg-button .gg-button--brand): pílula navy, círculo branco com seta,
-   bordas CAD douradas que aparecem no hover/foco. Usado no botão de
-   envio das telas de login/conta (ver src/components/auth/submit-button.tsx).
-   Fiel em cor/medida/estrutura à variante "brand" do artefato; fica de
-   fora só a animação de "decode" do texto (precisa da fonte Doto) e o
-   spinner CAD de carregamento. */
+   bordas CAD douradas + rótulo "decode" que aparecem no hover/foco (ver
+   bloco "Cantos CAD + rótulo decode" abaixo). Usado no botão de envio
+   das telas de login/conta (ver src/components/auth/submit-button.tsx).
+   Fiel em cor/medida/estrutura/motion à variante "brand" do artefato;
+   fica de fora só o spinner CAD de carregamento (telas de login não têm
+   um estado de loading visual próprio no protótipo além do texto). */
 .site-gg-button { position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; max-width: 100%; padding: 8px 8px 8px 20px; border: 0; border-radius: 999px; background: var(--site-navy); color: #fff; font: inherit; font-size: 16px; font-weight: 400; cursor: pointer; transition: transform 180ms cubic-bezier(.2,.7,.2,1), background 500ms cubic-bezier(.16,1,.3,1); }
-.site-gg-button::before { content: ""; position: absolute; inset: -10px; pointer-events: none; opacity: 0; transform: scale(1.06); background: linear-gradient(var(--site-yellow), var(--site-yellow)) top left / 14px 1.5px no-repeat, linear-gradient(var(--site-yellow), var(--site-yellow)) top left / 1.5px 14px no-repeat, linear-gradient(var(--site-yellow), var(--site-yellow)) top right / 14px 1.5px no-repeat, linear-gradient(var(--site-yellow), var(--site-yellow)) top right / 1.5px 14px no-repeat, linear-gradient(var(--site-yellow), var(--site-yellow)) bottom left / 14px 1.5px no-repeat, linear-gradient(var(--site-yellow), var(--site-yellow)) bottom left / 1.5px 14px no-repeat, linear-gradient(var(--site-yellow), var(--site-yellow)) bottom right / 14px 1.5px no-repeat, linear-gradient(var(--site-yellow), var(--site-yellow)) bottom right / 1.5px 14px no-repeat; transition: opacity 180ms cubic-bezier(.25,.1,.25,1), transform 250ms cubic-bezier(.2,.7,.2,1), inset 180ms cubic-bezier(.2,.7,.2,1); }
-.site-gg-button:is(:hover, :focus-visible):not(:disabled)::before { opacity: 1; transform: scale(1); }
-.site-gg-button:focus-visible { outline: 0; }
-.site-gg-button:active:not(:disabled) { transform: scale(.98); transition-duration: 80ms; }
-.site-gg-button:disabled { background: #c9cfdf; color: #7b86a3; cursor: not-allowed; }
 .site-gg-button__circle { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 999px; background: #fff; color: var(--site-navy); transition: transform 150ms cubic-bezier(.25,.1,.25,1); }
 .site-gg-button:is(:hover, :focus-visible):not(:disabled) .site-gg-button__circle { transform: rotate(45deg); }
 .site-gg-button:disabled .site-gg-button__circle { background: #e3e6ee; color: #9aa3bd; }
+.site-gg-button:disabled { background: #c9cfdf; color: #7b86a3; cursor: not-allowed; }
+
+/* Cantos CAD + rótulo "decode" (gg-button::before / gg-cad-label do
+   protótipo, design-system-v2/components.css) — compartilhado entre o
+   botão de login (.site-gg-button) e os CTAs do site público (.site-cta,
+   ver src/components/site/site-cta.tsx). Valores medidos no protótipo:
+   inset -10px / braço 14px / traço 1.5px no hover; inset -7px / braço
+   16px / traço 2px no foco; fade 180ms cubic-bezier(.25,.1,.25,1); escala
+   1.06→1 em 250ms cubic-bezier(.2,.7,.2,1); some em 80ms ao pressionar. */
+:is(.site-gg-button, .site-cta) {
+  --cad-arm: 14px;
+  --cad-stroke: 1.5px;
+  --cad-color: var(--site-yellow);
+}
+:is(.site-gg-button, .site-cta)::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(1.06);
+  background:
+    linear-gradient(var(--cad-color), var(--cad-color)) top left / var(--cad-arm) var(--cad-stroke) no-repeat,
+    linear-gradient(var(--cad-color), var(--cad-color)) top left / var(--cad-stroke) var(--cad-arm) no-repeat,
+    linear-gradient(var(--cad-color), var(--cad-color)) top right / var(--cad-arm) var(--cad-stroke) no-repeat,
+    linear-gradient(var(--cad-color), var(--cad-color)) top right / var(--cad-stroke) var(--cad-arm) no-repeat,
+    linear-gradient(var(--cad-color), var(--cad-color)) bottom left / var(--cad-arm) var(--cad-stroke) no-repeat,
+    linear-gradient(var(--cad-color), var(--cad-color)) bottom left / var(--cad-stroke) var(--cad-arm) no-repeat,
+    linear-gradient(var(--cad-color), var(--cad-color)) bottom right / var(--cad-arm) var(--cad-stroke) no-repeat,
+    linear-gradient(var(--cad-color), var(--cad-color)) bottom right / var(--cad-stroke) var(--cad-arm) no-repeat;
+  transition: opacity 180ms cubic-bezier(.25,.1,.25,1), transform 250ms cubic-bezier(.2,.7,.2,1), inset 180ms cubic-bezier(.2,.7,.2,1);
+}
+:is(.site-gg-button, .site-cta):is(:hover, .is-cad-pointerpress, .is-cad-keypress):not(:disabled)::before { opacity: 1; transform: scale(1); }
+:is(.site-gg-button, .site-cta):focus-visible { outline: 0; }
+:is(.site-gg-button, .site-cta):focus-visible::before { opacity: 1; transform: scale(1); inset: -7px; --cad-arm: 16px; --cad-stroke: 2px; }
+:is(.site-gg-button, .site-cta):is(:active, .is-cad-pointerpress, .is-cad-keypress):not(:disabled) { transform: scale(.98); transition-duration: 80ms; }
+:is(.site-gg-button, .site-cta):is(:active, .is-cad-pointerpress, .is-cad-keypress):not(:disabled)::before { inset: 0; opacity: 0 !important; transform: none !important; transition-duration: 80ms; }
+
+/* Rótulo "decode": __real some, __visual (fonte Doto pixelada) aparece
+   embaralhando com aberração cromática vermelho/ciano via --site-cad-rx
+   (animada em scramble-text.tsx). */
+.gg-cad-label { position: relative; display: inline-block; text-align: center; white-space: nowrap; }
+.gg-cad-label__real, .gg-cad-label__visual { display: block; transition: opacity 120ms cubic-bezier(.25,.1,.25,1); }
+.gg-cad-label__visual {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  font-family: var(--font-site-cad);
+  font-weight: 800;
+  text-shadow: calc(var(--site-cad-rx, .06em) * -1) 0 var(--site-cad-red), var(--site-cad-rx, .06em) 0 var(--site-cad-cyan);
+}
+:is(.site-gg-button, .site-cta):is(:hover, :focus-visible) .gg-cad-label__real { opacity: 0; }
+:is(.site-gg-button, .site-cta):is(:hover, :focus-visible) .gg-cad-label__visual { opacity: 1; }
+:is(.site-gg-button, .site-cta):is(:active, .is-cad-pointerpress, .is-cad-keypress) .gg-cad-label__visual { text-shadow: none; }
 
 /* Correções QA "Design it": sombra dos gaps mais reta (sem parecer de lado) e dock de ferramentas do lado do seletor, não em cima dos dentes — só vira a barra de baixo (original) na tela bem estreita. */
 .np-site .selmap .gs.has { filter: drop-shadow(0 1.5px 1px rgba(30,40,70,.35)); }
