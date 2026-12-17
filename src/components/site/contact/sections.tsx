@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes, ReactNode } from "react";
+import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
 import { useTranslations } from "next-intl";
 import { SiteCta } from "@/components/site/site-cta";
 
@@ -42,13 +42,15 @@ function Field({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
+const FIELD_CLASS =
+  "site-field rounded-xl border border-(--site-border) bg-white px-4 py-3 text-sm font-normal text-(--site-navy) outline-none";
+
 function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
-  return (
-    <input
-      {...props}
-      className="rounded-xl border border-(--site-border) bg-white px-4 py-3 text-sm font-normal text-(--site-navy) outline-none focus:border-(--site-navy)"
-    />
-  );
+  return <input {...props} className={FIELD_CLASS} />;
+}
+
+function TextArea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return <textarea {...props} className={FIELD_CLASS} />;
 }
 
 function Pill({
@@ -230,12 +232,11 @@ export function ProposalForm() {
             {tMessage("sectionLabel")}
           </p>
           <Field label={`${tMessage("label")} (${tAboutYou("optional")})`}>
-            <textarea
+            <TextArea
               name="message"
               maxLength={1200}
               rows={4}
               placeholder={tMessage("helper")}
-              className="rounded-xl border border-(--site-border) bg-white px-4 py-3 text-sm font-normal text-(--site-navy) outline-none focus:border-(--site-navy)"
             />
           </Field>
 
@@ -245,7 +246,7 @@ export function ProposalForm() {
               name="orderList"
               multiple
               accept="image/*,.pdf"
-              className="rounded-xl border border-dashed border-(--site-border) bg-white px-4 py-3 text-sm text-(--site-text-secondary) file:mr-3 file:rounded-full file:border-0 file:bg-(--site-navy) file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white"
+              className="site-field rounded-xl border border-dashed border-(--site-border) bg-white px-4 py-3 text-sm text-(--site-text-secondary) file:mr-3 file:rounded-full file:border-0 file:bg-(--site-navy) file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white"
             />
             <span className="text-xs text-(--site-text-secondary)">{tMessage("uploadHelper")}</span>
           </Field>

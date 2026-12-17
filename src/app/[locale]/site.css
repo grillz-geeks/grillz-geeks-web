@@ -403,6 +403,14 @@
 .site-gg-button:disabled .site-gg-button__circle { background: #e3e6ee; color: #9aa3bd; }
 .site-gg-button:disabled { background: #c9cfdf; color: #7b86a3; cursor: not-allowed; }
 
+/* Campo de formulário (Contact) — estado de hover/foco do design-system-v2
+   (design-system-v2/fields/fields.css, superfície clara): borda navy no
+   hover, borda amarela + anel navy translúcido no foco. Raio (12px) já
+   batia com --gg-field-radius antes desta mudança. */
+.site-field { transition: border-color 180ms ease, box-shadow 180ms ease; }
+.site-field:hover { border-color: var(--site-navy); }
+.site-field:focus { border-color: var(--site-yellow); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--site-navy) 12%, transparent); }
+
 /* Cantos CAD + rótulo "decode" (gg-button::before / gg-cad-label do
    protótipo, design-system-v2/components.css) — compartilhado entre o
    botão de login (.site-gg-button) e os CTAs do site público (.site-cta,
