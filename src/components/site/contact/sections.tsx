@@ -73,17 +73,22 @@ export function Hero() {
   const t = useTranslations("ContactPage.hero");
 
   return (
-    <section className="bg-(--site-navy) py-20 text-white sm:py-28">
+    <section className="bg-(--site-navy) py-20 text-white sm:py-28" data-reveal-hero>
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <h1
-          className="text-4xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-6xl"
+          className="fd text-4xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-6xl"
           style={{ fontFamily: "var(--font-site-display)" }}
         >
           {t("line1")}
         </h1>
-        <p className="mt-6 max-w-xl text-(--site-slate)">{t("intro")}</p>
+        <p className="fd mt-6 max-w-xl text-(--site-slate)" style={{ transitionDelay: "100ms" }}>
+          {t("intro")}
+        </p>
 
-        <div className="mt-8 inline-flex flex-col gap-1 rounded-2xl border border-white/15 px-5 py-4">
+        <div
+          className="fd mt-8 inline-flex flex-col gap-1 rounded-2xl border border-white/15 px-5 py-4"
+          style={{ transitionDelay: "180ms" }}
+        >
           <p className="text-xs tracking-[0.2em] text-(--site-slate) uppercase">
             {t("salesTeamLabel")}
           </p>
@@ -105,7 +110,7 @@ export function ProposalForm() {
   return (
     <section className="bg-(--site-mist) py-20">
       <form className="mx-auto flex max-w-[860px] flex-col gap-16 px-6 lg:px-10">
-        <div className="flex flex-col gap-5">
+        <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
             {tAbout("sectionLabel")}
           </p>
@@ -127,7 +132,7 @@ export function ProposalForm() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
             {tAboutYou("sectionLabel")}
           </p>
@@ -150,7 +155,7 @@ export function ProposalForm() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
             {tVolume("sectionLabel")}
           </p>
@@ -172,7 +177,7 @@ export function ProposalForm() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
             {tWork("sectionLabel")}
           </p>
@@ -219,7 +224,7 @@ export function ProposalForm() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-5">
+        <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
             {tMessage("sectionLabel")}
           </p>
