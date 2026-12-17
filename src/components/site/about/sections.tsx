@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { SiteCta } from "@/components/site/site-cta";
 
 export function Hero() {
   const t = useTranslations("AboutPage.hero");
@@ -18,6 +19,9 @@ export function Hero() {
         <p className="fd mt-8 max-w-xl text-lg text-(--site-slate)" style={{ transitionDelay: "120ms" }}>
           {t("intro")}
         </p>
+        <SiteCta href="#services" icon className="fd mt-8" style={{ transitionDelay: "200ms" }}>
+          {t("ctaServices")}
+        </SiteCta>
       </div>
     </section>
   );
@@ -36,7 +40,7 @@ export function ServicesGallery() {
   const t = useTranslations("AboutPage.services");
 
   return (
-    <section className="bg-(--site-mist) py-20">
+    <section id="services" className="scroll-mt-20 bg-(--site-mist) py-20">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
           {t("eyebrow")}

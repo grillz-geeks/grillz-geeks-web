@@ -293,7 +293,8 @@
     "hero": {
       "line1": "Especialistas em",
       "line2": "design digital de grillz",
-      "intro": "Combinamos expertise criativa, experiência no setor e a tecnologia mais recente para ajudar marcas e pessoas a transformar ideias de grillz em realidade, em qualquer lugar do mundo."
+      "intro": "Combinamos expertise criativa, experiência no setor e a tecnologia mais recente para ajudar marcas e pessoas a transformar ideias de grillz em realidade, em qualquer lugar do mundo.",
+      "ctaServices": "Nossos Serviços"
     },
     "services": {
       "eyebrow": "Nossos serviços",

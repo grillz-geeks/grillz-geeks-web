@@ -293,7 +293,8 @@
     "hero": {
       "line1": "Specialists in",
       "line2": "digital grillz design",
-      "intro": "We combine creative expertise, industry experience and the latest technology to help brands and individuals bring their grillz ideas to life worldwide."
+      "intro": "We combine creative expertise, industry experience and the latest technology to help brands and individuals bring their grillz ideas to life worldwide.",
+      "ctaServices": "Our Services"
     },
     "services": {
       "eyebrow": "Our Services",
