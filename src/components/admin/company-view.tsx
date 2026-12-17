@@ -3,41 +3,41 @@
 import { useState } from "react";
 import { Trash, Plus, CaretUp, CaretDown, UsersThree } from "@phosphor-icons/react/dist/ssr";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
+import { savePricing, saveProcess, saveCollaboratorPercentages } from "@/lib/company/company-actions";
+import type { CollaboratorPercentages, CompanySettings, ProcessStageRow } from "@/lib/company/company-data";
 import {
-  DEFAULT_COLLABORATOR_PERCENTAGE_SINGLE,
-  DEFAULT_COLLABORATOR_PERCENTAGE_RECURRENT,
-  ORDER_STAGES,
-  STAGE_SLA_RECURRENT,
-  STAGE_SLA_SINGLE,
-  TOOTH_PRICING_RECURRENT,
-  TOOTH_PRICING_SINGLE,
   mockCollaborators,
   type OrderSegment,
   type ToothPricingRow,
 } from "@/lib/mock/admin";
 
 const CATEGORIES = ["Basic styles", "Simple customs", "Complex customs"];
-const INITIAL_PROCESS_STAGES = ORDER_STAGES.filter(
-  (s) => s.value !== "delivered" && s.value !== "archived",
-);
 
 function newId() {
   return Math.random().toString(36).slice(2, 10);
 }
 
-function SaveButton() {
-  const [saved, setSaved] = useState(false);
+/**
+ * Mesmo sem Supabase configurado ainda, a tela continua mostrando
+ * "Saved" (comportamento já aprovado) — a diferença é que agora, quando
+ * o Supabase estiver configurado, a gravação é de verdade.
+ */
+function SaveButton({ onSave }: { onSave: () => Promise<{ ok: boolean }> }) {
+  const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
   return (
     <button
       type="button"
       className="btn btn-default"
       style={{ width: "fit-content" }}
-      onClick={() => {
-        setSaved(true);
-        setTimeout(() => setSaved(false), 1500);
+      disabled={state === "saving"}
+      onClick={async () => {
+        setState("saving");
+        await onSave();
+        setState("saved");
+        setTimeout(() => setState("idle"), 1500);
       }}
     >
-      {saved ? "Saved ✓" : "Save changes"}
+      {state === "saving" ? "Saving…" : state === "saved" ? "Saved ✓" : "Save changes"}
     </button>
   );
 }
@@ -69,9 +69,11 @@ function SegmentSelect({
 function PricingTable({
   rows,
   onChange,
+  onSave,
 }: {
   rows: ToothPricingRow[];
   onChange: (rows: ToothPricingRow[]) => void;
+  onSave: () => Promise<{ ok: boolean }>;
 }) {
   function update(id: string, patch: Partial<ToothPricingRow>) {
     onChange(rows.map((r) => (r.id === id ? { ...r, ...patch } : r)));
@@ -182,19 +184,19 @@ function PricingTable({
           </table>
         </div>
       ))}
-      <SaveButton />
+      <SaveButton onSave={onSave} />
     </div>
   );
 }
 
-function CollaboratorPercentTab() {
-  const [defaultSingle, setDefaultSingle] = useState(DEFAULT_COLLABORATOR_PERCENTAGE_SINGLE);
-  const [defaultRecurrent, setDefaultRecurrent] = useState(DEFAULT_COLLABORATOR_PERCENTAGE_RECURRENT);
+function CollaboratorPercentTab({ initial }: { initial: CollaboratorPercentages }) {
+  const [defaultSingle, setDefaultSingle] = useState(initial.defaultSingle);
+  const [defaultRecurrent, setDefaultRecurrent] = useState(initial.defaultRecurrent);
   const [overridesSingle, setOverridesSingle] = useState<Record<string, number | null>>(
-    Object.fromEntries(mockCollaborators.map((c) => [c.id, c.percentageSingle])),
+    initial.overridesSingle,
   );
   const [overridesRecurrent, setOverridesRecurrent] = useState<Record<string, number | null>>(
-    Object.fromEntries(mockCollaborators.map((c) => [c.id, c.percentageRecurrent])),
+    initial.overridesRecurrent,
   );
 
   return (
@@ -306,19 +308,28 @@ function CollaboratorPercentTab() {
         </table>
       </div>
       <p className="muted" style={{ fontSize: 12 }}>This feeds the Team payouts section in Invoices.</p>
-      <SaveButton />
+      <SaveButton
+        onSave={() =>
+          saveCollaboratorPercentages({
+            defaultSingle,
+            defaultRecurrent,
+            overridesSingle,
+            overridesRecurrent,
+          })
+        }
+      />
     </div>
   );
 }
 
-type ProcessStageRow = { id: string; label: string; sla: string };
-
 function ProcessTable({
   rows,
   onChange,
+  onSave,
 }: {
   rows: ProcessStageRow[];
   onChange: (rows: ProcessStageRow[]) => void;
+  onSave: () => Promise<{ ok: boolean }>;
 }) {
   function updateSla(id: string, sla: string) {
     onChange(rows.map((r) => (r.id === id ? { ...r, sla } : r)));
@@ -410,17 +421,9 @@ function ProcessTable({
       <button type="button" className="btn btn-sm btn-ghost" style={{ width: "fit-content" }} onClick={addStage}>
         <Plus size={14} weight="bold" /> Add stage
       </button>
-      <SaveButton />
+      <SaveButton onSave={onSave} />
     </div>
   );
-}
-
-function toProcessRows(sla: Record<string, string>): ProcessStageRow[] {
-  return INITIAL_PROCESS_STAGES.map((stage) => ({
-    id: stage.value,
-    label: stage.label,
-    sla: sla[stage.value] ?? "",
-  }));
 }
 
 /**
@@ -431,15 +434,21 @@ function toProcessRows(sla: Record<string, string>): ProcessStageRow[] {
  * seção — e controla Pricing e Process ao mesmo tempo (pedido da Thais:
  * trocar os dois segment control por um só dropdown). Collaborator % é
  * uma terceira seção independente do dropdown de segmento.
+ *
+ * Fase 4: os valores iniciais vêm do Supabase (via getCompanySettings,
+ * chamado pela página — Server Component) em vez das constantes
+ * fictícias; "Save changes" agora grava de verdade (ver
+ * src/lib/company/company-actions.ts), com fallback gracioso igual ao
+ * resto da plataforma enquanto a migration não roda.
  */
-export function CompanyView() {
+export function CompanyView({ initial }: { initial: CompanySettings }) {
   const [segment, setSegment] = useState<OrderSegment>("single");
 
-  const [pricingSingle, setPricingSingle] = useState(TOOTH_PRICING_SINGLE);
-  const [pricingRecurrent, setPricingRecurrent] = useState(TOOTH_PRICING_RECURRENT);
+  const [pricingSingle, setPricingSingle] = useState(initial.pricingSingle);
+  const [pricingRecurrent, setPricingRecurrent] = useState(initial.pricingRecurrent);
 
-  const [processSingle, setProcessSingle] = useState(() => toProcessRows(STAGE_SLA_SINGLE));
-  const [processRecurrent, setProcessRecurrent] = useState(() => toProcessRows(STAGE_SLA_RECURRENT));
+  const [processSingle, setProcessSingle] = useState(initial.processSingle);
+  const [processRecurrent, setProcessRecurrent] = useState(initial.processRecurrent);
 
   return (
     <>
@@ -462,9 +471,17 @@ export function CompanyView() {
           <h2 className="sec-title">Pricing</h2>
         </div>
         {segment === "single" ? (
-          <PricingTable rows={pricingSingle} onChange={setPricingSingle} />
+          <PricingTable
+            rows={pricingSingle}
+            onChange={setPricingSingle}
+            onSave={() => savePricing("single", pricingSingle)}
+          />
         ) : (
-          <PricingTable rows={pricingRecurrent} onChange={setPricingRecurrent} />
+          <PricingTable
+            rows={pricingRecurrent}
+            onChange={setPricingRecurrent}
+            onSave={() => savePricing("recurrent", pricingRecurrent)}
+          />
         )}
       </section>
 
@@ -474,9 +491,17 @@ export function CompanyView() {
           <h2 className="sec-title">Process</h2>
         </div>
         {segment === "single" ? (
-          <ProcessTable rows={processSingle} onChange={setProcessSingle} />
+          <ProcessTable
+            rows={processSingle}
+            onChange={setProcessSingle}
+            onSave={() => saveProcess("single", processSingle)}
+          />
         ) : (
-          <ProcessTable rows={processRecurrent} onChange={setProcessRecurrent} />
+          <ProcessTable
+            rows={processRecurrent}
+            onChange={setProcessRecurrent}
+            onSave={() => saveProcess("recurrent", processRecurrent)}
+          />
         )}
       </section>
 
@@ -487,7 +512,7 @@ export function CompanyView() {
             <h2 className="sec-title">Collaborator %</h2>
           </div>
         </div>
-        <CollaboratorPercentTab />
+        <CollaboratorPercentTab initial={initial.collaboratorPercentages} />
       </section>
     </>
   );

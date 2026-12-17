@@ -15,6 +15,7 @@
 import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { notify } from "@/lib/notifications/notifications-actions";
 import type { BudgetPiece, OrderStage } from "@/lib/mock/admin";
 
 type BudgetRequestRow = {
@@ -54,24 +55,38 @@ export async function approveBudgetRequest(requestId: string): Promise<{ ok: boo
   const today = new Date().toISOString().slice(0, 10);
   const dueDate = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10);
 
-  const { error: insertError } = await supabase.from("orders").insert({
-    budget_request_id: row.id,
-    client_id: row.client_id,
-    client_name: row.company_name || row.contact_name || row.contact_email,
-    project: row.summary,
-    stage: "newRequest" satisfies OrderStage,
-    payment_status: "pending",
-    payment_amount: row.estimated_value ?? 0,
-    received_at: today,
-    due_date: dueDate,
-    segment: row.segment,
-    items: itemsFromPieces(row.design_data?.pieces),
-    timeline: [{ date: today, label: "Request approved" }],
-  });
+  const { data: inserted, error: insertError } = await supabase
+    .from("orders")
+    .insert({
+      budget_request_id: row.id,
+      client_id: row.client_id,
+      client_name: row.company_name || row.contact_name || row.contact_email,
+      project: row.summary,
+      stage: "newRequest" satisfies OrderStage,
+      payment_status: "pending",
+      payment_amount: row.estimated_value ?? 0,
+      received_at: today,
+      due_date: dueDate,
+      segment: row.segment,
+      items: itemsFromPieces(row.design_data?.pieces),
+      timeline: [{ date: today, label: "Request approved" }],
+    })
+    .select("id")
+    .single();
 
   if (insertError) return { ok: false };
 
   await supabase.from("budget_requests").update({ status: "approved" }).eq("id", row.id);
+
+  if (row.client_id) {
+    await notify({
+      recipientId: row.client_id,
+      kind: "approval",
+      title: "Your order was approved",
+      body: `${row.summary} is now in production.`,
+      href: inserted?.id ? `/app/projects/${inserted.id}` : undefined,
+    });
+  }
 
   revalidatePath("/admin");
   return { ok: true };
@@ -94,7 +109,11 @@ export async function updateOrderStage(orderId: string, stage: OrderStage): Prom
   if (!isSupabaseConfigured()) return { ok: false };
 
   const supabase = await createClient();
-  const { data: order } = await supabase.from("orders").select("timeline").eq("id", orderId).maybeSingle();
+  const { data: order } = await supabase
+    .from("orders")
+    .select("timeline, client_id, project")
+    .eq("id", orderId)
+    .maybeSingle();
   const timeline = Array.isArray(order?.timeline) ? order.timeline : [];
   const label =
     stage === "needsRevision"
@@ -109,6 +128,16 @@ export async function updateOrderStage(orderId: string, stage: OrderStage): Prom
     .eq("id", orderId);
 
   if (error) return { ok: false };
+
+  if (order?.client_id && (stage === "needsRevision" || stage === "delivered")) {
+    await notify({
+      recipientId: order.client_id,
+      kind: stage === "needsRevision" ? "edit" : "done",
+      title: stage === "needsRevision" ? "Revision requested" : "Order delivered",
+      body: `${order.project} — ${label.toLowerCase()}.`,
+      href: `/app/projects/${orderId}`,
+    });
+  }
 
   revalidatePath("/admin");
   revalidatePath(`/admin/production/${orderId}`);
