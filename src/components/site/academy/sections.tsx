@@ -226,3 +226,107 @@ export function FinalCta() {
     </section>
   );
 }
+
+/** Hero compacto reusado pelas sub-páginas de Academy (Courses, curso, matrícula, depoimentos). */
+function SubpageHero({ namespace }: { namespace: string }) {
+  const t = useTranslations(namespace);
+
+  return (
+    <section className="bg-(--site-navy) py-16 text-white sm:py-20" data-reveal-hero>
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
+        <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-yellow) uppercase">
+          {t("eyebrow")}
+        </p>
+        <h1
+          className="fd mt-4 max-w-2xl text-3xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-5xl"
+          style={{ fontFamily: "var(--font-site-display)", transitionDelay: "80ms" }}
+        >
+          {t("headline")}
+        </h1>
+      </div>
+    </section>
+  );
+}
+
+export function CoursesPageHero() {
+  return <SubpageHero namespace="AcademyCoursesPage" />;
+}
+
+export function TestimonialsPageHero() {
+  return <SubpageHero namespace="AcademyTestimonialsPage" />;
+}
+
+export function CourseDetailHero() {
+  const t = useTranslations("AcademyCourseUltimateCadPage");
+  const tc = useTranslations("AcademyPage.courses.ultimateCad");
+
+  return (
+    <section className="bg-(--site-navy) py-20 text-white sm:py-28" data-reveal-hero>
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
+        <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-yellow) uppercase">
+          {t("eyebrow")}
+        </p>
+        <h1
+          className="fd mt-4 max-w-2xl text-4xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-6xl"
+          style={{ fontFamily: "var(--font-site-display)", transitionDelay: "80ms" }}
+        >
+          {tc("title")}
+        </h1>
+        <p className="fd mt-6 max-w-xl text-(--site-slate)" style={{ transitionDelay: "160ms" }}>
+          {t("description")}
+        </p>
+        <ul
+          className="fd mt-8 flex flex-col gap-1 text-sm text-(--site-slate)"
+          style={{ transitionDelay: "200ms" }}
+        >
+          <li>{tc("platform")}</li>
+          <li>{tc("lessons")}</li>
+          <li>{tc("modules")}</li>
+          <li>{tc("community")}</li>
+        </ul>
+        <div className="fd mt-8 flex flex-wrap gap-4" style={{ transitionDelay: "240ms" }}>
+          <SiteCta href="https://grillzgeeks.podia.com" external>
+            {t("ctaEnroll")}
+          </SiteCta>
+          <SiteCta href="/academy/enroll" variant="outline-light">
+            {t("ctaDetails")}
+          </SiteCta>
+        </div>
+        <SiteCta href="/academy/courses" variant="outline-light" className="fd mt-10 inline-flex">
+          ← {t("backCta")}
+        </SiteCta>
+      </div>
+    </section>
+  );
+}
+
+export function EnrollSection() {
+  const t = useTranslations("AcademyEnrollPage");
+
+  return (
+    <section className="bg-white py-20 sm:py-28">
+      <div className="mx-auto max-w-2xl px-6 text-center lg:px-10">
+        <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
+          {t("eyebrow")}
+        </p>
+        <h1
+          className="fd mt-4 text-3xl font-black text-(--site-navy) sm:text-4xl"
+          style={{ fontFamily: "var(--font-site-display)", transitionDelay: "80ms" }}
+        >
+          {t("heading")}
+        </h1>
+        <p className="fd mt-4 text-(--site-text-secondary)" style={{ transitionDelay: "160ms" }}>
+          {t("description")}
+        </p>
+        <div className="fd mt-8 flex flex-wrap items-center justify-center gap-4" style={{ transitionDelay: "240ms" }}>
+          <SiteCta href="https://grillzgeeks.podia.com" external size="lg">
+            {t("cta")}
+          </SiteCta>
+          <SiteCta href="/academy/courses/ultimate-cad-grillz" variant="outline">
+            ← {t("backCta")}
+          </SiteCta>
+        </div>
+      </div>
+    </section>
+  );
+}

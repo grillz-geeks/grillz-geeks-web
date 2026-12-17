@@ -1,12 +1,17 @@
 import { getTranslations } from "next-intl/server";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { CourseDetailHero, FeaturesSection, TestimonialsSection } from "@/components/site/academy/sections";
 
 export async function generateMetadata() {
   const t = await getTranslations("AcademyCourseUltimateCadPage");
   return { title: t("title") };
 }
 
-export default async function Page() {
-  const t = await getTranslations("AcademyCourseUltimateCadPage");
-  return <PlaceholderPage path="/academy/courses/ultimate-cad-grillz" title={t("title")} />;
+export default function Page() {
+  return (
+    <>
+      <CourseDetailHero />
+      <FeaturesSection />
+      <TestimonialsSection />
+    </>
+  );
 }
