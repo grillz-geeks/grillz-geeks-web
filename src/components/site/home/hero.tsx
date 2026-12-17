@@ -1,11 +1,12 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { HeroStats } from "@/components/site/home/hero-stats";
 import { SiteCta } from "@/components/site/site-cta";
 
 const STATS = [
-  { number: "100", suffix: "+", key: "brands", code: "01" },
-  { number: "20", suffix: "+", key: "countries", code: "02" },
-  { number: "500", suffix: "+", key: "styles", code: "03" },
+  { value: 100, key: "brands" },
+  { value: 20, key: "countries" },
+  { value: 500, key: "styles" },
 ] as const;
 
 export function Hero() {
@@ -54,26 +55,7 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-white/10 px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-10">
-          {STATS.map((stat, index) => (
-            <div
-              key={stat.key}
-              className="fd flex items-baseline justify-between gap-4 py-6 sm:px-6"
-              style={{ transitionDelay: `${200 + index * 80}ms` }}
-            >
-              <span className="text-xs tracking-[0.2em] text-(--site-slate)">{stat.code}</span>
-              <span className="flex-1 text-center text-4xl font-black text-(--site-yellow) sm:text-5xl">
-                {stat.number}
-                <span className="text-2xl align-top">{stat.suffix}</span>
-              </span>
-              <span className="text-xs tracking-[0.2em] text-(--site-slate) uppercase">
-                {t(`stats.${stat.key}`)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <HeroStats stats={STATS.map((stat) => ({ value: stat.value, label: t(`stats.${stat.key}`) }))} />
     </section>
   );
 }
