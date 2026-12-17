@@ -71,6 +71,25 @@
 }
 
 /*
+ * Trava o "bounce" de overscroll (o efeito elástico do macOS que, ao
+ * insistir no scroll além do topo/fim da página, mostra um respiro em
+ * branco acima do header ou abaixo do footer antes de voltar no lugar —
+ * reportado pela Thais). O protótipo (site/index.html) não define essa
+ * regra em nenhum lugar global — só usa overscroll-behavior em
+ * containers internos (carrossel de Works, painéis do seletor de
+ * dentes etc.), então aqui é uma decisão nossa, não uma cópia literal.
+ *
+ * html/body são únicos para o app inteiro (definidos em
+ * src/app/layout.tsx), então o seletor :has(.site-shell) garante que
+ * isso só vale quando a página atual é do site público (a div raiz do
+ * LocaleLayout tem a classe .site-shell) — não afeta /app nem /admin,
+ * que têm seus próprios containers internos com scroll.
+ */
+html:has(.site-shell) {
+  overscroll-behavior-y: none;
+}
+
+/*
  * Animações de entrada do site público — porte literal do protótipo
  * (site/index.html): .fd (fade + sobe 18px ao entrar na tela) e .clip
  * (revela a imagem de cima pra baixo via clip-path). Os elementos

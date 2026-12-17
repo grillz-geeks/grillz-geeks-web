@@ -31,7 +31,7 @@ export default async function LocaleLayout({
     <NextIntlClientProvider>
       <HtmlLangSync />
       <SiteReveal />
-      <div className="flex min-h-full flex-col">
+      <div className="site-shell flex min-h-full flex-col">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
