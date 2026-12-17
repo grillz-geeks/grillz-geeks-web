@@ -126,6 +126,97 @@ html:has(.site-shell) {
   }
 }
 
+/*
+ * ===== Padrões visuais do hero da Home (protótipo site/index.html,
+ * variante "blueprint-continuum", que é a ativa por padrão no protótipo)
+ * — pedido da Thais: "tem um ascii atrás do grillz do hero, e um
+ * background com um padrão geométrico".
+ *
+ * 1) .hero-bg-grid/.hero-bg-grain: o fundo geométrico (grade azulada +
+ *    textura de grão) atrás de todo o hero. No protótipo essa grade é
+ *    desenhada via JS com perspectiva 3D que muda de escala conforme o
+ *    scroll da página inteira (classe GGHomeContinuumBackground) — aqui
+ *    replicamos o visual (cor, grade, grão) de forma estática, só no
+ *    hero, sem a animação de perspectiva ligada ao scroll da página
+ *    toda (decisão nossa, não cópia literal do JS).
+ * 2) .hero-grillz__ascii/.hero-grillz__reveal: o desenho em pontos
+ *    (estilo "ASCII"/stipple) atrás da foto nítida do grillz, com efeito
+ *    de lanterna que segue o cursor (ver hero-ascii-light.tsx) — esse
+ *    pedaço é porte literal do protótipo (mesmo arquivo SVG, mesma
+ *    opacidade/posição relativa ao container da imagem).
+ */
+.hero-bg-grid {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--gg-site-alpha-rgb-d6eaff-a0_11) 1px, transparent 1px),
+    linear-gradient(90deg, var(--gg-site-alpha-rgb-d6eaff-a0_07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, #000 55%, transparent 100%);
+}
+
+.hero-bg-grain {
+  position: absolute;
+  inset: -50%;
+  z-index: 0;
+  opacity: 0.22;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .84  0 0 0 0 .92  0 0 0 0 1  0 0 0 9 -6.6'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 300px 300px;
+}
+
+.hero-grillz {
+  isolation: isolate;
+}
+.hero-grillz__ascii {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.55;
+  pointer-events: none;
+  user-select: none;
+}
+/* No protótipo o desenho em pontos é bem mais largo que a foto nítida e
+   "vaza" pros dois lados dela (ver nota no topo deste bloco). Replicamos
+   isso só a partir do breakpoint onde sobra espaço ao redor da imagem. */
+@media (min-width: 1024px) {
+  .hero-grillz__ascii {
+    inset: -8% -22%;
+    width: auto;
+    height: auto;
+  }
+}
+.hero-grillz__reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  -webkit-mask-image: radial-gradient(circle 160px at var(--light-x, 50%) var(--light-y, 50%), #000 0%, rgb(0 0 0 / 0.92) 22%, rgb(0 0 0 / 0.48) 56%, transparent 100%);
+  mask-image: radial-gradient(circle 160px at var(--light-x, 50%) var(--light-y, 50%), #000 0%, rgb(0 0 0 / 0.92) 22%, rgb(0 0 0 / 0.48) 56%, transparent 100%);
+}
+.hero-grillz__reveal.is-tracking {
+  opacity: 1;
+  transition-duration: 0.25s;
+}
+.hero-grillz__reveal .hero-grillz__ascii {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .hero-grillz__reveal {
+    display: none;
+  }
+}
+
 /* ===== Fluxo "Design your Grillz" (handoff/arcada) — porte literal de new-order-flow.css + selector.css + arch.css ===== */
 .np-site { --navy: var(--site-navy); --lav: var(--site-mist); --gold: var(--site-yellow); --muted-foreground: var(--site-text-secondary); --f-display: var(--font-site-display); --f-mono: ui-monospace, Menlo, Consolas, monospace; }
 .np-site /* fluxo de pedido (tema do site) */

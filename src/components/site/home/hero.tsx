@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
+import { HeroAsciiLight } from "@/components/site/home/hero-ascii-light";
 import { HeroStats } from "@/components/site/home/hero-stats";
 import { SiteCta } from "@/components/site/site-cta";
 
@@ -17,7 +18,10 @@ export function Hero() {
       className="home-hero relative overflow-hidden bg-(--site-blueprint) text-white"
       data-reveal-hero
     >
-      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 pt-16 pb-20 md:pb-[240px] lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-24">
+      <div className="hero-bg-grid" aria-hidden="true" />
+      <div className="hero-bg-grain" aria-hidden="true" />
+
+      <div className="relative z-[1] mx-auto grid max-w-[1440px] items-center gap-10 px-6 pt-16 pb-20 md:pb-[240px] lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-24">
         <div>
           <h1
             className="fd text-7xl leading-[0.95] font-black text-(--site-yellow) uppercase sm:text-8xl lg:text-9xl"
@@ -41,17 +45,19 @@ export function Hero() {
         </div>
 
         <div
-          className="clip relative mx-auto w-full max-w-[560px] lg:mx-0"
-          style={{ transitionDelay: "100ms" }}
+          className="hero-grillz relative mx-auto w-full max-w-[560px] lg:mx-0"
         >
-          <Image
-            src="/brand/site/hero-grillz.png"
-            alt={t("heroImageAlt")}
-            width={2017}
-            height={780}
-            className="w-full drop-shadow-[0_0_60px_rgba(239,185,65,0.35)]"
-            priority
-          />
+          <HeroAsciiLight />
+          <div className="clip relative" style={{ transitionDelay: "100ms" }}>
+            <Image
+              src="/brand/site/hero-grillz.png"
+              alt={t("heroImageAlt")}
+              width={2017}
+              height={780}
+              className="relative z-[1] w-full drop-shadow-[0_0_60px_rgba(239,185,65,0.35)]"
+              priority
+            />
+          </div>
         </div>
       </div>
 
