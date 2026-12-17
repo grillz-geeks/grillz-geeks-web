@@ -39,6 +39,44 @@
   --site-border: #c6cee3;
 
   --font-site-display: "Code Pro Black LC", "Code Pro Bold LC", var(--font-sans), sans-serif;
+  --site-ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+/*
+ * Animações de entrada do site público — porte literal do protótipo
+ * (site/index.html): .fd (fade + sobe 18px ao entrar na tela) e .clip
+ * (revela a imagem de cima pra baixo via clip-path). Os elementos
+ * começam escondidos e o SiteReveal (src/components/site/site-reveal.tsx)
+ * adiciona a classe .in via IntersectionObserver quando entram na tela.
+ * O hero de cada página já nasce com .in (anima ao abrir, sem esperar
+ * rolagem) — é a "animação ao abrir o site" que a Thais pediu.
+ */
+.fd {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 1s var(--site-ease), transform 1.1s var(--site-ease);
+}
+.fd.in {
+  opacity: 1;
+  transform: none;
+}
+
+.clip {
+  clip-path: inset(100% 0 0 0 round var(--site-reveal-radius, 0px));
+  transition: clip-path 1.5s var(--site-ease);
+}
+.clip.in {
+  clip-path: inset(0 0 0 0 round var(--site-reveal-radius, 0px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fd,
+  .clip {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
 }
 
 /* ===== Fluxo "Design your Grillz" (handoff/arcada) — porte literal de new-order-flow.css + selector.css + arch.css ===== */

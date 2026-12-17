@@ -8,11 +8,16 @@ export function BrandSplit() {
   return (
     <section className="bg-(--site-mist) py-20 text-(--site-navy)">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <h2 className="max-w-xl text-3xl font-bold sm:text-4xl">{t("heading")}</h2>
-        <p className="mt-4 max-w-2xl text-(--site-text-secondary)">{t("subheading")}</p>
+        <h2 className="fd max-w-xl text-3xl font-bold sm:text-4xl">{t("heading")}</h2>
+        <p className="fd mt-4 max-w-2xl text-(--site-text-secondary)" style={{ transitionDelay: "80ms" }}>
+          {t("subheading")}
+        </p>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          <article className="flex flex-col justify-between rounded-3xl border border-(--site-border) bg-white p-8">
+          <article
+            className="fd flex flex-col justify-between rounded-3xl border border-(--site-border) bg-white p-8"
+            style={{ transitionDelay: "120ms" }}
+          >
             <div>
               <p className="text-sm text-(--site-text-secondary)">{t("wholesale.eyebrow")}</p>
               <h3 className="mt-2 text-2xl font-bold">{t("wholesale.title")}</h3>
@@ -28,7 +33,10 @@ export function BrandSplit() {
             </Link>
           </article>
 
-          <article className="flex flex-col justify-between rounded-3xl border border-(--site-border) bg-white p-8">
+          <article
+            className="fd flex flex-col justify-between rounded-3xl border border-(--site-border) bg-white p-8"
+            style={{ transitionDelay: "200ms" }}
+          >
             <div>
               <p className="text-sm text-(--site-text-secondary)">{t("single.eyebrow")}</p>
               <h3 className="mt-2 text-2xl font-bold">{t("single.title")}</h3>
@@ -43,7 +51,7 @@ export function BrandSplit() {
           </article>
         </div>
 
-        <div className="mt-10 overflow-hidden rounded-3xl border border-(--site-border) bg-white">
+        <div className="clip mt-10 overflow-hidden rounded-3xl border border-(--site-border) bg-white">
           <Image
             src="/brand/site/cards-grillz.jpg"
             alt={t("cardsImageAlt")}
