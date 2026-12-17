@@ -42,10 +42,11 @@ import {
   volumeDiscount,
   type BatchProject,
 } from "@/lib/ggx/new-order-state";
+import { submitBudgetRequest, type BusinessIdentity } from "@/lib/orders/actions";
 
 const MOODS = ["Minimalist", "Iced out", "Classic", "Bold"];
 
-function archMetalFrom(metal: string): ArchMetal {
+export function archMetalFrom(metal: string): ArchMetal {
   const m = metal.toLowerCase();
   if (/rose/.test(m)) return "rose";
   if (/silver|white|black/.test(m)) return "silver";
@@ -56,17 +57,25 @@ function archMetalFrom(metal: string): ArchMetal {
  * `backHref`/`backLabel`/`doneHref`/`doneLabel` existem pra reaproveitar esse
  * mesmo fluxo na página pública `/custom-grillz` (sem login), onde não faz
  * sentido linkar de volta pra "/app/projects" — ver `custom-grillz-view.tsx`.
+ *
+ * `identity` também só é usado nesse contexto público: é quem preencheu
+ * "Let's get to know your business" (sem login). Quando vem preenchido,
+ * o envio final grava o pedido com `source: "site"` usando esses dados;
+ * sem `identity` (Área do cliente, já logada), grava com `source: "platform"`
+ * usando a conta logada.
  */
 export function NewOrderFlow({
   backHref = "/app/projects",
   backLabel = "Back",
   doneHref = "/app/projects",
   doneLabel = "Back to my projects",
+  identity,
 }: {
   backHref?: string;
   backLabel?: string;
   doneHref?: string;
   doneLabel?: string;
+  identity?: BusinessIdentity;
 } = {}) {
   const [state, dispatch] = useReducer(newOrderReducer, INITIAL_NEW_ORDER_STATE);
 
@@ -74,7 +83,7 @@ export function NewOrderFlow({
   if (state.screen === "describe") return <DescribeScreen state={state} dispatch={dispatch} />;
   if (state.screen === "design") return <DesignScreen state={state} dispatch={dispatch} />;
   if (state.screen === "batch") return <BatchScreen state={state} dispatch={dispatch} />;
-  if (state.screen === "confirm") return <ConfirmScreen state={state} dispatch={dispatch} />;
+  if (state.screen === "confirm") return <ConfirmScreen state={state} dispatch={dispatch} identity={identity} />;
   return <SentScreen state={state} dispatch={dispatch} doneHref={doneHref} doneLabel={doneLabel} />;
 }
 
@@ -638,13 +647,36 @@ function BatchScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRed
   );
 }
 
-function ConfirmScreen({ state, dispatch }: { state: ReturnType<typeof newOrderReducer>; dispatch: React.Dispatch<Parameters<typeof newOrderReducer>[1]> }) {
+function ConfirmScreen({
+  state,
+  dispatch,
+  identity,
+}: {
+  state: ReturnType<typeof newOrderReducer>;
+  dispatch: React.Dispatch<Parameters<typeof newOrderReducer>[1]>;
+  identity?: BusinessIdentity;
+}) {
+  const [sending, setSending] = useState(false);
   const withEstimate = state.batch.filter((p) => p.est);
   const underQuote = state.batch.filter((p) => !p.est);
   const discount = volumeDiscount(state);
   const subtotalLo = withEstimate.reduce((sum, p) => sum + (p.est?.lo ?? 0), 0);
   const subtotalHi = withEstimate.reduce((sum, p) => sum + (p.est?.hi ?? 0), 0);
   const teeth = totalTeeth(state);
+
+  async function send() {
+    setSending(true);
+    try {
+      await submitBudgetRequest({
+        batch: state.batch,
+        batchNumber: state.batchNumber,
+        source: identity ? "site" : "platform",
+        identity,
+      });
+    } finally {
+      dispatch({ type: "send" });
+    }
+  }
 
   function range(lo: number, hi: number) {
     const a = money(lo * (1 - discount));
@@ -731,7 +763,7 @@ function ConfirmScreen({ state, dispatch }: { state: ReturnType<typeof newOrderR
         <button type="button" className="np-link" onClick={() => dispatch({ type: "go", screen: "batch" })}>
           Back
         </button>
-        <button type="button" className="np-cta" disabled={!state.confirmChecked} onClick={() => dispatch({ type: "send" })}>
+        <button type="button" className="np-cta" disabled={!state.confirmChecked || sending} onClick={send}>
           Send quote request<i>↗</i>
         </button>
       </div>

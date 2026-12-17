@@ -7,9 +7,9 @@ import { TeamWorkloadSection } from "@/components/admin/team-workload-section";
 import { BentoTile } from "@/components/platform/bento-tile";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
+import { getBudgetRequests } from "@/lib/orders/data";
 import {
   getMockCollaboratorByEmail,
-  mockBudgetRequests,
   mockOrders,
   type MockOrder,
 } from "@/lib/mock/admin";
@@ -62,6 +62,7 @@ export default async function AdminDashboardPage() {
   const awaitingApproval = orders.filter((order) => order.stage === "awaitingApproval").length;
   const overdue = orders.filter((order) => order.paymentStatus === "overdue").length;
   const avgTurnaround = averageTurnaroundDays(orders);
+  const budgetRequests = isEmployee ? [] : await getBudgetRequests();
 
   const heroDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -98,7 +99,7 @@ export default async function AdminDashboardPage() {
 
       <div className="bento b5">
         <BentoTile tone="approve" icon={Warning} label="Awaiting approval" value={awaitingApproval} sub="Clients reviewing designs" />
-        <BudgetRequestsCard requests={mockBudgetRequests} />
+        <BudgetRequestsCard requests={budgetRequests} />
         <BentoTile tone="late" icon={Warning} label="Overdue payments" value={overdue} sub="Needs follow-up" />
         <BentoTile tone="plain" icon={Package} label="In production" value={inProduction} sub="Orders on the bench" />
         <BentoTile

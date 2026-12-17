@@ -25,7 +25,7 @@ export function CustomGrillzView() {
   return (
     <div className="np-site">
       <div className="mx-auto max-w-5xl px-4 py-12">
-        <NewOrderFlow backHref="/" backLabel="Back to home" doneHref="/" doneLabel="Back to home" />
+        <NewOrderFlow backHref="/" backLabel="Back to home" doneHref="/" doneLabel="Back to home" identity={identity} />
       </div>
     </div>
   );
