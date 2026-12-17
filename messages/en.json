@@ -23,6 +23,11 @@
       "copyright": "© {year} Grillz Geeks. All rights reserved.",
       "stayIced": "Stay iced!",
       "partnershipFaq": "Partnership FAQ"
+    },
+    "homeLoader": {
+      "skip": "SKIP ⏎",
+      "loading": "LOADING",
+      "srStatus": "Loading"
     }
   },
   "HomePage": {
