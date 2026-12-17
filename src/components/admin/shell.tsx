@@ -17,7 +17,7 @@ import { PixelEdge } from "@/components/platform/pixel-edge";
 import { Topbar } from "@/components/platform/topbar";
 import type { UserRole } from "@/lib/auth/role";
 import { displayNameFromEmail } from "@/lib/display-name";
-import { adminNotifications } from "@/lib/mock/notifications";
+import type { MockNotification } from "@/lib/mock/notifications";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: Gauge, roles: ["admin", "employee"] },
@@ -38,10 +38,12 @@ const NAV_ITEMS = [
 export function AdminShell({
   email,
   role,
+  notifications,
   children,
 }: {
   email: string;
   role: UserRole;
+  notifications: (MockNotification & { read?: boolean })[];
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
@@ -115,7 +117,7 @@ export function AdminShell({
         <Topbar
           userName={name}
           userSubtitle={role === "admin" ? "Admin" : "Employee"}
-          notifications={adminNotifications}
+          notifications={notifications}
         />
         <div className="page">{children}</div>
       </main>

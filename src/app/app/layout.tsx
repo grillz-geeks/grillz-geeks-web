@@ -3,6 +3,7 @@ import "./client-theme.css";
 import { GoogleTranslateLoader } from "@/components/client-area/google-translate-loader";
 import { PlatformNotConfiguredNotice } from "@/components/client-area/not-configured-notice";
 import { ClientAreaShell } from "@/components/client-area/shell";
+import { getNotifications } from "@/lib/notifications/notifications-data";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
@@ -39,10 +40,14 @@ export default async function ClientAreaLayout({
     redirect("/login");
   }
 
+  const notifications = await getNotifications(supabase, "client");
+
   return (
     <>
       <GoogleTranslateLoader />
-      <ClientAreaShell email={user.email ?? ""}>{children}</ClientAreaShell>
+      <ClientAreaShell email={user.email ?? ""} notifications={notifications}>
+        {children}
+      </ClientAreaShell>
     </>
   );
 }

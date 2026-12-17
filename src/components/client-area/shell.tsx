@@ -8,7 +8,7 @@ import { NavLink } from "@/components/platform/nav-link";
 import { PixelEdge } from "@/components/platform/pixel-edge";
 import { Topbar } from "@/components/platform/topbar";
 import { displayNameFromEmail } from "@/lib/display-name";
-import { clientNotifications } from "@/lib/mock/notifications";
+import type { MockNotification } from "@/lib/mock/notifications";
 
 const NAV_ITEMS = [
   { href: "/app/projects", label: "My projects", icon: Folder },
@@ -22,7 +22,15 @@ const NAV_ITEMS = [
  * .sidebar-nav / .px-edge / .mascot / .main / .page), ver
  * src/app/app/client-theme.css.
  */
-export function ClientAreaShell({ email, children }: { email: string; children: React.ReactNode }) {
+export function ClientAreaShell({
+  email,
+  notifications,
+  children,
+}: {
+  email: string;
+  notifications: (MockNotification & { read?: boolean })[];
+  children: React.ReactNode;
+}) {
   const pathname = usePathname();
   const [navOpen, setNavOpen] = useState(false);
   // Ordena do href mais específico pro mais genérico antes de achar o
@@ -79,7 +87,7 @@ export function ClientAreaShell({ email, children }: { email: string; children: 
       </aside>
 
       <main className="main">
-        <Topbar userName={name} userSubtitle="Client" notifications={clientNotifications} accountHref="/app/account" />
+        <Topbar userName={name} userSubtitle="Client" notifications={notifications} accountHref="/app/account" />
         <div className="page">{children}</div>
       </main>
     </div>

@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentType } from "react";
+import { markAllNotificationsRead, markNotificationRead } from "@/lib/notifications/notifications-actions";
 import type { MockNotification, NotificationKind } from "@/lib/mock/notifications";
 
 const ICON: Record<NotificationKind, ComponentType<{ className?: string }>> = {
@@ -51,12 +52,14 @@ type Filter = "all" | "unread";
  * e src/app/admin/admin-theme.css). Estado de "lido" é só local — não
  * existe notificação de verdade ainda (ver src/lib/mock/notifications.ts).
  */
-export function NotificationsPanel({ items }: { items: MockNotification[] }) {
+export function NotificationsPanel({ items }: { items: (MockNotification & { read?: boolean })[] }) {
   const router = useRouter();
   const wrapRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [filter, setFilter] = useState<Filter>("all");
-  const [read, setRead] = useState<Record<string, boolean>>({});
+  const [read, setRead] = useState<Record<string, boolean>>(() =>
+    Object.fromEntries(items.filter((item) => item.read).map((item) => [item.id, true])),
+  );
 
   const unreadCount = items.filter((item) => !read[item.id]).length;
   const shown = items.filter((item) => filter === "all" || !read[item.id]);
@@ -84,6 +87,7 @@ export function NotificationsPanel({ items }: { items: MockNotification[] }) {
   function openItem(item: MockNotification) {
     setRead((current) => ({ ...current, [item.id]: true }));
     setOpen(false);
+    void markNotificationRead(item.id);
     if (item.href) router.push(item.href);
   }
 
@@ -112,7 +116,10 @@ export function NotificationsPanel({ items }: { items: MockNotification[] }) {
               type="button"
               className="np-all"
               disabled={unreadCount === 0}
-              onClick={() => setRead(Object.fromEntries(items.map((item) => [item.id, true])))}
+              onClick={() => {
+                setRead(Object.fromEntries(items.map((item) => [item.id, true])));
+                void markAllNotificationsRead(items.filter((item) => !item.read).map((item) => item.id));
+              }}
             >
               Mark all as read
             </button>
