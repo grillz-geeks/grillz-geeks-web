@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-175 -155 350 310"><defs>
+ <g id="spark" fill="#efb941"><path d="M0-22Q3-3 19 0Q3 3 0 22Q-3 3-19 0Q-3-3 0-22Z" /></g>
+ <g id="diamond" stroke="#102367" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-104-95Q-97-105-85-105H85Q96-105 104-95L143-44Q150-35 141-22L12 122Q0 135-12 122L-141-22Q-150-35-143-44Z" fill="white" stroke-width="30" />
+  <path d="M-104-95Q-97-105-85-105H85Q96-105 104-95L143-44Q150-35 141-22L12 122Q0 135-12 122L-141-22Q-150-35-143-44Z" fill="white" stroke="white" stroke-width="20" />
+  <path d="M-93-91H93L132-35L0 114L-132-35Z" fill="#d6eaff" stroke-width="10" />
+  <path d="M-57-35L0 114L57-35Z" fill="white" stroke="none" />
+  <path d="M-132-35H132M-93-91L-57-35L0-91L57-35L93-91M-57-35L0 114L57-35" fill="none" stroke-width="7" />
+ </g>
+ <g id="gem" stroke="#102367" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-70-110H70L122-58V58L70 110H-70L-122 58V-58Z" fill="white" stroke-width="30" />
+  <path d="M-70-110H70L122-58V58L70 110H-70L-122 58V-58Z" fill="white" stroke="white" stroke-width="20" />
+  <path d="M-63-97H63L108-51V51L63 97H-63L-108 51V-51Z" fill="#d6eaff" stroke-width="9" />
+  <path d="M-45-62H45L69-35V35L45 62H-45L-69 35V-35Z" fill="white" stroke-width="7" />
+  <path d="M-63-97L-45-62M63-97L45-62M108-51L69-35M108 51L69 35M63 97L45 62M-63 97L-45 62M-108 51L-69 35M-108-51L-69-35" fill="none" stroke-width="7" />
+ </g>
+ <g id="tooth" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M0-96C-35-121-107-122-113-53C-116-9-88 5-79 45C-70 82-64 130-40 130C-13 130-23 58 0 57C25 58 14 130 41 130C64 130 70 82 79 45C88 5 115-9 112-53C107-122 38-121 0-96Z" fill="white" stroke="#102367" stroke-width="29" />
+  <path d="M0-96C-35-121-107-122-113-53C-116-9-88 5-79 45C-70 82-64 130-40 130C-13 130-23 58 0 57C25 58 14 130 41 130C64 130 70 82 79 45C88 5 115-9 112-53C107-122 38-121 0-96Z" fill="white" stroke="white" stroke-width="20" />
+  <path d="M0-82C-34-106-94-107-99-52C-103-12-76 6-66 46C-56 84-55 115-42 115C-31 115-27 44 0 43C29 44 32 115 42 115C55 115 57 84 66 46C76 6 102-12 98-52C94-108 35-105 0-82Z" fill="white" stroke="#102367" stroke-width="9" />
+  <path d="M-69-61Q-79-46-74-28" fill="none" stroke="#d6eaff" stroke-width="9" />
+ </g>
+ <g id="cap" stroke="#102367" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M-103 5C-107-37-88-85-66-93C-37-107-4-82 0-82C5-82 39-107 67-93C91-82 109-35 103 5C67 36-66 36-103 5Z" fill="white" stroke-width="29" />
+  <path d="M-103 5C-107-37-88-85-66-93C-37-107-4-82 0-82C5-82 39-107 67-93C91-82 109-35 103 5C67 36-66 36-103 5Z" fill="white" stroke="white" stroke-width="20" />
+  <path d="M-88 4C-95-31-78-70-60-79C-35-90-9-66 0-66C10-66 37-90 61-79C80-68 94-31 88 4C56 24-56 24-88 4Z" fill="#efb941" stroke-width="9" />
+  <path d="M-62-45Q-72-25-66-10" fill="none" stroke="white" stroke-width="8" />
+ </g>
+</defs><g><use href="#diamond" /></g></svg>
