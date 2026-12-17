@@ -7,8 +7,8 @@ import { Link } from "@/i18n/navigation";
  * colunas de links (Studio + Academy) além de Support, e uma barra
  * inferior com copyright + ícones de redes sociais. O protótipo também
  * tem um link "Made by Triad Design" (crédito da agência que fez o
- * protótipo) — não replicamos esse crédito aqui, por ser conteúdo sobre
- * quem fez o protótipo, não sobre a Grillz Geeks.
+ * protótipo) — a pedido da Thais, mantido aqui junto com o crédito do
+ * time de Produto da Grillz Geeks.
  */
 
 function InstagramIcon() {
@@ -115,7 +115,22 @@ export function SiteFooter() {
 
       <div style={{ borderTop: "1px solid var(--site-footer-line)" }}>
         <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-6 py-6 text-xs text-(--site-footer-muted) sm:flex-row sm:items-center sm:justify-between lg:px-10">
-          <p>{t("copyright", { year: new Date().getFullYear() })}</p>
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2">
+            <p>{t("copyright", { year: new Date().getFullYear() })}</p>
+            <p className="flex items-center gap-1">
+              <span>{t("madeBy")}</span>
+              <a
+                href="https://www.triadesign.com.br"
+                target="_blank"
+                rel="noreferrer"
+                className="hover:underline hover:text-(--site-footer-ink)"
+              >
+                Triad Design
+              </a>
+              <span>&</span>
+              <span>Produto</span>
+            </p>
+          </div>
           <div className="flex gap-3">
             <a
               href="https://www.instagram.com/grillzgeeks/"
