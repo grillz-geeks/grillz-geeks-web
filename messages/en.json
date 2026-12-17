@@ -92,7 +92,47 @@
     "title": "Services — B2C"
   },
   "ServicesFaqPage": {
-    "title": "FAQ"
+    "title": "Partnership FAQ",
+    "hero": {
+      "line1": "Before we",
+      "line2": "start together.",
+      "intro": "Conditions and exceptions for recurring CAD partnerships. Contact our team to discuss your requirements.",
+      "cta": "Request a partnership proposal"
+    },
+    "questions": {
+      "minVolume": {
+        "question": "Is there a minimum volume?",
+        "answer": "The partnership is designed for recurring work. There is no universal minimum published here: share your estimate so the team can assess the fit. Smaller or seasonal volumes can use the single-order route."
+      },
+      "styles": {
+        "question": "Which styles are covered?",
+        "answer": "Everyday styles can be included in the agreed scope. Highly complex sculpture, unusual materials or complex stone settings need individual assessment; send references before committing a deadline to your client."
+      },
+      "timeline": {
+        "question": "How long will a project take?",
+        "answer": "The proposal confirms the schedule for your complexity and cadence. Some standard partner work may be completed in 1–3 business days, but this is not a guaranteed turnaround. Special projects or incomplete models may take longer."
+      },
+      "revisions": {
+        "question": "How do revisions work?",
+        "answer": "The number and type of revisions are defined in your proposal. Changes to the approved brief, new tooth selections or additional variants may be treated as extra work and quoted before proceeding."
+      },
+      "deliverables": {
+        "question": "Which files will I receive?",
+        "answer": "CAD files, renders and stone maps depend on your agreed deliverables. Confirm the formats required by your printer, caster or setter before work begins. Physical production is not included."
+      },
+      "tracking": {
+        "question": "How do I follow the work?",
+        "answer": "Use the agreed project channel to follow status. Delivery reports identify the completed work and tooth count; weekly reporting and your sending cadence are confirmed in the proposal."
+      },
+      "pricing": {
+        "question": "How is the price calculated?",
+        "answer": "The agreed rate reflects your volume, design mix and services. Your proposal also defines how gaps, bars and extras are counted. The configurator’s single-order estimate is not a partner rate, and no margin gain is guaranteed."
+      },
+      "start": {
+        "question": "When can the partnership start?",
+        "answer": "After you approve the proposal, the team confirms capacity, the first sending date and the required models. The initial reply target is 1 business day; it is not an automatic start date."
+      }
+    }
   },
   "WorksPage": {
     "title": "Works",

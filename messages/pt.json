@@ -92,7 +92,47 @@
     "title": "Serviços — Pessoas Físicas (B2C)"
   },
   "ServicesFaqPage": {
-    "title": "Perguntas Frequentes"
+    "title": "FAQ de parceria",
+    "hero": {
+      "line1": "Antes de",
+      "line2": "começarmos juntos.",
+      "intro": "Condições e exceções para parcerias recorrentes de CAD. Fale com nosso time para discutir suas necessidades.",
+      "cta": "Pedir uma proposta de parceria"
+    },
+    "questions": {
+      "minVolume": {
+        "question": "Existe um volume mínimo?",
+        "answer": "A parceria é pensada para trabalho recorrente. Não há um mínimo universal publicado aqui: compartilhe sua estimativa para que o time avalie o encaixe. Volumes menores ou sazonais podem usar o fluxo de pedido avulso."
+      },
+      "styles": {
+        "question": "Quais estilos são cobertos?",
+        "answer": "Estilos do dia a dia podem entrar no escopo combinado. Esculturas muito complexas, materiais incomuns ou cravações elaboradas precisam de avaliação individual; envie referências antes de assumir um prazo com seu cliente."
+      },
+      "timeline": {
+        "question": "Quanto tempo leva um projeto?",
+        "answer": "A proposta confirma o prazo para sua complexidade e cadência. Alguns trabalhos padrão de parceiros podem ser concluídos em 1 a 3 dias úteis, mas isso não é um prazo garantido. Projetos especiais ou modelos incompletos podem levar mais tempo."
+      },
+      "revisions": {
+        "question": "Como funcionam as revisões?",
+        "answer": "O número e o tipo de revisões são definidos na sua proposta. Mudanças no briefing aprovado, novas seleções de dentes ou variantes adicionais podem ser tratadas como trabalho extra e orçadas antes de prosseguir."
+      },
+      "deliverables": {
+        "question": "Quais arquivos eu recebo?",
+        "answer": "Arquivos CAD, renders e mapas de pedras dependem dos entregáveis combinados. Confirme os formatos exigidos pela sua impressora, fundição ou cravador antes de começar o trabalho. Produção física não está incluída."
+      },
+      "tracking": {
+        "question": "Como acompanho o trabalho?",
+        "answer": "Use o canal de projeto combinado para acompanhar o status. Relatórios de entrega identificam o trabalho concluído e a contagem de dentes; o relatório semanal e sua cadência de envio são confirmados na proposta."
+      },
+      "pricing": {
+        "question": "Como o preço é calculado?",
+        "answer": "A taxa combinada reflete seu volume, mix de design e serviços. Sua proposta também define como gaps, barras e extras são contados. A estimativa de pedido avulso do configurador não é uma taxa de parceiro, e nenhum ganho de margem é garantido."
+      },
+      "start": {
+        "question": "Quando a parceria pode começar?",
+        "answer": "Depois que você aprova a proposta, o time confirma capacidade, a primeira data de envio e os modelos necessários. O prazo inicial de resposta é de 1 dia útil; isso não é uma data de início automática."
+      }
+    }
   },
   "WorksPage": {
     "title": "Works",
