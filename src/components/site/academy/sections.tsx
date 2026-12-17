@@ -5,21 +5,24 @@ export function Hero() {
   const t = useTranslations("AcademyPage.hero");
 
   return (
-    <section className="bg-(--site-navy) py-20 text-white sm:py-28">
+    <section className="bg-(--site-navy) py-20 text-white sm:py-28" data-reveal-hero>
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <p className="text-xs font-semibold tracking-[0.3em] text-(--site-yellow) uppercase">
+        <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-yellow) uppercase">
           {t("eyebrow")}
         </p>
         <h1
-          className="mt-4 max-w-2xl text-4xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-6xl"
-          style={{ fontFamily: "var(--font-site-display)" }}
+          className="fd mt-4 max-w-2xl text-4xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-6xl"
+          style={{ fontFamily: "var(--font-site-display)", transitionDelay: "80ms" }}
         >
           {t("headline")}
         </h1>
-        <p className="mt-6 max-w-xl text-(--site-slate)">{t("description")}</p>
+        <p className="fd mt-6 max-w-xl text-(--site-slate)" style={{ transitionDelay: "160ms" }}>
+          {t("description")}
+        </p>
         <Link
           href="/academy/courses"
-          className="mt-8 inline-flex w-fit items-center justify-center rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) hover:opacity-90"
+          className="fd mt-8 inline-flex w-fit items-center justify-center rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) hover:opacity-90"
+          style={{ transitionDelay: "240ms" }}
         >
           {t("cta")}
         </Link>
@@ -35,14 +38,14 @@ export function CoursesSection() {
     <section className="bg-white py-20">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <h2
-          className="text-3xl font-black text-(--site-navy) sm:text-4xl"
+          className="fd text-3xl font-black text-(--site-navy) sm:text-4xl"
           style={{ fontFamily: "var(--font-site-display)" }}
         >
           {t("heading")}
         </h2>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
-          <div className="flex flex-col gap-4 rounded-3xl border border-(--site-border) bg-(--site-mist) p-8">
+          <div className="fd flex flex-col gap-4 rounded-3xl border border-(--site-border) bg-(--site-mist) p-8">
             <p className="text-xs tracking-[0.2em] text-(--site-text-secondary) uppercase">
               {t("ultimateCad.platform")}
             </p>
@@ -60,7 +63,10 @@ export function CoursesSection() {
             </Link>
           </div>
 
-          <div className="flex flex-col gap-4 rounded-3xl border border-dashed border-(--site-border) bg-(--site-mist) p-8 opacity-70">
+          <div
+            className="fd flex flex-col gap-4 rounded-3xl border border-dashed border-(--site-border) bg-(--site-mist) p-8 opacity-70"
+            style={{ transitionDelay: "100ms" }}
+          >
             <p className="text-xs tracking-[0.2em] text-(--site-text-secondary) uppercase">
               {t("ipad.platform")}
             </p>
@@ -83,10 +89,14 @@ export function OutcomesSection() {
   return (
     <section className="bg-(--site-mist) py-20">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <h2 className="text-3xl font-bold text-(--site-navy) sm:text-4xl">{t("heading")}</h2>
+        <h2 className="fd text-3xl font-bold text-(--site-navy) sm:text-4xl">{t("heading")}</h2>
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {OUTCOME_KEYS.map((key, i) => (
-            <div key={key} className="rounded-2xl border border-(--site-border) bg-white p-6">
+            <div
+              key={key}
+              className="fd rounded-2xl border border-(--site-border) bg-white p-6"
+              style={{ transitionDelay: `${i * 70}ms` }}
+            >
               <p className="text-xs tracking-[0.2em] text-(--site-text-secondary)">
                 0{i + 1}
               </p>
@@ -111,15 +121,21 @@ export function FeaturesSection() {
     <section className="bg-white py-20">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <h2
-          className="text-3xl font-black text-(--site-navy) sm:text-4xl"
+          className="fd text-3xl font-black text-(--site-navy) sm:text-4xl"
           style={{ fontFamily: "var(--font-site-display)" }}
         >
           {t("heading")}
         </h2>
-        <p className="mt-3 max-w-xl text-(--site-text-secondary)">{t("description")}</p>
+        <p className="fd mt-3 max-w-xl text-(--site-text-secondary)" style={{ transitionDelay: "80ms" }}>
+          {t("description")}
+        </p>
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURE_KEYS.map((key, i) => (
-            <div key={key} className="rounded-2xl bg-(--site-mist) p-6">
+            <div
+              key={key}
+              className="fd rounded-2xl bg-(--site-mist) p-6"
+              style={{ transitionDelay: `${i * 70}ms` }}
+            >
               <p className="text-xs tracking-[0.2em] text-(--site-text-secondary)">0{i + 1}</p>
               <p className="mt-3 font-bold text-(--site-navy)">{t(`items.${key}.title`)}</p>
               <p className="mt-1 text-sm text-(--site-text-secondary)">
@@ -140,17 +156,20 @@ export function CommunitySection() {
     <section className="bg-(--site-navy) py-20 text-white">
       <div className="mx-auto max-w-[900px] px-6 text-center lg:px-10">
         <h2
-          className="text-3xl font-black text-(--site-yellow) sm:text-4xl"
+          className="fd text-3xl font-black text-(--site-yellow) sm:text-4xl"
           style={{ fontFamily: "var(--font-site-display)" }}
         >
           {t("heading")}
         </h2>
-        <p className="mt-4 text-(--site-slate)">{t("description")}</p>
+        <p className="fd mt-4 text-(--site-slate)" style={{ transitionDelay: "80ms" }}>
+          {t("description")}
+        </p>
         <a
           href="https://grillzgeeks.podia.com"
           target="_blank"
           rel="noreferrer"
-          className="mt-8 inline-flex items-center justify-center rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) hover:opacity-90"
+          className="fd mt-8 inline-flex items-center justify-center rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) hover:opacity-90"
+          style={{ transitionDelay: "160ms" }}
         >
           {t("cta")}
         </a>
@@ -168,14 +187,18 @@ export function TestimonialsSection() {
     <section className="bg-(--site-mist) py-20">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <h2
-          className="text-3xl font-black text-(--site-navy) sm:text-4xl"
+          className="fd text-3xl font-black text-(--site-navy) sm:text-4xl"
           style={{ fontFamily: "var(--font-site-display)" }}
         >
           {t("heading")}
         </h2>
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {TESTIMONIAL_KEYS.map((key) => (
-            <div key={key} className="flex flex-col gap-4 rounded-3xl border border-(--site-border) bg-white p-6">
+          {TESTIMONIAL_KEYS.map((key, i) => (
+            <div
+              key={key}
+              className="fd flex flex-col gap-4 rounded-3xl border border-(--site-border) bg-white p-6"
+              style={{ transitionDelay: `${i * 80}ms` }}
+            >
               <p className="text-(--site-navy)">&ldquo;{t(`items.${key}.quote`)}&rdquo;</p>
               <div className="mt-auto text-xs tracking-[0.2em] text-(--site-text-secondary) uppercase">
                 {t(`items.${key}.author`)} &mdash; {t(`items.${key}.location`)}
@@ -194,11 +217,14 @@ export function FinalCta() {
   return (
     <section className="bg-white py-24 text-center text-(--site-navy)">
       <div className="mx-auto max-w-2xl px-6">
-        <h2 className="text-3xl font-bold sm:text-4xl">{t("heading")}</h2>
-        <p className="mt-3 text-(--site-text-secondary)">{t("subheading")}</p>
+        <h2 className="fd text-3xl font-bold sm:text-4xl">{t("heading")}</h2>
+        <p className="fd mt-3 text-(--site-text-secondary)" style={{ transitionDelay: "80ms" }}>
+          {t("subheading")}
+        </p>
         <Link
           href="/academy/courses"
-          className="mt-8 inline-flex items-center justify-center rounded-full bg-(--site-navy) px-8 py-4 text-sm font-bold text-white hover:opacity-90"
+          className="fd mt-8 inline-flex items-center justify-center rounded-full bg-(--site-navy) px-8 py-4 text-sm font-bold text-white hover:opacity-90"
+          style={{ transitionDelay: "160ms" }}
         >
           {t("cta")}
         </Link>

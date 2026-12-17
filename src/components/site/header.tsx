@@ -32,9 +32,10 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="transition-colors hover:text-(--site-yellow)"
+              className="group relative py-1 transition-colors hover:text-(--site-yellow)"
             >
               {t(item.key)}
+              <span className="absolute inset-x-0 -bottom-1 h-px origin-left scale-x-0 bg-(--site-yellow) transition-transform duration-300 ease-out group-hover:scale-x-100" />
             </Link>
           ))}
         </nav>
