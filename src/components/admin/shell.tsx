@@ -4,10 +4,13 @@ import {
   Buildings,
   ClockCounterClockwise,
   Gauge,
+  List,
   Receipt,
   UsersThree,
+  X,
 } from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { Mascot } from "@/components/platform/mascot";
 import { NavLink } from "@/components/platform/nav-link";
 import { PixelEdge } from "@/components/platform/pixel-edge";
@@ -47,9 +50,27 @@ export function AdminShell({
     item.href === "/admin" ? pathname === "/admin" : pathname.startsWith(item.href),
   );
   const name = displayNameFromEmail(email);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   return (
-    <div className="admin-shell app-shell" data-view={role === "admin" ? "admin" : "collab"}>
+    <div
+      className={`admin-shell app-shell${mobileNavOpen ? " mobile-nav-open" : ""}`}
+      data-view={role === "admin" ? "admin" : "collab"}
+    >
+      <button
+        type="button"
+        className="mobile-nav-toggle"
+        aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
+        aria-expanded={mobileNavOpen}
+        onClick={() => setMobileNavOpen((v) => !v)}
+      >
+        {mobileNavOpen ? <X className="icon" /> : <List className="icon" />}
+      </button>
+      <div
+        className="mobile-nav-backdrop"
+        hidden={!mobileNavOpen}
+        onClick={() => setMobileNavOpen(false)}
+      />
       <aside className="sidebar">
         <div className="sidebar-header">
           {/* eslint-disable-next-line @next/next/no-img-element -- precisa ser um <img class="logo"> de verdade pro CSS literal do artefato (.sidebar-header .logo) bater */}
@@ -60,7 +81,9 @@ export function AdminShell({
           </div>
         </div>
 
-        <nav className="sidebar-nav">
+        {/* Fecha a gaveta de navegação (mobile) ao clicar em qualquer link — evento
+            direto, não precisa de efeito nem ref pra sincronizar com a rota. */}
+        <nav className="sidebar-nav" onClick={() => setMobileNavOpen(false)}>
           {navItems.map((item) => (
             <NavLink
               key={item.href}
