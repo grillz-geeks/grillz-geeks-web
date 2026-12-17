@@ -95,7 +95,13 @@
     "title": "Perguntas Frequentes"
   },
   "WorksPage": {
-    "title": "Portfólio"
+    "title": "Works",
+    "eyebrow": "Works / Cases",
+    "headline": "Uma vitrine de designs personalizados criados para clientes ao redor do mundo",
+    "comingSoon": {
+      "label": "Cases em breve",
+      "description": "Estamos preparando os cases de clientes autorizados para mostrar aqui. Volte em breve."
+    }
   },
   "WorkDetailPage": {
     "title": "Case"

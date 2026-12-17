@@ -95,7 +95,13 @@
     "title": "FAQ"
   },
   "WorksPage": {
-    "title": "Works"
+    "title": "Works",
+    "eyebrow": "Works / Cases",
+    "headline": "A showcase of custom designs created for clients around the world",
+    "comingSoon": {
+      "label": "Case studies coming soon",
+      "description": "We are preparing authorized client cases to showcase here. Check back soon."
+    }
   },
   "WorkDetailPage": {
     "title": "Case"
