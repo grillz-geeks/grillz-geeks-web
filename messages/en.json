@@ -257,8 +257,7 @@
   },
   "AcademyCoursesPage": {
     "title": "Academy — Courses",
-    "eyebrow": "Courses",
-    "headline": "Learn to design grillz from the people who do it every day"
+    "eyebrow": "Courses"
   },
   "AcademyCourseUltimateCadPage": {
     "title": "Ultimate CAD Grillz Course",
@@ -431,14 +430,11 @@
   },
   "AcademyTestimonialsPage": {
     "title": "Academy — Testimonials",
-    "eyebrow": "Testimonials",
-    "headline": "What Academy students say"
+    "eyebrow": "Testimonials"
   },
   "AcademyEnrollPage": {
     "title": "Academy — Enroll",
     "eyebrow": "Enroll",
-    "heading": "Ready to join the Ultimate CAD Grillz Course?",
-    "description": "Enrollment and all course content run on Podia, our course platform. You will be taken to Podia to complete your purchase and start learning.",
     "cta": "Continue on Podia",
     "backCta": "Back to course details"
   },

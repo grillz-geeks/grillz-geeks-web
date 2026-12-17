@@ -241,7 +241,7 @@ function SubpageHero({ namespace }: { namespace: string }) {
           className="fd mt-4 max-w-2xl text-3xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-5xl"
           style={{ fontFamily: "var(--font-site-display)", transitionDelay: "80ms" }}
         >
-          {t("headline")}
+          {t("title")}
         </h1>
       </div>
     </section>
@@ -552,12 +552,9 @@ export function EnrollSection() {
           className="fd mt-4 text-3xl font-black text-(--site-navy) sm:text-4xl"
           style={{ fontFamily: "var(--font-site-display)", transitionDelay: "80ms" }}
         >
-          {t("heading")}
+          {t("title")}
         </h1>
-        <p className="fd mt-4 text-(--site-text-secondary)" style={{ transitionDelay: "160ms" }}>
-          {t("description")}
-        </p>
-        <div className="fd mt-8 flex flex-wrap items-center justify-center gap-4" style={{ transitionDelay: "240ms" }}>
+        <div className="fd mt-8 flex flex-wrap items-center justify-center gap-4" style={{ transitionDelay: "160ms" }}>
           <SiteCta href={ENROLL_CHECKOUT_URL} external size="lg">
             {t("cta")}
           </SiteCta>

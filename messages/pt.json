@@ -257,8 +257,7 @@
   },
   "AcademyCoursesPage": {
     "title": "Academy — Cursos",
-    "eyebrow": "Cursos",
-    "headline": "Aprenda a desenhar grillz com quem faz isso todos os dias"
+    "eyebrow": "Cursos"
   },
   "AcademyCourseUltimateCadPage": {
     "title": "Curso Ultimate CAD Grillz",
@@ -431,14 +430,11 @@
   },
   "AcademyTestimonialsPage": {
     "title": "Academy — Depoimentos",
-    "eyebrow": "Depoimentos",
-    "headline": "O que os alunos da Academy dizem"
+    "eyebrow": "Depoimentos"
   },
   "AcademyEnrollPage": {
     "title": "Academy — Matrícula",
     "eyebrow": "Matrícula",
-    "heading": "Pronto pra entrar no Ultimate CAD Grillz Course?",
-    "description": "A matrícula e todo o conteúdo do curso rodam na Podia, nossa plataforma de cursos. Você vai ser direcionado pra Podia pra concluir a compra e começar a estudar.",
     "cta": "Continuar na Podia",
     "backCta": "Voltar aos detalhes do curso"
   },
