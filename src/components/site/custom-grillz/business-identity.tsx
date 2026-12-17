@@ -30,21 +30,16 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
   return (
     <section className="bg-(--site-mist) py-16 sm:py-24" data-reveal-hero>
       <div className="mx-auto grid max-w-[980px] gap-10 px-6 sm:grid-cols-[1fr_1.3fr] lg:px-10">
-        <div className="fd flex flex-col justify-between rounded-3xl bg-(--site-navy) p-8 text-white">
+        <div className="fd flex flex-col overflow-hidden rounded-3xl border border-(--site-border) bg-white">
+          <div className="flex min-h-[320px] flex-1 items-center justify-center bg-(--site-mist) text-xs font-semibold tracking-wide text-(--site-text-secondary) uppercase">
+            Placeholder
+          </div>
           <span
-            className="text-2xl font-black text-(--site-yellow) uppercase"
+            className="bg-(--site-navy) px-6 py-4 text-xs font-bold tracking-wide text-(--site-yellow) uppercase"
             style={{ fontFamily: "var(--font-site-display)" }}
           >
             {t("visualCaption")}
           </span>
-          <div className="mt-10 flex flex-col gap-2 rounded-2xl border border-white/15 p-5">
-            <p className="text-sm text-(--site-slate)">{t("partnerLabel")}</p>
-            <p className="text-xs text-(--site-slate)">{t("partnerNote")}</p>
-            <SiteCta href="/login" variant="outline-light" size="sm" className="mt-2">
-              {t("signIn")}
-              <span aria-hidden="true">↗</span>
-            </SiteCta>
-          </div>
         </div>
 
         <form
@@ -62,6 +57,17 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
               {t("title2")}
             </h1>
             <p className="mt-3 text-sm text-(--site-text-secondary)">{t("lead")}</p>
+          </div>
+
+          <div className="flex flex-col gap-2 rounded-2xl bg-(--site-mist) p-5 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold text-(--site-navy)">{t("partnerLabel")}</p>
+              <p className="text-xs text-(--site-text-secondary)">{t("partnerNote")}</p>
+            </div>
+            <SiteCta href="/login" variant="outline" size="sm" className="shrink-0">
+              {t("signIn")}
+              <span aria-hidden="true">↗</span>
+            </SiteCta>
           </div>
 
           <div className="flex flex-col gap-4">
