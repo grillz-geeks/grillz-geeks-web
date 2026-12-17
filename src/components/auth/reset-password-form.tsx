@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { useState, type FormEvent } from "react";
 import { Link } from "@/i18n/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { updatePassword } from "@/lib/auth/actions";
 import { FormField } from "./form-field";
 import { SubmitButton } from "./submit-button";
 
@@ -19,15 +19,12 @@ export function ResetPasswordForm() {
     setLoading(true);
 
     const formData = new FormData(event.currentTarget);
-    const supabase = createClient();
-    const { error } = await supabase.auth.updateUser({
-      password: String(formData.get("newPassword")),
-    });
+    const result = await updatePassword(formData);
 
     setLoading(false);
 
-    if (error) {
-      setError(error.message || t("genericError"));
+    if (result?.error) {
+      setError(result.error || t("genericError"));
       return;
     }
 
@@ -36,12 +33,12 @@ export function ResetPasswordForm() {
 
   if (success) {
     return (
-      <div className="space-y-4 rounded border border-neutral-200 bg-neutral-50 p-4 text-sm">
+      <div className="space-y-4 rounded-2xl border border-(--site-border) bg-(--site-mist) p-4 text-sm">
         <div>
-          <p className="font-medium">{t("ResetPassword.successTitle")}</p>
-          <p className="mt-1 text-neutral-600">{t("ResetPassword.successBody")}</p>
+          <p className="font-medium text-(--site-navy)">{t("ResetPassword.successTitle")}</p>
+          <p className="mt-1 text-(--site-text-secondary)">{t("ResetPassword.successBody")}</p>
         </div>
-        <Link href="/login" className="font-medium text-neutral-900 hover:underline">
+        <Link href="/login" className="font-semibold text-(--site-navy) hover:underline">
           {t("ResetPassword.goToLogin")}
         </Link>
       </div>

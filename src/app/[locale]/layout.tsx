@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { HtmlLangSync } from "@/components/html-lang-sync";
+import { SiteFooter } from "@/components/site/footer";
+import { SiteHeader } from "@/components/site/header";
 import { routing } from "@/i18n/routing";
+import "./site.css";
 
 export const metadata: Metadata = {
   title: "Grillz Geeks",
@@ -26,7 +29,11 @@ export default async function LocaleLayout({
   return (
     <NextIntlClientProvider>
       <HtmlLangSync />
-      {children}
+      <div className="flex min-h-full flex-col">
+        <SiteHeader />
+        <main className="flex-1">{children}</main>
+        <SiteFooter />
+      </div>
     </NextIntlClientProvider>
   );
 }

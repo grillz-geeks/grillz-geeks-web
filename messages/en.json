@@ -1,9 +1,77 @@
 {
   "Common": {
-    "placeholderNote": "This page is a structural placeholder — final content and visual design are coming soon."
+    "placeholderNote": "This page is a structural placeholder — final content and visual design are coming soon.",
+    "header": {
+      "orderGrillz": "Order your Grillz",
+      "academy": "Academy",
+      "works": "Works",
+      "about": "About",
+      "account": "Account",
+      "menu": "Menu"
+    },
+    "footer": {
+      "tagline": "CAD design for grillz brands, jewelers and makers worldwide.",
+      "studioHeading": "Studio",
+      "forCompanies": "For companies and brands",
+      "orderGrillz": "Order your Grillz",
+      "works": "Works",
+      "about": "About",
+      "supportHeading": "Support",
+      "contact": "Contact",
+      "businessLabel": "Business",
+      "courseSupportLabel": "Course support",
+      "copyright": "© {year} Grillz Geeks. All rights reserved.",
+      "stayIced": "Stay iced!"
+    }
   },
   "HomePage": {
-    "title": "Home"
+    "title": "Home",
+    "hero": {
+      "line1": "Geeks",
+      "line2": "Make",
+      "line3": "Better Grillz",
+      "ctaPrimary": "Start a project",
+      "ctaSecondary": "Explore our work",
+      "heroImageAlt": "Grillz Geeks custom gold grillz with turquoise stones",
+      "stats": {
+        "brands": "Client brands",
+        "countries": "Countries served",
+        "styles": "Custom styles"
+      }
+    },
+    "brandSplit": {
+      "heading": "Design for brands, at any scale",
+      "subheading": "Whether your business produces collections year-round or needs a seasonal drop, we have a model that fits your volume.",
+      "cardsImageAlt": "Diamond grillz CAD render on dental model, upper and lower arch",
+      "wholesale": {
+        "eyebrow": "For your company",
+        "title": "Wholesale partners",
+        "description": "Production-ready CAD design with tailored pricing, priority and delivery terms for your recurring projects.",
+        "cta": "Request wholesale terms"
+      },
+      "single": {
+        "eyebrow": "For brands and companies with seasonal or lower-volume orders.",
+        "title": "Single & seasonal orders",
+        "description": "Production-ready CAD design with standard commercial terms, quoted per project or order for your business.",
+        "cta": "Request a quote"
+      }
+    },
+    "backstage": {
+      "label": "Backstage video",
+      "caption": "CAD · process · creation"
+    },
+    "academyTeaser": {
+      "eyebrow": "Academy",
+      "line1": "Learn the process.",
+      "line2": "Develop your technique.",
+      "description": "Learn the Grillz Geeks process and techniques.",
+      "cta": "Explore courses"
+    },
+    "finalCta": {
+      "heading": "Ready to start your next project?",
+      "subheading": "Let's create something unforgettable",
+      "cta": "Start a project"
+    }
   },
   "ServicesB2BPage": {
     "title": "Services — B2B"
@@ -51,7 +119,22 @@
     "title": "Academy — Enroll"
   },
   "DesignYourGrillzPage": {
-    "title": "Design Your Grillz"
+    "title": "Design Your Grillz",
+    "intro": "Pick the teeth, the style and the metal — our head designer confirms the final price in your budget.",
+    "notesLabel": "Notes (optional)",
+    "notesPlaceholder": "Anything else we should know…",
+    "reviewCta": "Review",
+    "reviewTitle": "Review your brief",
+    "teethLabel": "Teeth",
+    "finishLabel": "Metal · finish · stones",
+    "priceLabel": "Estimated price",
+    "priceCustom": "No price preview · custom artwork is quoted by our head designer",
+    "nameLabel": "Name",
+    "emailLabel": "Email",
+    "backCta": "Back to selector",
+    "submitCta": "Request a quote",
+    "doneTitle": "Request submitted ✓",
+    "doneBody": "We will prepare a budget and get back to you soon."
   },
   "DesignYourClientsGrillzPage": {
     "title": "Design Your Client's Grillz"
@@ -70,11 +153,9 @@
     "confirmPasswordLabel": "Confirm password",
     "genericError": "Something went wrong. Please try again.",
     "Login": {
-      "title": "Log in",
+      "title": "Internal platform",
       "submit": "Log in",
       "submitting": "Logging in…",
-      "noAccount": "Don't have an account?",
-      "createAccount": "Create one",
       "forgotPassword": "Forgot your password?"
     },
     "Register": {

@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import "./admin-theme.css";
 import { AdminShell } from "@/components/admin/shell";
 import { GoogleTranslateLoader } from "@/components/client-area/google-translate-loader";
 import { PlatformNotConfiguredNotice } from "@/components/client-area/not-configured-notice";

@@ -9,7 +9,7 @@ export function NotConfiguredNotice() {
   const t = useTranslations("Auth");
 
   return (
-    <div className="max-w-sm rounded border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+    <div className="max-w-sm rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
       <p className="font-medium">{t("notConfiguredTitle")}</p>
       <p className="mt-1">{t("notConfiguredBody")}</p>
     </div>

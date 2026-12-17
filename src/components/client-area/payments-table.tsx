@@ -3,30 +3,51 @@
 import { CheckCircle, CreditCard } from "@phosphor-icons/react";
 import { useState } from "react";
 import { PaymentStatusBadge } from "@/components/client-area/payment-status-badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { GgModal } from "@/components/platform/gg-modal";
+import { useGgToast } from "@/components/platform/gg-toast";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import type { MockPayment } from "@/lib/mock/payments";
 
 function formatCurrency(amount: number) {
   return amount.toLocaleString("en-US", { style: "currency", currency: "BRL" });
 }
 
+/** Grade de QR code fictícia (não é um QR de verdade, só o visual do artefato). */
+function PixQrCode({ seed }: { seed: string }) {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i++) hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
+  const cells = Array.from({ length: 441 }, (_, i) => {
+    const r = Math.floor(i / 21);
+    const c = i % 21;
+    const finder =
+      (r < 7 && c < 7) ||
+      (r < 7 && c > 13) ||
+      (r > 13 && c < 7)
+        ? r % 6 === 0 || c % 6 === 0 || (r > 1 && r < 5 && c > 1 && c < 5) || (r > 1 && r < 5 && c > 15 && c < 19) || (r > 15 && r < 19 && c > 1 && c < 5)
+        : ((i * 7 + r * 3 + hash) % 5) < 2;
+    return finder;
+  });
+  return (
+    <div className="qr">
+      {cells.map((on, i) => (
+        <i key={i} className={on ? "k" : ""} />
+      ))}
+    </div>
+  );
+}
+
+type PayMethod = "pix" | "card";
+
 /**
- * Simulação local de pagamento (sem o Stripe de verdade ainda). Ao
- * clicar em "Pay", só muda o estado aqui na tela — nada é cobrado,
- * nada é salvo no banco.
+ * Simulação local de pagamento (sem o Stripe de verdade ainda). O botão
+ * "Pay" abre um modal com Pix (QR + código, simulados) ou Cartão —
+ * porte do modal de pagamento do artefato. Nada aqui cobra de verdade.
  */
 export function PaymentsTable({ payments: initialPayments }: { payments: MockPayment[] }) {
   const [payments, setPayments] = useState(initialPayments);
   const [payingId, setPayingId] = useState<string | null>(null);
+  const [method, setMethod] = useState<PayMethod>("pix");
+  const { toast, toastNode } = useGgToast();
 
   const totalDue = payments
     .filter((p) => p.status === "due" || p.status === "overdue")
@@ -35,101 +56,179 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
     .filter((p) => p.status === "paid")
     .reduce((sum, p) => sum + p.amount, 0);
 
-  function handlePay(id: string) {
-    setPayingId(id);
-    setTimeout(() => {
-      setPayments((prev) =>
-        prev.map((p) =>
-          p.id === id
-            ? { ...p, status: "paid" as const, paidAt: new Date().toISOString().slice(0, 10) }
-            : p,
-        ),
-      );
-      setPayingId(null);
-    }, 1200);
+  const payingPayment = payingId ? payments.find((p) => p.id === payingId) : null;
+
+  function confirmPayment() {
+    if (!payingId) return;
+    setPayments((prev) =>
+      prev.map((p) =>
+        p.id === payingId
+          ? { ...p, status: "paid" as const, paidAt: new Date().toISOString().slice(0, 10) }
+          : p,
+      ),
+    );
+    setPayingId(null);
+    toast("Payment confirmed (simulated).");
   }
 
   return (
-    <div className="space-y-6">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Balance due
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-2xl font-semibold">{formatCurrency(totalDue)}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardHeader className="pb-2">
-            <CardTitle className="text-sm font-medium text-muted-foreground">
-              Total paid
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-2xl font-semibold">{formatCurrency(totalPaid)}</p>
-          </CardContent>
-        </Card>
+    <>
+      <div>
+        <h1 className="page-title">Payments</h1>
+        <p className="text-sm muted" style={{ marginTop: 4 }}>
+          Check your balance, payment history and what is due per project.
+        </p>
       </div>
 
-      <Card className="p-0">
-        <CardContent className="p-0">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead className="px-4 py-2">Project</TableHead>
-                <TableHead className="px-4 py-2">Amount</TableHead>
-                <TableHead className="px-4 py-2">Status</TableHead>
-                <TableHead className="px-4 py-2">Due date</TableHead>
-                <TableHead className="px-4 py-2" />
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {payments.map((payment) => (
-                <TableRow key={payment.id}>
-                  <TableCell className="px-4 py-2 font-medium">
-                    {payment.projectName}
-                  </TableCell>
-                  <TableCell className="px-4 py-2">
-                    {formatCurrency(payment.amount)}
-                  </TableCell>
-                  <TableCell className="px-4 py-2">
-                    <PaymentStatusBadge status={payment.status} />
-                  </TableCell>
-                  <TableCell className="px-4 py-2 text-muted-foreground">
-                    {payment.status === "paid" ? payment.paidAt : payment.dueDate}
-                  </TableCell>
-                  <TableCell className="px-4 py-2 text-right">
-                    {payment.status === "paid" ? (
-                      <span className="inline-flex items-center gap-1 text-sm text-muted-foreground">
-                        <CheckCircle className="size-4" />
-                        Paid
-                      </span>
-                    ) : (
-                      <Button
-                        size="sm"
-                        disabled={payingId === payment.id}
-                        onClick={() => handlePay(payment.id)}
-                        className="gap-1.5"
-                      >
-                        <CreditCard className="size-4" />
-                        {payingId === payment.id ? "Processing…" : "Pay"}
-                      </Button>
-                    )}
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </CardContent>
-      </Card>
+      <div className="grid-2">
+        <div className="card">
+          <p className="card-title muted">Balance due</p>
+          <p style={{ fontSize: 22, fontWeight: 650 }}>{formatCurrency(totalDue)}</p>
+        </div>
+        <div className="card">
+          <p className="card-title muted">Total paid</p>
+          <p style={{ fontSize: 22, fontWeight: 650 }}>{formatCurrency(totalPaid)}</p>
+        </div>
+      </div>
 
-      <p className="text-xs text-muted-foreground">
-        Payments will be processed by Stripe. For now, this is just a
-        simulation — nothing is actually charged.
+      <div className="card p0">
+        <table className="gg-table">
+          <thead>
+            <tr>
+              <th>Project</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Due date</th>
+              <th />
+            </tr>
+          </thead>
+          <tbody>
+            {payments.length === 0 ? (
+              <tr>
+                <td colSpan={5} style={{ padding: 0 }}>
+                  <ListEmptyState icon={CreditCard} title="No payments yet." />
+                </td>
+              </tr>
+            ) : (
+              payments.map((payment) => (
+              <tr key={payment.id}>
+                <td style={{ fontWeight: 600 }}>{payment.projectName}</td>
+                <td>{formatCurrency(payment.amount)}</td>
+                <td>
+                  <PaymentStatusBadge status={payment.status} />
+                </td>
+                <td className="muted">{payment.status === "paid" ? payment.paidAt : payment.dueDate}</td>
+                <td style={{ textAlign: "right" }}>
+                  {payment.status === "paid" ? (
+                    <span className="text-sm muted" style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+                      <CheckCircle className="icon" />
+                      Paid
+                    </span>
+                  ) : (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-default"
+                      onClick={() => {
+                        setMethod("pix");
+                        setPayingId(payment.id);
+                      }}
+                    >
+                      <CreditCard className="icon" />
+                      Pay
+                    </button>
+                  )}
+                </td>
+              </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+
+      <div className="card">
+        <p className="card-title">How billing works</p>
+        <p className="text-sm muted" style={{ margin: "6px 0 0" }}>
+          50% deposit when you approve the design and 50% on delivery. We send reminders by e-mail and WhatsApp 3
+          days before each due date.
+        </p>
+      </div>
+
+      <p className="text-xs muted">
+        Payments will be processed by Stripe. For now, this is just a simulation — nothing is actually charged.
       </p>
-    </div>
+
+      {payingPayment ? (
+        <GgModal onClose={() => setPayingId(null)}>
+          <h3>Pay {formatCurrency(payingPayment.amount)}</h3>
+          <p className="text-sm muted" style={{ margin: 0 }}>
+            {payingPayment.projectName}
+          </p>
+          <span className="sim-tag" style={{ marginTop: 8 }}>
+            Simulated · nothing is charged
+          </span>
+
+          <div className="pay-tabs">
+            <button type="button" className={method === "pix" ? "on" : ""} onClick={() => setMethod("pix")}>
+              Pix
+            </button>
+            <button type="button" className={method === "card" ? "on" : ""} onClick={() => setMethod("card")}>
+              Card
+            </button>
+          </div>
+
+          {method === "pix" ? (
+            <>
+              <PixQrCode seed={payingPayment.id} />
+              <div className="pixcode">
+                {`00020126580014br.gov.bcb.pix0136grillzgeeks-${payingPayment.id}5204000053039865802BR`}
+              </div>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                onClick={() => toast("Pix code copied (simulated).")}
+              >
+                Copy Pix code
+              </button>
+            </>
+          ) : (
+            <>
+              <div className="fld">
+                <label>Card number</label>
+                <input defaultValue="4242 4242 4242 4242" />
+              </div>
+              <div className="fld-2">
+                <div className="fld">
+                  <label>Expiry</label>
+                  <input defaultValue="12/30" />
+                </div>
+                <div className="fld">
+                  <label>CVC</label>
+                  <input defaultValue="123" />
+                </div>
+              </div>
+              <div className="fld">
+                <label>Installments</label>
+                <select>
+                  <option>1x of {formatCurrency(payingPayment.amount)}</option>
+                  <option>2x of {formatCurrency(payingPayment.amount / 2)}</option>
+                  <option>3x of {formatCurrency(payingPayment.amount / 3)}</option>
+                </select>
+              </div>
+            </>
+          )}
+
+          <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 18 }}>
+            <button type="button" className="btn btn-outline" onClick={() => setPayingId(null)}>
+              Cancel
+            </button>
+            <button type="button" className="btn btn-default" onClick={confirmPayment}>
+              {method === "pix" ? "I paid — confirm" : `Pay ${formatCurrency(payingPayment.amount)}`}
+            </button>
+          </div>
+        </GgModal>
+      ) : null}
+
+      {toastNode}
+    </>
   );
 }

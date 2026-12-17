@@ -1,12 +1,20 @@
 import { getTranslations } from "next-intl/server";
-import { PlaceholderPage } from "@/components/placeholder-page";
+import { BrandSplit } from "@/components/site/home/brand-split";
+import { BackstageAndAcademy, FinalCta } from "@/components/site/home/closing-sections";
+import { Hero } from "@/components/site/home/hero";
 
 export async function generateMetadata() {
   const t = await getTranslations("HomePage");
   return { title: t("title") };
 }
 
-export default async function Page() {
-  const t = await getTranslations("HomePage");
-  return <PlaceholderPage path="/" title={t("title")} />;
+export default function Page() {
+  return (
+    <>
+      <Hero />
+      <BrandSplit />
+      <BackstageAndAcademy />
+      <FinalCta />
+    </>
+  );
 }

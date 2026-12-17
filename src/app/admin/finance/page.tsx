@@ -1,10 +1,12 @@
+import { Package, Receipt } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
-import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
+import { ClickableRow } from "@/components/admin/clickable-row";
 import { InvoiceDocumentsTable } from "@/components/admin/invoice-documents-table";
+import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
 import { TeamPayoutsTable } from "@/components/admin/team-payouts-table";
-import { Badge } from "@/components/ui/badge";
-import { Card, CardContent } from "@/components/ui/card";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/platform/badge";
+import { BentoTile } from "@/components/platform/bento-tile";
+import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import {
   billableOrders,
@@ -13,6 +15,7 @@ import {
   getMockCollaboratorByEmail,
   mockCollaboratorPayouts,
   mockInvoiceFiles,
+  mockOrders,
   ordersForCollaborator,
 } from "@/lib/mock/admin";
 
@@ -20,6 +23,22 @@ export const metadata = { title: "Invoices" };
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "BRL" }).format(value);
+}
+
+const KPI_ROW: React.CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+  gap: 16,
+};
+
+/** As 3 caixas KPI são `.card` simples no artefato, não `.tile` bento. */
+function KpiCard({ label, value }: { label: string; value: string | number }) {
+  return (
+    <div className="card">
+      <p className="card-title muted">{label}</p>
+      <p style={{ fontSize: 22, fontWeight: 650 }}>{value}</p>
+    </div>
+  );
 }
 
 function MyPayouts({ email }: { email: string }) {
@@ -30,94 +49,76 @@ function MyPayouts({ email }: { email: string }) {
   const payout = collaborator ? mockCollaboratorPayouts[collaborator.id] : undefined;
 
   return (
-    <div className="space-y-6 p-8">
+    <>
       <div>
-        <h1 className="text-2xl font-semibold">My payouts</h1>
-        <p className="text-muted-foreground">
+        <h1 className="page-title">My payouts</h1>
+        <p className="muted">
           Earnings from orders assigned to you
-          {collaborator ? ` (${collaboratorPercentage(collaborator)}% per order)` : ""}.
+          {collaborator
+            ? ` (${collaboratorPercentage(collaborator, "single")}% on single orders · ${collaboratorPercentage(collaborator, "recurrent")}% on recurrent orders, unless adjusted for a project)`
+            : ""}
+          .
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Assigned orders</p>
-            <p className="text-2xl font-semibold">{orders.length}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Completed</p>
-            <p className="text-2xl font-semibold">{completed.length}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Total owed</p>
-            <p className="text-2xl font-semibold">{formatCurrency(owed)}</p>
-          </CardContent>
-        </Card>
+      <div style={KPI_ROW}>
+        <KpiCard label="Assigned orders" value={orders.length} />
+        <KpiCard label="Completed" value={completed.length} />
+        <KpiCard label="Total owed" value={formatCurrency(owed)} />
       </div>
 
-      <Card>
-        <CardContent className="flex items-center justify-between pt-6">
-          <p className="text-sm">Payout status</p>
-          <Badge variant={payout?.status === "paid" ? "default" : "secondary"}>
-            {payout?.status === "paid" ? `Paid on ${payout.paidAt}` : "Pending"}
-          </Badge>
-        </CardContent>
-      </Card>
+      <div className="card" style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between", padding: 16 }}>
+        <p className="text-sm" style={{ margin: 0 }}>Payout status</p>
+        <Badge tone={payout?.status === "paid" ? "done" : "approve"}>
+          {payout?.status === "paid" ? `Paid on ${payout.paidAt}` : "Pending"}
+        </Badge>
+      </div>
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold">Completed orders</h2>
-        <Card className="p-0">
-          <CardContent className="p-0">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Order #</TableHead>
-                  <TableHead>Client</TableHead>
-                  <TableHead>Order value</TableHead>
-                  <TableHead>Your %</TableHead>
-                  <TableHead>Your earnings</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {completed.length === 0 ? (
-                  <TableRow>
-                    <TableCell colSpan={5} className="text-center text-muted-foreground">
-                      No completed orders yet.
-                    </TableCell>
-                  </TableRow>
-                ) : (
-                  completed.map((order) => (
-                    <TableRow key={order.id}>
-                      <TableCell className="text-muted-foreground">{order.orderNumber}</TableCell>
-                      <TableCell className="font-medium">{order.client}</TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {formatCurrency(order.paymentAmount)}
-                      </TableCell>
-                      <TableCell className="text-muted-foreground">
-                        {order.collaboratorPercentage}%
-                      </TableCell>
-                      <TableCell>
-                        {formatCurrency(
-                          (order.paymentAmount * (order.collaboratorPercentage ?? 0)) / 100,
-                        )}
-                      </TableCell>
-                    </TableRow>
-                  ))
-                )}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+        <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Completed orders</h2>
+        <div className="card p0">
+          {completed.length === 0 ? (
+            <ListEmptyState icon={Package} title="No completed orders yet." />
+          ) : (
+            <table className="gg-table">
+              <thead>
+                <tr>
+                  <th>Order #</th>
+                  <th>Client</th>
+                  <th>Order value</th>
+                  <th>Your %</th>
+                  <th>Your earnings</th>
+                </tr>
+              </thead>
+              <tbody>
+                {completed.map((order) => (
+                  <tr key={order.id}>
+                    <td className="muted">{order.orderNumber}</td>
+                    <td style={{ fontWeight: 600 }}>{order.client}</td>
+                    <td className="muted">{formatCurrency(order.paymentAmount)}</td>
+                    <td className="muted">{order.collaboratorPercentage}%</td>
+                    <td>
+                      {formatCurrency(
+                        (order.paymentAmount * (order.collaboratorPercentage ?? 0)) / 100,
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
+/**
+ * Invoices — markup e classes literais do artefato Admin aprovado
+ * (.page-title / .tile.navy.rev-tile / .card simples pros 3 KPIs /
+ * .gg-table, ver admin-theme.css). As linhas de Receivables navegam
+ * pro detalhe do pedido igual ao artefato (tr.clickable).
+ */
 export default async function AdminFinancePage() {
   const currentUser = await getCurrentUser();
   if (!currentUser) redirect("/login");
@@ -134,84 +135,83 @@ export default async function AdminFinancePage() {
   const overdue = orders
     .filter((o) => o.paymentStatus === "overdue")
     .reduce((s, o) => s + o.paymentAmount, 0);
+  const revenueThisMonth = mockOrders
+    .filter((o) => o.paymentStatus === "paid")
+    .reduce((s, o) => s + o.paymentAmount, 0);
 
   return (
-    <div className="space-y-6 p-8">
+    <>
       <div>
-        <h1 className="text-2xl font-semibold">Invoices</h1>
-        <p className="text-muted-foreground">Financial overview, receivables and invoice documents.</p>
+        <h1 className="page-title">Invoices</h1>
+        <p className="muted">Financial overview, receivables and invoice documents.</p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Paid</p>
-            <p className="text-2xl font-semibold">{formatCurrency(paid)}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Pending</p>
-            <p className="text-2xl font-semibold">{formatCurrency(pending)}</p>
-          </CardContent>
-        </Card>
-        <Card>
-          <CardContent className="pt-6">
-            <p className="text-sm text-muted-foreground">Overdue</p>
-            <p className="text-2xl font-semibold">{formatCurrency(overdue)}</p>
-          </CardContent>
-        </Card>
+      <BentoTile
+        tone="navy"
+        icon={Receipt}
+        label="Revenue this month"
+        value={formatCurrency(revenueThisMonth)}
+        sub="Paid orders only"
+        className="rev-tile"
+      />
+
+      <div style={KPI_ROW}>
+        <KpiCard label="Paid" value={formatCurrency(paid)} />
+        <KpiCard label="Pending" value={formatCurrency(pending)} />
+        <KpiCard label="Overdue" value={formatCurrency(overdue)} />
       </div>
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold">Receivables</h2>
-        <Card className="p-0">
-          <CardContent className="p-0">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Client</TableHead>
-                  <TableHead>Date</TableHead>
-                  <TableHead>Amount</TableHead>
-                  <TableHead>Order #</TableHead>
-                  <TableHead>Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {orders.map((order) => (
-                  <TableRow key={order.id}>
-                    <TableCell className="font-medium">{order.client}</TableCell>
-                    <TableCell className="text-muted-foreground">{order.receivedAt}</TableCell>
-                    <TableCell>{formatCurrency(order.paymentAmount)}</TableCell>
-                    <TableCell className="text-muted-foreground">{order.orderNumber}</TableCell>
-                    <TableCell>
+        <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Receivables</h2>
+        <div className="card p0">
+          <table className="gg-table">
+            <thead>
+              <tr>
+                <th>Client</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Order #</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {orders.length === 0 ? (
+                <tr>
+                  <td colSpan={5} style={{ padding: 0 }}>
+                    <ListEmptyState icon={Receipt} title="No receivables yet." />
+                  </td>
+                </tr>
+              ) : (
+                orders.map((order) => (
+                  <ClickableRow key={order.id} href={`/admin/production/${order.id}`}>
+                    <td style={{ fontWeight: 600 }}>{order.client}</td>
+                    <td className="muted">{order.receivedAt}</td>
+                    <td>{formatCurrency(order.paymentAmount)}</td>
+                    <td className="muted">{order.orderNumber}</td>
+                    <td>
                       <OrderPaymentStatusBadge status={order.paymentStatus} />
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+                    </td>
+                  </ClickableRow>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold">Invoice documents</h2>
-        <Card className="p-0">
-          <CardContent className="p-0">
-            <InvoiceDocumentsTable orders={orders} invoiceFiles={mockInvoiceFiles} />
-          </CardContent>
-        </Card>
+        <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Invoice documents</h2>
+        <div className="card p0">
+          <InvoiceDocumentsTable orders={orders} invoiceFiles={mockInvoiceFiles} />
+        </div>
       </div>
 
       <div>
-        <h2 className="mb-3 text-lg font-semibold">Team payouts</h2>
-        <Card className="p-0">
-          <CardContent className="p-0">
-            <TeamPayoutsTable />
-          </CardContent>
-        </Card>
+        <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Team payouts</h2>
+        <div className="card p0">
+          <TeamPayoutsTable />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

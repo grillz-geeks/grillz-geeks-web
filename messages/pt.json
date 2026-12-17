@@ -1,9 +1,77 @@
 {
   "Common": {
-    "placeholderNote": "Esta página é um espaço reservado da estrutura — o conteúdo final e a identidade visual ainda vão ser adicionados."
+    "placeholderNote": "Esta página é um espaço reservado da estrutura — o conteúdo final e a identidade visual ainda vão ser adicionados.",
+    "header": {
+      "orderGrillz": "Encomende seu Grillz",
+      "academy": "Academy",
+      "works": "Portfólio",
+      "about": "Sobre",
+      "account": "Conta",
+      "menu": "Menu"
+    },
+    "footer": {
+      "tagline": "Design CAD para marcas de grillz, joalherias e criadores do mundo todo.",
+      "studioHeading": "Studio",
+      "forCompanies": "Para empresas e marcas",
+      "orderGrillz": "Encomende seu Grillz",
+      "works": "Portfólio",
+      "about": "Sobre",
+      "supportHeading": "Suporte",
+      "contact": "Contato",
+      "businessLabel": "Comercial",
+      "courseSupportLabel": "Suporte do curso",
+      "copyright": "© {year} Grillz Geeks. Todos os direitos reservados.",
+      "stayIced": "Stay iced!"
+    }
   },
   "HomePage": {
-    "title": "Início"
+    "title": "Início",
+    "hero": {
+      "line1": "Geeks",
+      "line2": "Fazem",
+      "line3": "Grillz Melhores",
+      "ctaPrimary": "Comece um projeto",
+      "ctaSecondary": "Veja nosso portfólio",
+      "heroImageAlt": "Grillz de ouro com pedras turquesa, feito sob medida pela Grillz Geeks",
+      "stats": {
+        "brands": "Marcas clientes",
+        "countries": "Países atendidos",
+        "styles": "Estilos personalizados"
+      }
+    },
+    "brandSplit": {
+      "heading": "Design para marcas, em qualquer escala",
+      "subheading": "Seja sua empresa produzindo coleções o ano todo ou precisando de uma leva sazonal, temos um modelo que cabe no seu volume.",
+      "cardsImageAlt": "Render CAD de grillz com diamantes sobre modelo dentário, arcada superior e inferior",
+      "wholesale": {
+        "eyebrow": "Para sua empresa",
+        "title": "Parceiros atacado",
+        "description": "Design CAD pronto para produção com preços sob medida, prioridade e prazos de entrega para seus projetos recorrentes.",
+        "cta": "Solicitar condições de atacado"
+      },
+      "single": {
+        "eyebrow": "Para marcas e empresas com pedidos sazonais ou de menor volume.",
+        "title": "Pedidos avulsos e sazonais",
+        "description": "Design CAD pronto para produção com condições comerciais padrão, orçado por projeto ou pedido para sua empresa.",
+        "cta": "Solicitar orçamento"
+      }
+    },
+    "backstage": {
+      "label": "Vídeo dos bastidores",
+      "caption": "CAD · processo · criação"
+    },
+    "academyTeaser": {
+      "eyebrow": "Academy",
+      "line1": "Aprenda o processo.",
+      "line2": "Desenvolva sua técnica.",
+      "description": "Aprenda o processo e as técnicas da Grillz Geeks.",
+      "cta": "Conheça os cursos"
+    },
+    "finalCta": {
+      "heading": "Pronto para começar seu próximo projeto?",
+      "subheading": "Vamos criar algo inesquecível",
+      "cta": "Comece um projeto"
+    }
   },
   "ServicesB2BPage": {
     "title": "Serviços — Empresas e Marcas (B2B)"
@@ -51,7 +119,22 @@
     "title": "Academy — Matrícula"
   },
   "DesignYourGrillzPage": {
-    "title": "Monte Seu Grillz"
+    "title": "Monte Seu Grillz",
+    "intro": "Escolha os dentes, o estilo e o metal — nosso designer confirma o preço final no seu orçamento.",
+    "notesLabel": "Observações (opcional)",
+    "notesPlaceholder": "Mais alguma coisa que devemos saber…",
+    "reviewCta": "Revisar",
+    "reviewTitle": "Revise seu briefing",
+    "teethLabel": "Dentes",
+    "finishLabel": "Metal · acabamento · pedras",
+    "priceLabel": "Preço estimado",
+    "priceCustom": "Sem prévia de preço · arte personalizada é orçada pelo nosso designer",
+    "nameLabel": "Nome",
+    "emailLabel": "E-mail",
+    "backCta": "Voltar ao seletor",
+    "submitCta": "Solicitar orçamento",
+    "doneTitle": "Solicitação enviada ✓",
+    "doneBody": "Vamos preparar um orçamento e retornar em breve."
   },
   "DesignYourClientsGrillzPage": {
     "title": "Monte o Grillz do Seu Cliente"
@@ -70,11 +153,9 @@
     "confirmPasswordLabel": "Confirmar senha",
     "genericError": "Algo deu errado. Tente novamente.",
     "Login": {
-      "title": "Entrar",
+      "title": "Plataforma interna",
       "submit": "Entrar",
       "submitting": "Entrando…",
-      "noAccount": "Não tem uma conta?",
-      "createAccount": "Criar conta",
       "forgotPassword": "Esqueceu sua senha?"
     },
     "Register": {

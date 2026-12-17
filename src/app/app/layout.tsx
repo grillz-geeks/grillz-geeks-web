@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import "./client-theme.css";
 import { GoogleTranslateLoader } from "@/components/client-area/google-translate-loader";
 import { PlatformNotConfiguredNotice } from "@/components/client-area/not-configured-notice";
 import { ClientAreaShell } from "@/components/client-area/shell";

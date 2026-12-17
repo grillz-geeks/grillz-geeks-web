@@ -1,17 +1,12 @@
-import { NewProjectForm } from "@/components/client-area/new-project-form";
+import { NewOrderFlow } from "@/components/client-area/new-order-flow";
 
-export const metadata = { title: "New project" };
+export const metadata = { title: "New order" };
 
+/**
+ * Fluxo "New order" — cada tela controla seu próprio cabeçalho
+ * (.np-h/.np-sub), porte literal do artefato (ver new-order-flow.tsx),
+ * por isso não existe um <h1> fixo aqui como havia no formulário antigo.
+ */
 export default function NewProjectPage() {
-  return (
-    <div className="space-y-6 p-8">
-      <div>
-        <h1 className="text-2xl font-semibold">New project</h1>
-        <p className="text-muted-foreground">
-          Tell us about the project so we can prepare a budget.
-        </p>
-      </div>
-      <NewProjectForm />
-    </div>
-  );
+  return <NewOrderFlow />;
 }
