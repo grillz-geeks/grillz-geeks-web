@@ -135,3 +135,23 @@ export async function assignOrderCollaborator(
   revalidatePath("/admin");
   return { ok: true };
 }
+
+/**
+ * Marca um pedido como pago (botão "Pay" da Área do cliente, ou pago
+ * manualmente pela equipe). Usa a função `mark_order_paid` (Supabase) em
+ * vez de um .update() direto: ela deixa o próprio cliente (dono do
+ * pedido) chamar essa ação sem abrir uma política de UPDATE geral pra
+ * ele, que deixaria mudar qualquer campo do pedido pela API.
+ */
+export async function payOrder(orderId: string): Promise<{ ok: boolean }> {
+  if (!isSupabaseConfigured()) return { ok: false };
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("mark_order_paid", { order_id: orderId });
+  if (error) return { ok: false };
+
+  revalidatePath("/app/payments");
+  revalidatePath(`/admin/production/${orderId}`);
+  revalidatePath("/admin/finance");
+  return { ok: true };
+}

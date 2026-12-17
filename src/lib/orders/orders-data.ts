@@ -29,6 +29,7 @@ type OrderRow = {
   payment_amount: number;
   received_at: string;
   due_date: string | null;
+  paid_at: string | null;
   segment: OrderSegment;
   collaborator_id: string | null;
   collaborator_percentage: number | null;
@@ -38,7 +39,7 @@ type OrderRow = {
 };
 
 const ORDER_COLUMNS =
-  "id, order_number, client_name, project, stage, priority, payment_status, payment_amount, received_at, due_date, segment, collaborator_id, collaborator_percentage, client_note, items, timeline";
+  "id, order_number, client_name, project, stage, priority, payment_status, payment_amount, received_at, due_date, paid_at, segment, collaborator_id, collaborator_percentage, client_note, items, timeline";
 
 function toMockShape(row: OrderRow): MockOrder {
   return {
@@ -52,6 +53,7 @@ function toMockShape(row: OrderRow): MockOrder {
     paymentAmount: Number(row.payment_amount),
     receivedAt: row.received_at,
     dueDate: row.due_date ?? "",
+    paidAt: row.paid_at ?? undefined,
     segment: row.segment,
     collaboratorId: row.collaborator_id,
     collaboratorPercentage: row.collaborator_percentage,

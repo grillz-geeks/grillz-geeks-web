@@ -8,15 +8,13 @@ import { Badge } from "@/components/platform/badge";
 import { BentoTile } from "@/components/platform/bento-tile";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
+import { getPayoutStatus, getPayouts } from "@/lib/finance/payouts-data";
+import { getOrders } from "@/lib/orders/orders-data";
 import {
-  billableOrders,
-  collaboratorOwedAmount,
   collaboratorPercentage,
   getMockCollaboratorByEmail,
-  mockCollaboratorPayouts,
   mockInvoiceFiles,
-  mockOrders,
-  ordersForCollaborator,
+  type MockOrder,
 } from "@/lib/mock/admin";
 
 export const metadata = { title: "Invoices" };
@@ -41,12 +39,16 @@ function KpiCard({ label, value }: { label: string; value: string | number }) {
   );
 }
 
-function MyPayouts({ email }: { email: string }) {
+async function MyPayouts({ email }: { email: string }) {
   const collaborator = getMockCollaboratorByEmail(email);
-  const orders = collaborator ? ordersForCollaborator(collaborator.id) : [];
+  const allOrders = await getOrders();
+  const orders = collaborator ? allOrders.filter((o) => o.collaboratorId === collaborator.id) : [];
   const completed = orders.filter((o) => o.stage === "delivered" || o.stage === "archived");
-  const owed = collaborator ? collaboratorOwedAmount(collaborator.id) : 0;
-  const payout = collaborator ? mockCollaboratorPayouts[collaborator.id] : undefined;
+  const owed = completed.reduce(
+    (sum, o) => sum + (o.paymentAmount * (o.collaboratorPercentage ?? 0)) / 100,
+    0,
+  );
+  const payout = collaborator ? await getPayoutStatus(collaborator.id) : undefined;
 
   return (
     <>
@@ -127,7 +129,8 @@ export default async function AdminFinancePage() {
     return <MyPayouts email={currentUser.email} />;
   }
 
-  const orders = billableOrders();
+  const allOrders = await getOrders();
+  const orders = allOrders.filter((o: MockOrder) => o.paymentAmount > 0);
   const paid = orders.filter((o) => o.paymentStatus === "paid").reduce((s, o) => s + o.paymentAmount, 0);
   const pending = orders
     .filter((o) => o.paymentStatus === "pending")
@@ -135,9 +138,8 @@ export default async function AdminFinancePage() {
   const overdue = orders
     .filter((o) => o.paymentStatus === "overdue")
     .reduce((s, o) => s + o.paymentAmount, 0);
-  const revenueThisMonth = mockOrders
-    .filter((o) => o.paymentStatus === "paid")
-    .reduce((s, o) => s + o.paymentAmount, 0);
+  const revenueThisMonth = paid;
+  const payouts = await getPayouts();
 
   return (
     <>
@@ -209,7 +211,7 @@ export default async function AdminFinancePage() {
       <div>
         <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Team payouts</h2>
         <div className="card p0">
-          <TeamPayoutsTable />
+          <TeamPayoutsTable orders={allOrders} payouts={payouts} />
         </div>
       </div>
     </>

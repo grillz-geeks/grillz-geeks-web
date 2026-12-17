@@ -43,6 +43,7 @@ export type MockOrder = {
   paymentAmount: number;
   receivedAt: string;
   dueDate: string;
+  paidAt?: string;
   segment: OrderSegment;
   collaboratorId: string | null;
   collaboratorPercentage: number | null;
