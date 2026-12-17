@@ -239,7 +239,106 @@
     }
   },
   "ContactPage": {
-    "title": "Contact"
+    "title": "Contact",
+    "hero": {
+      "line1": "Let’s talk.",
+      "intro": "Tell us how many teeth you deliver each month, what you need designed and how often you want to send. We’ll use your answers to prepare a proposal.",
+      "salesTeamLabel": "Sales team",
+      "salesTeamEmail": "sales@grillzgeeks.com",
+      "salesTeamReply": "Reply target: 1 business day"
+    },
+    "about": {
+      "sectionLabel": "01 — What is it about?",
+      "options": {
+        "wholesale": {
+          "title": "Wholesale",
+          "description": "Makers, jewelers & brands · recurring volume"
+        },
+        "retail": {
+          "title": "Retail",
+          "description": "Personal projects · occasional orders"
+        },
+        "academy": {
+          "title": "Academy & courses",
+          "description": "Enrolment, access and certificates"
+        },
+        "other": {
+          "title": "Something else",
+          "description": "Press, partnerships, collabs"
+        }
+      }
+    },
+    "aboutYou": {
+      "sectionLabel": "02 — About you",
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "whatsapp": "WhatsApp number",
+      "website": "Website or Instagram",
+      "optional": "Optional"
+    },
+    "volume": {
+      "sectionLabel": "03 — Your volume",
+      "teethQuestion": "How many teeth do you deliver a month? A rough number is fine.",
+      "teethUnit": "teeth / month",
+      "teethOptions": {
+        "under120": "Under 120",
+        "r120to149": "120–149",
+        "r150to249": "150–249",
+        "r250to349": "250–349",
+        "r350to499": "350–499",
+        "r500plus": "500+",
+        "notSure": "Not sure yet"
+      },
+      "frequencyQuestion": "How often do you want to send?",
+      "frequencyOptions": {
+        "weekly": "Weekly",
+        "biweekly": "Every 2 weeks"
+      }
+    },
+    "work": {
+      "sectionLabel": "04 — Your work",
+      "deliverablesQuestion": "What do you need back from us?",
+      "deliverablesOptions": {
+        "cad": "CAD",
+        "renders": "Renders",
+        "stoneMap": "Stone map",
+        "notSure": "Not sure yet"
+      },
+      "stylesQuestion": "Styles you sell most",
+      "stylesOptions": {
+        "plainOpenFace": "Plain caps & open face",
+        "barsGapFillers": "Bars & gap fillers",
+        "letteringLogos": "Lettering & logos",
+        "icedOut": "Iced-out",
+        "bezelsSettings": "Bezels & settings",
+        "inlays": "Inlays",
+        "sculpture3d": "3D sculpture",
+        "mosaicFancyGems": "Mosaic / fancy gems"
+      },
+      "captureQuestion": "How do you capture teeth?",
+      "captureOptions": {
+        "intraoralScan": "Intraoral scan",
+        "scannedMolds": "Scanned molds"
+      },
+      "designTodayQuestion": "How do you design today?",
+      "designTodayOptions": {
+        "inHouse": "In-house designer",
+        "freelancer": "Freelancer",
+        "anotherStudio": "Another studio",
+        "byHand": "By hand (handwax)",
+        "justStarting": "Just starting"
+      }
+    },
+    "message": {
+      "sectionLabel": "05 — Message",
+      "label": "Anything else?",
+      "helper": "Current turnaround, deadlines or software you use",
+      "uploadLabel": "Upload your order list",
+      "uploadHelper": "Screenshot, photo or PDF · optional, up to 3 files",
+      "agreement": "I agree that GG uses this information to reply to me.",
+      "submit": "Request a partnership proposal"
+    }
   },
   "Auth": {
     "notConfiguredTitle": "Login not available yet",

@@ -239,7 +239,106 @@
     }
   },
   "ContactPage": {
-    "title": "Contato"
+    "title": "Contato",
+    "hero": {
+      "line1": "Vamos conversar.",
+      "intro": "Conte quantos dentes você entrega por mês, o que precisa que a gente desenhe e com que frequência quer enviar. Vamos usar suas respostas pra preparar uma proposta.",
+      "salesTeamLabel": "Time comercial",
+      "salesTeamEmail": "sales@grillzgeeks.com",
+      "salesTeamReply": "Prazo de resposta: 1 dia útil"
+    },
+    "about": {
+      "sectionLabel": "01 — Sobre o que é?",
+      "options": {
+        "wholesale": {
+          "title": "Atacado",
+          "description": "Makers, joalherias e marcas · volume recorrente"
+        },
+        "retail": {
+          "title": "Varejo",
+          "description": "Projetos pessoais · pedidos ocasionais"
+        },
+        "academy": {
+          "title": "Academy e cursos",
+          "description": "Matrícula, acesso e certificados"
+        },
+        "other": {
+          "title": "Outro assunto",
+          "description": "Imprensa, parcerias, colaborações"
+        }
+      }
+    },
+    "aboutYou": {
+      "sectionLabel": "02 — Sobre você",
+      "name": "Nome",
+      "email": "E-mail",
+      "company": "Empresa",
+      "whatsapp": "Número de WhatsApp",
+      "website": "Site ou Instagram",
+      "optional": "Opcional"
+    },
+    "volume": {
+      "sectionLabel": "03 — Seu volume",
+      "teethQuestion": "Quantos dentes você entrega por mês? Um número aproximado já ajuda.",
+      "teethUnit": "dentes / mês",
+      "teethOptions": {
+        "under120": "Até 120",
+        "r120to149": "120–149",
+        "r150to249": "150–249",
+        "r250to349": "250–349",
+        "r350to499": "350–499",
+        "r500plus": "500+",
+        "notSure": "Ainda não sei"
+      },
+      "frequencyQuestion": "Com que frequência você quer enviar?",
+      "frequencyOptions": {
+        "weekly": "Semanalmente",
+        "biweekly": "A cada 2 semanas"
+      }
+    },
+    "work": {
+      "sectionLabel": "04 — Seu trabalho",
+      "deliverablesQuestion": "O que você precisa que a gente entregue?",
+      "deliverablesOptions": {
+        "cad": "CAD",
+        "renders": "Renders",
+        "stoneMap": "Mapa de pedras",
+        "notSure": "Ainda não sei"
+      },
+      "stylesQuestion": "Estilos que você mais vende",
+      "stylesOptions": {
+        "plainOpenFace": "Capas lisas e open face",
+        "barsGapFillers": "Barras e preenchedores de gap",
+        "letteringLogos": "Letras e logos",
+        "icedOut": "Iced-out",
+        "bezelsSettings": "Bezéis e cravações",
+        "inlays": "Inlays",
+        "sculpture3d": "Escultura 3D",
+        "mosaicFancyGems": "Mosaico / pedras especiais"
+      },
+      "captureQuestion": "Como você capta os dentes?",
+      "captureOptions": {
+        "intraoralScan": "Scanner intraoral",
+        "scannedMolds": "Moldes escaneados"
+      },
+      "designTodayQuestion": "Como você projeta hoje?",
+      "designTodayOptions": {
+        "inHouse": "Designer interno",
+        "freelancer": "Freelancer",
+        "anotherStudio": "Outro estúdio",
+        "byHand": "À mão (handwax)",
+        "justStarting": "Estou começando agora"
+      }
+    },
+    "message": {
+      "sectionLabel": "05 — Mensagem",
+      "label": "Mais alguma coisa?",
+      "helper": "Prazo atual, deadlines ou software que você usa",
+      "uploadLabel": "Envie sua lista de pedidos",
+      "uploadHelper": "Print, foto ou PDF · opcional, até 3 arquivos",
+      "agreement": "Concordo que a GG use essas informações pra me responder.",
+      "submit": "Pedir uma proposta de parceria"
+    }
   },
   "Auth": {
     "notConfiguredTitle": "Login ainda não disponível",
