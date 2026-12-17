@@ -52,15 +52,30 @@ function archMetalFrom(metal: string): ArchMetal {
   return "gold";
 }
 
-export function NewOrderFlow() {
+/**
+ * `backHref`/`backLabel`/`doneHref`/`doneLabel` existem pra reaproveitar esse
+ * mesmo fluxo na página pública `/custom-grillz` (sem login), onde não faz
+ * sentido linkar de volta pra "/app/projects" — ver `custom-grillz-view.tsx`.
+ */
+export function NewOrderFlow({
+  backHref = "/app/projects",
+  backLabel = "Back",
+  doneHref = "/app/projects",
+  doneLabel = "Back to my projects",
+}: {
+  backHref?: string;
+  backLabel?: string;
+  doneHref?: string;
+  doneLabel?: string;
+} = {}) {
   const [state, dispatch] = useReducer(newOrderReducer, INITIAL_NEW_ORDER_STATE);
 
-  if (state.screen === "start") return <StartScreen state={state} dispatch={dispatch} />;
+  if (state.screen === "start") return <StartScreen state={state} dispatch={dispatch} backHref={backHref} backLabel={backLabel} />;
   if (state.screen === "describe") return <DescribeScreen state={state} dispatch={dispatch} />;
   if (state.screen === "design") return <DesignScreen state={state} dispatch={dispatch} />;
   if (state.screen === "batch") return <BatchScreen state={state} dispatch={dispatch} />;
   if (state.screen === "confirm") return <ConfirmScreen state={state} dispatch={dispatch} />;
-  return <SentScreen state={state} dispatch={dispatch} />;
+  return <SentScreen state={state} dispatch={dispatch} doneHref={doneHref} doneLabel={doneLabel} />;
 }
 
 function BackButton({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
@@ -123,13 +138,23 @@ function BatchBar({ state, dispatch }: { state: ReturnType<typeof newOrderReduce
   );
 }
 
-function StartScreen({ state, dispatch }: { state: ReturnType<typeof newOrderReducer>; dispatch: React.Dispatch<Parameters<typeof newOrderReducer>[1]> }) {
+function StartScreen({
+  state,
+  dispatch,
+  backHref,
+  backLabel,
+}: {
+  state: ReturnType<typeof newOrderReducer>;
+  dispatch: React.Dispatch<Parameters<typeof newOrderReducer>[1]>;
+  backHref: string;
+  backLabel: string;
+}) {
   return (
     <>
       <div>
-        <Link href="/app/projects" className="np-back">
+        <Link href={backHref} className="np-back">
           <CaretLeft className="icon" />
-          Back
+          {backLabel}
         </Link>
       </div>
       <div>
@@ -714,15 +739,25 @@ function ConfirmScreen({ state, dispatch }: { state: ReturnType<typeof newOrderR
   );
 }
 
-function SentScreen({ state, dispatch }: { state: ReturnType<typeof newOrderReducer>; dispatch: React.Dispatch<Parameters<typeof newOrderReducer>[1]> }) {
+function SentScreen({
+  state,
+  dispatch,
+  doneHref,
+  doneLabel,
+}: {
+  state: ReturnType<typeof newOrderReducer>;
+  dispatch: React.Dispatch<Parameters<typeof newOrderReducer>[1]>;
+  doneHref: string;
+  doneLabel: string;
+}) {
   return (
     <div className="card" style={{ maxWidth: 460, padding: 28 }}>
       <p style={{ fontWeight: 700, fontSize: 18, color: "var(--navy)" }}>Quote requested ✓</p>
       <p className="text-sm muted">
         Batch GG-{String(state.batchNumber).padStart(4, "0")} went to the GG team. Our head designer will confirm the price and get back to you soon.
       </p>
-      <Link href="/app/projects" className="np-cta" onClick={() => dispatch({ type: "reset" })}>
-        Back to my projects<i>↗</i>
+      <Link href={doneHref} className="np-cta" onClick={() => dispatch({ type: "reset" })}>
+        {doneLabel}<i>↗</i>
       </Link>
     </div>
   );

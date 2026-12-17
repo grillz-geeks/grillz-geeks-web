@@ -130,7 +130,23 @@
     "title": "Case"
   },
   "CustomGrillzPage": {
-    "title": "Custom Grillz"
+    "title": "Custom Grillz",
+    "identity": {
+      "visualCaption": "GRILLZ GEEKS® · ESTÚDIO DE DESIGN CAD",
+      "title1": "Vamos conhecer",
+      "title2": "o seu negócio.",
+      "lead": "Usamos isso pra salvar seu progresso e enviar sua proposta.",
+      "partnerLabel": "Já é parceiro?",
+      "partnerNote": "Seu preço fixo por peça só se aplica quando você está logado.",
+      "signIn": "Entrar",
+      "companyLabel": "Nome da empresa",
+      "contactLabel": "Nome do contato",
+      "emailLabel": "E-mail profissional",
+      "emailHelp": "Use o e-mail ligado à sua conta ou ao seu acordo de parceria.",
+      "privacyNote": "Só usamos isso pra cuidar do seu pedido.",
+      "continueCta": "Continuar",
+      "applyCta": "Ainda não é parceiro? Peça condições de atacado"
+    }
   },
   "AcademyPage": {
     "title": "Academy",
