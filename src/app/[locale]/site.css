@@ -60,6 +60,13 @@
   --site-text-secondary: var(--gg-site-color-text-secondary);
   --site-border: var(--gg-site-color-border);
 
+  /* Rodapé do protótipo: cinza-chumbo escuro (--hero-paper/--hero-ink lá),
+     não navy — ver footer.tsx. */
+  --site-footer-bg: var(--gg-site-color-rgb-181919);
+  --site-footer-ink: var(--gg-site-color-rgb-eceeea);
+  --site-footer-muted: var(--gg-site-color-rgb-adb3ad);
+  --site-footer-line: var(--gg-site-color-rgb-4a514b);
+
   --font-site-display: "Code Pro Black LC", "Code Pro Bold LC", var(--font-sans), sans-serif;
   --site-ease: cubic-bezier(.16, 1, .3, 1);
 

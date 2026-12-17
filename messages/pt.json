@@ -12,17 +12,21 @@
     "footer": {
       "tagline": "Design CAD para marcas de grillz, joalherias e criadores do mundo todo.",
       "studioHeading": "Studio",
-      "forCompanies": "Para empresas e marcas",
       "orderGrillz": "Encomende seu Grillz",
       "works": "Portfólio",
       "about": "Sobre",
+      "academyHeading": "Academy",
+      "academyCourse": "Curso",
+      "academyCommunity": "Comunidade (Discord)",
+      "academyEnroll": "Matricule-se",
       "supportHeading": "Suporte",
       "contact": "Contato",
       "businessLabel": "Comercial",
       "courseSupportLabel": "Suporte do curso",
       "copyright": "© {year} Grillz Geeks. Todos os direitos reservados.",
-      "stayIced": "Stay iced!",
-      "partnershipFaq": "FAQ de parceria"
+      "partnershipFaq": "FAQ de parceria",
+      "instagramLabel": "Instagram da Grillz Geeks",
+      "discordLabel": "Discord da Grillz Geeks"
     },
     "homeLoader": {
       "skip": "PULAR ⏎",
