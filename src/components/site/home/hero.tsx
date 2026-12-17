@@ -4,9 +4,9 @@ import { HeroStats } from "@/components/site/home/hero-stats";
 import { SiteCta } from "@/components/site/site-cta";
 
 const STATS = [
-  { value: 100, key: "brands" },
-  { value: 20, key: "countries" },
-  { value: 500, key: "styles" },
+  { index: "01", category: "BRANDS", value: 100, key: "brands", fill: 72 },
+  { index: "02", category: "REACH", value: 20, key: "countries", fill: 45 },
+  { index: "03", category: "LIBRARY", value: 500, key: "styles", fill: 90 },
 ] as const;
 
 export function Hero() {
@@ -14,10 +14,10 @@ export function Hero() {
 
   return (
     <section
-      className="relative overflow-hidden bg-(--site-blueprint) text-white"
+      className="home-hero relative overflow-hidden bg-(--site-blueprint) text-white"
       data-reveal-hero
     >
-      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 pt-16 pb-20 lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-24">
+      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 pt-16 pb-20 md:pb-[240px] lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-24">
         <div>
           <h1
             className="fd text-7xl leading-[0.95] font-black text-(--site-yellow) uppercase sm:text-8xl lg:text-9xl"
@@ -55,7 +55,15 @@ export function Hero() {
         </div>
       </div>
 
-      <HeroStats stats={STATS.map((stat) => ({ value: stat.value, label: t(`stats.${stat.key}`) }))} />
+      <HeroStats
+        stats={STATS.map((stat) => ({
+          index: stat.index,
+          category: stat.category,
+          value: stat.value,
+          fill: stat.fill,
+          label: t(`stats.${stat.key}`),
+        }))}
+      />
     </section>
   );
 }

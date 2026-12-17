@@ -1,5 +1,4 @@
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { SiteCta } from "@/components/site/site-cta";
 
 export function BrandSplit() {
@@ -43,16 +42,6 @@ export function BrandSplit() {
               {t("single.cta")}
             </SiteCta>
           </article>
-        </div>
-
-        <div className="clip mt-10 overflow-hidden rounded-3xl border border-(--site-border) bg-white">
-          <Image
-            src="/brand/site/cards-grillz.jpg"
-            alt={t("cardsImageAlt")}
-            width={1400}
-            height={800}
-            className="w-full object-cover"
-          />
         </div>
       </div>
     </section>

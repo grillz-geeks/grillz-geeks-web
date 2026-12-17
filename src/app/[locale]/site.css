@@ -468,70 +468,75 @@
 :is(.site-gg-button, .site-cta):is(:active, .is-cad-pointerpress, .is-cad-keypress) .gg-cad-label__visual { text-shadow: none; }
 
 /* Correções QA "Design it": sombra dos gaps mais reta (sem parecer de lado) e dock de ferramentas do lado do seletor, não em cima dos dentes — só vira a barra de baixo (original) na tela bem estreita. */
-/* Faixa "Grillz Geeks em números" da Home (.hero-stats/.hero-stat do
-   protótipo) — sobreposta por cima do rodapé do hero (não é uma seção
-   separada abaixo dele), cartões em vidro fosco, e dentro de cada um um
-   contador "odômetro" que sobe do zero quando entra na tela (ver
-   src/components/site/home/hero-stats.tsx). Valores medidos no
-   protótipo (site/index.html, .hero-stats/.hero-stat, @media max-width
-   767px, e a função initHomeCounters). */
-.hero-stats { position: absolute; bottom: 198px; left: 34px; right: 34px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; z-index: 2; }
-.hero-stat {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 23px 32px;
-  text-align: center;
-  border-radius: 24px;
-  border: 1px solid rgb(211 226 255 / .26);
-  background:
-    linear-gradient(135deg, rgb(255 255 255 / .1), rgb(111 159 229 / .035) 42%, rgb(2 12 27 / .34) 100%),
-    rgb(11 18 29 / .56);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .16), inset 0 -1px 0 rgb(80 144 255 / .09), 0 20px 55px rgb(0 5 18 / .22);
-  backdrop-filter: blur(28px) saturate(145%);
-  -webkit-backdrop-filter: blur(28px) saturate(145%);
+/* Faixa "Grillz Geeks em números" da Home (.gg-stats-continuum/.gg-stat-continuum
+   do protótipo — site/index.html, GG_BIG_NUMBERS.render/init). É uma barra
+   full-bleed sobreposta (position:absolute) no rodapé do hero, com fundo navy
+   translúcido, 3 colunas iguais, e dentro de cada uma: um rótulo pequeno
+   ("01 BRANDS"), o número grande em dourado com contagem de 0→valor (1400ms,
+   ease quártica, 140ms de atraso entre colunas — ver hero-stats.tsx), a
+   descrição, e uma "régua" decorativa (marcas finas a cada ~26.7px, marcas
+   grossas a cada ~106.7px, e uma linha de progresso dourada que preenche de
+   0% até --fill junto com a contagem). Valores medidos via getComputedStyle
+   no protótipo real (não estimados). Para não sobrepor o título do hero, o
+   wrapper do conteúdo reserva um padding-bottom do tamanho da faixa (ver
+   hero.tsx) em vez de uma min-height arbitrária no hero. */
+.gg-stats-continuum {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: rgb(5 29 75 / .78);
 }
-.hero-stat::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; background: linear-gradient(112deg, rgb(255 255 255 / .08), transparent 42%, rgb(103 157 255 / .07)); }
-.hero-stat::after { content: ""; position: absolute; z-index: -1; width: 76%; height: 180%; right: -24%; bottom: -136%; pointer-events: none; border-radius: 50%; background: rgb(45 115 255 / .22); filter: blur(38px); }
-.hero-stat p { margin: 0; color: rgb(208 211 205); font-size: 13px; }
-.hero-stat .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-
-/* Contador "odômetro": uma janela (overflow:hidden) por dígito, com uma
-   fita de 2 dígitos (atual + próximo) que desliza verticalmente — igual
-   ao protótipo (initHomeCounters/paint em site/index.html). */
-.counter-value { position: relative; display: flex; align-items: center; justify-content: center; margin: 0 auto 7px; min-width: 0; color: rgb(236 238 234); font-size: 52px; }
-.count-window { display: block; width: .59em; height: 1.1em; overflow: hidden; position: relative; }
-.count-strip { display: flex; flex-direction: column; will-change: transform; filter: blur(var(--digit-blur, 0px)); transform: translate3d(0, 0, 0); }
-.count-digit { display: block; flex: none; height: 1.1em; line-height: 1.1em; text-align: center; }
-.count-plus { line-height: 1.1em; margin-left: .025em; }
-.counter-value.is-counting .count-strip { text-shadow: 0 .025em .065em rgb(236 238 234 / .2); }
-.counter-value.is-counting::after {
+.gg-stat-continuum {
+  --gg-stats-cell: calc(100vw / 12);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px calc(var(--gg-stats-cell) * .5) 34px;
+  border-left: 1px solid rgb(214 234 255 / .18);
+}
+.gg-stat-continuum:first-child { border-left: 0; }
+.gg-stat-ref { display: flex; gap: 14px; margin: 0; font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: rgb(214 234 255 / .56); }
+.gg-stat-number {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 8px;
+  font-family: var(--font-site-display);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--site-yellow);
+}
+.gg-stat-number sup { font-size: .46em; vertical-align: super; }
+.gg-stat-description { margin: 4px 0 0; font-size: 16px; color: rgb(214 234 255); }
+.gg-stat-ruler {
+  display: block;
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 9px;
+  background:
+    repeating-linear-gradient(to right, rgb(214 234 255 / .18) 0, rgb(214 234 255 / .18) 1px, transparent 1px, transparent calc(var(--gg-stats-cell) / 4)) bottom / auto 5px repeat-x,
+    repeating-linear-gradient(to right, rgb(214 234 255 / .56) 0, rgb(214 234 255 / .56) 1px, transparent 1px, transparent var(--gg-stats-cell)) bottom / auto 9px repeat-x;
+}
+.gg-stat-ruler::after {
   content: "";
   position: absolute;
   left: 0;
-  right: 0;
-  top: 15%;
-  height: 1px;
-  background: rgb(236 238 234);
-  opacity: .1;
-  pointer-events: none;
-  animation: gg-counter-scan 2.8s cubic-bezier(.15,.65,.2,1) both;
-}
-@keyframes gg-counter-scan {
-  0% { top: 10%; opacity: 0; }
-  20% { opacity: .14; }
-  85% { opacity: .06; }
-  100% { top: 90%; opacity: 0; }
+  bottom: 0;
+  height: 2px;
+  width: var(--p, 0%);
+  background: var(--site-yellow);
+  transition: width 1.4s cubic-bezier(.17,.84,.44,1);
 }
 @media (prefers-reduced-motion: reduce) {
-  .counter-value.is-counting::after { animation: none; display: none; }
-  .count-strip { filter: none; text-shadow: none; }
+  .gg-stat-ruler::after { transition: none; }
 }
 @media (max-width: 767px) {
-  .hero-stats { position: static; grid-template-columns: 1fr; gap: 10px; width: 100%; margin-top: 24px; }
-  .hero-stat { padding: 18px 16px; }
-  .counter-value { font-size: 32px; }
-  .hero-stat p { font-size: 12px; line-height: 1.45; }
+  .gg-stats-continuum { position: static; grid-template-columns: 1fr; }
+  .gg-stat-continuum { border-left: 0; border-top: 1px solid rgb(214 234 255 / .18); padding: 18px 20px 26px; }
+  .gg-stat-continuum:first-child { border-top: 0; }
+  .gg-stat-number { font-size: 44px; }
 }
 
 .np-site .selmap .gs.has { filter: drop-shadow(0 1.5px 1px rgba(30,40,70,.35)); }
