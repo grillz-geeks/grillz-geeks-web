@@ -3,10 +3,13 @@
  * Não afeta a plataforma logada (/app, /admin), que continua com o
  * tema azul/branco sem amarelo definido em src/app/globals.css.
  *
- * Cores e fontes vêm do design-system-v2/ (tokens/site-colors.json e
- * tokens/SITE-TYPOGRAPHY.md), que é o material de referência enviado
- * para o visual final do site público.
+ * Cores vêm de verdade do design-system-v2/ (import abaixo de
+ * tokens/tokens.css, gerado por build.py a partir do próprio protótipo
+ * — nunca editar esse arquivo à mão) em vez de redeclaradas aqui; as
+ * variáveis --site-* só dão um nome mais curto/local aos tokens
+ * --gg-site-color-* reais. Fontes seguem tokens/SITE-TYPOGRAPHY.md.
  */
+@import "../../../design-system-v2/tokens/tokens.css";
 
 @font-face {
   font-family: "Code Pro Black LC";
@@ -44,18 +47,18 @@
 }
 
 :root {
-  --site-navy: #0c2266;
-  --site-blueprint: #051d4b;
-  --site-white: #ffffff;
-  --site-yellow: #efb941;
-  --site-yellow-light: #f1dc9c;
-  --site-mist: #f3f7ff;
-  --site-ice: #d6e8ff;
-  --site-ice-border: #b5d1f6;
-  --site-slate: #a8b5d4;
-  --site-slate-light: #c4ceE4;
-  --site-text-secondary: #53618a;
-  --site-border: #c6cee3;
+  --site-navy: var(--gg-site-color-navy);
+  --site-blueprint: var(--gg-site-color-blueprint);
+  --site-white: var(--gg-site-color-white);
+  --site-yellow: var(--gg-site-color-yellow);
+  --site-yellow-light: var(--gg-site-color-yellow-light);
+  --site-mist: var(--gg-site-color-mist);
+  --site-ice: var(--gg-site-color-ice);
+  --site-ice-border: var(--gg-site-color-ice-border);
+  --site-slate: var(--gg-site-color-slate);
+  --site-slate-light: var(--gg-site-color-slate-light);
+  --site-text-secondary: var(--gg-site-color-text-secondary);
+  --site-border: var(--gg-site-color-border);
 
   --font-site-display: "Code Pro Black LC", "Code Pro Bold LC", var(--font-sans), sans-serif;
   --site-ease: cubic-bezier(.16, 1, .3, 1);
