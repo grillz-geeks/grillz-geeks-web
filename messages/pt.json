@@ -21,7 +21,8 @@
       "businessLabel": "Comercial",
       "courseSupportLabel": "Suporte do curso",
       "copyright": "© {year} Grillz Geeks. Todos os direitos reservados.",
-      "stayIced": "Stay iced!"
+      "stayIced": "Stay iced!",
+      "partnershipFaq": "FAQ de parceria"
     }
   },
   "HomePage": {
@@ -72,24 +73,6 @@
       "subheading": "Vamos criar algo inesquecível",
       "cta": "Comece um projeto"
     }
-  },
-  "ServicesB2BPage": {
-    "title": "Serviços — Empresas e Marcas (B2B)"
-  },
-  "ServicesB2BCadPage": {
-    "title": "Serviços — B2B — Design CAD"
-  },
-  "ServicesB2BCasesPage": {
-    "title": "Serviços — B2B — Portfólio de Cases"
-  },
-  "ServicesB2BHowItWorksPage": {
-    "title": "Serviços — B2B — Como Funciona"
-  },
-  "ServicesB2BContactPage": {
-    "title": "Serviços — B2B — Fale com a Gente"
-  },
-  "ServicesB2CPage": {
-    "title": "Serviços — Pessoas Físicas (B2C)"
   },
   "ServicesFaqPage": {
     "title": "FAQ de parceria",

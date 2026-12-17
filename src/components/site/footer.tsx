@@ -26,7 +26,7 @@ export function SiteFooter() {
           <p className="font-semibold tracking-wide text-(--site-yellow-light)">
             {t("studioHeading")}
           </p>
-          <Link href="/services/b2b" className="block text-(--site-slate) hover:text-white">
+          <Link href="/contact" className="block text-(--site-slate) hover:text-white">
             {t("forCompanies")}
           </Link>
           <Link href="/custom-grillz" className="block text-(--site-slate) hover:text-white">
@@ -46,6 +46,9 @@ export function SiteFooter() {
           </p>
           <Link href="/contact" className="block text-(--site-slate) hover:text-white">
             {t("contact")}
+          </Link>
+          <Link href="/faq" className="block text-(--site-slate) hover:text-white">
+            {t("partnershipFaq")}
           </Link>
           <div className="pt-2">
             <p className="text-(--site-slate)">{t("businessLabel")}</p>

@@ -21,7 +21,8 @@
       "businessLabel": "Business",
       "courseSupportLabel": "Course support",
       "copyright": "© {year} Grillz Geeks. All rights reserved.",
-      "stayIced": "Stay iced!"
+      "stayIced": "Stay iced!",
+      "partnershipFaq": "Partnership FAQ"
     }
   },
   "HomePage": {
@@ -72,24 +73,6 @@
       "subheading": "Let's create something unforgettable",
       "cta": "Start a project"
     }
-  },
-  "ServicesB2BPage": {
-    "title": "Services — B2B"
-  },
-  "ServicesB2BCadPage": {
-    "title": "Services — B2B — CAD Design"
-  },
-  "ServicesB2BCasesPage": {
-    "title": "Services — B2B — Case Portfolio"
-  },
-  "ServicesB2BHowItWorksPage": {
-    "title": "Services — B2B — How It Works"
-  },
-  "ServicesB2BContactPage": {
-    "title": "Services — B2B — Contact"
-  },
-  "ServicesB2CPage": {
-    "title": "Services — B2C"
   },
   "ServicesFaqPage": {
     "title": "Partnership FAQ",

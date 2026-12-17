@@ -21,7 +21,7 @@ export function BrandSplit() {
               </p>
             </div>
             <Link
-              href="/services/b2b"
+              href="/contact"
               className="mt-8 inline-flex w-fit items-center justify-center rounded-full bg-(--site-navy) px-6 py-3 text-sm font-semibold text-white hover:opacity-90"
             >
               {t("wholesale.cta")}
@@ -35,7 +35,7 @@ export function BrandSplit() {
               <p className="mt-3 text-sm text-(--site-text-secondary)">{t("single.description")}</p>
             </div>
             <Link
-              href="/services/b2c"
+              href="/custom-grillz"
               className="mt-8 inline-flex w-fit items-center justify-center rounded-full border border-(--site-navy) px-6 py-3 text-sm font-semibold text-(--site-navy) hover:bg-(--site-navy) hover:text-white"
             >
               {t("single.cta")}
