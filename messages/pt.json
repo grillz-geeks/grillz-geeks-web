@@ -262,11 +262,172 @@
   },
   "AcademyCourseUltimateCadPage": {
     "title": "Curso Ultimate CAD Grillz",
-    "eyebrow": "Curso da Academy",
-    "description": "Um curso completo de design de grillz em CAD, do seu primeiro arquivo até um modelo pronto pra um joalheiro produzir — ensinado pela nossa própria designer-chefe.",
-    "ctaEnroll": "Matricular-se na Podia",
-    "ctaDetails": "Como funciona a matrícula",
-    "backCta": "Voltar aos cursos"
+    "backCta": "Todos os cursos",
+    "headline1": "Ultimate CAD",
+    "headline2": "Grillz Course",
+    "headline3": "do zero ao encaixe.",
+    "description": "O método exato usado todos os dias na Grillz Geeks: desenhe todos os tipos de grillz em ZBrush e Rhino, do simples ao iced-out, customs, presas e pontes.",
+    "ctaEnroll": "Matricule-se agora",
+    "ctaPlan": "Ver grade do curso",
+    "checkoutNote": "Checkout seguro na Podia · abre em uma nova aba",
+    "meta": {
+      "lessons": "Aulas",
+      "lessonsValue": "26",
+      "levels": "Níveis",
+      "levelsValue": "Básico → Avançado",
+      "software": "Software",
+      "softwareValue": "ZBrush · Rhino",
+      "experience": "Experiência",
+      "experienceValue": "Não precisa saber 3D",
+      "community": "Comunidade",
+      "communityValue": "Discord privado"
+    },
+    "instructor": {
+      "eyebrow": "[ 01 — Conheça seu instrutor ]",
+      "quote": "Nos últimos anos venho desenhando grillz sob medida em CAD para os maiores artistas do mundo.",
+      "name": "Eduardo Corrêa",
+      "handle": "@akaduda · Fundador e designer-chefe",
+      "bio": "Nova York, Los Angeles, França, África do Sul, Alemanha, Coreia do Sul. Depois de um ano de mentorias individuais, Eduardo transformou seu fluxo de trabalho diário num curso completo e direto ao ponto."
+    },
+    "workflows": {
+      "eyebrow": "[ 02 — O método ]",
+      "heading1": "Três fluxos de trabalho,",
+      "heading2": "um encaixe perfeito.",
+      "items": {
+        "zbrush": {
+          "label": "01 · ZBrush",
+          "title": "Fluxo ZBrush",
+          "kicker": "Esculpa como cera, mas digital.",
+          "body": "Prepare o escaneamento 3D para um encaixe perfeito (alinhando, limpando e ajustando), depois esculpa grillz desde os clássicos até peças 3D customizadas que ficam incríveis e encaixam direito."
+        },
+        "rhino": {
+          "label": "02 · Rhinoceros",
+          "title": "Fluxo Rhino",
+          "kicker": "Onde construímos a estrutura.",
+          "body": "Crie sólidos 3D, grillz iced-out e formas de base limpas, renderize suas peças e estime o peso final. Combinado com o ZBrush, ele desenha qualquer estilo."
+        },
+        "render": {
+          "label": "03 · Renderização",
+          "title": "Renderização e apresentação",
+          "kicker": "Apresentação importa.",
+          "body": "Renderize com brilho de verdade, pronto para clientes ou seu portfólio: fundos limpos, iluminação realista e texturas nítidas, sem precisar ser um expert em render."
+        }
+      }
+    },
+    "plan": {
+      "eyebrow": "[ 03 — Grade do curso ]",
+      "heading1": "26 aulas.",
+      "heading2": "Seis módulos.",
+      "description": "Do seu primeiro solid cap até os cravejados de pedra, na ordem em que você vai usar."
+    },
+    "modules": [
+      {
+        "title": "Ferramentas e fluxo de trabalho",
+        "level": "Comece aqui",
+        "lessons": [
+          { "title": "Introdução ao Rhinoceros", "tag": "Intro · Vídeo" },
+          { "title": "Introdução ao ZBrush", "tag": "Intro · Vídeo" },
+          { "title": "Preparação do modelo para um bom encaixe", "tag": "Intro · Vídeo" },
+          { "title": "Sobre a empresa", "tag": "Intro · Vídeo" }
+        ]
+      },
+      {
+        "title": "Básico",
+        "level": "Nível 1",
+        "lessons": [
+          { "title": "Solid cap", "tag": "Aula 1 · Vídeo" },
+          { "title": "Open face", "tag": "Aula 2 · Vídeo" },
+          { "title": "Bigsets", "tag": "Aula 3 · Vídeo" },
+          { "title": "Ficha de medidas", "tag": "Atualização · Atualização" },
+          { "title": "Caps de borda reta", "tag": "Atualização · Atualização" }
+        ]
+      },
+      {
+        "title": "Intermediário",
+        "level": "Nível 2",
+        "lessons": [
+          { "title": "Cap n bar", "tag": "Aula 1 · Vídeo" },
+          { "title": "Gap filler", "tag": "Aula 2 · Vídeo" },
+          { "title": "Barra de ponte inferior", "tag": "Aula 3 · Vídeo" },
+          { "title": "Dente faltando", "tag": "Atualização · Atualização" }
+        ]
+      },
+      {
+        "title": "Custom",
+        "level": "Nível 3",
+        "lessons": [
+          { "title": "Flame cap", "tag": "Aula 1 · Vídeo" },
+          { "title": "Tribal freestyle", "tag": "Aula 2 · Vídeo" },
+          { "title": "Textura alpha", "tag": "Aula 3 · Vídeo" },
+          { "title": "Logo em open face cap", "tag": "Aula 4 · Vídeo" },
+          { "title": "Cap de corda torcida", "tag": "Aula 5 · Vídeo" },
+          { "title": "Conjunto com letras", "tag": "Aula 6 · Vídeo" }
+        ]
+      },
+      {
+        "title": "Avançado · Iced-outs",
+        "level": "Nível 4",
+        "lessons": [
+          { "title": "Cap iced-out", "tag": "Aula 1 · Vídeo" },
+          { "title": "Janela iced-out", "tag": "Aula 2 · Vídeo" },
+          { "title": "Cravação bezel", "tag": "Aula 3 · Vídeo" },
+          { "title": "Cravação head", "tag": "Aula 4 · Vídeo" },
+          { "title": "Inlay de opala liso", "tag": "Aula 5 · Vídeo" },
+          { "title": "Inlay de opala iced-out", "tag": "Aula 6 · Vídeo" }
+        ]
+      },
+      {
+        "title": "Renderização",
+        "level": "Finalização",
+        "lessons": [{ "title": "Renderização fácil", "tag": "Atualização · Atualização" }]
+      }
+    ],
+    "outcomes": {
+      "eyebrow": "[ 04 — Resultados ]",
+      "heading1": "Depois deste curso",
+      "heading2": "você vai conseguir"
+    },
+    "stories": {
+      "eyebrow": "[ 05 — Histórias de alunos ]",
+      "heading1": "Histórias reais de",
+      "heading2": "alunos reais.",
+      "items": {
+        "swerv": {
+          "quote": "Se você está procurando o curso definitivo de CAD 3D, é esse. Ele me ensinou a usar Rhino e ZBrush de um jeito que é realmente fácil de aprender.",
+          "author": "Swerv",
+          "location": "Austrália"
+        },
+        "jessica": {
+          "quote": "Aprendi mais do que esperava, até coisas que eu não sabia que precisava. Encontrei uma rede inteira de criadores que eu nem sabia que existia.",
+          "author": "Jessica",
+          "location": "EUA"
+        },
+        "benji": {
+          "quote": "As aulas dele tornaram fácil migrar do artesanal pro digital. Essencial para quem quer aprender grillz em CAD.",
+          "author": "Benji",
+          "location": "EUA"
+        }
+      }
+    },
+    "community": {
+      "eyebrow": "[ 06 — Comunidade ]",
+      "heading1": "O curso é",
+      "heading2": "só o começo.",
+      "description": "Acesso completo ao Discord privado, com membros de Nova York, Los Angeles, África do Sul, França, Alemanha, Brasil, Coreia e mais.",
+      "items": [
+        "Feedback real sobre o seu trabalho",
+        "Análises de design e dicas",
+        "Ajuda com produção, preço e ferramentas",
+        "Inspiração, renders e trabalhos em andamento",
+        "Gente que vive isso também"
+      ]
+    },
+    "finalCta": {
+      "heading1": "Dê o",
+      "heading2": "próximo passo.",
+      "description": "Junte-se aos criadores que já desenham grillz para suas próprias marcas e clientes.",
+      "cta": "Matricule-se agora"
+    }
   },
   "AcademyTestimonialsPage": {
     "title": "Academy — Depoimentos",

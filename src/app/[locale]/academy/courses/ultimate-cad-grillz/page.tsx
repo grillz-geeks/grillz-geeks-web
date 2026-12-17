@@ -1,5 +1,14 @@
 import { getTranslations } from "next-intl/server";
-import { CourseDetailHero, FeaturesSection, TestimonialsSection } from "@/components/site/academy/sections";
+import {
+  CourseCommunitySection,
+  CourseDetailHero,
+  CourseFinalCtaSection,
+  CourseInstructorSection,
+  CourseOutcomesSection,
+  CoursePlanSection,
+  CourseStoriesSection,
+  CourseWorkflowsSection,
+} from "@/components/site/academy/sections";
 
 export async function generateMetadata() {
   const t = await getTranslations("AcademyCourseUltimateCadPage");
@@ -10,8 +19,13 @@ export default function Page() {
   return (
     <>
       <CourseDetailHero />
-      <FeaturesSection />
-      <TestimonialsSection />
+      <CourseInstructorSection />
+      <CourseWorkflowsSection />
+      <CoursePlanSection />
+      <CourseOutcomesSection />
+      <CourseStoriesSection />
+      <CourseCommunitySection />
+      <CourseFinalCtaSection />
     </>
   );
 }
