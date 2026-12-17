@@ -18,7 +18,7 @@
  * que são os campos que o artefato realmente acrescenta nesse passo.
  */
 import Link from "next/link";
-import { useReducer, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import {
   CaretLeft,
   Check,
@@ -657,6 +657,20 @@ function ConfirmScreen({
   identity?: BusinessIdentity;
 }) {
   const [sending, setSending] = useState(false);
+  // Rótulo "[ RENDER XX% ]" do design system (gg-button.js: data-cad-dimension
+  // só aparece quando data-cad-progress existe, ou seja, é um estado real de
+  // carregamento, não um efeito de hover genérico). Aqui é o único botão do
+  // site/plataforma com uma escrita de verdade no Supabase (submitBudgetRequest)
+  // — simula um avanço plausível enquanto a chamada está em voo (sem fingir
+  // conhecer o progresso real do servidor, que não existe nessa chamada única).
+  const [sendProgress, setSendProgress] = useState(0);
+  useEffect(() => {
+    if (!sending) return;
+    const id = setInterval(() => {
+      setSendProgress((p) => (p < 90 ? p + Math.ceil((90 - p) / 6) : p));
+    }, 220);
+    return () => clearInterval(id);
+  }, [sending]);
   const withEstimate = state.batch.filter((p) => p.est);
   const underQuote = state.batch.filter((p) => !p.est);
   const discount = volumeDiscount(state);
@@ -666,6 +680,7 @@ function ConfirmScreen({
 
   async function send() {
     setSending(true);
+    setSendProgress(8);
     try {
       await submitBudgetRequest({
         batch: state.batch,
@@ -763,7 +778,13 @@ function ConfirmScreen({
         <button type="button" className="np-link" onClick={() => dispatch({ type: "go", screen: "batch" })}>
           Back
         </button>
-        <button type="button" className="np-cta" disabled={!state.confirmChecked || sending} onClick={send}>
+        <button
+          type="button"
+          className={`np-cta${sending ? " is-loading" : ""}`}
+          disabled={!state.confirmChecked || sending}
+          data-cad-dimension={sending ? `RENDER ${String(sendProgress).padStart(2, "0")}%` : undefined}
+          onClick={send}
+        >
           Send quote request<i>↗</i>
         </button>
       </div>
