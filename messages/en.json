@@ -140,7 +140,57 @@
     "title": "Design Your Client's Grillz"
   },
   "AboutPage": {
-    "title": "About"
+    "title": "About",
+    "hero": {
+      "line1": "Specialists in",
+      "line2": "digital grillz design",
+      "intro": "We combine creative expertise, industry experience and the latest technology to help brands and individuals bring their grillz ideas to life worldwide."
+    },
+    "services": {
+      "eyebrow": "Our Services",
+      "items": {
+        "render": {
+          "category": "CAD design · Render 01",
+          "title": "Pure form, precise curves."
+        },
+        "model": {
+          "category": "CAD design · Model 02",
+          "title": "Digital craft, built to fit."
+        },
+        "gems": {
+          "category": "Gems map · Detail 03",
+          "title": "Every stone, mapped precisely."
+        },
+        "concept": {
+          "category": "Concept · Sketch 04",
+          "title": "First lines, ideas take shape."
+        },
+        "studio": {
+          "category": "Studio · Process 05",
+          "title": "Made with care, behind the design."
+        },
+        "culture": {
+          "category": "Culture · Street 06",
+          "title": "Beyond jewelry, a personal statement."
+        }
+      }
+    },
+    "story": {
+      "heading": "Our story",
+      "paragraph": "Grillz Geeks was founded by Eduardo Corrêa, a jewelry designer and 3D artist with a deep passion for digital design and street culture. What started as a personal interest quickly grew into a global service, helping artists, brands and individuals create custom grillz with precision and style."
+    },
+    "founder": {
+      "name": "Eduardo Corrêa",
+      "role": "Founder & Lead Designer",
+      "bio": "With years of experience in 3D design and a global vision for the culture, Eduardo leads Grillz Geeks with a mission to make custom grillz design accessible to everyone, everywhere in the world.",
+      "quote": "Grillz are more than jewelry. They’re a form of self-expression, creativity and culture, and we’re here to bring that to the world.",
+      "quoteAuthor": "Eduardo Corrêa"
+    },
+    "cta": {
+      "heading": "Let’s build together",
+      "subheading": "Ready to start your own project? Join hundreds of clients worldwide.",
+      "ctaLabel": "Start a project"
+    }
   },
   "ContactPage": {
     "title": "Contact"

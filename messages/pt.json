@@ -140,7 +140,57 @@
     "title": "Monte o Grillz do Seu Cliente"
   },
   "AboutPage": {
-    "title": "Sobre"
+    "title": "Sobre",
+    "hero": {
+      "line1": "Especialistas em",
+      "line2": "design digital de grillz",
+      "intro": "Combinamos expertise criativa, experiência no setor e a tecnologia mais recente para ajudar marcas e pessoas a transformar ideias de grillz em realidade, em qualquer lugar do mundo."
+    },
+    "services": {
+      "eyebrow": "Nossos serviços",
+      "items": {
+        "render": {
+          "category": "Design CAD · Render 01",
+          "title": "Forma pura, curvas precisas."
+        },
+        "model": {
+          "category": "Design CAD · Modelo 02",
+          "title": "Artesanato digital, feito sob medida."
+        },
+        "gems": {
+          "category": "Mapa de pedras · Detalhe 03",
+          "title": "Cada pedra, mapeada com precisão."
+        },
+        "concept": {
+          "category": "Conceito · Esboço 04",
+          "title": "Primeiros traços, ideias ganhando forma."
+        },
+        "studio": {
+          "category": "Estúdio · Processo 05",
+          "title": "Feito com cuidado, nos bastidores do design."
+        },
+        "culture": {
+          "category": "Cultura · Street 06",
+          "title": "Além da joia, uma declaração pessoal."
+        }
+      }
+    },
+    "story": {
+      "heading": "Nossa história",
+      "paragraph": "A Grillz Geeks foi fundada por Eduardo Corrêa, designer de joias e artista 3D com grande paixão por design digital e cultura de rua. O que começou como um interesse pessoal rapidamente virou um serviço global, ajudando artistas, marcas e pessoas a criar grillz personalizados com precisão e estilo."
+    },
+    "founder": {
+      "name": "Eduardo Corrêa",
+      "role": "Fundador e Designer-chefe",
+      "bio": "Com anos de experiência em design 3D e uma visão global da cultura, Eduardo lidera a Grillz Geeks com a missão de tornar o design de grillz personalizados acessível para todos, em qualquer lugar do mundo.",
+      "quote": "Grillz são mais do que joias. São uma forma de autoexpressão, criatividade e cultura, e estamos aqui para levar isso ao mundo.",
+      "quoteAuthor": "Eduardo Corrêa"
+    },
+    "cta": {
+      "heading": "Vamos construir juntos",
+      "subheading": "Pronto para começar seu projeto? Junte-se a centenas de clientes ao redor do mundo.",
+      "ctaLabel": "Começar um projeto"
+    }
   },
   "ContactPage": {
     "title": "Contato"
