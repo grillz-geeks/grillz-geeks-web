@@ -150,7 +150,102 @@
     "title": "Custom Grillz"
   },
   "AcademyPage": {
-    "title": "Academy"
+    "title": "Academy",
+    "hero": {
+      "eyebrow": "Academy",
+      "headline": "Aprenda a arte e a técnica da Grillz Geeks",
+      "description": "O espaço online definitivo para criadores, joalheiros e marcas. Cursos passo a passo, fluxos de projetos reais e conhecimento de bastidores, do conceito até a peça final.",
+      "cta": "Ver cursos"
+    },
+    "courses": {
+      "heading": "Escolha seu curso.",
+      "viewCourse": "Ver curso",
+      "ultimateCad": {
+        "platform": "Desktop · ZBrush + Rhino",
+        "title": "Ultimate CAD Grillz Course",
+        "lessons": "26 aulas · do zero ao encaixe perfeito",
+        "modules": "6 módulos · do básico ao iced-out",
+        "community": "Discord privado incluso"
+      },
+      "ipad": {
+        "platform": "iPad",
+        "title": "Design de grillz no iPad",
+        "comingSoon": "Em breve"
+      }
+    },
+    "outcomes": {
+      "heading": "O que você vai conseguir criar",
+      "items": {
+        "designs": {
+          "title": "Designs personalizados",
+          "description": "De esboços a modelos 3D"
+        },
+        "files": {
+          "title": "Arquivos prontos pra produção",
+          "description": "Para fabricação de verdade"
+        },
+        "styles": {
+          "title": "Estilos únicos",
+          "description": "Desenvolva sua própria estética"
+        },
+        "results": {
+          "title": "Resultados profissionais",
+          "description": "Construa um portfólio de destaque"
+        }
+      }
+    },
+    "features": {
+      "heading": "Feito pro trabalho real.",
+      "description": "Tudo que você precisa pra ir da ideia a um arquivo que um joalheiro consegue produzir.",
+      "items": {
+        "learning": {
+          "title": "Aulas passo a passo",
+          "description": "Aprenda no seu ritmo com lições claras e práticas."
+        },
+        "process": {
+          "title": "Fluxos de projeto reais",
+          "description": "Do conceito até a produção final."
+        },
+        "knowledge": {
+          "title": "Conhecimento do setor",
+          "description": "Ferramentas, materiais e dicas de especialistas."
+        },
+        "access": {
+          "title": "Acesso vitalício",
+          "description": "Aprenda agora, revise quando quiser."
+        }
+      }
+    },
+    "community": {
+      "heading": "Entre numa comunidade global",
+      "description": "Conecte-se com criadores, joalheiros e marcas do mundo todo. Compartilhe seu trabalho, receba feedback e cresça junto no nosso Discord privado, com membros de Nova York, Los Angeles, África do Sul, França, Alemanha, Brasil, Coreia e muito mais.",
+      "cta": "Entrar na comunidade"
+    },
+    "testimonials": {
+      "heading": "Nas palavras deles.",
+      "items": {
+        "swerv": {
+          "quote": "Se você procura o curso definitivo de CAD 3D, é esse. Mudou o jogo pra mim.",
+          "author": "Swerv",
+          "location": "Austrália"
+        },
+        "jessica": {
+          "quote": "Encontrei uma rede inteira de criadores que eu nem sabia que existia. Recomendo muito.",
+          "author": "Jessica",
+          "location": "EUA"
+        },
+        "benji": {
+          "quote": "As aulas dele deixaram super fácil migrar do feito à mão pro grillz digital.",
+          "author": "Benji",
+          "location": "EUA"
+        }
+      }
+    },
+    "finalCta": {
+      "heading": "Pronto pra começar a aprender?",
+      "subheading": "Dê o próximo passo na sua jornada.",
+      "cta": "Escolha seu curso"
+    }
   },
   "AcademyCoursesPage": {
     "title": "Academy — Cursos"

@@ -150,7 +150,102 @@
     "title": "Custom Grillz"
   },
   "AcademyPage": {
-    "title": "Academy"
+    "title": "Academy",
+    "hero": {
+      "eyebrow": "Academy",
+      "headline": "Learn the art and technique of Grillz Geeks",
+      "description": "The ultimate online space for creators, jewelers and brands. Step-by-step courses, real project workflows and insider knowledge, from concept to final piece.",
+      "cta": "Explore courses"
+    },
+    "courses": {
+      "heading": "Choose your course.",
+      "viewCourse": "View course",
+      "ultimateCad": {
+        "platform": "Desktop · ZBrush + Rhino",
+        "title": "Ultimate CAD Grillz Course",
+        "lessons": "26 lessons · from scratch to perfect fit",
+        "modules": "6 modules · basics to iced-outs",
+        "community": "Private Discord included"
+      },
+      "ipad": {
+        "platform": "iPad",
+        "title": "Grillz design on iPad",
+        "comingSoon": "Coming soon"
+      }
+    },
+    "outcomes": {
+      "heading": "What you’ll be able to create",
+      "items": {
+        "designs": {
+          "title": "Custom designs",
+          "description": "From sketches to 3D models"
+        },
+        "files": {
+          "title": "Production-ready files",
+          "description": "For real-world manufacturing"
+        },
+        "styles": {
+          "title": "Unique styles",
+          "description": "Develop your own aesthetic"
+        },
+        "results": {
+          "title": "Professional results",
+          "description": "Build a portfolio that stands out"
+        }
+      }
+    },
+    "features": {
+      "heading": "Built for real work.",
+      "description": "Everything you need to go from idea to a file a jeweler can produce.",
+      "items": {
+        "learning": {
+          "title": "Step-by-step tutorials",
+          "description": "Learn at your own pace with clear, practical lessons."
+        },
+        "process": {
+          "title": "Real project workflows",
+          "description": "From concept to final production."
+        },
+        "knowledge": {
+          "title": "Industry knowledge",
+          "description": "Tools, materials and expert insights."
+        },
+        "access": {
+          "title": "Lifetime access",
+          "description": "Learn now, refer back anytime."
+        }
+      }
+    },
+    "community": {
+      "heading": "Join a global community",
+      "description": "Connect with creators, jewelers and brands from around the world. Share your work, get feedback and grow together in our private Discord, with members from NYC, LA, South Africa, France, Germany, Brazil, Korea and more.",
+      "cta": "Join the Community"
+    },
+    "testimonials": {
+      "heading": "In their own words.",
+      "items": {
+        "swerv": {
+          "quote": "If you’re looking for the ultimate 3D CAD course, this is it. It was a game changer for me.",
+          "author": "Swerv",
+          "location": "Australia"
+        },
+        "jessica": {
+          "quote": "I found a whole network of creators I never knew existed. I highly recommend it.",
+          "author": "Jessica",
+          "location": "USA"
+        },
+        "benji": {
+          "quote": "His lessons made it so easy to move from handmade to digital grillz.",
+          "author": "Benji",
+          "location": "USA"
+        }
+      }
+    },
+    "finalCta": {
+      "heading": "Ready to start learning?",
+      "subheading": "Take the next step in your journey.",
+      "cta": "Choose your course"
+    }
   },
   "AcademyCoursesPage": {
     "title": "Academy — Courses"
