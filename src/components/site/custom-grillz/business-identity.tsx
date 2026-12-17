@@ -27,9 +27,9 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
   }
 
   return (
-    <section className="bg-(--site-mist) py-16 sm:py-24">
+    <section className="bg-(--site-mist) py-16 sm:py-24" data-reveal-hero>
       <div className="mx-auto grid max-w-[980px] gap-10 px-6 sm:grid-cols-[1fr_1.3fr] lg:px-10">
-        <div className="flex flex-col justify-between rounded-3xl bg-(--site-navy) p-8 text-white">
+        <div className="fd flex flex-col justify-between rounded-3xl bg-(--site-navy) p-8 text-white">
           <span
             className="text-2xl font-black text-(--site-yellow) uppercase"
             style={{ fontFamily: "var(--font-site-display)" }}
@@ -49,7 +49,11 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="flex flex-col gap-6 rounded-3xl bg-white p-8">
+        <form
+          onSubmit={handleSubmit}
+          className="fd flex flex-col gap-6 rounded-3xl bg-white p-8"
+          style={{ transitionDelay: "100ms" }}
+        >
           <div>
             <h1
               className="text-3xl leading-[1.05] font-black text-(--site-navy) uppercase sm:text-4xl"
