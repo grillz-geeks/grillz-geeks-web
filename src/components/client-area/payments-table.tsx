@@ -91,7 +91,7 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
         </div>
       </div>
 
-      <div className="card p0">
+      <div className="card p0 table-scroll-card">
         <table className="gg-table">
           <thead>
             <tr>

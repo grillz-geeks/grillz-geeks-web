@@ -616,10 +616,70 @@
  .client-shell .searchpill { display: none; }
 }
 
-@media (max-width: 760px) { .client-shell.app-shell { flex-direction: column; height: auto; }
- .client-shell .sidebar { width: auto; }
- .client-shell .px-edge { height: 44px; }
- .client-shell .tile.navy .v { font-size: 34px; }
+.client-shell .sidebar-toggle { display: none; }
+
+/*
+ * Breakpoints desta folha de estilo (CSS literal portado do artefato +
+ * media queries nossas pra mobile): >1024px desktop (padrão), 761–1024px
+ * tablet (grids de 2 colunas), <=760px mobile (sidebar vira menu
+ * deslizante — ver `.sidebar-toggle`/`.sidebar-backdrop` abaixo — e grids
+ * colapsam pra 1 coluna). 760px é o breakpoint já usado no artefato
+ * original pro `.app-shell`/`.grid-2`/`.grid-4`.
+ */
+@media (max-width: 760px) {
+  .client-shell.app-shell { flex-direction: column; height: auto; }
+  .client-shell .px-edge { height: 44px; }
+  .client-shell .tile.navy .v { font-size: 34px; }
+
+  .client-shell .sidebar-toggle {
+    display: grid;
+    place-items: center;
+    position: fixed;
+    top: 10px;
+    left: 12px;
+    z-index: 50;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 11px;
+    background: var(--navy);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(12,34,102,.3);
+  }
+
+  .client-shell .sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background: rgba(12,34,102,.45);
+  }
+
+  .client-shell .sidebar {
+    position: fixed;
+    inset: 0 25% 0 0;
+    z-index: 35;
+    width: auto;
+    height: 100vh;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform .22s ease;
+    box-shadow: 0 0 40px rgba(12,34,102,.25);
+  }
+
+  .client-shell.nav-open .sidebar { transform: translateX(0); }
+
+  .client-shell .main { padding-top: 54px; }
+
+  .client-shell .topbar { flex-wrap: wrap; padding-left: 56px; }
+}
+
+@media (max-width: 420px) {
+  .client-shell .sidebar { inset: 0 15% 0 0; }
+}
+
+@media (max-width: 680px) {
+  .client-shell .table-scroll-card { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .client-shell .table-scroll-card .gg-table { min-width: 560px; }
 }
 
 
@@ -957,6 +1017,11 @@
 .client-shell .ggmodal-box { background: #fff; border-radius: 20px; padding: 24px; width: 520px; max-width: 100%; max-height: 90vh; overflow: auto; box-shadow: 0 30px 60px -20px rgba(12,34,102,.5); color: var(--navy); }
 
 .client-shell .ggmodal-box h3 { font-family: var(--f-display); font-size: 20px; letter-spacing: -.02em; margin: 0 0 4px; }
+
+@media (max-width: 560px) {
+  .client-shell .ggmodal { padding: 0; align-items: flex-end; }
+  .client-shell .ggmodal-box { width: 100%; max-width: 100%; max-height: 92vh; border-radius: 20px 20px 0 0; }
+}
 
 .client-shell .sim-tag { display: inline-block; font-family: var(--f-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; background: #f5e9c4; color: #6f5010; padding: 3px 9px; border-radius: 999px; }
 

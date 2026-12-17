@@ -1,7 +1,8 @@
 "use client";
 
-import { CreditCard, Folder, Plus } from "@phosphor-icons/react/dist/ssr";
+import { CreditCard, Folder, List, Plus, X } from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import { Mascot } from "@/components/platform/mascot";
 import { NavLink } from "@/components/platform/nav-link";
 import { PixelEdge } from "@/components/platform/pixel-edge";
@@ -23,6 +24,7 @@ const NAV_ITEMS = [
  */
 export function ClientAreaShell({ email, children }: { email: string; children: React.ReactNode }) {
   const pathname = usePathname();
+  const [navOpen, setNavOpen] = useState(false);
   // Ordena do href mais específico pro mais genérico antes de achar o
   // primeiro que bate — senão "/app/projects" (My projects) sempre
   // ganhava de "/app/projects/new" (New order), já que os dois começam
@@ -33,7 +35,17 @@ export function ClientAreaShell({ email, children }: { email: string; children: 
   const name = displayNameFromEmail(email);
 
   return (
-    <div className="client-shell app-shell" data-view="client">
+    <div className={`client-shell app-shell${navOpen ? " nav-open" : ""}`} data-view="client">
+      <button
+        type="button"
+        className="sidebar-toggle"
+        aria-label={navOpen ? "Close menu" : "Open menu"}
+        aria-expanded={navOpen}
+        onClick={() => setNavOpen((v) => !v)}
+      >
+        {navOpen ? <X size={22} /> : <List size={22} />}
+      </button>
+      {navOpen && <div className="sidebar-backdrop" onClick={() => setNavOpen(false)} />}
       <aside className="sidebar">
         <div className="sidebar-header">
           {/* eslint-disable-next-line @next/next/no-img-element -- precisa ser um <img class="logo"> de verdade pro CSS literal do artefato (.sidebar-header .logo) bater */}
@@ -44,7 +56,7 @@ export function ClientAreaShell({ email, children }: { email: string; children: 
           </div>
         </div>
 
-        <nav className="sidebar-nav">
+        <nav className="sidebar-nav" onClick={() => setNavOpen(false)}>
           {NAV_ITEMS.map((item) => (
             <NavLink key={item.href} href={item.href} icon={item.icon} active={item === activeItem} label={item.label} />
           ))}
