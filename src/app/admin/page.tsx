@@ -8,9 +8,9 @@ import { BentoTile } from "@/components/platform/bento-tile";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getBudgetRequests } from "@/lib/orders/data";
+import { getOrders } from "@/lib/orders/orders-data";
 import {
   getMockCollaboratorByEmail,
-  mockOrders,
   type MockOrder,
 } from "@/lib/mock/admin";
 
@@ -51,9 +51,10 @@ export default async function AdminDashboardPage() {
 
   const isEmployee = currentUser.role === "employee";
   const collaborator = isEmployee ? getMockCollaboratorByEmail(currentUser.email) : null;
+  const allOrders = await getOrders();
   const orders = isEmployee
-    ? mockOrders.filter((order) => order.collaboratorId === collaborator?.id)
-    : mockOrders;
+    ? allOrders.filter((order) => order.collaboratorId === collaborator?.id)
+    : allOrders;
   const firstName = (collaborator?.name ?? "Felipe").split(" ")[0];
 
   const inProduction = orders.filter(
@@ -117,7 +118,7 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      <TeamWorkloadSection orders={mockOrders} />
+      <TeamWorkloadSection orders={allOrders} />
     </>
   );
 }

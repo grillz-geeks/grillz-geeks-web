@@ -10,7 +10,8 @@ import { PriorityBadge } from "@/components/admin/priority-badge";
 import { SegmentBadge } from "@/components/admin/segment-badge";
 import { OrderWorkspace, type Viewer } from "@/components/admin/order-workspace";
 import { getCurrentUser } from "@/lib/auth/current-user";
-import { getMockCollaboratorByEmail, getMockOrder, mockClients, mockOrders } from "@/lib/mock/admin";
+import { getMockCollaboratorByEmail, mockClients, mockOrders } from "@/lib/mock/admin";
+import { getOrder } from "@/lib/orders/orders-data";
 
 export function generateStaticParams() {
   return mockOrders.map((order) => ({ id: order.id }));
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const order = getMockOrder(id);
+  const order = await getOrder(id);
   return { title: order ? `Order ${order.orderNumber}` : "Order" };
 }
 
@@ -41,7 +42,7 @@ export default async function OrderDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const order = getMockOrder(id);
+  const order = await getOrder(id);
 
   if (!order) {
     notFound();
@@ -68,7 +69,7 @@ export default async function OrderDetailPage({
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginTop: 4 }}>
           <p className="muted">{order.client}</p>
-          <OrderActionsMenu />
+          <OrderActionsMenu orderId={order.id} stage={order.stage} />
         </div>
       </div>
 
