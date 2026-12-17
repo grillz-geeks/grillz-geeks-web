@@ -21,7 +21,8 @@
       "businessLabel": "Business",
       "courseSupportLabel": "Course support",
       "copyright": "© {year} Grillz Geeks. All rights reserved.",
-      "stayIced": "Stay iced!"
+      "stayIced": "Stay iced!",
+      "partnershipFaq": "Partnership FAQ"
     }
   },
   "HomePage": {
@@ -73,38 +74,177 @@
       "cta": "Start a project"
     }
   },
-  "ServicesB2BPage": {
-    "title": "Services — B2B"
-  },
-  "ServicesB2BCadPage": {
-    "title": "Services — B2B — CAD Design"
-  },
-  "ServicesB2BCasesPage": {
-    "title": "Services — B2B — Case Portfolio"
-  },
-  "ServicesB2BHowItWorksPage": {
-    "title": "Services — B2B — How It Works"
-  },
-  "ServicesB2BContactPage": {
-    "title": "Services — B2B — Contact"
-  },
-  "ServicesB2CPage": {
-    "title": "Services — B2C"
-  },
   "ServicesFaqPage": {
-    "title": "FAQ"
+    "title": "Partnership FAQ",
+    "hero": {
+      "line1": "Before we",
+      "line2": "start together.",
+      "intro": "Conditions and exceptions for recurring CAD partnerships. Contact our team to discuss your requirements.",
+      "cta": "Request a partnership proposal"
+    },
+    "questions": {
+      "minVolume": {
+        "question": "Is there a minimum volume?",
+        "answer": "The partnership is designed for recurring work. There is no universal minimum published here: share your estimate so the team can assess the fit. Smaller or seasonal volumes can use the single-order route."
+      },
+      "styles": {
+        "question": "Which styles are covered?",
+        "answer": "Everyday styles can be included in the agreed scope. Highly complex sculpture, unusual materials or complex stone settings need individual assessment; send references before committing a deadline to your client."
+      },
+      "timeline": {
+        "question": "How long will a project take?",
+        "answer": "The proposal confirms the schedule for your complexity and cadence. Some standard partner work may be completed in 1–3 business days, but this is not a guaranteed turnaround. Special projects or incomplete models may take longer."
+      },
+      "revisions": {
+        "question": "How do revisions work?",
+        "answer": "The number and type of revisions are defined in your proposal. Changes to the approved brief, new tooth selections or additional variants may be treated as extra work and quoted before proceeding."
+      },
+      "deliverables": {
+        "question": "Which files will I receive?",
+        "answer": "CAD files, renders and stone maps depend on your agreed deliverables. Confirm the formats required by your printer, caster or setter before work begins. Physical production is not included."
+      },
+      "tracking": {
+        "question": "How do I follow the work?",
+        "answer": "Use the agreed project channel to follow status. Delivery reports identify the completed work and tooth count; weekly reporting and your sending cadence are confirmed in the proposal."
+      },
+      "pricing": {
+        "question": "How is the price calculated?",
+        "answer": "The agreed rate reflects your volume, design mix and services. Your proposal also defines how gaps, bars and extras are counted. The configurator’s single-order estimate is not a partner rate, and no margin gain is guaranteed."
+      },
+      "start": {
+        "question": "When can the partnership start?",
+        "answer": "After you approve the proposal, the team confirms capacity, the first sending date and the required models. The initial reply target is 1 business day; it is not an automatic start date."
+      }
+    }
   },
   "WorksPage": {
-    "title": "Works"
+    "title": "Works",
+    "eyebrow": "Works / Cases",
+    "headline": "A showcase of custom designs created for clients around the world",
+    "comingSoon": {
+      "label": "Case studies coming soon",
+      "description": "We are preparing authorized client cases to showcase here. Check back soon."
+    }
   },
   "WorkDetailPage": {
     "title": "Case"
   },
   "CustomGrillzPage": {
-    "title": "Custom Grillz"
+    "title": "Custom Grillz",
+    "identity": {
+      "visualCaption": "GRILLZ GEEKS® · CAD DESIGN STUDIO",
+      "title1": "Let's get to know",
+      "title2": "your business.",
+      "lead": "We use this to save your progress and send your proposal.",
+      "partnerLabel": "Already a partner?",
+      "partnerNote": "Your fixed price per piece only applies when you're signed in.",
+      "signIn": "Sign in",
+      "companyLabel": "Company name",
+      "contactLabel": "Contact name",
+      "emailLabel": "Work email",
+      "emailHelp": "Use the email linked to your account or partner agreement.",
+      "privacyNote": "We only use this to handle your order.",
+      "continueCta": "Continue",
+      "applyCta": "Not a partner yet? Apply for wholesale terms"
+    }
   },
   "AcademyPage": {
-    "title": "Academy"
+    "title": "Academy",
+    "hero": {
+      "eyebrow": "Academy",
+      "headline": "Learn the art and technique of Grillz Geeks",
+      "description": "The ultimate online space for creators, jewelers and brands. Step-by-step courses, real project workflows and insider knowledge, from concept to final piece.",
+      "cta": "Explore courses"
+    },
+    "courses": {
+      "heading": "Choose your course.",
+      "viewCourse": "View course",
+      "ultimateCad": {
+        "platform": "Desktop · ZBrush + Rhino",
+        "title": "Ultimate CAD Grillz Course",
+        "lessons": "26 lessons · from scratch to perfect fit",
+        "modules": "6 modules · basics to iced-outs",
+        "community": "Private Discord included"
+      },
+      "ipad": {
+        "platform": "iPad",
+        "title": "Grillz design on iPad",
+        "comingSoon": "Coming soon"
+      }
+    },
+    "outcomes": {
+      "heading": "What you’ll be able to create",
+      "items": {
+        "designs": {
+          "title": "Custom designs",
+          "description": "From sketches to 3D models"
+        },
+        "files": {
+          "title": "Production-ready files",
+          "description": "For real-world manufacturing"
+        },
+        "styles": {
+          "title": "Unique styles",
+          "description": "Develop your own aesthetic"
+        },
+        "results": {
+          "title": "Professional results",
+          "description": "Build a portfolio that stands out"
+        }
+      }
+    },
+    "features": {
+      "heading": "Built for real work.",
+      "description": "Everything you need to go from idea to a file a jeweler can produce.",
+      "items": {
+        "learning": {
+          "title": "Step-by-step tutorials",
+          "description": "Learn at your own pace with clear, practical lessons."
+        },
+        "process": {
+          "title": "Real project workflows",
+          "description": "From concept to final production."
+        },
+        "knowledge": {
+          "title": "Industry knowledge",
+          "description": "Tools, materials and expert insights."
+        },
+        "access": {
+          "title": "Lifetime access",
+          "description": "Learn now, refer back anytime."
+        }
+      }
+    },
+    "community": {
+      "heading": "Join a global community",
+      "description": "Connect with creators, jewelers and brands from around the world. Share your work, get feedback and grow together in our private Discord, with members from NYC, LA, South Africa, France, Germany, Brazil, Korea and more.",
+      "cta": "Join the Community"
+    },
+    "testimonials": {
+      "heading": "In their own words.",
+      "items": {
+        "swerv": {
+          "quote": "If you’re looking for the ultimate 3D CAD course, this is it. It was a game changer for me.",
+          "author": "Swerv",
+          "location": "Australia"
+        },
+        "jessica": {
+          "quote": "I found a whole network of creators I never knew existed. I highly recommend it.",
+          "author": "Jessica",
+          "location": "USA"
+        },
+        "benji": {
+          "quote": "His lessons made it so easy to move from handmade to digital grillz.",
+          "author": "Benji",
+          "location": "USA"
+        }
+      }
+    },
+    "finalCta": {
+      "heading": "Ready to start learning?",
+      "subheading": "Take the next step in your journey.",
+      "cta": "Choose your course"
+    }
   },
   "AcademyCoursesPage": {
     "title": "Academy — Courses"
@@ -140,10 +280,159 @@
     "title": "Design Your Client's Grillz"
   },
   "AboutPage": {
-    "title": "About"
+    "title": "About",
+    "hero": {
+      "line1": "Specialists in",
+      "line2": "digital grillz design",
+      "intro": "We combine creative expertise, industry experience and the latest technology to help brands and individuals bring their grillz ideas to life worldwide."
+    },
+    "services": {
+      "eyebrow": "Our Services",
+      "items": {
+        "render": {
+          "category": "CAD design · Render 01",
+          "title": "Pure form, precise curves."
+        },
+        "model": {
+          "category": "CAD design · Model 02",
+          "title": "Digital craft, built to fit."
+        },
+        "gems": {
+          "category": "Gems map · Detail 03",
+          "title": "Every stone, mapped precisely."
+        },
+        "concept": {
+          "category": "Concept · Sketch 04",
+          "title": "First lines, ideas take shape."
+        },
+        "studio": {
+          "category": "Studio · Process 05",
+          "title": "Made with care, behind the design."
+        },
+        "culture": {
+          "category": "Culture · Street 06",
+          "title": "Beyond jewelry, a personal statement."
+        }
+      }
+    },
+    "story": {
+      "heading": "Our story",
+      "paragraph": "Grillz Geeks was founded by Eduardo Corrêa, a jewelry designer and 3D artist with a deep passion for digital design and street culture. What started as a personal interest quickly grew into a global service, helping artists, brands and individuals create custom grillz with precision and style."
+    },
+    "founder": {
+      "name": "Eduardo Corrêa",
+      "role": "Founder & Lead Designer",
+      "bio": "With years of experience in 3D design and a global vision for the culture, Eduardo leads Grillz Geeks with a mission to make custom grillz design accessible to everyone, everywhere in the world.",
+      "quote": "Grillz are more than jewelry. They’re a form of self-expression, creativity and culture, and we’re here to bring that to the world.",
+      "quoteAuthor": "Eduardo Corrêa"
+    },
+    "cta": {
+      "heading": "Let’s build together",
+      "subheading": "Ready to start your own project? Join hundreds of clients worldwide.",
+      "ctaLabel": "Start a project"
+    }
   },
   "ContactPage": {
-    "title": "Contact"
+    "title": "Contact",
+    "hero": {
+      "line1": "Let’s talk.",
+      "intro": "Tell us how many teeth you deliver each month, what you need designed and how often you want to send. We’ll use your answers to prepare a proposal.",
+      "salesTeamLabel": "Sales team",
+      "salesTeamEmail": "sales@grillzgeeks.com",
+      "salesTeamReply": "Reply target: 1 business day"
+    },
+    "about": {
+      "sectionLabel": "01 — What is it about?",
+      "options": {
+        "wholesale": {
+          "title": "Wholesale",
+          "description": "Makers, jewelers & brands · recurring volume"
+        },
+        "retail": {
+          "title": "Retail",
+          "description": "Personal projects · occasional orders"
+        },
+        "academy": {
+          "title": "Academy & courses",
+          "description": "Enrolment, access and certificates"
+        },
+        "other": {
+          "title": "Something else",
+          "description": "Press, partnerships, collabs"
+        }
+      }
+    },
+    "aboutYou": {
+      "sectionLabel": "02 — About you",
+      "name": "Name",
+      "email": "Email",
+      "company": "Company",
+      "whatsapp": "WhatsApp number",
+      "website": "Website or Instagram",
+      "optional": "Optional"
+    },
+    "volume": {
+      "sectionLabel": "03 — Your volume",
+      "teethQuestion": "How many teeth do you deliver a month? A rough number is fine.",
+      "teethUnit": "teeth / month",
+      "teethOptions": {
+        "under120": "Under 120",
+        "r120to149": "120–149",
+        "r150to249": "150–249",
+        "r250to349": "250–349",
+        "r350to499": "350–499",
+        "r500plus": "500+",
+        "notSure": "Not sure yet"
+      },
+      "frequencyQuestion": "How often do you want to send?",
+      "frequencyOptions": {
+        "weekly": "Weekly",
+        "biweekly": "Every 2 weeks"
+      }
+    },
+    "work": {
+      "sectionLabel": "04 — Your work",
+      "deliverablesQuestion": "What do you need back from us?",
+      "deliverablesOptions": {
+        "cad": "CAD",
+        "renders": "Renders",
+        "stoneMap": "Stone map",
+        "notSure": "Not sure yet"
+      },
+      "stylesQuestion": "Styles you sell most",
+      "stylesOptions": {
+        "plainOpenFace": "Plain caps & open face",
+        "barsGapFillers": "Bars & gap fillers",
+        "letteringLogos": "Lettering & logos",
+        "icedOut": "Iced-out",
+        "bezelsSettings": "Bezels & settings",
+        "inlays": "Inlays",
+        "sculpture3d": "3D sculpture",
+        "mosaicFancyGems": "Mosaic / fancy gems"
+      },
+      "captureQuestion": "How do you capture teeth?",
+      "captureOptions": {
+        "intraoralScan": "Intraoral scan",
+        "scannedMolds": "Scanned molds"
+      },
+      "designTodayQuestion": "How do you design today?",
+      "designTodayOptions": {
+        "inHouse": "In-house designer",
+        "freelancer": "Freelancer",
+        "anotherStudio": "Another studio",
+        "byHand": "By hand (handwax)",
+        "justStarting": "Just starting"
+      }
+    },
+    "message": {
+      "sectionLabel": "05 — Message",
+      "label": "Anything else?",
+      "helper": "Current turnaround, deadlines or software you use",
+      "uploadLabel": "Upload your order list",
+      "uploadHelper": "Screenshot, photo or PDF · optional, up to 3 files",
+      "agreement": "I agree that GG uses this information to reply to me.",
+      "submit": "Request a partnership proposal"
+    }
   },
   "Auth": {
     "notConfiguredTitle": "Login not available yet",

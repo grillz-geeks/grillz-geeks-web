@@ -21,7 +21,8 @@
       "businessLabel": "Comercial",
       "courseSupportLabel": "Suporte do curso",
       "copyright": "© {year} Grillz Geeks. Todos os direitos reservados.",
-      "stayIced": "Stay iced!"
+      "stayIced": "Stay iced!",
+      "partnershipFaq": "FAQ de parceria"
     }
   },
   "HomePage": {
@@ -73,38 +74,177 @@
       "cta": "Comece um projeto"
     }
   },
-  "ServicesB2BPage": {
-    "title": "Serviços — Empresas e Marcas (B2B)"
-  },
-  "ServicesB2BCadPage": {
-    "title": "Serviços — B2B — Design CAD"
-  },
-  "ServicesB2BCasesPage": {
-    "title": "Serviços — B2B — Portfólio de Cases"
-  },
-  "ServicesB2BHowItWorksPage": {
-    "title": "Serviços — B2B — Como Funciona"
-  },
-  "ServicesB2BContactPage": {
-    "title": "Serviços — B2B — Fale com a Gente"
-  },
-  "ServicesB2CPage": {
-    "title": "Serviços — Pessoas Físicas (B2C)"
-  },
   "ServicesFaqPage": {
-    "title": "Perguntas Frequentes"
+    "title": "FAQ de parceria",
+    "hero": {
+      "line1": "Antes de",
+      "line2": "começarmos juntos.",
+      "intro": "Condições e exceções para parcerias recorrentes de CAD. Fale com nosso time para discutir suas necessidades.",
+      "cta": "Pedir uma proposta de parceria"
+    },
+    "questions": {
+      "minVolume": {
+        "question": "Existe um volume mínimo?",
+        "answer": "A parceria é pensada para trabalho recorrente. Não há um mínimo universal publicado aqui: compartilhe sua estimativa para que o time avalie o encaixe. Volumes menores ou sazonais podem usar o fluxo de pedido avulso."
+      },
+      "styles": {
+        "question": "Quais estilos são cobertos?",
+        "answer": "Estilos do dia a dia podem entrar no escopo combinado. Esculturas muito complexas, materiais incomuns ou cravações elaboradas precisam de avaliação individual; envie referências antes de assumir um prazo com seu cliente."
+      },
+      "timeline": {
+        "question": "Quanto tempo leva um projeto?",
+        "answer": "A proposta confirma o prazo para sua complexidade e cadência. Alguns trabalhos padrão de parceiros podem ser concluídos em 1 a 3 dias úteis, mas isso não é um prazo garantido. Projetos especiais ou modelos incompletos podem levar mais tempo."
+      },
+      "revisions": {
+        "question": "Como funcionam as revisões?",
+        "answer": "O número e o tipo de revisões são definidos na sua proposta. Mudanças no briefing aprovado, novas seleções de dentes ou variantes adicionais podem ser tratadas como trabalho extra e orçadas antes de prosseguir."
+      },
+      "deliverables": {
+        "question": "Quais arquivos eu recebo?",
+        "answer": "Arquivos CAD, renders e mapas de pedras dependem dos entregáveis combinados. Confirme os formatos exigidos pela sua impressora, fundição ou cravador antes de começar o trabalho. Produção física não está incluída."
+      },
+      "tracking": {
+        "question": "Como acompanho o trabalho?",
+        "answer": "Use o canal de projeto combinado para acompanhar o status. Relatórios de entrega identificam o trabalho concluído e a contagem de dentes; o relatório semanal e sua cadência de envio são confirmados na proposta."
+      },
+      "pricing": {
+        "question": "Como o preço é calculado?",
+        "answer": "A taxa combinada reflete seu volume, mix de design e serviços. Sua proposta também define como gaps, barras e extras são contados. A estimativa de pedido avulso do configurador não é uma taxa de parceiro, e nenhum ganho de margem é garantido."
+      },
+      "start": {
+        "question": "Quando a parceria pode começar?",
+        "answer": "Depois que você aprova a proposta, o time confirma capacidade, a primeira data de envio e os modelos necessários. O prazo inicial de resposta é de 1 dia útil; isso não é uma data de início automática."
+      }
+    }
   },
   "WorksPage": {
-    "title": "Portfólio"
+    "title": "Works",
+    "eyebrow": "Works / Cases",
+    "headline": "Uma vitrine de designs personalizados criados para clientes ao redor do mundo",
+    "comingSoon": {
+      "label": "Cases em breve",
+      "description": "Estamos preparando os cases de clientes autorizados para mostrar aqui. Volte em breve."
+    }
   },
   "WorkDetailPage": {
     "title": "Case"
   },
   "CustomGrillzPage": {
-    "title": "Custom Grillz"
+    "title": "Custom Grillz",
+    "identity": {
+      "visualCaption": "GRILLZ GEEKS® · ESTÚDIO DE DESIGN CAD",
+      "title1": "Vamos conhecer",
+      "title2": "o seu negócio.",
+      "lead": "Usamos isso pra salvar seu progresso e enviar sua proposta.",
+      "partnerLabel": "Já é parceiro?",
+      "partnerNote": "Seu preço fixo por peça só se aplica quando você está logado.",
+      "signIn": "Entrar",
+      "companyLabel": "Nome da empresa",
+      "contactLabel": "Nome do contato",
+      "emailLabel": "E-mail profissional",
+      "emailHelp": "Use o e-mail ligado à sua conta ou ao seu acordo de parceria.",
+      "privacyNote": "Só usamos isso pra cuidar do seu pedido.",
+      "continueCta": "Continuar",
+      "applyCta": "Ainda não é parceiro? Peça condições de atacado"
+    }
   },
   "AcademyPage": {
-    "title": "Academy"
+    "title": "Academy",
+    "hero": {
+      "eyebrow": "Academy",
+      "headline": "Aprenda a arte e a técnica da Grillz Geeks",
+      "description": "O espaço online definitivo para criadores, joalheiros e marcas. Cursos passo a passo, fluxos de projetos reais e conhecimento de bastidores, do conceito até a peça final.",
+      "cta": "Ver cursos"
+    },
+    "courses": {
+      "heading": "Escolha seu curso.",
+      "viewCourse": "Ver curso",
+      "ultimateCad": {
+        "platform": "Desktop · ZBrush + Rhino",
+        "title": "Ultimate CAD Grillz Course",
+        "lessons": "26 aulas · do zero ao encaixe perfeito",
+        "modules": "6 módulos · do básico ao iced-out",
+        "community": "Discord privado incluso"
+      },
+      "ipad": {
+        "platform": "iPad",
+        "title": "Design de grillz no iPad",
+        "comingSoon": "Em breve"
+      }
+    },
+    "outcomes": {
+      "heading": "O que você vai conseguir criar",
+      "items": {
+        "designs": {
+          "title": "Designs personalizados",
+          "description": "De esboços a modelos 3D"
+        },
+        "files": {
+          "title": "Arquivos prontos pra produção",
+          "description": "Para fabricação de verdade"
+        },
+        "styles": {
+          "title": "Estilos únicos",
+          "description": "Desenvolva sua própria estética"
+        },
+        "results": {
+          "title": "Resultados profissionais",
+          "description": "Construa um portfólio de destaque"
+        }
+      }
+    },
+    "features": {
+      "heading": "Feito pro trabalho real.",
+      "description": "Tudo que você precisa pra ir da ideia a um arquivo que um joalheiro consegue produzir.",
+      "items": {
+        "learning": {
+          "title": "Aulas passo a passo",
+          "description": "Aprenda no seu ritmo com lições claras e práticas."
+        },
+        "process": {
+          "title": "Fluxos de projeto reais",
+          "description": "Do conceito até a produção final."
+        },
+        "knowledge": {
+          "title": "Conhecimento do setor",
+          "description": "Ferramentas, materiais e dicas de especialistas."
+        },
+        "access": {
+          "title": "Acesso vitalício",
+          "description": "Aprenda agora, revise quando quiser."
+        }
+      }
+    },
+    "community": {
+      "heading": "Entre numa comunidade global",
+      "description": "Conecte-se com criadores, joalheiros e marcas do mundo todo. Compartilhe seu trabalho, receba feedback e cresça junto no nosso Discord privado, com membros de Nova York, Los Angeles, África do Sul, França, Alemanha, Brasil, Coreia e muito mais.",
+      "cta": "Entrar na comunidade"
+    },
+    "testimonials": {
+      "heading": "Nas palavras deles.",
+      "items": {
+        "swerv": {
+          "quote": "Se você procura o curso definitivo de CAD 3D, é esse. Mudou o jogo pra mim.",
+          "author": "Swerv",
+          "location": "Austrália"
+        },
+        "jessica": {
+          "quote": "Encontrei uma rede inteira de criadores que eu nem sabia que existia. Recomendo muito.",
+          "author": "Jessica",
+          "location": "EUA"
+        },
+        "benji": {
+          "quote": "As aulas dele deixaram super fácil migrar do feito à mão pro grillz digital.",
+          "author": "Benji",
+          "location": "EUA"
+        }
+      }
+    },
+    "finalCta": {
+      "heading": "Pronto pra começar a aprender?",
+      "subheading": "Dê o próximo passo na sua jornada.",
+      "cta": "Escolha seu curso"
+    }
   },
   "AcademyCoursesPage": {
     "title": "Academy — Cursos"
@@ -140,10 +280,159 @@
     "title": "Monte o Grillz do Seu Cliente"
   },
   "AboutPage": {
-    "title": "Sobre"
+    "title": "Sobre",
+    "hero": {
+      "line1": "Especialistas em",
+      "line2": "design digital de grillz",
+      "intro": "Combinamos expertise criativa, experiência no setor e a tecnologia mais recente para ajudar marcas e pessoas a transformar ideias de grillz em realidade, em qualquer lugar do mundo."
+    },
+    "services": {
+      "eyebrow": "Nossos serviços",
+      "items": {
+        "render": {
+          "category": "Design CAD · Render 01",
+          "title": "Forma pura, curvas precisas."
+        },
+        "model": {
+          "category": "Design CAD · Modelo 02",
+          "title": "Artesanato digital, feito sob medida."
+        },
+        "gems": {
+          "category": "Mapa de pedras · Detalhe 03",
+          "title": "Cada pedra, mapeada com precisão."
+        },
+        "concept": {
+          "category": "Conceito · Esboço 04",
+          "title": "Primeiros traços, ideias ganhando forma."
+        },
+        "studio": {
+          "category": "Estúdio · Processo 05",
+          "title": "Feito com cuidado, nos bastidores do design."
+        },
+        "culture": {
+          "category": "Cultura · Street 06",
+          "title": "Além da joia, uma declaração pessoal."
+        }
+      }
+    },
+    "story": {
+      "heading": "Nossa história",
+      "paragraph": "A Grillz Geeks foi fundada por Eduardo Corrêa, designer de joias e artista 3D com grande paixão por design digital e cultura de rua. O que começou como um interesse pessoal rapidamente virou um serviço global, ajudando artistas, marcas e pessoas a criar grillz personalizados com precisão e estilo."
+    },
+    "founder": {
+      "name": "Eduardo Corrêa",
+      "role": "Fundador e Designer-chefe",
+      "bio": "Com anos de experiência em design 3D e uma visão global da cultura, Eduardo lidera a Grillz Geeks com a missão de tornar o design de grillz personalizados acessível para todos, em qualquer lugar do mundo.",
+      "quote": "Grillz são mais do que joias. São uma forma de autoexpressão, criatividade e cultura, e estamos aqui para levar isso ao mundo.",
+      "quoteAuthor": "Eduardo Corrêa"
+    },
+    "cta": {
+      "heading": "Vamos construir juntos",
+      "subheading": "Pronto para começar seu projeto? Junte-se a centenas de clientes ao redor do mundo.",
+      "ctaLabel": "Começar um projeto"
+    }
   },
   "ContactPage": {
-    "title": "Contato"
+    "title": "Contato",
+    "hero": {
+      "line1": "Vamos conversar.",
+      "intro": "Conte quantos dentes você entrega por mês, o que precisa que a gente desenhe e com que frequência quer enviar. Vamos usar suas respostas pra preparar uma proposta.",
+      "salesTeamLabel": "Time comercial",
+      "salesTeamEmail": "sales@grillzgeeks.com",
+      "salesTeamReply": "Prazo de resposta: 1 dia útil"
+    },
+    "about": {
+      "sectionLabel": "01 — Sobre o que é?",
+      "options": {
+        "wholesale": {
+          "title": "Atacado",
+          "description": "Makers, joalherias e marcas · volume recorrente"
+        },
+        "retail": {
+          "title": "Varejo",
+          "description": "Projetos pessoais · pedidos ocasionais"
+        },
+        "academy": {
+          "title": "Academy e cursos",
+          "description": "Matrícula, acesso e certificados"
+        },
+        "other": {
+          "title": "Outro assunto",
+          "description": "Imprensa, parcerias, colaborações"
+        }
+      }
+    },
+    "aboutYou": {
+      "sectionLabel": "02 — Sobre você",
+      "name": "Nome",
+      "email": "E-mail",
+      "company": "Empresa",
+      "whatsapp": "Número de WhatsApp",
+      "website": "Site ou Instagram",
+      "optional": "Opcional"
+    },
+    "volume": {
+      "sectionLabel": "03 — Seu volume",
+      "teethQuestion": "Quantos dentes você entrega por mês? Um número aproximado já ajuda.",
+      "teethUnit": "dentes / mês",
+      "teethOptions": {
+        "under120": "Até 120",
+        "r120to149": "120–149",
+        "r150to249": "150–249",
+        "r250to349": "250–349",
+        "r350to499": "350–499",
+        "r500plus": "500+",
+        "notSure": "Ainda não sei"
+      },
+      "frequencyQuestion": "Com que frequência você quer enviar?",
+      "frequencyOptions": {
+        "weekly": "Semanalmente",
+        "biweekly": "A cada 2 semanas"
+      }
+    },
+    "work": {
+      "sectionLabel": "04 — Seu trabalho",
+      "deliverablesQuestion": "O que você precisa que a gente entregue?",
+      "deliverablesOptions": {
+        "cad": "CAD",
+        "renders": "Renders",
+        "stoneMap": "Mapa de pedras",
+        "notSure": "Ainda não sei"
+      },
+      "stylesQuestion": "Estilos que você mais vende",
+      "stylesOptions": {
+        "plainOpenFace": "Capas lisas e open face",
+        "barsGapFillers": "Barras e preenchedores de gap",
+        "letteringLogos": "Letras e logos",
+        "icedOut": "Iced-out",
+        "bezelsSettings": "Bezéis e cravações",
+        "inlays": "Inlays",
+        "sculpture3d": "Escultura 3D",
+        "mosaicFancyGems": "Mosaico / pedras especiais"
+      },
+      "captureQuestion": "Como você capta os dentes?",
+      "captureOptions": {
+        "intraoralScan": "Scanner intraoral",
+        "scannedMolds": "Moldes escaneados"
+      },
+      "designTodayQuestion": "Como você projeta hoje?",
+      "designTodayOptions": {
+        "inHouse": "Designer interno",
+        "freelancer": "Freelancer",
+        "anotherStudio": "Outro estúdio",
+        "byHand": "À mão (handwax)",
+        "justStarting": "Estou começando agora"
+      }
+    },
+    "message": {
+      "sectionLabel": "05 — Mensagem",
+      "label": "Mais alguma coisa?",
+      "helper": "Prazo atual, deadlines ou software que você usa",
+      "uploadLabel": "Envie sua lista de pedidos",
+      "uploadHelper": "Print, foto ou PDF · opcional, até 3 arquivos",
+      "agreement": "Concordo que a GG use essas informações pra me responder.",
+      "submit": "Pedir uma proposta de parceria"
+    }
   },
   "Auth": {
     "notConfiguredTitle": "Login ainda não disponível",
