@@ -28,6 +28,11 @@ export function RegisterForm() {
       return;
     }
 
+    if (result?.error === "passwordTooShort") {
+      setError(t("Register.passwordTooShort"));
+      return;
+    }
+
     if (result?.error) {
       setError(result.error || t("genericError"));
       return;

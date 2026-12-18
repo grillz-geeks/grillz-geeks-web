@@ -1,11 +1,13 @@
 "use client";
 
 import { CheckCircle, CreditCard } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { PaymentStatusBadge } from "@/components/client-area/payment-status-badge";
 import { GgModal } from "@/components/platform/gg-modal";
 import { useGgToast } from "@/components/platform/gg-toast";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
+import { payOrder } from "@/lib/orders/orders-actions";
 import type { MockPayment } from "@/lib/mock/payments";
 
 function formatCurrency(amount: number) {
@@ -47,6 +49,8 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
   const [payments, setPayments] = useState(initialPayments);
   const [payingId, setPayingId] = useState<string | null>(null);
   const [method, setMethod] = useState<PayMethod>("pix");
+  const [pending, startTransition] = useTransition();
+  const router = useRouter();
   const { toast, toastNode } = useGgToast();
 
   const totalDue = payments
@@ -60,15 +64,20 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
 
   function confirmPayment() {
     if (!payingId) return;
+    const orderId = payingId;
     setPayments((prev) =>
       prev.map((p) =>
-        p.id === payingId
+        p.id === orderId
           ? { ...p, status: "paid" as const, paidAt: new Date().toISOString().slice(0, 10) }
           : p,
       ),
     );
     setPayingId(null);
     toast("Payment confirmed (simulated).");
+    startTransition(async () => {
+      await payOrder(orderId);
+      router.refresh();
+    });
   }
 
   return (
@@ -221,7 +230,7 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
             <button type="button" className="btn btn-outline" onClick={() => setPayingId(null)}>
               Cancel
             </button>
-            <button type="button" className="btn btn-default" onClick={confirmPayment}>
+            <button type="button" className="btn btn-default" disabled={pending} onClick={confirmPayment}>
               {method === "pix" ? "I paid — confirm" : `Pay ${formatCurrency(payingPayment.amount)}`}
             </button>
           </div>

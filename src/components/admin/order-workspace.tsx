@@ -1,8 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { Badge } from "@/components/platform/badge";
 import { getMockCollaborator, SEED_PENDING_ACCEPT_IDS, type MockOrder } from "@/lib/mock/admin";
+import { assignOrderCollaborator } from "@/lib/orders/orders-actions";
 import { seedDesign, type DesignPin } from "@/lib/mock/design-review";
 import { seedActivity, type ActivityEntry } from "@/lib/mock/order-activity";
 import { measurementProfilesFor } from "@/lib/mock/measurements";
@@ -33,6 +35,8 @@ const DECLINE_REASONS = ["Over capacity right now", "Not my specialty", "Deadlin
  */
 export function OrderWorkspace({ order, client, viewer }: { order: MockOrder; client: MockClient | null; viewer: Viewer }) {
   const { toast, toastNode } = useGgToast();
+  const router = useRouter();
+  const [, startTransition] = useTransition();
 
   const isCollaboratorViewer = viewer.role === "employee";
   const myCollaboratorId = viewer.role === "employee" ? viewer.collaboratorId : null;
@@ -93,6 +97,12 @@ export function OrderWorkspace({ order, client, viewer }: { order: MockOrder; cl
             log("assign", `Assigned to ${collaborator?.name ?? collaboratorId} · waiting for acceptance`);
             toast(`Assigned to ${collaborator?.name ?? ""}. They need to accept it.`);
           }
+          // "test-order" é o pedido fictício (sem linha real no banco) — não grava.
+          if (order.id === "test-order") return;
+          startTransition(async () => {
+            const result = await assignOrderCollaborator(order.id, collaboratorId, percentage);
+            if (result.ok) router.refresh();
+          });
         }}
       />
 

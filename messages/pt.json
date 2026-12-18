@@ -12,17 +12,31 @@
     "footer": {
       "tagline": "Design CAD para marcas de grillz, joalherias e criadores do mundo todo.",
       "studioHeading": "Studio",
-      "forCompanies": "Para empresas e marcas",
       "orderGrillz": "Encomende seu Grillz",
       "works": "Portfólio",
       "about": "Sobre",
+      "academyHeading": "Academy",
+      "academyCourse": "Curso",
+      "academyCommunity": "Comunidade (Discord)",
+      "academyEnroll": "Matricule-se",
       "supportHeading": "Suporte",
       "contact": "Contato",
       "businessLabel": "Comercial",
       "courseSupportLabel": "Suporte do curso",
       "copyright": "© {year} Grillz Geeks. Todos os direitos reservados.",
-      "stayIced": "Stay iced!",
-      "partnershipFaq": "FAQ de parceria"
+      "partnershipFaq": "FAQ de parceria",
+      "instagramLabel": "Instagram da Grillz Geeks",
+      "discordLabel": "Discord da Grillz Geeks",
+      "madeBy": "Feito por"
+    },
+    "homeLoader": {
+      "skip": "PULAR ⏎",
+      "loading": "CARREGANDO",
+      "srStatus": "Loading"
+    },
+    "academyLoader": {
+      "word": "ACADEMY",
+      "loading": "Carregando"
     }
   },
   "HomePage": {
@@ -43,7 +57,6 @@
     "brandSplit": {
       "heading": "Design para marcas, em qualquer escala",
       "subheading": "Seja sua empresa produzindo coleções o ano todo ou precisando de uma leva sazonal, temos um modelo que cabe no seu volume.",
-      "cardsImageAlt": "Render CAD de grillz com diamantes sobre modelo dentário, arcada superior e inferior",
       "wholesale": {
         "eyebrow": "Para sua empresa",
         "title": "Parceiros atacado",
@@ -67,6 +80,60 @@
       "line2": "Desenvolva sua técnica.",
       "description": "Aprenda o processo e as técnicas da Grillz Geeks.",
       "cta": "Conheça os cursos"
+    },
+    "creationProcess": {
+      "heading": "Uma ideia. Cada etapa visível.",
+      "steps": {
+        "sketch": {
+          "title": "Tudo começa com um esboço.",
+          "description": "O briefing vira esboço: formas, pedras e proporções definidas antes de qualquer arquivo."
+        },
+        "scan": {
+          "title": "A arcada dentária vira dado.",
+          "description": "Uma moldagem ou scan 3D captura a boca do cliente. A peça inteira é construída em cima dela."
+        },
+        "model": {
+          "title": "A ideia toma forma.",
+          "description": "Modelado dente a dente sobre a arcada real: encaixe, espessura e cada cravação de pedra."
+        },
+        "gems": {
+          "title": "Cada pedra tem seu lugar e tamanho.",
+          "description": "O mapa define a forma e o tamanho de cada cravação, de 0,8 a 5 mm."
+        },
+        "render": {
+          "title": "Veja antes de existir.",
+          "description": "O render mostra metal, acabamento e pedras para aprovação. O peso é calculado para cada liga."
+        },
+        "delivery": {
+          "title": "A peça encontra o sorriso.",
+          "description": "Fabricada a partir do design aprovado, chega pronta para usar."
+        }
+      }
+    },
+    "selectedWork": {
+      "heading": "Um olhar sobre alguns dos nossos trabalhos recentes.",
+      "description": "Da forma ao acabamento, veja diferentes formas de criar um design de grillz.",
+      "viewAllCta": "Ver todos os trabalhos",
+      "items": {
+        "openFace": {
+          "tag": "Design personalizado",
+          "title": "Open face",
+          "description": "Design original.",
+          "slug": "open-face"
+        },
+        "pureForm": {
+          "tag": "Design CAD",
+          "title": "Forma pura",
+          "description": "Curvas precisas.",
+          "slug": "forma-pura"
+        },
+        "lightAndTexture": {
+          "tag": "Render",
+          "title": "Luz e textura",
+          "description": "Estudo de iluminação.",
+          "slug": "luz-e-textura"
+        }
+      }
     },
     "finalCta": {
       "heading": "Pronto para começar seu próximo projeto?",
@@ -130,7 +197,7 @@
     "title": "Case"
   },
   "CustomGrillzPage": {
-    "title": "Custom Grillz",
+    "title": "Encomende seu Grillz",
     "identity": {
       "visualCaption": "GRILLZ GEEKS® · ESTÚDIO DE DESIGN CAD",
       "title1": "Vamos conhecer",
@@ -247,18 +314,190 @@
     }
   },
   "AcademyCoursesPage": {
-    "title": "Academy — Cursos"
+    "title": "Academy — Cursos",
+    "eyebrow": "Cursos"
   },
   "AcademyCourseUltimateCadPage": {
-    "title": "Curso Ultimate CAD Grillz"
+    "title": "Curso Ultimate CAD Grillz",
+    "backCta": "Todos os cursos",
+    "headline1": "Ultimate CAD",
+    "headline2": "Grillz Course",
+    "headline3": "do zero ao encaixe.",
+    "description": "O método exato usado todos os dias na Grillz Geeks: desenhe todos os tipos de grillz em ZBrush e Rhino, do simples ao iced-out, customs, presas e pontes.",
+    "ctaEnroll": "Matricule-se agora",
+    "ctaPlan": "Ver grade do curso",
+    "checkoutNote": "Checkout seguro na Podia · abre em uma nova aba",
+    "meta": {
+      "lessons": "Aulas",
+      "lessonsValue": "26",
+      "levels": "Níveis",
+      "levelsValue": "Básico → Avançado",
+      "software": "Software",
+      "softwareValue": "ZBrush · Rhino",
+      "experience": "Experiência",
+      "experienceValue": "Não precisa saber 3D",
+      "community": "Comunidade",
+      "communityValue": "Discord privado"
+    },
+    "instructor": {
+      "eyebrow": "[ 01 — Conheça seu instrutor ]",
+      "quote": "Nos últimos anos venho desenhando grillz sob medida em CAD para os maiores artistas do mundo.",
+      "name": "Eduardo Corrêa",
+      "handle": "@akaduda · Fundador e designer-chefe",
+      "bio": "Nova York, Los Angeles, França, África do Sul, Alemanha, Coreia do Sul. Depois de um ano de mentorias individuais, Eduardo transformou seu fluxo de trabalho diário num curso completo e direto ao ponto."
+    },
+    "workflows": {
+      "eyebrow": "[ 02 — O método ]",
+      "heading1": "Três fluxos de trabalho,",
+      "heading2": "um encaixe perfeito.",
+      "items": {
+        "zbrush": {
+          "label": "01 · ZBrush",
+          "title": "Fluxo ZBrush",
+          "kicker": "Esculpa como cera, mas digital.",
+          "body": "Prepare o escaneamento 3D para um encaixe perfeito (alinhando, limpando e ajustando), depois esculpa grillz desde os clássicos até peças 3D customizadas que ficam incríveis e encaixam direito."
+        },
+        "rhino": {
+          "label": "02 · Rhinoceros",
+          "title": "Fluxo Rhino",
+          "kicker": "Onde construímos a estrutura.",
+          "body": "Crie sólidos 3D, grillz iced-out e formas de base limpas, renderize suas peças e estime o peso final. Combinado com o ZBrush, ele desenha qualquer estilo."
+        },
+        "render": {
+          "label": "03 · Renderização",
+          "title": "Renderização e apresentação",
+          "kicker": "Apresentação importa.",
+          "body": "Renderize com brilho de verdade, pronto para clientes ou seu portfólio: fundos limpos, iluminação realista e texturas nítidas, sem precisar ser um expert em render."
+        }
+      }
+    },
+    "plan": {
+      "eyebrow": "[ 03 — Grade do curso ]",
+      "heading1": "26 aulas.",
+      "heading2": "Seis módulos.",
+      "description": "Do seu primeiro solid cap até os cravejados de pedra, na ordem em que você vai usar."
+    },
+    "modules": [
+      {
+        "title": "Ferramentas e fluxo de trabalho",
+        "level": "Comece aqui",
+        "lessons": [
+          { "title": "Introdução ao Rhinoceros", "tag": "Intro · Vídeo" },
+          { "title": "Introdução ao ZBrush", "tag": "Intro · Vídeo" },
+          { "title": "Preparação do modelo para um bom encaixe", "tag": "Intro · Vídeo" },
+          { "title": "Sobre a empresa", "tag": "Intro · Vídeo" }
+        ]
+      },
+      {
+        "title": "Básico",
+        "level": "Nível 1",
+        "lessons": [
+          { "title": "Solid cap", "tag": "Aula 1 · Vídeo" },
+          { "title": "Open face", "tag": "Aula 2 · Vídeo" },
+          { "title": "Bigsets", "tag": "Aula 3 · Vídeo" },
+          { "title": "Ficha de medidas", "tag": "Atualização · Atualização" },
+          { "title": "Caps de borda reta", "tag": "Atualização · Atualização" }
+        ]
+      },
+      {
+        "title": "Intermediário",
+        "level": "Nível 2",
+        "lessons": [
+          { "title": "Cap n bar", "tag": "Aula 1 · Vídeo" },
+          { "title": "Gap filler", "tag": "Aula 2 · Vídeo" },
+          { "title": "Barra de ponte inferior", "tag": "Aula 3 · Vídeo" },
+          { "title": "Dente faltando", "tag": "Atualização · Atualização" }
+        ]
+      },
+      {
+        "title": "Custom",
+        "level": "Nível 3",
+        "lessons": [
+          { "title": "Flame cap", "tag": "Aula 1 · Vídeo" },
+          { "title": "Tribal freestyle", "tag": "Aula 2 · Vídeo" },
+          { "title": "Textura alpha", "tag": "Aula 3 · Vídeo" },
+          { "title": "Logo em open face cap", "tag": "Aula 4 · Vídeo" },
+          { "title": "Cap de corda torcida", "tag": "Aula 5 · Vídeo" },
+          { "title": "Conjunto com letras", "tag": "Aula 6 · Vídeo" }
+        ]
+      },
+      {
+        "title": "Avançado · Iced-outs",
+        "level": "Nível 4",
+        "lessons": [
+          { "title": "Cap iced-out", "tag": "Aula 1 · Vídeo" },
+          { "title": "Janela iced-out", "tag": "Aula 2 · Vídeo" },
+          { "title": "Cravação bezel", "tag": "Aula 3 · Vídeo" },
+          { "title": "Cravação head", "tag": "Aula 4 · Vídeo" },
+          { "title": "Inlay de opala liso", "tag": "Aula 5 · Vídeo" },
+          { "title": "Inlay de opala iced-out", "tag": "Aula 6 · Vídeo" }
+        ]
+      },
+      {
+        "title": "Renderização",
+        "level": "Finalização",
+        "lessons": [{ "title": "Renderização fácil", "tag": "Atualização · Atualização" }]
+      }
+    ],
+    "outcomes": {
+      "eyebrow": "[ 04 — Resultados ]",
+      "heading1": "Depois deste curso",
+      "heading2": "você vai conseguir"
+    },
+    "stories": {
+      "eyebrow": "[ 05 — Histórias de alunos ]",
+      "heading1": "Histórias reais de",
+      "heading2": "alunos reais.",
+      "items": {
+        "swerv": {
+          "quote": "Se você está procurando o curso definitivo de CAD 3D, é esse. Ele me ensinou a usar Rhino e ZBrush de um jeito que é realmente fácil de aprender.",
+          "author": "Swerv",
+          "location": "Austrália"
+        },
+        "jessica": {
+          "quote": "Aprendi mais do que esperava, até coisas que eu não sabia que precisava. Encontrei uma rede inteira de criadores que eu nem sabia que existia.",
+          "author": "Jessica",
+          "location": "EUA"
+        },
+        "benji": {
+          "quote": "As aulas dele tornaram fácil migrar do artesanal pro digital. Essencial para quem quer aprender grillz em CAD.",
+          "author": "Benji",
+          "location": "EUA"
+        }
+      }
+    },
+    "community": {
+      "eyebrow": "[ 06 — Comunidade ]",
+      "heading1": "O curso é",
+      "heading2": "só o começo.",
+      "description": "Acesso completo ao Discord privado, com membros de Nova York, Los Angeles, África do Sul, França, Alemanha, Brasil, Coreia e mais.",
+      "items": [
+        "Feedback real sobre o seu trabalho",
+        "Análises de design e dicas",
+        "Ajuda com produção, preço e ferramentas",
+        "Inspiração, renders e trabalhos em andamento",
+        "Gente que vive isso também"
+      ]
+    },
+    "finalCta": {
+      "heading1": "Dê o",
+      "heading2": "próximo passo.",
+      "description": "Junte-se aos criadores que já desenham grillz para suas próprias marcas e clientes.",
+      "cta": "Matricule-se agora"
+    }
   },
   "AcademyTestimonialsPage": {
-    "title": "Academy — Depoimentos"
+    "title": "Academy — Depoimentos",
+    "eyebrow": "Depoimentos"
   },
   "AcademyEnrollPage": {
-    "title": "Academy — Matrícula"
+    "title": "Academy — Matrícula",
+    "eyebrow": "Matrícula",
+    "cta": "Continuar na Podia",
+    "backCta": "Voltar aos detalhes do curso"
   },
   "DesignYourGrillzPage": {
+    "eyebrow": "Ferramenta de design",
     "title": "Monte Seu Grillz",
     "intro": "Escolha os dentes, o estilo e o metal — nosso designer confirma o preço final no seu orçamento.",
     "notesLabel": "Observações (opcional)",
@@ -277,14 +516,31 @@
     "doneBody": "Vamos preparar um orçamento e retornar em breve."
   },
   "DesignYourClientsGrillzPage": {
-    "title": "Monte o Grillz do Seu Cliente"
+    "eyebrow": "Ferramenta de design",
+    "title": "Monte o Grillz do Seu Cliente",
+    "intro": "Escolha os dentes, o estilo e o metal para o seu cliente — nosso designer confirma o preço final no seu orçamento.",
+    "notesLabel": "Observações (opcional)",
+    "notesPlaceholder": "Mais alguma coisa que devemos saber…",
+    "reviewCta": "Revisar",
+    "reviewTitle": "Revise o briefing",
+    "teethLabel": "Dentes",
+    "finishLabel": "Metal · acabamento · pedras",
+    "priceLabel": "Preço estimado",
+    "priceCustom": "Sem prévia de preço · arte personalizada é orçada pelo nosso designer",
+    "nameLabel": "Seu nome",
+    "emailLabel": "Seu e-mail",
+    "backCta": "Voltar ao seletor",
+    "submitCta": "Solicitar orçamento",
+    "doneTitle": "Solicitação enviada ✓",
+    "doneBody": "Vamos preparar um orçamento para o seu cliente e retornar em breve."
   },
   "AboutPage": {
     "title": "Sobre",
     "hero": {
       "line1": "Especialistas em",
       "line2": "design digital de grillz",
-      "intro": "Combinamos expertise criativa, experiência no setor e a tecnologia mais recente para ajudar marcas e pessoas a transformar ideias de grillz em realidade, em qualquer lugar do mundo."
+      "intro": "Combinamos expertise criativa, experiência no setor e a tecnologia mais recente para ajudar marcas e pessoas a transformar ideias de grillz em realidade, em qualquer lugar do mundo.",
+      "ctaServices": "Nossos Serviços"
     },
     "services": {
       "eyebrow": "Nossos serviços",
@@ -338,7 +594,7 @@
       "line1": "Vamos conversar.",
       "intro": "Conte quantos dentes você entrega por mês, o que precisa que a gente desenhe e com que frequência quer enviar. Vamos usar suas respostas pra preparar uma proposta.",
       "salesTeamLabel": "Time comercial",
-      "salesTeamEmail": "sales@grillzgeeks.com",
+      "salesTeamEmail": "contact@grillzgeeks.com",
       "salesTeamReply": "Prazo de resposta: 1 dia útil"
     },
     "about": {
@@ -434,6 +690,24 @@
       "submit": "Pedir uma proposta de parceria"
     }
   },
+  "ServicesB2bPage": {
+    "title": "B2B"
+  },
+  "ServicesB2bCadPage": {
+    "title": "CAD"
+  },
+  "ServicesB2bCasesPage": {
+    "title": "Cases"
+  },
+  "ServicesB2bHowItWorksPage": {
+    "title": "Como funciona"
+  },
+  "ServicesB2bContactPage": {
+    "title": "Contato"
+  },
+  "ServicesB2cPage": {
+    "title": "B2C"
+  },
   "Auth": {
     "notConfiguredTitle": "Login ainda não disponível",
     "notConfiguredBody": "Esta página precisa que o Supabase esteja configurado (URL e chave do projeto) para funcionar.",
@@ -454,6 +728,7 @@
       "haveAccount": "Já tem uma conta?",
       "signIn": "Entrar",
       "passwordMismatch": "As senhas não conferem.",
+      "passwordTooShort": "A senha precisa ter pelo menos 8 caracteres.",
       "successTitle": "Confira seu email",
       "successBody": "Enviamos um link de confirmação. Clique nele para ativar sua conta."
     },

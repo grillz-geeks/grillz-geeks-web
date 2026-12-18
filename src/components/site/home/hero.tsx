@@ -1,23 +1,30 @@
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
-import { Link } from "@/i18n/navigation";
+import { HeroAsciiLight } from "@/components/site/home/hero-ascii-light";
+import { HeroStats } from "@/components/site/home/hero-stats";
+import { SiteCta } from "@/components/site/site-cta";
 
 const STATS = [
-  { number: "100", suffix: "+", key: "brands", code: "01" },
-  { number: "20", suffix: "+", key: "countries", code: "02" },
-  { number: "500", suffix: "+", key: "styles", code: "03" },
+  { index: "01", category: "BRANDS", value: 100, key: "brands", fill: 72 },
+  { index: "02", category: "REACH", value: 20, key: "countries", fill: 45 },
+  { index: "03", category: "LIBRARY", value: 500, key: "styles", fill: 90 },
 ] as const;
 
 export function Hero() {
   const t = useTranslations("HomePage.hero");
 
   return (
-    <section className="relative overflow-hidden bg-(--site-blueprint) text-white">
-      <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-6 pt-16 pb-20 lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-24">
+    <section
+      className="home-hero relative overflow-hidden bg-(--site-blueprint) text-white"
+      data-reveal-hero
+    >
+      <div className="hero-bg-grid" aria-hidden="true" />
+      <div className="hero-bg-grain" aria-hidden="true" />
+
+      <div className="relative z-[1] mx-auto grid max-w-[1440px] items-center gap-10 px-6 pt-16 pb-20 md:pb-[240px] lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-24">
         <div>
           <h1
-            className="text-7xl leading-[0.95] font-black text-(--site-yellow) uppercase sm:text-8xl lg:text-9xl"
+            className="fd text-7xl leading-[0.95] font-black text-(--site-yellow) uppercase sm:text-8xl lg:text-9xl"
             style={{ fontFamily: "var(--font-site-display)" }}
           >
             {t("line1")}
@@ -27,53 +34,42 @@ export function Hero() {
             {t("line3")}
           </h1>
 
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <Link
-              href="/custom-grillz"
-              className="inline-flex items-center gap-2 rounded-full bg-(--site-yellow) px-6 py-3 text-sm font-bold text-(--site-navy) transition-opacity hover:opacity-90"
-            >
+          <div className="fd mt-10 flex flex-wrap items-center gap-4" style={{ transitionDelay: "150ms" }}>
+            <SiteCta href="/custom-grillz" icon>
               {t("ctaPrimary")}
-              <span className="flex size-6 items-center justify-center rounded-full bg-(--site-navy) text-(--site-yellow)">
-                <ArrowUpRight className="size-3.5" />
-              </span>
-            </Link>
-            <Link
-              href="/works"
-              className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:border-white"
-            >
+            </SiteCta>
+            <SiteCta href="/works" variant="outline-light">
               {t("ctaSecondary")}
-            </Link>
+            </SiteCta>
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[560px] lg:mx-0">
-          <Image
-            src="/brand/site/hero-grillz.png"
-            alt={t("heroImageAlt")}
-            width={2017}
-            height={780}
-            className="w-full drop-shadow-[0_0_60px_rgba(239,185,65,0.35)]"
-            priority
-          />
+        <div
+          className="hero-grillz relative mx-auto w-full max-w-[560px] lg:mx-0"
+        >
+          <HeroAsciiLight />
+          <div className="clip relative" style={{ transitionDelay: "100ms" }}>
+            <Image
+              src="/brand/site/hero-grillz.png"
+              alt={t("heroImageAlt")}
+              width={2017}
+              height={780}
+              className="relative z-[1] w-full drop-shadow-[0_0_60px_rgba(239,185,65,0.35)]"
+              priority
+            />
+          </div>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-white/10 px-6 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-10">
-          {STATS.map((stat) => (
-            <div key={stat.key} className="flex items-baseline justify-between gap-4 py-6 sm:px-6">
-              <span className="text-xs tracking-[0.2em] text-(--site-slate)">{stat.code}</span>
-              <span className="flex-1 text-center text-4xl font-black text-(--site-yellow) sm:text-5xl">
-                {stat.number}
-                <span className="text-2xl align-top">{stat.suffix}</span>
-              </span>
-              <span className="text-xs tracking-[0.2em] text-(--site-slate) uppercase">
-                {t(`stats.${stat.key}`)}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      <HeroStats
+        stats={STATS.map((stat) => ({
+          index: stat.index,
+          category: stat.category,
+          value: stat.value,
+          fill: stat.fill,
+          label: t(`stats.${stat.key}`),
+        }))}
+      />
     </section>
   );
 }

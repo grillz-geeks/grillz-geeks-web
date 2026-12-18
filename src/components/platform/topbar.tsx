@@ -17,7 +17,7 @@ export function Topbar({
 }: {
   userName: string;
   userSubtitle: string;
-  notifications: MockNotification[];
+  notifications: (MockNotification & { read?: boolean })[];
   accountHref?: string;
 }) {
   return (

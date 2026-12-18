@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { File } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/platform/badge";
 import { BentoTile } from "@/components/platform/bento-tile";
@@ -8,6 +9,7 @@ import { GgModal } from "@/components/platform/gg-modal";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
 import type { BudgetPiece, MockBudgetRequest } from "@/lib/mock/admin";
 import { MouthSvg } from "@/lib/ggx/mouth";
+import { approveBudgetRequest, rejectBudgetRequest } from "@/lib/orders/orders-actions";
 
 function formatCurrency(value: number) {
   return new Intl.NumberFormat("en-US", { style: "currency", currency: "BRL" }).format(value);
@@ -184,9 +186,17 @@ export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[]
   const [items, setItems] = useState(requests);
   const [open, setOpen] = useState(false);
   const [editing, setEditing] = useState<MockBudgetRequest | null>(null);
+  const router = useRouter();
+  const [, startTransition] = useTransition();
 
   function decide(id: string, status: "approved" | "rejected") {
     setItems((current) => current.map((r) => (r.id === id ? { ...r, status } : r)));
+    // "test-budget-request" é o registro fictício (sem linha real no banco) — não chama a ação.
+    if (id === "test-budget-request") return;
+    startTransition(async () => {
+      const result = status === "approved" ? await approveBudgetRequest(id) : await rejectBudgetRequest(id);
+      if (result.ok) router.refresh();
+    });
   }
 
   function save(id: string, fields: { summary: string; value: number }) {

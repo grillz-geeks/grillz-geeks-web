@@ -4,11 +4,13 @@ import { notFound, redirect } from "next/navigation";
 import { ClientDetailTabs } from "@/components/admin/client-detail-tabs";
 import { SegmentBadge } from "@/components/admin/segment-badge";
 import { getCurrentUser } from "@/lib/auth/current-user";
-import { clientStats, getMockClient } from "@/lib/mock/admin";
+import { getClient } from "@/lib/clients/clients-data";
+import { getOrders } from "@/lib/orders/orders-data";
+import { clientStats } from "@/lib/mock/admin";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const client = getMockClient(id);
+  const client = await getClient(id);
   return { title: client ? client.name : "Client not found" };
 }
 
@@ -21,10 +23,10 @@ export default async function AdminClientDetailPage({
   if (currentUser?.role !== "admin") redirect("/admin");
 
   const { id } = await params;
-  const client = getMockClient(id);
+  const [client, orders] = await Promise.all([getClient(id), getOrders()]);
   if (!client) notFound();
 
-  const stats = clientStats(client);
+  const stats = clientStats(client, orders);
 
   return (
     <>

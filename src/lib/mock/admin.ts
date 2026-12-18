@@ -43,6 +43,7 @@ export type MockOrder = {
   paymentAmount: number;
   receivedAt: string;
   dueDate: string;
+  paidAt?: string;
   segment: OrderSegment;
   collaboratorId: string | null;
   collaboratorPercentage: number | null;
@@ -138,23 +139,29 @@ export function getMockClient(id: string) {
   return mockClients.find((client) => client.id === id);
 }
 
-export function ordersForClient(name: string) {
-  return mockOrders.filter((order) => order.client === name);
+export function ordersForClient(name: string, orders: MockOrder[] = mockOrders) {
+  return orders.filter((order) => order.client === name);
 }
 
-export function clientStats(client: MockClient) {
-  const orders = ordersForClient(client.name);
-  const totalSpent = orders
+export function clientStats(client: MockClient, orders: MockOrder[] = mockOrders) {
+  const clientOrders = ordersForClient(client.name, orders);
+  const totalSpent = clientOrders
     .filter((o) => o.paymentStatus === "paid")
     .reduce((sum, o) => sum + o.paymentAmount, 0);
-  const balanceDue = orders
+  const balanceDue = clientOrders
     .filter((o) => o.paymentStatus !== "paid")
     .reduce((sum, o) => sum + o.paymentAmount, 0);
-  const lastActivity = orders
+  const lastActivity = clientOrders
     .map((o) => o.receivedAt)
     .sort()
     .at(-1);
-  return { totalOrders: orders.length, totalSpent, balanceDue, lastActivity: lastActivity ?? "—", orders };
+  return {
+    totalOrders: clientOrders.length,
+    totalSpent,
+    balanceDue,
+    lastActivity: lastActivity ?? "—",
+    orders: clientOrders,
+  };
 }
 
 export type MockCollaborator = {

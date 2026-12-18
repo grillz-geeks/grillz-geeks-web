@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { LocalePicker } from "@/components/site/locale-picker";
+import { SiteCta } from "@/components/site/site-cta";
 
 const NAV_ITEMS = [
   { href: "/custom-grillz", key: "orderGrillz" },
@@ -21,9 +22,9 @@ export function SiteHeader() {
           <Image
             src="/brand/logo-mark.svg"
             alt="Grillz Geeks"
-            width={36}
-            height={36}
-            className="h-9 w-9"
+            width={64}
+            height={64}
+            className="h-11 w-11 lg:h-16 lg:w-16"
           />
         </Link>
 
@@ -32,22 +33,20 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
-              className="transition-colors hover:text-(--site-yellow)"
+              className="group relative py-1 transition-colors hover:text-(--site-yellow)"
             >
               {t(item.key)}
+              <span className="absolute inset-x-0 -bottom-1 h-px origin-left scale-x-0 bg-(--site-yellow) transition-transform duration-300 ease-out group-hover:scale-x-100" />
             </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-3">
           <LocalePicker />
-          <Link
-            href="/login"
-            className="inline-flex items-center gap-1.5 rounded-full border border-white/30 px-4 py-2 text-sm font-semibold text-white transition-colors hover:border-white hover:bg-white/10"
-          >
+          <SiteCta href="/login" variant="outline-light" size="sm">
             {t("account")}
             <ArrowUpRight className="size-4" />
-          </Link>
+          </SiteCta>
           <button
             type="button"
             aria-label={t("menu")}

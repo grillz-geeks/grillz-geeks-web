@@ -4,6 +4,8 @@ import { AdminShell } from "@/components/admin/shell";
 import { GoogleTranslateLoader } from "@/components/client-area/google-translate-loader";
 import { PlatformNotConfiguredNotice } from "@/components/client-area/not-configured-notice";
 import { getCurrentUser } from "@/lib/auth/current-user";
+import { getNotifications } from "@/lib/notifications/notifications-data";
+import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 
 /**
@@ -38,10 +40,12 @@ export default async function AdminLayout({
     redirect("/app/projects");
   }
 
+  const notifications = await getNotifications(await createClient(), "staff");
+
   return (
     <>
       <GoogleTranslateLoader />
-      <AdminShell email={currentUser.email} role={currentUser.role}>
+      <AdminShell email={currentUser.email} role={currentUser.role} notifications={notifications}>
         {children}
       </AdminShell>
     </>

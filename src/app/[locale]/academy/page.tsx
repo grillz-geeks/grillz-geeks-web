@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { AcademyLoader } from "@/components/site/academy/academy-loader";
 import {
   CommunitySection,
   CoursesSection,
@@ -17,6 +18,7 @@ export async function generateMetadata() {
 export default function Page() {
   return (
     <>
+      <AcademyLoader />
       <Hero />
       <CoursesSection />
       <OutcomesSection />

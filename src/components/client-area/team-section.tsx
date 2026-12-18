@@ -3,29 +3,26 @@
 import { PencilSimple, Trash, UsersThree } from "@phosphor-icons/react";
 import { useState, type FormEvent } from "react";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
+import { addTeamMember, removeTeamMember, updateTeamMember, type TeamMember } from "@/lib/account/account-actions";
 
-type Teammate = { id: string; email: string };
 type RowMode = "view" | "edit" | "confirm-delete";
 
-let seq = 0;
-
-/**
- * Lista de time ainda só local (não salva em lugar nenhum) — serve pra
- * visualizar como a tela fica, até existir a tabela de verdade.
- * Estados por linha (ver/editar/confirmar remoção) — porte do artefato.
- */
-export function TeamSection() {
-  const [teammates, setTeammates] = useState<Teammate[]>([]);
+export function TeamSection({ initial }: { initial: TeamMember[] }) {
+  const [teammates, setTeammates] = useState<TeamMember[]>(initial);
   const [modeById, setModeById] = useState<Record<string, RowMode>>({});
   const [email, setEmail] = useState("");
   const [editValue, setEditValue] = useState("");
 
-  function handleAdd(event: FormEvent<HTMLFormElement>) {
+  async function handleAdd(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!email.trim()) return;
-    seq += 1;
-    setTeammates((prev) => [...prev, { id: `t${seq}`, email: email.trim() }]);
+    const trimmed = email.trim();
+    if (!trimmed) return;
     setEmail("");
+
+    const result = await addTeamMember(trimmed);
+    if (result.ok && result.id) {
+      setTeammates((prev) => [...prev, { id: result.id!, email: trimmed }]);
+    }
   }
 
   function setMode(id: string, mode: RowMode) {
@@ -57,10 +54,12 @@ export function TeamSection() {
                   <button
                     type="button"
                     className="btn btn-sm btn-default"
-                    onClick={() => {
-                      setTeammates((prev) =>
-                        prev.map((t) => (t.id === teammate.id ? { ...t, email: (editValue || t.email).trim() || t.email } : t)),
-                      );
+                    onClick={async () => {
+                      const newEmail = (editValue || teammate.email).trim() || teammate.email;
+                      const result = await updateTeamMember(teammate.id, newEmail);
+                      if (result.ok) {
+                        setTeammates((prev) => prev.map((t) => (t.id === teammate.id ? { ...t, email: newEmail } : t)));
+                      }
                       setMode(teammate.id, "view");
                     }}
                   >
@@ -83,7 +82,12 @@ export function TeamSection() {
                     type="button"
                     className="btn btn-sm btn-default"
                     style={{ background: "var(--destructive)" }}
-                    onClick={() => setTeammates((prev) => prev.filter((t) => t.id !== teammate.id))}
+                    onClick={async () => {
+                      const result = await removeTeamMember(teammate.id);
+                      if (result.ok) {
+                        setTeammates((prev) => prev.filter((t) => t.id !== teammate.id));
+                      }
+                    }}
                   >
                     Remove
                   </button>

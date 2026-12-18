@@ -18,7 +18,7 @@
  * que são os campos que o artefato realmente acrescenta nesse passo.
  */
 import Link from "next/link";
-import { useReducer, useState } from "react";
+import { useEffect, useReducer, useState } from "react";
 import {
   CaretLeft,
   Check,
@@ -42,10 +42,11 @@ import {
   volumeDiscount,
   type BatchProject,
 } from "@/lib/ggx/new-order-state";
+import { submitBudgetRequest, type BusinessIdentity } from "@/lib/orders/actions";
 
 const MOODS = ["Minimalist", "Iced out", "Classic", "Bold"];
 
-function archMetalFrom(metal: string): ArchMetal {
+export function archMetalFrom(metal: string): ArchMetal {
   const m = metal.toLowerCase();
   if (/rose/.test(m)) return "rose";
   if (/silver|white|black/.test(m)) return "silver";
@@ -56,17 +57,25 @@ function archMetalFrom(metal: string): ArchMetal {
  * `backHref`/`backLabel`/`doneHref`/`doneLabel` existem pra reaproveitar esse
  * mesmo fluxo na página pública `/custom-grillz` (sem login), onde não faz
  * sentido linkar de volta pra "/app/projects" — ver `custom-grillz-view.tsx`.
+ *
+ * `identity` também só é usado nesse contexto público: é quem preencheu
+ * "Let's get to know your business" (sem login). Quando vem preenchido,
+ * o envio final grava o pedido com `source: "site"` usando esses dados;
+ * sem `identity` (Área do cliente, já logada), grava com `source: "platform"`
+ * usando a conta logada.
  */
 export function NewOrderFlow({
   backHref = "/app/projects",
   backLabel = "Back",
   doneHref = "/app/projects",
   doneLabel = "Back to my projects",
+  identity,
 }: {
   backHref?: string;
   backLabel?: string;
   doneHref?: string;
   doneLabel?: string;
+  identity?: BusinessIdentity;
 } = {}) {
   const [state, dispatch] = useReducer(newOrderReducer, INITIAL_NEW_ORDER_STATE);
 
@@ -74,7 +83,7 @@ export function NewOrderFlow({
   if (state.screen === "describe") return <DescribeScreen state={state} dispatch={dispatch} />;
   if (state.screen === "design") return <DesignScreen state={state} dispatch={dispatch} />;
   if (state.screen === "batch") return <BatchScreen state={state} dispatch={dispatch} />;
-  if (state.screen === "confirm") return <ConfirmScreen state={state} dispatch={dispatch} />;
+  if (state.screen === "confirm") return <ConfirmScreen state={state} dispatch={dispatch} identity={identity} />;
   return <SentScreen state={state} dispatch={dispatch} doneHref={doneHref} doneLabel={doneLabel} />;
 }
 
@@ -258,6 +267,7 @@ function DescribeScreen({ state, dispatch }: { state: ReturnType<typeof newOrder
             <textarea
               id="np-spec"
               rows={5}
+              maxLength={2000}
               placeholder="Quantity, teeth, metal, style, deadline…"
               value={state.draft.spec}
               onChange={(e) => dispatch({ type: "set-spec", spec: e.target.value })}
@@ -403,7 +413,13 @@ function DesignScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRe
             <label className="label" htmlFor="design-notes">
               Notes (optional)
             </label>
-            <textarea id="design-notes" className="textarea" rows={3} placeholder="Anything else we should know…" />
+            <textarea
+              id="design-notes"
+              className="textarea"
+              rows={3}
+              maxLength={2000}
+              placeholder="Anything else we should know…"
+            />
           </div>
 
           <MeasurementPicker selectedId={profileId} onSelect={setProfileId} />
@@ -638,13 +654,51 @@ function BatchScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRed
   );
 }
 
-function ConfirmScreen({ state, dispatch }: { state: ReturnType<typeof newOrderReducer>; dispatch: React.Dispatch<Parameters<typeof newOrderReducer>[1]> }) {
+function ConfirmScreen({
+  state,
+  dispatch,
+  identity,
+}: {
+  state: ReturnType<typeof newOrderReducer>;
+  dispatch: React.Dispatch<Parameters<typeof newOrderReducer>[1]>;
+  identity?: BusinessIdentity;
+}) {
+  const [sending, setSending] = useState(false);
+  // Rótulo "[ RENDER XX% ]" do design system (gg-button.js: data-cad-dimension
+  // só aparece quando data-cad-progress existe, ou seja, é um estado real de
+  // carregamento, não um efeito de hover genérico). Aqui é o único botão do
+  // site/plataforma com uma escrita de verdade no Supabase (submitBudgetRequest)
+  // — simula um avanço plausível enquanto a chamada está em voo (sem fingir
+  // conhecer o progresso real do servidor, que não existe nessa chamada única).
+  const [sendProgress, setSendProgress] = useState(0);
+  useEffect(() => {
+    if (!sending) return;
+    const id = setInterval(() => {
+      setSendProgress((p) => (p < 90 ? p + Math.ceil((90 - p) / 6) : p));
+    }, 220);
+    return () => clearInterval(id);
+  }, [sending]);
   const withEstimate = state.batch.filter((p) => p.est);
   const underQuote = state.batch.filter((p) => !p.est);
   const discount = volumeDiscount(state);
   const subtotalLo = withEstimate.reduce((sum, p) => sum + (p.est?.lo ?? 0), 0);
   const subtotalHi = withEstimate.reduce((sum, p) => sum + (p.est?.hi ?? 0), 0);
   const teeth = totalTeeth(state);
+
+  async function send() {
+    setSending(true);
+    setSendProgress(8);
+    try {
+      await submitBudgetRequest({
+        batch: state.batch,
+        batchNumber: state.batchNumber,
+        source: identity ? "site" : "platform",
+        identity,
+      });
+    } finally {
+      dispatch({ type: "send" });
+    }
+  }
 
   function range(lo: number, hi: number) {
     const a = money(lo * (1 - discount));
@@ -731,7 +785,13 @@ function ConfirmScreen({ state, dispatch }: { state: ReturnType<typeof newOrderR
         <button type="button" className="np-link" onClick={() => dispatch({ type: "go", screen: "batch" })}>
           Back
         </button>
-        <button type="button" className="np-cta" disabled={!state.confirmChecked} onClick={() => dispatch({ type: "send" })}>
+        <button
+          type="button"
+          className={`np-cta${sending ? " is-loading" : ""}`}
+          disabled={!state.confirmChecked || sending}
+          data-cad-dimension={sending ? `RENDER ${String(sendProgress).padStart(2, "0")}%` : undefined}
+          onClick={send}
+        >
           Send quote request<i>↗</i>
         </button>
       </div>

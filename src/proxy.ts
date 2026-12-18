@@ -13,7 +13,8 @@ export default async function proxy(request: NextRequest) {
   // URL. Por isso pulamos a lógica de idioma do next-intl aqui.
   const isPlatformRoute =
     request.nextUrl.pathname.startsWith("/app") ||
-    request.nextUrl.pathname.startsWith("/admin");
+    request.nextUrl.pathname.startsWith("/admin") ||
+    request.nextUrl.pathname.startsWith("/site-prototype");
   const response = isPlatformRoute
     ? NextResponse.next()
     : handleI18nRouting(request);

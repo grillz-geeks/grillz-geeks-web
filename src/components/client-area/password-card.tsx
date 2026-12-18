@@ -1,7 +1,8 @@
 "use client";
 
 import { Check, CheckCircle } from "@phosphor-icons/react";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { updatePassword } from "@/lib/auth/actions";
 
 const PWD_REQS: { id: string; label: string; test: (value: string) => boolean }[] = [
   { id: "len", label: "At least 8 characters", test: (v) => v.length >= 8 },
@@ -9,27 +10,53 @@ const PWD_REQS: { id: string; label: string; test: (value: string) => boolean }[
   { id: "num", label: "At least one number", test: (v) => /[0-9]/.test(v) },
 ];
 
-/**
- * Formulário de senha — ainda não salva de verdade, só a tela com o
- * checklist de requisitos ao vivo (porte do artefato).
- */
 export function PasswordCard() {
   const [newPassword, setNewPassword] = useState("");
+  const [status, setStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setStatus("saving");
+    setError(null);
+
+    const formData = new FormData(event.currentTarget);
+    const result = await updatePassword(formData);
+
+    if (result?.error) {
+      setStatus("error");
+      setError(result.error === "passwordTooShort" ? "Password must be at least 8 characters." : result.error);
+      return;
+    }
+
+    setStatus("saved");
+    setNewPassword("");
+    event.currentTarget.reset();
+  }
 
   return (
-    <div className="card">
+    <form className="card" onSubmit={handleSubmit}>
       <div className="card-header">
         <p className="card-title">Password</p>
         <p className="card-description">Change the password you use to log in.</p>
       </div>
       <div className="card-content">
         <div className="field">
-          <label className="label" htmlFor="current-password">Current password</label>
-          <input id="current-password" className="input" type="password" />
-        </div>
-        <div className="field">
           <label className="label" htmlFor="new-password">New password</label>
-          <input id="new-password" className="input" type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
+          <input
+            id="new-password"
+            name="newPassword"
+            className="input"
+            type="password"
+            required
+            minLength={8}
+            autoComplete="new-password"
+            value={newPassword}
+            onChange={(e) => {
+              setNewPassword(e.target.value);
+              setStatus("idle");
+            }}
+          />
           <ul className="pwd-reqs">
             {PWD_REQS.map((req) => {
               const met = req.test(newPassword);
@@ -43,10 +70,11 @@ export function PasswordCard() {
             })}
           </ul>
         </div>
-        <button type="button" className="btn btn-default" style={{ width: "fit-content" }}>
-          Update password
+        {status === "error" && error && <p className="text-sm text-red-600">{error}</p>}
+        <button type="submit" className="btn btn-default" style={{ width: "fit-content" }} disabled={status === "saving"}>
+          {status === "saving" ? "Updating..." : status === "saved" ? "Updated ✓" : "Update password"}
         </button>
       </div>
-    </div>
+    </form>
   );
 }

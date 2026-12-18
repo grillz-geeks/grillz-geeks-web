@@ -7,10 +7,11 @@ import { TeamWorkloadSection } from "@/components/admin/team-workload-section";
 import { BentoTile } from "@/components/platform/bento-tile";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
+import { getBudgetRequests } from "@/lib/orders/data";
+import { getOrders } from "@/lib/orders/orders-data";
+import { displayNameFromEmail } from "@/lib/display-name";
 import {
   getMockCollaboratorByEmail,
-  mockBudgetRequests,
-  mockOrders,
   type MockOrder,
 } from "@/lib/mock/admin";
 
@@ -51,10 +52,11 @@ export default async function AdminDashboardPage() {
 
   const isEmployee = currentUser.role === "employee";
   const collaborator = isEmployee ? getMockCollaboratorByEmail(currentUser.email) : null;
+  const allOrders = await getOrders();
   const orders = isEmployee
-    ? mockOrders.filter((order) => order.collaboratorId === collaborator?.id)
-    : mockOrders;
-  const firstName = (collaborator?.name ?? "Felipe").split(" ")[0];
+    ? allOrders.filter((order) => order.collaboratorId === collaborator?.id)
+    : allOrders;
+  const firstName = (collaborator?.name ?? displayNameFromEmail(currentUser.email)).split(" ")[0];
 
   const inProduction = orders.filter(
     (order) => order.stage !== "newRequest" && order.stage !== "delivered" && order.stage !== "archived",
@@ -62,6 +64,7 @@ export default async function AdminDashboardPage() {
   const awaitingApproval = orders.filter((order) => order.stage === "awaitingApproval").length;
   const overdue = orders.filter((order) => order.paymentStatus === "overdue").length;
   const avgTurnaround = averageTurnaroundDays(orders);
+  const budgetRequests = isEmployee ? [] : await getBudgetRequests();
 
   const heroDate = new Date().toLocaleDateString("en-US", {
     weekday: "long",
@@ -98,7 +101,7 @@ export default async function AdminDashboardPage() {
 
       <div className="bento b5">
         <BentoTile tone="approve" icon={Warning} label="Awaiting approval" value={awaitingApproval} sub="Clients reviewing designs" />
-        <BudgetRequestsCard requests={mockBudgetRequests} />
+        <BudgetRequestsCard requests={budgetRequests} />
         <BentoTile tone="late" icon={Warning} label="Overdue payments" value={overdue} sub="Needs follow-up" />
         <BentoTile tone="plain" icon={Package} label="In production" value={inProduction} sub="Orders on the bench" />
         <BentoTile
@@ -116,7 +119,7 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      <TeamWorkloadSection orders={mockOrders} />
+      <TeamWorkloadSection orders={allOrders} />
     </>
   );
 }

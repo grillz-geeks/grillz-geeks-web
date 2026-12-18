@@ -1,45 +1,38 @@
+import { AccountProfileForm } from "@/components/client-area/account-profile-form";
 import { LanguagePicker } from "@/components/client-area/language-picker";
 import { MeasurementsEditor } from "@/components/client-area/measurements-editor";
 import { PasswordCard } from "@/components/client-area/password-card";
 import { TeamSection } from "@/components/client-area/team-section";
+import { getTeamMembers } from "@/lib/account/account-actions";
 import { defaultMeasurementProfiles } from "@/lib/mock/measurements";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = { title: "Account details" };
 
-/**
- * Os formulários de perfil e senha ainda não salvam de verdade — a
- * ideia aqui é só a tela. "Add" (time) também é só visual por
- * enquanto (ver src/components/client-area/team-section.tsx).
- */
 export default async function ClientAccountPage() {
-  const userEmail = isSupabaseConfigured()
-    ? (await (await createClient()).auth.getUser()).data.user?.email
-    : undefined;
+  let userEmail: string | undefined;
+  let fullName: string | undefined;
+
+  if (isSupabaseConfigured()) {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    userEmail = user?.email;
+    if (user) {
+      const { data: profile } = await supabase.from("profiles").select("full_name").eq("id", user.id).single();
+      fullName = profile?.full_name ?? undefined;
+    }
+  }
+
+  const teamMembers = await getTeamMembers();
 
   return (
     <>
       <h1 className="page-title">Account details</h1>
 
-      <div className="card">
-        <div className="card-header">
-          <p className="card-title">Profile</p>
-        </div>
-        <div className="card-content">
-          <div className="field">
-            <label className="label" htmlFor="account-name">Name</label>
-            <input id="account-name" className="input" name="name" />
-          </div>
-          <div className="field">
-            <label className="label" htmlFor="account-email">Email</label>
-            <input id="account-email" className="input" name="email" type="email" defaultValue={userEmail ?? ""} disabled />
-          </div>
-          <button type="button" className="btn btn-default" style={{ width: "fit-content" }}>
-            Save changes
-          </button>
-        </div>
-      </div>
+      <AccountProfileForm initialName={fullName ?? ""} email={userEmail ?? ""} />
 
       <PasswordCard />
 
@@ -64,7 +57,7 @@ export default async function ClientAccountPage() {
           <p className="card-title">Team</p>
           <p className="card-description">People who can also approve budgets and designs for this account.</p>
         </div>
-        <TeamSection />
+        <TeamSection initial={teamMembers} />
       </div>
     </>
   );

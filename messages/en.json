@@ -12,17 +12,31 @@
     "footer": {
       "tagline": "CAD design for grillz brands, jewelers and makers worldwide.",
       "studioHeading": "Studio",
-      "forCompanies": "For companies and brands",
       "orderGrillz": "Order your Grillz",
       "works": "Works",
       "about": "About",
+      "academyHeading": "Academy",
+      "academyCourse": "Course",
+      "academyCommunity": "Community (Discord)",
+      "academyEnroll": "Enroll now",
       "supportHeading": "Support",
       "contact": "Contact",
       "businessLabel": "Business",
       "courseSupportLabel": "Course support",
       "copyright": "© {year} Grillz Geeks. All rights reserved.",
-      "stayIced": "Stay iced!",
-      "partnershipFaq": "Partnership FAQ"
+      "partnershipFaq": "Partnership FAQ",
+      "instagramLabel": "Grillz Geeks on Instagram",
+      "discordLabel": "Grillz Geeks on Discord",
+      "madeBy": "Made by"
+    },
+    "homeLoader": {
+      "skip": "SKIP ⏎",
+      "loading": "LOADING",
+      "srStatus": "Loading"
+    },
+    "academyLoader": {
+      "word": "ACADEMY",
+      "loading": "Loading"
     }
   },
   "HomePage": {
@@ -43,7 +57,6 @@
     "brandSplit": {
       "heading": "Design for brands, at any scale",
       "subheading": "Whether your business produces collections year-round or needs a seasonal drop, we have a model that fits your volume.",
-      "cardsImageAlt": "Diamond grillz CAD render on dental model, upper and lower arch",
       "wholesale": {
         "eyebrow": "For your company",
         "title": "Wholesale partners",
@@ -67,6 +80,60 @@
       "line2": "Develop your technique.",
       "description": "Learn the Grillz Geeks process and techniques.",
       "cta": "Explore courses"
+    },
+    "creationProcess": {
+      "heading": "One idea. Every step visible.",
+      "steps": {
+        "sketch": {
+          "title": "It all begins with a sketch.",
+          "description": "The brief becomes a sketch: shapes, stones and proportions defined before any file."
+        },
+        "scan": {
+          "title": "The dental arch becomes data.",
+          "description": "An impression or 3D scan captures the client's mouth. The whole piece is built around it."
+        },
+        "model": {
+          "title": "The idea takes shape.",
+          "description": "Modeled tooth by tooth on the actual arch: fit, thickness and every stone setting."
+        },
+        "gems": {
+          "title": "Each stone has its place and size.",
+          "description": "The map defines the shape and size of every setting, from 0.8 to 5 mm."
+        },
+        "render": {
+          "title": "See it before it exists.",
+          "description": "The render shows metal, finish and stones for approval. Weight is calculated for each alloy."
+        },
+        "delivery": {
+          "title": "The piece meets its smile.",
+          "description": "Manufactured from the approved design, it arrives ready to wear."
+        }
+      }
+    },
+    "selectedWork": {
+      "heading": "A look at some of our recent work.",
+      "description": "From shape to finish, explore different ways to create a grillz design.",
+      "viewAllCta": "View all work",
+      "items": {
+        "openFace": {
+          "tag": "Custom design",
+          "title": "Open face",
+          "description": "Original design.",
+          "slug": "open-face"
+        },
+        "pureForm": {
+          "tag": "CAD design",
+          "title": "Pure form",
+          "description": "Precise curves.",
+          "slug": "forma-pura"
+        },
+        "lightAndTexture": {
+          "tag": "Render",
+          "title": "Light and texture",
+          "description": "Lighting study.",
+          "slug": "luz-e-textura"
+        }
+      }
     },
     "finalCta": {
       "heading": "Ready to start your next project?",
@@ -130,7 +197,7 @@
     "title": "Case"
   },
   "CustomGrillzPage": {
-    "title": "Custom Grillz",
+    "title": "Order your Grillz",
     "identity": {
       "visualCaption": "GRILLZ GEEKS® · CAD DESIGN STUDIO",
       "title1": "Let's get to know",
@@ -247,18 +314,190 @@
     }
   },
   "AcademyCoursesPage": {
-    "title": "Academy — Courses"
+    "title": "Academy — Courses",
+    "eyebrow": "Courses"
   },
   "AcademyCourseUltimateCadPage": {
-    "title": "Ultimate CAD Grillz Course"
+    "title": "Ultimate CAD Grillz Course",
+    "backCta": "All courses",
+    "headline1": "Ultimate CAD",
+    "headline2": "Grillz Course",
+    "headline3": "scratch to fit.",
+    "description": "The exact method used every day at Grillz Geeks: design all kinds of grillz in ZBrush and Rhino, from plain to iced-out, customs, fangs and bridges.",
+    "ctaEnroll": "Enroll now",
+    "ctaPlan": "See course plan",
+    "checkoutNote": "Secure checkout on Podia · opens in a new tab",
+    "meta": {
+      "lessons": "Lessons",
+      "lessonsValue": "26",
+      "levels": "Levels",
+      "levelsValue": "Basics → Advanced",
+      "software": "Software",
+      "softwareValue": "ZBrush · Rhino",
+      "experience": "Experience",
+      "experienceValue": "No 3D needed",
+      "community": "Community",
+      "communityValue": "Private Discord"
+    },
+    "instructor": {
+      "eyebrow": "[ 01 — Meet your instructor ]",
+      "quote": "For the past few years I’ve been designing custom grillz in CAD for top artists around the world.",
+      "name": "Eduardo Corrêa",
+      "handle": "@akaduda · Founder & lead designer",
+      "bio": "NYC, LA, France, South Africa, Germany, South Korea. After a year of 1-on-1 mentorships, Eduardo turned his daily workflow into a complete, no-BS course."
+    },
+    "workflows": {
+      "eyebrow": "[ 02 — The method ]",
+      "heading1": "Three workflows,",
+      "heading2": "one perfect fit.",
+      "items": {
+        "zbrush": {
+          "label": "01 · ZBrush",
+          "title": "ZBrush workflow",
+          "kicker": "Sculpt it like wax, but digital.",
+          "body": "Prep the 3D scan for a perfect fit (aligning, cleaning and adjusting), then sculpt grillz from classics to 3D custom pieces that look fire and fit right."
+        },
+        "rhino": {
+          "label": "02 · Rhinoceros",
+          "title": "Rhino workflow",
+          "kicker": "Where we build structure.",
+          "body": "Create 3D solids, iced-out grillz and clean base forms, render your pieces and estimate final weight. Combined with ZBrush, it designs any style."
+        },
+        "render": {
+          "label": "03 · Rendering",
+          "title": "Rendering & presentation",
+          "kicker": "Presentation matters.",
+          "body": "Render with real shine, ready for clients or your portfolio: clean backgrounds, realistic lighting and sharp textures, without being a render pro."
+        }
+      }
+    },
+    "plan": {
+      "eyebrow": "[ 03 — Course plan ]",
+      "heading1": "26 lessons.",
+      "heading2": "Six modules.",
+      "description": "From your first solid cap to iced-out stone settings, in the order you’ll use them."
+    },
+    "modules": [
+      {
+        "title": "Tools & workflow",
+        "level": "Start here",
+        "lessons": [
+          { "title": "Introduction to Rhinoceros", "tag": "Intro · Video" },
+          { "title": "Introduction to ZBrush", "tag": "Intro · Video" },
+          { "title": "Model preparation for good fit", "tag": "Intro · Video" },
+          { "title": "About the company", "tag": "Intro · Video" }
+        ]
+      },
+      {
+        "title": "Basics",
+        "level": "Level 1",
+        "lessons": [
+          { "title": "Solid cap", "tag": "Lesson 1 · Video" },
+          { "title": "Open face", "tag": "Lesson 2 · Video" },
+          { "title": "Bigsets", "tag": "Lesson 3 · Video" },
+          { "title": "Measuring sheet", "tag": "Update · Update" },
+          { "title": "Straight-edge caps", "tag": "Update · Update" }
+        ]
+      },
+      {
+        "title": "Intermediate",
+        "level": "Level 2",
+        "lessons": [
+          { "title": "Cap n bar", "tag": "Lesson 1 · Video" },
+          { "title": "Gap filler", "tag": "Lesson 2 · Video" },
+          { "title": "Bottom bridge bar", "tag": "Lesson 3 · Video" },
+          { "title": "Missing tooth", "tag": "Update · Update" }
+        ]
+      },
+      {
+        "title": "Custom",
+        "level": "Level 3",
+        "lessons": [
+          { "title": "Flame cap", "tag": "Lesson 1 · Video" },
+          { "title": "Tribal freestyle", "tag": "Lesson 2 · Video" },
+          { "title": "Alpha texture", "tag": "Lesson 3 · Video" },
+          { "title": "Logo on open face cap", "tag": "Lesson 4 · Video" },
+          { "title": "Twisted rope cap", "tag": "Lesson 5 · Video" },
+          { "title": "Lettering set", "tag": "Lesson 6 · Video" }
+        ]
+      },
+      {
+        "title": "Advanced · Iced-outs",
+        "level": "Level 4",
+        "lessons": [
+          { "title": "Iced-out cap", "tag": "Lesson 1 · Video" },
+          { "title": "Iced-out window", "tag": "Lesson 2 · Video" },
+          { "title": "Bezel stone setting", "tag": "Lesson 3 · Video" },
+          { "title": "Head stone setting", "tag": "Lesson 4 · Video" },
+          { "title": "Plain opal inlay", "tag": "Lesson 5 · Video" },
+          { "title": "Iced-out opal inlay", "tag": "Lesson 6 · Video" }
+        ]
+      },
+      {
+        "title": "Rendering",
+        "level": "Finish",
+        "lessons": [{ "title": "Easy rendering", "tag": "Update · Update" }]
+      }
+    ],
+    "outcomes": {
+      "eyebrow": "[ 04 — Outcomes ]",
+      "heading1": "After this course",
+      "heading2": "you’ll be able to"
+    },
+    "stories": {
+      "eyebrow": "[ 05 — Student stories ]",
+      "heading1": "Real stories from",
+      "heading2": "real students.",
+      "items": {
+        "swerv": {
+          "quote": "If you’re looking for the ultimate 3D CAD course, this is it. It taught me how to use Rhino and ZBrush in a way that’s actually easy to learn.",
+          "author": "Swerv",
+          "location": "Australia"
+        },
+        "jessica": {
+          "quote": "I learned more than I expected, even things I didn’t know I needed. I found a whole network of creators I never knew existed.",
+          "author": "Jessica",
+          "location": "USA"
+        },
+        "benji": {
+          "quote": "His lessons made it so easy to move from handmade to digital grillz. A must for anyone who wants to learn CAD grillz.",
+          "author": "Benji",
+          "location": "USA"
+        }
+      }
+    },
+    "community": {
+      "eyebrow": "[ 06 — Community ]",
+      "heading1": "The course is",
+      "heading2": "just the beginning.",
+      "description": "Full access to the private Discord, with members from NYC, LA, South Africa, France, Germany, Brazil, Korea and more.",
+      "items": [
+        "Real feedback on your work",
+        "Design breakdowns and tips",
+        "Help with production, pricing and tools",
+        "Inspiration, renders and WIPs",
+        "People who live this too"
+      ]
+    },
+    "finalCta": {
+      "heading1": "Take the",
+      "heading2": "next step.",
+      "description": "Join the creators already designing grillz for their own brands and clients.",
+      "cta": "Enroll now"
+    }
   },
   "AcademyTestimonialsPage": {
-    "title": "Academy — Testimonials"
+    "title": "Academy — Testimonials",
+    "eyebrow": "Testimonials"
   },
   "AcademyEnrollPage": {
-    "title": "Academy — Enroll"
+    "title": "Academy — Enroll",
+    "eyebrow": "Enroll",
+    "cta": "Continue on Podia",
+    "backCta": "Back to course details"
   },
   "DesignYourGrillzPage": {
+    "eyebrow": "Design tool",
     "title": "Design Your Grillz",
     "intro": "Pick the teeth, the style and the metal — our head designer confirms the final price in your budget.",
     "notesLabel": "Notes (optional)",
@@ -277,14 +516,31 @@
     "doneBody": "We will prepare a budget and get back to you soon."
   },
   "DesignYourClientsGrillzPage": {
-    "title": "Design Your Client's Grillz"
+    "eyebrow": "Design tool",
+    "title": "Design Your Client's Grillz",
+    "intro": "Pick the teeth, the style and the metal for your client — our head designer confirms the final price in your budget.",
+    "notesLabel": "Notes (optional)",
+    "notesPlaceholder": "Anything else we should know…",
+    "reviewCta": "Review",
+    "reviewTitle": "Review the brief",
+    "teethLabel": "Teeth",
+    "finishLabel": "Metal · finish · stones",
+    "priceLabel": "Estimated price",
+    "priceCustom": "No price preview · custom artwork is quoted by our head designer",
+    "nameLabel": "Your name",
+    "emailLabel": "Your email",
+    "backCta": "Back to selector",
+    "submitCta": "Request a quote",
+    "doneTitle": "Request submitted ✓",
+    "doneBody": "We will prepare a budget for your client and get back to you soon."
   },
   "AboutPage": {
     "title": "About",
     "hero": {
       "line1": "Specialists in",
       "line2": "digital grillz design",
-      "intro": "We combine creative expertise, industry experience and the latest technology to help brands and individuals bring their grillz ideas to life worldwide."
+      "intro": "We combine creative expertise, industry experience and the latest technology to help brands and individuals bring their grillz ideas to life worldwide.",
+      "ctaServices": "Our Services"
     },
     "services": {
       "eyebrow": "Our Services",
@@ -338,7 +594,7 @@
       "line1": "Let’s talk.",
       "intro": "Tell us how many teeth you deliver each month, what you need designed and how often you want to send. We’ll use your answers to prepare a proposal.",
       "salesTeamLabel": "Sales team",
-      "salesTeamEmail": "sales@grillzgeeks.com",
+      "salesTeamEmail": "contact@grillzgeeks.com",
       "salesTeamReply": "Reply target: 1 business day"
     },
     "about": {
@@ -434,6 +690,24 @@
       "submit": "Request a partnership proposal"
     }
   },
+  "ServicesB2bPage": {
+    "title": "B2B"
+  },
+  "ServicesB2bCadPage": {
+    "title": "CAD"
+  },
+  "ServicesB2bCasesPage": {
+    "title": "Cases"
+  },
+  "ServicesB2bHowItWorksPage": {
+    "title": "How it works"
+  },
+  "ServicesB2bContactPage": {
+    "title": "Contact"
+  },
+  "ServicesB2cPage": {
+    "title": "B2C"
+  },
   "Auth": {
     "notConfiguredTitle": "Login not available yet",
     "notConfiguredBody": "This page needs Supabase to be configured (Supabase project URL and key) before it works.",
@@ -454,6 +728,7 @@
       "haveAccount": "Already have an account?",
       "signIn": "Log in",
       "passwordMismatch": "Passwords don't match.",
+      "passwordTooShort": "Password must be at least 8 characters.",
       "successTitle": "Check your email",
       "successBody": "We sent you a confirmation link. Click it to activate your account."
     },

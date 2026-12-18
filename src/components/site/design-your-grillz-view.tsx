@@ -6,6 +6,11 @@
  * como a Thais confirmou ("a tela 'design your grillz' é igual a 'new
  * order' da plataforma"). Aqui é captação de lead (sem login): o envio
  * só mostra uma confirmação local, nada é salvo de verdade ainda.
+ *
+ * A versão B2B ("Design your client's Grillz") reusa este mesmo
+ * componente, só trocando o namespace de tradução (`namespace`) — o
+ * seletor e o fluxo são idênticos, muda apenas o texto (falar do
+ * cliente final, não de "você").
  */
 import { useReducer, useState } from "react";
 import { useTranslations } from "next-intl";
@@ -13,8 +18,12 @@ import { ToothSelector } from "@/components/client-area/tooth-selector";
 import { estimate, money } from "@/lib/ggx/design-estimate";
 import { INITIAL_SELECTOR_STATE, selectorReducer } from "@/lib/ggx/tooth-selector-state";
 
-export function DesignYourGrillzView() {
-  const t = useTranslations("DesignYourGrillzPage");
+export function DesignYourGrillzView({
+  namespace = "DesignYourGrillzPage",
+}: {
+  namespace?: "DesignYourGrillzPage" | "DesignYourClientsGrillzPage";
+}) {
+  const t = useTranslations(namespace);
   const [selector, dispatch] = useReducer(selectorReducer, INITIAL_SELECTOR_STATE);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -26,10 +35,22 @@ export function DesignYourGrillzView() {
 
   return (
     <div className="np-site">
-      <div className="mx-auto max-w-5xl px-4 py-12">
-        <h1 className="np-h">{t("title")}</h1>
-        <p className="np-sub">{t("intro")}</p>
+      <section className="bg-(--site-navy) py-16 text-white sm:py-20" data-reveal-hero>
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
+          <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-yellow) uppercase">
+            {t("eyebrow")}
+          </p>
+          <h1
+            className="fd mt-4 max-w-2xl text-3xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-5xl"
+            style={{ fontFamily: "var(--font-site-display)" }}
+          >
+            {t("title")}
+          </h1>
+          <p className="mt-4 max-w-xl text-sm text-white/70">{t("intro")}</p>
+        </div>
+      </section>
 
+      <div className="mx-auto max-w-5xl px-4 py-12">
         {step === "build" && (
           <form
             className="mt-10 space-y-6"
