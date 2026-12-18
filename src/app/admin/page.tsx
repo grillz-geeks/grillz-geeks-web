@@ -1,10 +1,11 @@
-import { Clock, Package, Warning } from "@phosphor-icons/react/dist/ssr";
+import { Package } from "@phosphor-icons/react/dist/ssr";
 import { redirect } from "next/navigation";
 import { BudgetRequestsCard } from "@/components/admin/budget-requests-card";
 import { MyTasksBoard } from "@/components/admin/my-tasks-board";
 import { ProductionBoard } from "@/components/admin/production-board";
 import { TeamWorkloadSection } from "@/components/admin/team-workload-section";
 import { BentoTile } from "@/components/platform/bento-tile";
+import { Icon3D } from "@/components/platform/icon3d";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getBudgetRequests } from "@/lib/orders/data";
@@ -16,6 +17,16 @@ import {
 } from "@/lib/mock/admin";
 
 export const metadata = { title: "Dashboard" };
+
+function WarningIcon3D({ className }: { className?: string }) {
+  return <Icon3D name="warning" className={className} />;
+}
+function CubeIcon3D({ className }: { className?: string }) {
+  return <Icon3D name="cube" className={className} />;
+}
+function HistoryIcon3D({ className }: { className?: string }) {
+  return <Icon3D name="history" className={className} />;
+}
 
 function averageTurnaroundDays(orders: MockOrder[]) {
   const completed = orders.filter(
@@ -100,13 +111,14 @@ export default async function AdminDashboardPage() {
       </section>
 
       <div className="bento b5">
-        <BentoTile tone="approve" icon={Warning} label="Awaiting approval" value={awaitingApproval} sub="Clients reviewing designs" />
+        <BentoTile tone="approve" icon={WarningIcon3D} icon3d label="Awaiting approval" value={awaitingApproval} sub="Clients reviewing designs" />
         <BudgetRequestsCard requests={budgetRequests} />
-        <BentoTile tone="late" icon={Warning} label="Overdue payments" value={overdue} sub="Needs follow-up" />
-        <BentoTile tone="plain" icon={Package} label="In production" value={inProduction} sub="Orders on the bench" />
+        <BentoTile tone="late" icon={WarningIcon3D} icon3d label="Overdue payments" value={overdue} sub="Needs follow-up" />
+        <BentoTile tone="plain" icon={CubeIcon3D} icon3d label="In production" value={inProduction} sub="Orders on the bench" />
         <BentoTile
           tone="plain"
-          icon={Clock}
+          icon={HistoryIcon3D}
+          icon3d
           label="Avg. turnaround"
           value={avgTurnaround === null ? "—" : `${avgTurnaround}d`}
           sub="Request to delivery"

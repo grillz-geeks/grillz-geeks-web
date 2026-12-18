@@ -507,6 +507,15 @@
 
 .client-shell .roundbtn .dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 0 2px #fff; }
 
+/* Sino 3D do roundbtn de notificações — balança só a parte de baixo no
+   hover (pivô no topo do sino, não no centro), como se tivesse sido
+   tocado. */
+.client-shell .roundbtn .bell3d { width: 26px; height: 26px; display: block; }
+@keyframes bellSwing { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-11deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(2deg); } }
+.client-shell .roundbtn .bell3d { transform-origin: 50% 0%; }
+.client-shell .roundbtn:hover .bell3d { animation: bellSwing .5s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .client-shell .roundbtn:hover .bell3d { animation: none !important; } }
+
 .client-shell .userpill { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px 0 5px; background: #fff; border-radius: 999px; box-shadow: 0 0 0 1px rgba(12,34,102,.09); }
 
 .client-shell .userpill .av { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--gold-l); font-family: var(--f-display); font-size: 12px; display: grid; place-items: center; }

@@ -6,6 +6,7 @@ import { File } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/platform/badge";
 import { BentoTile } from "@/components/platform/bento-tile";
 import { GgModal } from "@/components/platform/gg-modal";
+import { Icon3D } from "@/components/platform/icon3d";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
 import type { BudgetPiece, MockBudgetRequest } from "@/lib/mock/admin";
 import { MouthSvg } from "@/lib/ggx/mouth";
@@ -20,6 +21,10 @@ function daysSince(dateStr: string) {
 }
 
 const MAX_PREVIEWS = 3;
+
+function DocumentLinesIcon3D({ className }: { className?: string }) {
+  return <Icon3D name="documentLines" className={className} />;
+}
 
 function pieceLabel(piece: BudgetPiece) {
   return `${piece.side === "top" ? "Top" : "Bottom"} · ${piece.teeth}`;
@@ -212,7 +217,8 @@ export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[]
     <>
       <BentoTile
         tone={tone}
-        icon={File}
+        icon={DocumentLinesIcon3D}
+        icon3d
         label="Budget requests"
         value={pending.length}
         sub={sub}
