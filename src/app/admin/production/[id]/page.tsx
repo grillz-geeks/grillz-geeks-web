@@ -58,6 +58,13 @@ export default async function OrderDetailPage({
       ? { role: "employee", name: getMockCollaboratorByEmail(currentUser.email)?.name ?? currentUser.email, collaboratorId: getMockCollaboratorByEmail(currentUser.email)?.id ?? null }
       : { role: "admin", name: "Studio" };
 
+  // Employee só pode ver pedidos atribuídos a si (regra do CLAUDE.md) —
+  // sem isso, qualquer employee logado conseguia abrir a ficha completa
+  // de um pedido de outro colaborador só digitando o id na URL.
+  if (viewer.role === "employee" && order.collaboratorId !== viewer.collaboratorId) {
+    notFound();
+  }
+
   return (
     <>
       <div>
