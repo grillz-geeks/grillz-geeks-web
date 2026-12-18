@@ -1475,6 +1475,7 @@
 .admin-shell .tile.plain { background: #fff; }
  .admin-shell .tile.plain .v { color: var(--navy); }
  .admin-shell .tile.plain .ico { background: var(--lav); }
+ .admin-shell .tile.plain .ico.ico-3d { background: none; }
 
 .admin-shell .card.p0 { box-shadow: none; }
 

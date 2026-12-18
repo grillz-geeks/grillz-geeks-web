@@ -2,11 +2,14 @@
 
 import { CalendarBlank, DotsThree, Package } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { Badge } from "@/components/platform/badge";
 import { PriorityBadge } from "@/components/admin/priority-badge";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
 import { ListEmptyState } from "@/components/platform/list-empty-state";
-import { ORDER_STAGES, type MockOrder } from "@/lib/mock/admin";
+import { updateOrderStage } from "@/lib/orders/orders-actions";
+import { ORDER_STAGES, type MockOrder, type OrderStage } from "@/lib/mock/admin";
 
 const DOT_VAR_BY_STAGE: Record<string, string> = {
   newRequest: "var(--s-new)",
@@ -30,8 +33,38 @@ const BOARD_STAGES = ORDER_STAGES.filter(
  * (.seg-key) explicando as duas cores. Isso substitui os dois quadros
  * "Single"/"Recurrent" separados que a gente tinha construído antes —
  * avisar a Thais dessa mudança (CLAUDE.md descrevia dois quadros).
+ *
+ * Drag-and-drop entre colunas muda a etapa do pedido (.dragging /
+ * .kanban-col.drop-on já existiam no CSS do artefato, só faltava ligar
+ * ao JS). O pedido fictício "test-order..." não existe no banco — move
+ * só localmente, sem chamar a ação do servidor.
  */
-export function ProductionBoard({ orders }: { orders: MockOrder[] }) {
+export function ProductionBoard({ orders: initialOrders }: { orders: MockOrder[] }) {
+  const [orders, setOrders] = useState(initialOrders);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [dropStage, setDropStage] = useState<OrderStage | null>(null);
+  const router = useRouter();
+  const [, startTransition] = useTransition();
+
+  function moveOrder(orderId: string, stage: OrderStage) {
+    setOrders((current) => current.map((order) => (order.id === orderId ? { ...order, stage } : order)));
+    if (orderId.startsWith("test-order")) return;
+    startTransition(async () => {
+      const result = await updateOrderStage(orderId, stage);
+      if (result.ok) router.refresh();
+    });
+  }
+
+  function handleDrop(stage: OrderStage) {
+    return (event: React.DragEvent<HTMLDivElement>) => {
+      event.preventDefault();
+      setDropStage(null);
+      const orderId = event.dataTransfer.getData("text/plain");
+      const order = orders.find((o) => o.id === orderId);
+      if (order && order.stage !== stage) moveOrder(orderId, stage);
+    };
+  }
+
   return (
     <div className="board-block">
       <div className="sec-head" style={{ flexDirection: "row", alignItems: "center", gap: 14 }}>
@@ -52,7 +85,17 @@ export function ProductionBoard({ orders }: { orders: MockOrder[] }) {
         {BOARD_STAGES.map((stage) => {
           const stageOrders = orders.filter((order) => order.stage === stage.value);
           return (
-            <div key={stage.value} className="kanban-col" data-stage={stage.value}>
+            <div
+              key={stage.value}
+              className={`kanban-col${dropStage === stage.value ? " drop-on" : ""}`}
+              data-stage={stage.value}
+              onDragOver={(event) => {
+                event.preventDefault();
+                if (dropStage !== stage.value) setDropStage(stage.value);
+              }}
+              onDragLeave={() => setDropStage((current) => (current === stage.value ? null : current))}
+              onDrop={handleDrop(stage.value)}
+            >
               <div className="kanban-col-head">
                 <span className="kanban-dot" style={{ background: DOT_VAR_BY_STAGE[stage.value] }} />
                 {stage.label}
@@ -68,7 +111,14 @@ export function ProductionBoard({ orders }: { orders: MockOrder[] }) {
                     <Link
                       key={order.id}
                       href={`/admin/production/${order.id}`}
-                      className={`kanban-card seg-${order.segment}`}
+                      draggable
+                      onDragStart={(event) => {
+                        event.dataTransfer.setData("text/plain", order.id);
+                        event.dataTransfer.effectAllowed = "move";
+                        setDraggingId(order.id);
+                      }}
+                      onDragEnd={() => setDraggingId(null)}
+                      className={`kanban-card seg-${order.segment}${draggingId === order.id ? " dragging" : ""}`}
                     >
                       <div className="kc-top">
                         <div className="kc-info">

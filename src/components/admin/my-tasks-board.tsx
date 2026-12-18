@@ -1,14 +1,20 @@
+"use client";
+
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { CalendarBlank } from "@phosphor-icons/react/dist/ssr";
 import { Badge } from "@/components/platform/badge";
 import { PriorityBadge } from "@/components/admin/priority-badge";
 import { briefOf } from "@/lib/mock/order-brief";
+import { updateOrderStage } from "@/lib/orders/orders-actions";
 import {
   ORDER_STAGES,
   SEED_PENDING_ACCEPT_IDS,
   collaboratorPercentage,
   type MockCollaborator,
   type MockOrder,
+  type OrderStage,
 } from "@/lib/mock/admin";
 
 const BOARD_STAGES = ORDER_STAGES.filter((stage) => stage.value !== "archived");
@@ -47,7 +53,13 @@ function DueChip({ dueDate, now }: { dueDate: string; now: number }) {
  * não dá pra saber aqui quantos dentes são "meus" de fato; mostramos o
  * total de dentes da ficha do pedido inteiro.
  */
-export function MyTasksBoard({ collaborator, orders }: { collaborator: MockCollaborator; orders: MockOrder[] }) {
+export function MyTasksBoard({ collaborator, orders: initialOrders }: { collaborator: MockCollaborator; orders: MockOrder[] }) {
+  const [orders, setOrders] = useState(initialOrders);
+  const [draggingId, setDraggingId] = useState<string | null>(null);
+  const [dropStage, setDropStage] = useState<OrderStage | null>(null);
+  const router = useRouter();
+  const [, startTransition] = useTransition();
+
   const now = new Date().getTime();
   const pending = orders.filter((order) => SEED_PENDING_ACCEPT_IDS.includes(order.id));
   const active = orders
@@ -59,6 +71,25 @@ export function MyTasksBoard({ collaborator, orders }: { collaborator: MockColla
   function share(order: MockOrder) {
     const pct = order.collaboratorPercentage ?? collaboratorPercentage(collaborator, order.segment);
     return (order.paymentAmount * pct) / 100;
+  }
+
+  function moveOrder(orderId: string, stage: OrderStage) {
+    setOrders((current) => current.map((order) => (order.id === orderId ? { ...order, stage } : order)));
+    if (orderId.startsWith("test-order")) return;
+    startTransition(async () => {
+      const result = await updateOrderStage(orderId, stage);
+      if (result.ok) router.refresh();
+    });
+  }
+
+  function handleDrop(stage: OrderStage) {
+    return (event: React.DragEvent<HTMLDivElement>) => {
+      event.preventDefault();
+      setDropStage(null);
+      const orderId = event.dataTransfer.getData("text/plain");
+      const order = orders.find((o) => o.id === orderId);
+      if (order && order.stage !== stage) moveOrder(orderId, stage);
+    };
   }
 
   return (
@@ -108,7 +139,17 @@ export function MyTasksBoard({ collaborator, orders }: { collaborator: MockColla
           {BOARD_STAGES.map((stage) => {
             const stageOrders = stage.value === "delivered" ? done.filter((order) => order.stage === "delivered") : active.filter((order) => order.stage === stage.value);
             return (
-              <div key={stage.value} className="kanban-col" data-stage={stage.value}>
+              <div
+                key={stage.value}
+                className={`kanban-col${dropStage === stage.value ? " drop-on" : ""}`}
+                data-stage={stage.value}
+                onDragOver={(event) => {
+                  event.preventDefault();
+                  if (dropStage !== stage.value) setDropStage(stage.value);
+                }}
+                onDragLeave={() => setDropStage((current) => (current === stage.value ? null : current))}
+                onDrop={handleDrop(stage.value)}
+              >
                 <div className="kanban-col-head">
                   <span className="kanban-dot" style={{ background: DOT_VAR_BY_STAGE[stage.value] }} />
                   {stage.label}
@@ -121,7 +162,18 @@ export function MyTasksBoard({ collaborator, orders }: { collaborator: MockColla
                     <p className="text-xs muted">No tasks here.</p>
                   ) : (
                     stageOrders.map((order) => (
-                      <Link key={order.id} href={`/admin/production/${order.id}`} className="kanban-card mt-row">
+                      <Link
+                        key={order.id}
+                        href={`/admin/production/${order.id}`}
+                        draggable
+                        onDragStart={(event) => {
+                          event.dataTransfer.setData("text/plain", order.id);
+                          event.dataTransfer.effectAllowed = "move";
+                          setDraggingId(order.id);
+                        }}
+                        onDragEnd={() => setDraggingId(null)}
+                        className={`kanban-card mt-row${draggingId === order.id ? " dragging" : ""}`}
+                      >
                         <div className="kanban-card-row">
                           <span style={{ fontWeight: 600 }}>{order.orderNumber}</span>
                           <PriorityBadge priority={order.priority} />
