@@ -9,6 +9,7 @@ import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getBudgetRequests } from "@/lib/orders/data";
 import { getOrders } from "@/lib/orders/orders-data";
+import { displayNameFromEmail } from "@/lib/display-name";
 import {
   getMockCollaboratorByEmail,
   type MockOrder,
@@ -55,7 +56,7 @@ export default async function AdminDashboardPage() {
   const orders = isEmployee
     ? allOrders.filter((order) => order.collaboratorId === collaborator?.id)
     : allOrders;
-  const firstName = (collaborator?.name ?? "Felipe").split(" ")[0];
+  const firstName = (collaborator?.name ?? displayNameFromEmail(currentUser.email)).split(" ")[0];
 
   const inProduction = orders.filter(
     (order) => order.stage !== "newRequest" && order.stage !== "delivered" && order.stage !== "archived",
