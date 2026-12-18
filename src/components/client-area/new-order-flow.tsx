@@ -267,6 +267,7 @@ function DescribeScreen({ state, dispatch }: { state: ReturnType<typeof newOrder
             <textarea
               id="np-spec"
               rows={5}
+              maxLength={2000}
               placeholder="Quantity, teeth, metal, style, deadline…"
               value={state.draft.spec}
               onChange={(e) => dispatch({ type: "set-spec", spec: e.target.value })}
@@ -412,7 +413,13 @@ function DesignScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRe
             <label className="label" htmlFor="design-notes">
               Notes (optional)
             </label>
-            <textarea id="design-notes" className="textarea" rows={3} placeholder="Anything else we should know…" />
+            <textarea
+              id="design-notes"
+              className="textarea"
+              rows={3}
+              maxLength={2000}
+              placeholder="Anything else we should know…"
+            />
           </div>
 
           <MeasurementPicker selectedId={profileId} onSelect={setProfileId} />
