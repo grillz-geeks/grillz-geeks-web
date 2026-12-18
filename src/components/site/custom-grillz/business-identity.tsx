@@ -76,6 +76,7 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
               <input
                 required
                 autoComplete="organization"
+                maxLength={200}
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
                 className="rounded-xl border border-(--site-border) bg-white px-4 py-3 text-sm font-normal text-(--site-navy) outline-none focus:border-(--site-navy)"
@@ -86,6 +87,7 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
               <input
                 required
                 autoComplete="name"
+                maxLength={200}
                 value={contactName}
                 onChange={(e) => setContactName(e.target.value)}
                 className="rounded-xl border border-(--site-border) bg-white px-4 py-3 text-sm font-normal text-(--site-navy) outline-none focus:border-(--site-navy)"
@@ -97,6 +99,7 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
                 required
                 type="email"
                 autoComplete="email"
+                maxLength={254}
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 className="rounded-xl border border-(--site-border) bg-white px-4 py-3 text-sm font-normal text-(--site-navy) outline-none focus:border-(--site-navy)"
