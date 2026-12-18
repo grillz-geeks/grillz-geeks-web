@@ -728,6 +728,7 @@
       "haveAccount": "Já tem uma conta?",
       "signIn": "Entrar",
       "passwordMismatch": "As senhas não conferem.",
+      "passwordTooShort": "A senha precisa ter pelo menos 8 caracteres.",
       "successTitle": "Confira seu email",
       "successBody": "Enviamos um link de confirmação. Clique nele para ativar sua conta."
     },

@@ -728,6 +728,7 @@
       "haveAccount": "Already have an account?",
       "signIn": "Log in",
       "passwordMismatch": "Passwords don't match.",
+      "passwordTooShort": "Password must be at least 8 characters.",
       "successTitle": "Check your email",
       "successBody": "We sent you a confirmation link. Click it to activate your account."
     },

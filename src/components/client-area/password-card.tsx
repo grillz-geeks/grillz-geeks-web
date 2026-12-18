@@ -25,7 +25,7 @@ export function PasswordCard() {
 
     if (result?.error) {
       setStatus("error");
-      setError(result.error);
+      setError(result.error === "passwordTooShort" ? "Password must be at least 8 characters." : result.error);
       return;
     }
 

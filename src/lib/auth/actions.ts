@@ -44,6 +44,10 @@ export async function signUp(formData: FormData) {
   const password = String(formData.get("password"));
   const confirmPassword = String(formData.get("confirmPassword"));
 
+  if (password.length < 8) {
+    return { error: "passwordTooShort" as const };
+  }
+
   if (password !== confirmPassword) {
     return { error: "passwordMismatch" as const };
   }
@@ -78,9 +82,14 @@ export async function requestPasswordReset(formData: FormData) {
 }
 
 export async function updatePassword(formData: FormData) {
+  const newPassword = String(formData.get("newPassword"));
+  if (newPassword.length < 8) {
+    return { error: "passwordTooShort" as const };
+  }
+
   const supabase = await createClient();
   const { error } = await supabase.auth.updateUser({
-    password: String(formData.get("newPassword")),
+    password: newPassword,
   });
 
   if (error) {
