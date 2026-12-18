@@ -497,6 +497,7 @@
     "backCta": "Voltar aos detalhes do curso"
   },
   "DesignYourGrillzPage": {
+    "eyebrow": "Ferramenta de design",
     "title": "Monte Seu Grillz",
     "intro": "Escolha os dentes, o estilo e o metal — nosso designer confirma o preço final no seu orçamento.",
     "notesLabel": "Observações (opcional)",
@@ -515,6 +516,7 @@
     "doneBody": "Vamos preparar um orçamento e retornar em breve."
   },
   "DesignYourClientsGrillzPage": {
+    "eyebrow": "Ferramenta de design",
     "title": "Monte o Grillz do Seu Cliente",
     "intro": "Escolha os dentes, o estilo e o metal para o seu cliente — nosso designer confirma o preço final no seu orçamento.",
     "notesLabel": "Observações (opcional)",
@@ -687,6 +689,24 @@
       "agreement": "Concordo que a GG use essas informações pra me responder.",
       "submit": "Pedir uma proposta de parceria"
     }
+  },
+  "ServicesB2bPage": {
+    "title": "B2B"
+  },
+  "ServicesB2bCadPage": {
+    "title": "CAD"
+  },
+  "ServicesB2bCasesPage": {
+    "title": "Cases"
+  },
+  "ServicesB2bHowItWorksPage": {
+    "title": "Como funciona"
+  },
+  "ServicesB2bContactPage": {
+    "title": "Contato"
+  },
+  "ServicesB2cPage": {
+    "title": "B2C"
   },
   "Auth": {
     "notConfiguredTitle": "Login ainda não disponível",

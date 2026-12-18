@@ -497,6 +497,7 @@
     "backCta": "Back to course details"
   },
   "DesignYourGrillzPage": {
+    "eyebrow": "Design tool",
     "title": "Design Your Grillz",
     "intro": "Pick the teeth, the style and the metal — our head designer confirms the final price in your budget.",
     "notesLabel": "Notes (optional)",
@@ -515,6 +516,7 @@
     "doneBody": "We will prepare a budget and get back to you soon."
   },
   "DesignYourClientsGrillzPage": {
+    "eyebrow": "Design tool",
     "title": "Design Your Client's Grillz",
     "intro": "Pick the teeth, the style and the metal for your client — our head designer confirms the final price in your budget.",
     "notesLabel": "Notes (optional)",
@@ -687,6 +689,24 @@
       "agreement": "I agree that GG uses this information to reply to me.",
       "submit": "Request a partnership proposal"
     }
+  },
+  "ServicesB2bPage": {
+    "title": "B2B"
+  },
+  "ServicesB2bCadPage": {
+    "title": "CAD"
+  },
+  "ServicesB2bCasesPage": {
+    "title": "Cases"
+  },
+  "ServicesB2bHowItWorksPage": {
+    "title": "How it works"
+  },
+  "ServicesB2bContactPage": {
+    "title": "Contact"
+  },
+  "ServicesB2cPage": {
+    "title": "B2C"
   },
   "Auth": {
     "notConfiguredTitle": "Login not available yet",

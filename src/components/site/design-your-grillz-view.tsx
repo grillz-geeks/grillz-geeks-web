@@ -35,10 +35,22 @@ export function DesignYourGrillzView({
 
   return (
     <div className="np-site">
-      <div className="mx-auto max-w-5xl px-4 py-12">
-        <h1 className="np-h">{t("title")}</h1>
-        <p className="np-sub">{t("intro")}</p>
+      <section className="bg-(--site-navy) py-16 text-white sm:py-20" data-reveal-hero>
+        <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
+          <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-yellow) uppercase">
+            {t("eyebrow")}
+          </p>
+          <h1
+            className="fd mt-4 max-w-2xl text-3xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-5xl"
+            style={{ fontFamily: "var(--font-site-display)" }}
+          >
+            {t("title")}
+          </h1>
+          <p className="mt-4 max-w-xl text-sm text-white/70">{t("intro")}</p>
+        </div>
+      </section>
 
+      <div className="mx-auto max-w-5xl px-4 py-12">
         {step === "build" && (
           <form
             className="mt-10 space-y-6"
