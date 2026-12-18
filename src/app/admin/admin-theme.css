@@ -1763,3 +1763,14 @@
   .admin-shell .ggmodal-box { padding: 18px; border-radius: 16px; }
   .admin-shell .cat-head .cat-name { width: auto; }
 }
+
+/* PLAT-004 (QA): .bento.b5 (5 KPIs do Dashboard) fica preso em 5 colunas
+ * em qualquer largura porque tem mais especificidade que .bento sozinho
+ * (regra lá em cima, no bloco @media 900px). Por isso essas regras vêm
+ * no fim do arquivo — mesma especificidade, mas vencem por ordem. */
+@media (max-width: 900px) {
+  .admin-shell .bento.b5 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+  .admin-shell .bento.b5 { grid-template-columns: 1fr; }
+}
