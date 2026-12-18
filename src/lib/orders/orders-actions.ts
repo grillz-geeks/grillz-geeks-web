@@ -28,6 +28,7 @@ type BudgetRequestRow = {
   estimated_value: number | null;
   segment: "single" | "recurrent";
   design_data: { pieces?: BudgetPiece[] } | null;
+  status: "pending" | "approved" | "rejected";
 };
 
 function itemsFromPieces(pieces: BudgetPiece[] | undefined) {
@@ -45,12 +46,13 @@ export async function approveBudgetRequest(requestId: string): Promise<{ ok: boo
   const supabase = await createClient();
   const { data: request, error: fetchError } = await supabase
     .from("budget_requests")
-    .select("id, client_id, company_name, contact_name, contact_email, summary, estimated_value, segment, design_data")
+    .select("id, client_id, company_name, contact_name, contact_email, summary, estimated_value, segment, design_data, status")
     .eq("id", requestId)
     .maybeSingle();
 
   if (fetchError || !request) return { ok: false };
   const row = request as unknown as BudgetRequestRow;
+  if (row.status !== "pending") return { ok: false };
 
   const today = new Date().toISOString().slice(0, 10);
   const dueDate = new Date(Date.now() + 7 * 86_400_000).toISOString().slice(0, 10);
@@ -76,7 +78,12 @@ export async function approveBudgetRequest(requestId: string): Promise<{ ok: boo
 
   if (insertError) return { ok: false };
 
-  await supabase.from("budget_requests").update({ status: "approved" }).eq("id", row.id);
+  const { data: updatedRequest, error: updateError } = await supabase
+    .from("budget_requests")
+    .update({ status: "approved" })
+    .eq("id", row.id)
+    .select("id");
+  if (updateError || !updatedRequest?.length) return { ok: false };
 
   if (row.client_id) {
     await notify({
@@ -97,8 +104,13 @@ export async function rejectBudgetRequest(requestId: string): Promise<{ ok: bool
   if (!isSupabaseConfigured()) return { ok: false };
 
   const supabase = await createClient();
-  const { error } = await supabase.from("budget_requests").update({ status: "rejected" }).eq("id", requestId);
-  if (error) return { ok: false };
+  const { data, error } = await supabase
+    .from("budget_requests")
+    .update({ status: "rejected" })
+    .eq("id", requestId)
+    .eq("status", "pending")
+    .select("id");
+  if (error || !data?.length) return { ok: false };
 
   revalidatePath("/admin");
   return { ok: true };
@@ -122,12 +134,13 @@ export async function updateOrderStage(orderId: string, stage: OrderStage): Prom
         ? "Marked as delivered"
         : `Stage updated to ${stage}`;
 
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("orders")
     .update({ stage, timeline: [...timeline, { date: new Date().toISOString().slice(0, 10), label }] })
-    .eq("id", orderId);
+    .eq("id", orderId)
+    .select("id");
 
-  if (error) return { ok: false };
+  if (error || !data?.length) return { ok: false };
 
   if (order?.client_id && (stage === "needsRevision" || stage === "delivered")) {
     await notify({
@@ -153,12 +166,13 @@ export async function assignOrderCollaborator(
   if (!isSupabaseConfigured()) return { ok: false };
 
   const supabase = await createClient();
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("orders")
     .update({ collaborator_id: collaboratorId, collaborator_percentage: percentage })
-    .eq("id", orderId);
+    .eq("id", orderId)
+    .select("id");
 
-  if (error) return { ok: false };
+  if (error || !data?.length) return { ok: false };
 
   revalidatePath(`/admin/production/${orderId}`);
   revalidatePath("/admin");

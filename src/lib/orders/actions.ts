@@ -14,6 +14,12 @@
  * Supabase não estiver configurado, ou a tabela ainda não existir
  * (migration não rodada), não falha: só não grava nada de verdade, igual
  * o resto dos formulários desta plataforma nesta fase.
+ *
+ * Nota de segurança (achado LOW-003 do QA): esta ação ainda não tem
+ * limite de quantas vezes pode ser chamada seguidas (rate limit). Pra um
+ * formulário público sem login, isso é aceitável nesta fase, mas antes
+ * de tráfego real alto vale adicionar um limite (ex: Vercel Firewall
+ * rate limiting, ou um rate limit simples via Supabase/Upstash).
  */
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
