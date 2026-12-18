@@ -28,7 +28,7 @@ function SaveButton({ onSave }: { onSave: () => Promise<{ ok: boolean }> }) {
     <button
       type="button"
       className="btn btn-default"
-      style={{ width: "fit-content" }}
+      style={{ width: "fit-content", alignSelf: "flex-end" }}
       disabled={state === "saving"}
       onClick={async () => {
         setState("saving");
@@ -104,12 +104,12 @@ function PricingTable({
               <Plus size={14} weight="bold" /> Add style
             </button>
           </div>
-          <table className="settings-table">
+          <table className="settings-table pricing-table">
             <thead>
               <tr>
                 <th>Style</th>
                 <th>Description</th>
-                <th>Price</th>
+                <th className="price-cell">Price</th>
                 <th />
               </tr>
             </thead>
@@ -233,8 +233,8 @@ function CollaboratorPercentTab({ initial }: { initial: CollaboratorPercentages 
             <tr>
               <th>Collaborator</th>
               <th>Email</th>
-              <th>% Single</th>
-              <th>% Recurrent</th>
+              <th className="price-cell">% Single</th>
+              <th className="price-cell">% Recurrent</th>
               <th />
             </tr>
           </thead>

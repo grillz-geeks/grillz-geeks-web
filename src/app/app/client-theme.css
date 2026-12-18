@@ -57,11 +57,14 @@
 
 
   
-  .client-shell.app-shell { display: flex; height: 100vh; min-height: 560px; }
+  .client-shell.app-shell { display: flex; min-height: 100vh; }
 
   .client-shell .sidebar {
     width: 224px;
     flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
     display: flex;
     flex-direction: column;
     overflow-y: auto;
@@ -106,7 +109,7 @@
   .client-shell .sidebar-footer { padding: 0 8px; margin-top: 12px; }
 
 
-  .client-shell .main { flex: 1; overflow-y: auto; min-width: 0; }
+  .client-shell .main { flex: 1; min-width: 0; }
 
   .client-shell .page { padding: 32px; display: flex; flex-direction: column; gap: 24px; max-width: 1100px; }
 
@@ -418,10 +421,10 @@
 
 
 
-.client-shell.app-shell { padding: 0; gap: 0; height: 100vh; }
+.client-shell.app-shell { padding: 0; gap: 0; min-height: 100vh; }
 
 .client-shell .sidebar {
-  position: relative; width: 252px; padding: 0; gap: 0;
+  position: sticky; top: 0; height: 100vh; width: 252px; padding: 0; gap: 0;
   background: #fff; color: var(--navy); border: 0; border-right: 1px solid rgba(12,34,102,.10); border-radius: 0;
   overflow: hidden; box-shadow: none;
 }
@@ -923,7 +926,7 @@
 .client-shell .sidebar-nav { margin-top: 40px; padding-top: 0; }
 
 
-.client-shell .px-edge svg { opacity: .3; }
+.client-shell .px-edge svg { opacity: .18; }
 
 .client-shell .nav-link.active { background: rgba(12,34,102,.16); color: var(--navy); box-shadow: none; }
 
@@ -1582,9 +1585,9 @@
   .client-shell .dropdown-item .icon { font-size: 15px; color: var(--muted-foreground); }
 
 
-.client-shell .np-site .np-h { font-family: var(--f-display); font-size: clamp(36px, 4.6vw, 56px); line-height: 1; letter-spacing: -.03em; color: var(--navy); margin: 0; }
+.client-shell .np-h { font-family: var(--f-display); font-size: clamp(36px, 4.6vw, 56px); line-height: 1; letter-spacing: -.03em; color: var(--navy); margin: 0; }
 
-.client-shell .np-site .np-sub { color: var(--muted-foreground); font-size: 15px; margin: 12px 0 0; }
+.client-shell .np-sub { color: var(--muted-foreground); font-size: 15px; margin: 12px 0 0; }
 
 .client-shell .np-back { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px 0 12px; border-radius: 999px; background: #fff; border: 1.5px solid var(--navy); color: var(--navy); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; width: fit-content; }
 
@@ -1632,9 +1635,11 @@
 
 .client-shell .np-card { display: block; align-self: start; width: 100%; border: 0; background: none; padding: 0; text-align: left; font: inherit; cursor: pointer; color: var(--navy); }
 
-.client-shell .np-card .art { height: 230px; border-radius: 28px; background: radial-gradient(ellipse at 30% 20%, #1d3a7a, #0c2266 60%, #0a1b52); display: grid; place-items: center; transition: transform .2s; }
+.client-shell .np-card .art { height: 230px; border-radius: 28px; background: radial-gradient(ellipse at 30% 20%, #1d3a7a, #0c2266 60%, #0a1b52); display: grid; place-items: center; transition: transform .2s; overflow: hidden; }
 
 .client-shell .np-card:hover .art { transform: translateY(-3px); }
+
+.client-shell .np-card .art-img { width: auto; height: 62%; max-width: 70%; object-fit: contain; }
 
 .client-shell .np-card .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-top: 16px; }
 
@@ -1730,16 +1735,18 @@
 
 @keyframes npJelly { 0% { opacity: 0; transform: scale(.35,.2); } 22% { opacity: 1; transform: scale(1.1,.78); } 42% { transform: scale(.92,1.1); } 62% { transform: scale(1.04,.97); } 80% { transform: scale(.99,1.01); } 100% { opacity: 1; transform: scale(1,1); } }
 
-.client-shell .notifpanel:not([hidden]) { transform-origin: 88% 0; animation: npJelly .7s cubic-bezier(.3,.6,.4,1) both; }
-
 .client-shell .roundbtn.nb-wob { animation: sbBtn .6s cubic-bezier(.3,.6,.4,1) both; }
 
-@media (prefers-reduced-motion: reduce) { .client-shell .notifpanel:not([hidden]), .client-shell .roundbtn.nb-wob { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .client-shell .roundbtn.nb-wob { animation: none !important; }
 }
 
-.client-shell .usermenu:not([hidden]) { transform-origin: 88% 0; animation: npJelly .7s cubic-bezier(.3,.6,.4,1) both; }
+/* Dropdown (menu da conta, notificações, busca): abre com um fade +
+   leve translação/escala, sem o bounce do npJelly antigo. */
+@keyframes ddOpen { 0% { opacity: 0; transform: translateY(-6px) scale(.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 
-@media (prefers-reduced-motion: reduce) { .client-shell .usermenu:not([hidden]) { animation: none !important; }
+.client-shell .usermenu:not([hidden]), .client-shell .notifpanel:not([hidden]), .client-shell .sr-panel { transform-origin: 90% 0; animation: ddOpen .18s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) { .client-shell .usermenu:not([hidden]), .client-shell .notifpanel:not([hidden]), .client-shell .sr-panel { animation: none !important; }
 }
 
 
@@ -2083,10 +2090,6 @@
 .client-shell .ds.small .ds-scene { width: 190px; height: auto; }
 .client-shell .ds-arches { padding: 16px 10px 8px; }
 .client-shell .ds-a { width: 100%; align-items: center; }
-.client-shell .usermenu:not([hidden]) { transform-origin: 88% 0; animation: npJelly .7s cubic-bezier(.3,.6,.4,1) both; }
-
-@media (prefers-reduced-motion: reduce) {.client-shell .usermenu:not([hidden]) { animation: none !important; }
- }
 .client-shell /* arcada 2D (molde da plataforma) */
 .selmap .tooth-o { fill: #0c2266; pointer-events: none; }
 .client-shell .selmap .tooth-h { fill: #6fa0ff; opacity: 0; pointer-events: none; transition: opacity .12s; }

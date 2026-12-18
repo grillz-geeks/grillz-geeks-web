@@ -29,6 +29,12 @@ const KPI_ROW: React.CSSProperties = {
   gap: 16,
 };
 
+const KPI_ROW_4: React.CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+  gap: 16,
+};
+
 /** As 3 caixas KPI são `.card` simples no artefato, não `.tile` bento. */
 function KpiCard({ label, value }: { label: string; value: string | number }) {
   return (
@@ -148,16 +154,15 @@ export default async function AdminFinancePage() {
         <p className="muted">Financial overview, receivables and invoice documents.</p>
       </div>
 
-      <BentoTile
-        tone="navy"
-        icon={Receipt}
-        label="Revenue this month"
-        value={formatCurrency(revenueThisMonth)}
-        sub="Paid orders only"
-        className="rev-tile"
-      />
-
-      <div style={KPI_ROW}>
+      <div style={KPI_ROW_4}>
+        <BentoTile
+          tone="navy"
+          icon={Receipt}
+          label="Revenue this month"
+          value={formatCurrency(revenueThisMonth)}
+          sub="Paid orders only"
+          className="rev-tile"
+        />
         <KpiCard label="Paid" value={formatCurrency(paid)} />
         <KpiCard label="Pending" value={formatCurrency(pending)} />
         <KpiCard label="Overdue" value={formatCurrency(overdue)} />

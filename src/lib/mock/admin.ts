@@ -70,6 +70,27 @@ export const mockOrders: MockOrder[] = [
     items: [{ id: "test-order-item-1", label: "Top 10 — Plain caps" }],
     timeline: [{ date: "2026-12-14", label: "Request received" }],
   },
+  {
+    id: "test-order-2",
+    orderNumber: "GG-TEST-002",
+    client: "Test Client",
+    project: "Test Order (delivered)",
+    stage: "delivered",
+    priority: "normal",
+    paymentStatus: "paid",
+    paymentAmount: 220,
+    receivedAt: "2026-12-01",
+    dueDate: "2026-12-08",
+    paidAt: "2026-12-08",
+    segment: "single",
+    collaboratorId: "test-collaborator",
+    collaboratorPercentage: 30,
+    items: [{ id: "test-order-2-item-1", label: "Top 10 — Iced out" }],
+    timeline: [
+      { date: "2026-12-01", label: "Request received" },
+      { date: "2026-12-08", label: "Delivered" },
+    ],
+  },
 ];
 
 export function getMockOrder(id: string) {

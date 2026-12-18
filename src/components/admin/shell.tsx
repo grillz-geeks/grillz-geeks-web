@@ -2,6 +2,7 @@
 
 import {
   Buildings,
+  CaretLeft,
   ClockCounterClockwise,
   Gauge,
   List,
@@ -10,7 +11,7 @@ import {
   X,
 } from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Mascot } from "@/components/platform/mascot";
 import { NavLink } from "@/components/platform/nav-link";
 import { PixelEdge } from "@/components/platform/pixel-edge";
@@ -18,6 +19,12 @@ import { Topbar } from "@/components/platform/topbar";
 import type { UserRole } from "@/lib/auth/role";
 import { displayNameFromEmail } from "@/lib/display-name";
 import type { MockNotification } from "@/lib/mock/notifications";
+import {
+  getSidebarCollapsed,
+  getSidebarCollapsedServerSnapshot,
+  setSidebarCollapsed,
+  subscribeSidebarCollapsed,
+} from "@/lib/sidebar-collapsed";
 
 const NAV_ITEMS = [
   { href: "/admin", label: "Dashboard", icon: Gauge, roles: ["admin", "employee"] },
@@ -53,10 +60,22 @@ export function AdminShell({
   );
   const name = displayNameFromEmail(email);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const sbCollapsed = useSyncExternalStore(
+    subscribeSidebarCollapsed,
+    getSidebarCollapsed,
+    getSidebarCollapsedServerSnapshot,
+  );
+  const [sbWob, setSbWob] = useState(false);
+
+  function toggleCollapsed() {
+    setSidebarCollapsed(!sbCollapsed);
+    setSbWob(true);
+    window.setTimeout(() => setSbWob(false), 850);
+  }
 
   return (
     <div
-      className={`admin-shell app-shell${mobileNavOpen ? " mobile-nav-open" : ""}`}
+      className={`admin-shell app-shell${mobileNavOpen ? " mobile-nav-open" : ""}${sbCollapsed ? " sb-collapsed" : ""}`}
       data-view={role === "admin" ? "admin" : "collab"}
     >
       <button
@@ -73,10 +92,21 @@ export function AdminShell({
         hidden={!mobileNavOpen}
         onClick={() => setMobileNavOpen(false)}
       />
-      <aside className="sidebar">
+      <aside className={`sidebar${sbWob ? " sb-wob" : ""}`}>
+        <button
+          type="button"
+          className="sb-toggle"
+          aria-label={sbCollapsed ? "Expand menu" : "Collapse menu"}
+          aria-expanded={!sbCollapsed}
+          onClick={toggleCollapsed}
+        >
+          <CaretLeft className="icon" />
+        </button>
         <div className="sidebar-header">
           {/* eslint-disable-next-line @next/next/no-img-element -- precisa ser um <img class="logo"> de verdade pro CSS literal do artefato (.sidebar-header .logo) bater */}
           <img className="logo" src="/brand/logo-mark.svg" alt="Grillz Geeks" />
+          {/* eslint-disable-next-line @next/next/no-img-element -- idem, marca mini só visível com .sb-collapsed */}
+          <img className="sb-mini" src="/brand/logo-mark.svg" alt="Grillz Geeks" />
           <div className="sidebar-user-info">
             <p className="sidebar-user-name">{name}</p>
             <p className="sidebar-user-email">{email}</p>
