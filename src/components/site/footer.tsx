@@ -100,14 +100,14 @@ export function SiteFooter() {
           </Link>
           <div className="pt-2">
             <p className="text-(--site-footer-muted)">{t("businessLabel")}</p>
-            <a href="mailto:hi@grillzgeeks.com" className="hover:underline">
-              hi@grillzgeeks.com
+            <a href="mailto:contact@grillzgeeks.com" className="hover:underline">
+              contact@grillzgeeks.com
             </a>
           </div>
           <div className="pt-2">
             <p className="text-(--site-footer-muted)">{t("courseSupportLabel")}</p>
-            <a href="mailto:academy@grillzgeeks.com" className="hover:underline">
-              academy@grillzgeeks.com
+            <a href="mailto:contact@grillzgeeks.com" className="hover:underline">
+              contact@grillzgeeks.com
             </a>
           </div>
         </div>
