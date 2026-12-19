@@ -1287,3 +1287,8 @@ html:has(.site-shell) {
 .faq-list-dec16{background:#181919;color:#eceeea;border-top:1px solid #363937;padding:80px clamp(20px,3vw,44px) 140px}
 .faq-list-inner-dec16{max-width:1050px;margin:auto}.faq-list-inner-dec16 [data-slot=accordion-item]{border-color:#363937!important}.faq-list-inner-dec16 [data-slot=accordion-trigger]{color:#eceeea;font-size:clamp(20px,2vw,30px)}.faq-list-inner-dec16 [data-slot=accordion-content]{color:#a3a7a3}
 @media(max-width:800px){.faq-hero-inner-dec16{grid-template-columns:1fr}.faq-hero-inner-dec16 .site-cta{grid-column:1}.faq-hero-dec16{padding-top:135px}.faq-hero-inner-dec16>p:not(.services-kicker){margin-top:24px}}
+.design-public-dec16{background:#f3f2ee}
+.design-public-hero-dec16{background:#181919;color:#eceeea;padding:170px 0 90px}
+.design-public-hero-dec16 h1{font-size:clamp(52px,7vw,110px);font-weight:400;letter-spacing:-.06em;text-transform:none}
+.design-public-hero-dec16 p:first-child{color:#a3a7a3}
+@media(max-width:700px){.design-public-hero-dec16{padding:130px 0 70px}}
