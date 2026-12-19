@@ -6,22 +6,22 @@ export function Hero() {
   const t = useTranslations("AboutPage.hero");
 
   return (
-    <section className="bg-(--site-navy) py-20 text-white sm:py-28" data-reveal-hero>
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <h1
-          className="fd text-5xl leading-[0.95] font-black text-(--site-yellow) uppercase sm:text-7xl lg:text-8xl"
-          style={{ fontFamily: "var(--font-site-display)" }}
-        >
-          {t("line1")}
-          <br />
-          {t("line2")}
-        </h1>
-        <p className="fd mt-8 max-w-xl text-lg text-(--site-slate)" style={{ transitionDelay: "120ms" }}>
-          {t("intro")}
-        </p>
-        <SiteCta href="#services" icon className="fd mt-8" style={{ transitionDelay: "200ms" }}>
-          {t("ctaServices")}
-        </SiteCta>
+    <section className="site-light-scene about-hero-dec16" data-reveal-hero>
+      <div className="about-hero-layout">
+        <div className="about-hero-copy">
+          <h1 className="fd" style={{ fontFamily: "var(--font-site-display)" }}>
+            {t("line1")}<br />{t("line2")}
+          </h1>
+          <p className="fd" style={{ transitionDelay: "120ms" }}>{t("intro")}</p>
+          <SiteCta href="#services" icon className="fd" style={{ transitionDelay: "200ms" }}>
+            {t("ctaServices")}
+          </SiteCta>
+        </div>
+        <div className="about-hero-card fd" style={{ transitionDelay: "160ms" }}>
+          <span>CAD DESIGN</span>
+          <div className="about-hero-card-placeholder">RENDER 01<br /><small>PLACEHOLDER</small></div>
+          <div><h2>Pure form</h2><p>Precise curves.</p></div>
+        </div>
       </div>
     </section>
   );
