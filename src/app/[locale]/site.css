@@ -1469,3 +1469,5 @@ html:has(.site-shell) {
 .course-detail:has(> .cd-hero) .cd-comm :is(p,li) {color:#fff;}
 .course-detail:has(> .cd-hero) > section:last-child {background:#fff;}
 @media(max-width:767px){.course-detail:has(> .cd-hero) .cd-hero{min-height:0;padding-top:90px}.course-detail:has(> .cd-hero) .cd-plan h2{font-size:50px}}
+.course-detail:has(> .cd-hero) .cd-comm .cd-lbl {color:#efb941;}
+.course-detail:has(> .cd-hero) .cd-comm :is(h2,p,li) {color:#fff;}

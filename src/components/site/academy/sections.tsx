@@ -310,7 +310,7 @@ export function CourseDetailHero() {
   const t = useTranslations("AcademyCourseUltimateCadPage");
 
   return (
-    <section className="course-detail cd-pad cd-hero" data-reveal-hero>
+    <section className="cd-pad cd-hero" data-reveal-hero>
       <div className="mx-auto max-w-[1100px]">
         <SiteCta href="/academy/courses" variant="outline" className="fd cd-back mb-8 inline-flex w-fit">
           ← {t("backCta")}
@@ -369,7 +369,7 @@ export function CourseInstructorSection() {
   const t = useTranslations("AcademyCourseUltimateCadPage.instructor");
 
   return (
-    <section className="course-detail cd-pad cd-sec">
+    <section className="cd-pad cd-sec">
       <div className="mx-auto max-w-[1100px] cd-inst">
         <span className="fd cd-lbl">{t("eyebrow")}</span>
         <blockquote className="fd">&ldquo;{t("quote")}&rdquo;</blockquote>
@@ -389,7 +389,7 @@ export function CourseWorkflowsSection() {
   const t = useTranslations("AcademyCourseUltimateCadPage.workflows");
 
   return (
-    <section className="course-detail cd-pad cd-sec">
+    <section className="cd-pad cd-sec">
       <div className="mx-auto max-w-[1100px]">
         <span className="fd cd-lbl">{t("eyebrow")}</span>
         <h2 className="fd mt-4 text-3xl font-black sm:text-4xl" style={{ fontFamily: "var(--font-site-display)" }}>
@@ -420,7 +420,7 @@ export function CoursePlanSection() {
   const modules = t.raw("modules") as Module[];
 
   return (
-    <section className="course-detail cd-pad cd-sec" id="plan">
+    <section className="cd-pad cd-sec" id="plan">
       <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <aside className="cd-plan">
           <span className="fd cd-lbl">{tp("eyebrow")}</span>
@@ -473,7 +473,7 @@ export function CourseOutcomesSection() {
   const to = useTranslations("AcademyPage.outcomes");
 
   return (
-    <section className="course-detail cd-pad cd-sec">
+    <section className="cd-pad cd-sec">
       <div className="mx-auto max-w-[1100px] cd-outcomes">
         <span className="fd cd-lbl">{t("eyebrow")}</span>
         <h2 className="fd">
@@ -501,7 +501,7 @@ export function CourseStoriesSection() {
   const t = useTranslations("AcademyCourseUltimateCadPage.stories");
 
   return (
-    <section className="course-detail cd-pad cd-sec">
+    <section className="cd-pad cd-sec">
       <div className="mx-auto max-w-[1100px]">
         <span className="fd cd-lbl">{t("eyebrow")}</span>
         <h2 className="fd mt-4 text-3xl font-black sm:text-4xl" style={{ fontFamily: "var(--font-site-display)" }}>
@@ -533,10 +533,10 @@ export function CourseCommunitySection() {
   const items = t.raw("items") as string[];
 
   return (
-    <section className="course-detail cd-pad">
+    <section className="cd-pad">
       <div className="fd cd-comm mx-auto max-w-[1100px] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
         <div>
-          <span className="cd-lbl" style={{ color: "rgb(10 15 28 / .7)" }}>
+          <span className="cd-lbl">
             {t("eyebrow")}
           </span>
           <h2 className="mt-4">
@@ -544,7 +544,7 @@ export function CourseCommunitySection() {
             <br />
             {t("heading2")}
           </h2>
-          <p className="mt-4 max-w-[40ch]" style={{ color: "rgb(10 15 28 / .82)" }}>
+          <p className="mt-4 max-w-[40ch]">
             {t("description")}
           </p>
         </div>
@@ -562,7 +562,7 @@ export function CourseFinalCtaSection() {
   const t = useTranslations("AcademyCourseUltimateCadPage.finalCta");
 
   return (
-    <section className="course-detail cd-pad">
+    <section className="cd-pad">
       <div className="fd cd-final mx-auto max-w-[1100px]">
         <h2>
           {t("heading1")} <em>{t("heading2")}</em>
