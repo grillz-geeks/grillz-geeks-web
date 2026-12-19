@@ -700,13 +700,27 @@
     "title": "B2B"
   },
   "ServicesB2bCadPage": {
-    "title": "CAD"
+    "title": "CAD",
+    "headline": "Precision to create.",
+    "intro": "Digital CAD design for grillz, with a project scope agreed before work starts.",
+    "scope": { "title": "Scope", "description": "We define the brief, fit, style and deliverables for each project." },
+    "renders": { "title": "CAD & renders", "description": "Review the digital model and client-facing renders before production." },
+    "files": { "title": "Final files", "description": "Receive production files and specifications for the approved scope." },
+    "cta": "Request a quote"
   },
   "ServicesB2bCasesPage": {
     "title": "Cases"
   },
   "ServicesB2bHowItWorksPage": {
-    "title": "How it works"
+    "title": "How it works",
+    "headline": "From brief to after-sales.",
+    "intro": "Deliverables and approvals are defined for each step.",
+    "brief": { "title": "Brief", "description": "Share the client, mould, design idea and references." },
+    "render": { "title": "Sketch / Render", "description": "We model the design and send renders for approval." },
+    "review": { "title": "Review", "description": "Comment on the design before the final files are prepared." },
+    "files": { "title": "Final files", "description": "Receive files and specifications for your maker." },
+    "after": { "title": "After-sales", "description": "Contact us about variations or support for the approved project." },
+    "cta": "Start a project"
   },
   "ServicesB2bContactPage": {
     "title": "Contact"

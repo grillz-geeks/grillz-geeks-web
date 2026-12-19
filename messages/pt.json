@@ -700,13 +700,27 @@
     "title": "B2B"
   },
   "ServicesB2bCadPage": {
-    "title": "CAD"
+    "title": "CAD",
+    "headline": "Precisão para criar.",
+    "intro": "Design CAD digital para grillz, com o escopo de cada projeto definido antes do início.",
+    "scope": { "title": "Escopo", "description": "Definimos briefing, encaixe, estilo e entregáveis de cada projeto." },
+    "renders": { "title": "CAD e renders", "description": "Revise o modelo digital e os renders antes da produção." },
+    "files": { "title": "Arquivos finais", "description": "Receba arquivos de produção e especificações do escopo aprovado." },
+    "cta": "Solicitar orçamento"
   },
   "ServicesB2bCasesPage": {
     "title": "Cases"
   },
   "ServicesB2bHowItWorksPage": {
-    "title": "Como funciona"
+    "title": "Como funciona",
+    "headline": "Do briefing ao pós-venda.",
+    "intro": "Entregáveis e aprovações definidos por etapa.",
+    "brief": { "title": "Briefing", "description": "Compartilhe cliente, moldagem, ideia e referências." },
+    "render": { "title": "Sketch / Render", "description": "Modelamos o design e enviamos renders para aprovação." },
+    "review": { "title": "Revisão", "description": "Comente o design antes da preparação dos arquivos finais." },
+    "files": { "title": "Arquivos finais", "description": "Receba arquivos e especificações para seu fabricante." },
+    "after": { "title": "Pós-venda", "description": "Fale conosco sobre variações ou suporte para o projeto aprovado." },
+    "cta": "Iniciar projeto"
   },
   "ServicesB2bContactPage": {
     "title": "Contato"
