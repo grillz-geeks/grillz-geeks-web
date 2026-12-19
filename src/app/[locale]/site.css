@@ -308,6 +308,9 @@ html:has(.site-shell) {
   backdrop-filter: none;
 }
 .site-shell:has(.site-light-scene) .site-header nav { color: var(--site-navy); }
+.site-shell:has(.site-light-scene) .site-header nav a { color: var(--site-navy); }
+.site-shell:has(.site-light-scene) .site-header-logo-default { display:none; }
+.site-shell:has(.site-light-scene) .site-header-logo-light { display:block; }
 .site-shell:has(.site-light-scene) .site-header nav a:hover { color: var(--site-navy); }
 .site-shell:has(.site-light-scene) .site-header .site-cta {
   border: 2px solid var(--site-navy);
@@ -1306,8 +1309,10 @@ html:has(.site-shell) {
 
 /* Contact follows the light Blueprint Continuum surface in the Dec 16 source. */
 .site-shell:has(.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-header {
-  background: rgba(255,255,255,.92);
-  border-color: rgba(20,36,95,.14);
+  position:absolute;
+  inset:0 0 auto;
+  background:transparent;
+  border:0;
   color: var(--site-navy);
 }
 .site-shell:has(.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-header-nav,
@@ -1322,7 +1327,7 @@ html:has(.site-shell) {
   background-image:linear-gradient(90deg,rgba(20,36,95,.075) 1px,transparent 1px),linear-gradient(rgba(20,36,95,.075) 1px,transparent 1px),radial-gradient(ellipse at 92% 42%,rgba(239,185,65,.67),transparent 62%);
   background-size:68px 68px,68px 68px,100% 100%;
 }
-.contact-hero-dec16{padding:80px clamp(24px,3vw,44px) 40px}
+.contact-hero-dec16{padding:170px clamp(24px,3vw,44px) 40px}
 .contact-hero-layout{display:block}
 .contact-kicker{display:none}
 .contact-hero-layout h1{font-family:var(--font-site-display);font-size:clamp(76px,8.5vw,145px);font-weight:900;line-height:.92;letter-spacing:-.045em;color:var(--site-navy)}
@@ -1345,7 +1350,7 @@ html:has(.site-shell) {
 .contact-field-label:has(input.site-field) input.site-field{width:100%;min-height:68px;padding-top:22px}
 .contact-field-label:has(input.site-field:focus)>span,.contact-field-label:has(input.site-field:not(:placeholder-shown))>span{top:15px;font-size:11px}
 .contact-field-label:has(textarea.site-field)>span{color:var(--site-navy)}
-.business-identity-dec16{min-height:calc(100svh - 80px);padding:65px 0 80px;background-color:#fff;background-image:linear-gradient(90deg,rgba(20,36,95,.075) 1px,transparent 1px),linear-gradient(rgba(20,36,95,.075) 1px,transparent 1px),radial-gradient(ellipse at 86% 40%,rgba(239,185,65,.65),transparent 58%),radial-gradient(ellipse at 6% 90%,rgba(125,145,228,.42),transparent 50%);background-size:68px 68px,68px 68px,100% 100%,100% 100%}
+.business-identity-dec16{min-height:100svh;padding:145px 0 80px;background-color:#fff;background-image:linear-gradient(90deg,rgba(20,36,95,.075) 1px,transparent 1px),linear-gradient(rgba(20,36,95,.075) 1px,transparent 1px),radial-gradient(ellipse at 86% 40%,rgba(239,185,65,.65),transparent 58%),radial-gradient(ellipse at 6% 90%,rgba(125,145,228,.42),transparent 50%);background-size:68px 68px,68px 68px,100% 100%,100% 100%}
 .business-identity-layout{max-width:1600px;grid-template-columns:1.05fr 1fr;gap:clamp(36px,7vw,115px)}
 .business-identity-visual{min-height:760px;background:#b8b8b8;border:0}
 .business-identity-visual>div:first-child{background:#b8b8b8}
@@ -1366,7 +1371,7 @@ html:has(.site-shell) {
 .faq-list-inner-dec16{max-width:1050px;margin:auto}.faq-list-inner-dec16 [data-slot=accordion-item]{border-color:#363937!important}.faq-list-inner-dec16 [data-slot=accordion-trigger]{color:#eceeea;font-size:clamp(20px,2vw,30px)}.faq-list-inner-dec16 [data-slot=accordion-content]{color:#a3a7a3}
 @media(max-width:800px){.faq-hero-inner-dec16{grid-template-columns:1fr}.faq-hero-inner-dec16 .site-cta{grid-column:1}.faq-hero-dec16{padding-top:135px}.faq-hero-inner-dec16>p:not(.services-kicker){margin-top:24px}}
 .faq-hero-dec16,.faq-list-dec16{background-color:#fff;background-image:linear-gradient(90deg,rgba(20,36,95,.075) 1px,transparent 1px),linear-gradient(rgba(20,36,95,.075) 1px,transparent 1px),radial-gradient(ellipse at 83% 30%,rgba(239,185,65,.64),transparent 62%),radial-gradient(ellipse at 8% 90%,rgba(120,140,223,.45),transparent 55%);background-size:68px 68px,68px 68px,100% 100%,100% 100%;color:var(--site-navy)}
-.faq-hero-dec16{padding:80px clamp(24px,3vw,44px) 30px}
+.faq-hero-dec16{padding:170px clamp(24px,3vw,44px) 30px}
 .faq-hero-inner-dec16{display:block;max-width:1050px;margin:auto}
 .faq-hero-inner-dec16 .services-kicker{display:none}
 .faq-hero-inner-dec16 h1{font-family:var(--font-site-display);font-size:clamp(58px,5vw,86px);font-weight:900;line-height:.98;letter-spacing:-.03em;color:var(--site-navy);margin:0}
@@ -1376,6 +1381,7 @@ html:has(.site-shell) {
 .faq-list-inner-dec16 [data-slot=accordion-item]{border-color:rgba(20,36,95,.16)!important}
 .faq-list-inner-dec16 [data-slot=accordion-trigger]{color:var(--site-navy);font-size:clamp(20px,1.8vw,28px)}
 .faq-list-inner-dec16 [data-slot=accordion-content]{color:#58637e}
+@media(max-width:800px){.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16{padding-top:130px}}
 .design-public-dec16{background:#f3f2ee}
 .design-public-hero-dec16{background:#181919;color:#eceeea;padding:170px 0 90px}
 .design-public-hero-dec16 h1{font-size:clamp(52px,7vw,110px);font-weight:400;letter-spacing:-.06em;text-transform:none}
