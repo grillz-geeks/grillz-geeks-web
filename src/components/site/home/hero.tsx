@@ -36,7 +36,7 @@ export function Hero() {
           </h1>
 
           <div className="fd mt-10 flex flex-wrap items-center gap-4" style={{ transitionDelay: "150ms" }}>
-            <SiteCta href="/custom-grillz" icon>
+            <SiteCta href="/custom-grillz" variant="inverse" icon>
               {t("ctaPrimary")}
             </SiteCta>
             <SiteCta href="/works" variant="outline-light">

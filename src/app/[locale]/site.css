@@ -206,23 +206,23 @@ html:has(.site-shell) {
    keeps the title and product in one compact composition. Other site routes
    retain their own header surface. */
 @media (min-width: 1024px) {
-  .site-shell:has(.home-hero) .site-header {
+  .site-shell:has(:is(.home-hero, .academy-hero-dec16)) .site-header {
     position: absolute;
     inset: 0 0 auto;
     border: 0;
     background: transparent;
     backdrop-filter: none;
   }
-  .site-shell:has(.home-hero) .site-header-inner {
+  .site-shell:has(:is(.home-hero, .academy-hero-dec16)) .site-header-inner {
     max-width: none;
     justify-content: flex-start;
     padding-inline: 28px;
   }
-  .site-shell:has(.home-hero) .site-header-nav {
+  .site-shell:has(:is(.home-hero, .academy-hero-dec16)) .site-header-nav {
     margin-left: clamp(48px, 5vw, 96px);
     gap: clamp(32px, 4vw, 64px);
   }
-  .site-shell:has(.home-hero) .site-header-inner > :last-child {
+  .site-shell:has(:is(.home-hero, .academy-hero-dec16)) .site-header-inner > :last-child {
     margin-left: auto;
   }
   .home-hero-content {
@@ -237,8 +237,64 @@ html:has(.site-shell) {
     letter-spacing: .025em;
   }
   .home-hero-content .hero-grillz {
-    max-width: none;
+    max-width: min(42vw, 650px);
   }
+}
+
+.academy-hero-dec16 {
+  height: 100svh;
+  min-height: 680px;
+}
+.academy-hero-person {
+  position: absolute;
+  z-index: 3;
+  bottom: -8%;
+  left: 47%;
+  width: auto;
+  height: 100%;
+  transform: translateX(-50%);
+  object-fit: contain;
+  pointer-events: none;
+}
+.academy-hero-name {
+  position: absolute;
+  z-index: 2;
+  top: 39%;
+  font-family: var(--font-site-display);
+  font-size: clamp(70px, 10vw, 170px);
+  font-weight: 900;
+  line-height: .8;
+  letter-spacing: -.035em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.academy-hero-name-first { left: 2%; z-index: 4; }
+.academy-hero-name-last { top: 49%; right: 4%; }
+.academy-hero-name-last span { color: var(--site-yellow); }
+.academy-hero-bottom {
+  position: absolute;
+  z-index: 5;
+  inset: auto 2.5% 6% 2.5%;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 3rem;
+}
+.academy-hero-bottom h1 {
+  max-width: 420px;
+  font-size: clamp(23px, 2vw, 34px);
+}
+.academy-hero-description {
+  max-width: 330px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+@media (max-width: 767px) {
+  .academy-hero-person { left: 50%; height: 78%; bottom: 4%; opacity: .9; }
+  .academy-hero-name { top: 25%; font-size: 13vw; }
+  .academy-hero-name-last { top: 34%; right: 3%; }
+  .academy-hero-bottom { flex-direction: column; align-items: flex-start; bottom: 5%; }
+  .academy-hero-description { display: none; }
 }
 .hero-grillz__ascii {
   position: absolute;
@@ -753,7 +809,7 @@ html:has(.site-shell) {
   align-items: flex-start;
   margin-top: 8px;
   font-family: var(--font-site-display);
-  font-size: 64px;
+  font-size: clamp(64px, 7vw, 104px);
   font-weight: 900;
   line-height: 1.05;
   color: var(--site-yellow);

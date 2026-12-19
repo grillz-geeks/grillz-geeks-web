@@ -4,18 +4,20 @@ import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 import { ScrambleText } from "@/components/site/scramble-text";
 
-type Variant = "primary" | "secondary" | "outline" | "outline-light";
+type Variant = "primary" | "secondary" | "outline" | "outline-light" | "inverse";
 
 const VARIANT_CLASSES: Record<Variant, string> = {
   primary: "bg-(--site-yellow) text-(--site-navy)",
   secondary: "bg-(--site-navy) text-white",
   outline: "border border-(--site-navy) text-(--site-navy) hover:bg-(--site-navy) hover:text-white",
   "outline-light": "border border-white/30 text-white hover:border-white hover:bg-white/10",
+  inverse: "border-2 border-white bg-white text-(--site-navy) shadow-[inset_0_0_0_2px_var(--site-navy)]",
 };
 
 const CIRCLE_CLASSES: Record<string, string> = {
   primary: "bg-(--site-navy) text-(--site-yellow)",
   secondary: "bg-white text-(--site-navy)",
+  inverse: "bg-(--site-navy) text-white",
 };
 
 const SIZE_CLASSES: Record<"sm" | "md" | "lg", string> = {
