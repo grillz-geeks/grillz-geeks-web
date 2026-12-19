@@ -50,6 +50,7 @@ export function CoursesSection() {
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
           <div className="fd flex flex-col gap-4 rounded-3xl border border-(--site-border) bg-(--site-mist) p-8">
+            <Image src="/brand/site/academy/course-desktop.png" alt="" width={600} height={430} className="academy-course-device" />
             <p className="text-xs tracking-[0.2em] text-(--site-text-secondary) uppercase">
               {t("ultimateCad.platform")}
             </p>
@@ -68,6 +69,7 @@ export function CoursesSection() {
             className="fd flex flex-col gap-4 rounded-3xl border border-dashed border-(--site-border) bg-(--site-mist) p-8 opacity-70"
             style={{ transitionDelay: "100ms" }}
           >
+            <Image src="/brand/site/academy/course-ipad.png" alt="" width={600} height={430} className="academy-course-device" />
             <p className="text-xs tracking-[0.2em] text-(--site-text-secondary) uppercase">
               {t("ipad.platform")}
             </p>
@@ -88,21 +90,21 @@ export function OutcomesSection() {
   const t = useTranslations("AcademyPage.outcomes");
 
   return (
-    <section className="bg-(--site-mist) py-20">
+    <section className="academy-outcomes py-20">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <h2 className="fd text-3xl font-bold text-(--site-navy) sm:text-4xl">{t("heading")}</h2>
+        <h2 className="fd text-3xl font-bold text-white sm:text-4xl">{t("heading")}</h2>
         <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {OUTCOME_KEYS.map((key, i) => (
             <div
               key={key}
-              className="fd rounded-2xl border border-(--site-border) bg-white p-6"
+              className="fd rounded-2xl border border-white/20 bg-white/5 p-6"
               style={{ transitionDelay: `${i * 70}ms` }}
             >
-              <p className="text-xs tracking-[0.2em] text-(--site-text-secondary)">
+              <p className="text-xs tracking-[0.2em] text-(--site-yellow)">
                 0{i + 1}
               </p>
-              <p className="mt-3 font-bold text-(--site-navy)">{t(`items.${key}.title`)}</p>
-              <p className="mt-1 text-sm text-(--site-text-secondary)">
+              <p className="mt-3 font-bold text-white">{t(`items.${key}.title`)}</p>
+              <p className="mt-1 text-sm text-white/75">
                 {t(`items.${key}.description`)}
               </p>
             </div>
@@ -137,12 +139,42 @@ export function FeaturesSection() {
               className="fd rounded-2xl bg-(--site-mist) p-6"
               style={{ transitionDelay: `${i * 70}ms` }}
             >
+              <Image src={`/brand/site/academy/highlight-${["tutorials", "workflow", "knowledge", "access"][i]}.png`} alt="" width={320} height={220} className="academy-feature-image" />
               <p className="text-xs tracking-[0.2em] text-(--site-text-secondary)">0{i + 1}</p>
               <p className="mt-3 font-bold text-(--site-navy)">{t(`items.${key}.title`)}</p>
               <p className="mt-1 text-sm text-(--site-text-secondary)">
                 {t(`items.${key}.description`)}
               </p>
             </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const STUDENT_WORK = [
+  { key: "classic", image: "/brand/site/academy/student-render.jpg" },
+  { key: "concept", image: "/brand/site/academy/student-model.png" },
+  { key: "fangs", image: null },
+  { key: "diamond", image: "/brand/site/academy/student-gems.jpg" },
+  { key: "next", image: null },
+] as const;
+
+export function StudentWorkSection() {
+  const t = useTranslations("AcademyPage.studentWork");
+  return (
+    <section className="academy-student-work py-20 text-white">
+      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
+        <h2 className="fd mb-10 text-4xl font-black sm:text-6xl" style={{ fontFamily: "var(--font-site-display)" }}>{t("heading")}</h2>
+        <div className="academy-student-track">
+          {STUDENT_WORK.map(({ key, image }) => (
+            <article key={key} className="academy-student-card">
+              <div className="academy-student-media">
+                {image ? <Image src={image} alt="" width={520} height={440} /> : <span>{t(key === "next" ? "yourWork" : "placeholder")}</span>}
+              </div>
+              <div className="academy-student-caption"><h3>{t(`items.${key}`)}</h3><span>{key === "next" ? t("byYou") : t("byStudent")}</span></div>
+            </article>
           ))}
         </div>
       </div>
@@ -184,7 +216,7 @@ export function TestimonialsSection() {
   const t = useTranslations("AcademyPage.testimonials");
 
   return (
-    <section className="bg-(--site-mist) py-20">
+    <section className="bg-white py-20">
       <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
         <h2
           className="fd text-3xl font-black text-(--site-navy) sm:text-4xl"
@@ -215,10 +247,10 @@ export function FinalCta() {
   const t = useTranslations("AcademyPage.finalCta");
 
   return (
-    <section className="bg-white py-24 text-center text-(--site-navy)">
+    <section className="bg-(--site-navy) py-24 text-center text-white">
       <div className="mx-auto max-w-2xl px-6">
-        <h2 className="fd text-3xl font-bold sm:text-4xl">{t("heading")}</h2>
-        <p className="fd mt-3 text-(--site-text-secondary)" style={{ transitionDelay: "80ms" }}>
+        <h2 className="fd text-3xl font-bold text-white sm:text-4xl">{t("heading")}</h2>
+        <p className="fd mt-3 text-white/75" style={{ transitionDelay: "80ms" }}>
           {t("subheading")}
         </p>
         <SiteCta
@@ -278,7 +310,7 @@ export function CourseDetailHero() {
   const t = useTranslations("AcademyCourseUltimateCadPage");
 
   return (
-    <section className="course-detail cd-pad cd-hero" data-reveal-hero>
+    <section className="cd-pad cd-hero" data-reveal-hero>
       <div className="mx-auto max-w-[1100px]">
         <SiteCta href="/academy/courses" variant="outline" className="fd cd-back mb-8 inline-flex w-fit">
           ← {t("backCta")}
@@ -337,7 +369,7 @@ export function CourseInstructorSection() {
   const t = useTranslations("AcademyCourseUltimateCadPage.instructor");
 
   return (
-    <section className="course-detail cd-pad cd-sec">
+    <section className="cd-pad cd-sec">
       <div className="mx-auto max-w-[1100px] cd-inst">
         <span className="fd cd-lbl">{t("eyebrow")}</span>
         <blockquote className="fd">&ldquo;{t("quote")}&rdquo;</blockquote>
@@ -357,7 +389,7 @@ export function CourseWorkflowsSection() {
   const t = useTranslations("AcademyCourseUltimateCadPage.workflows");
 
   return (
-    <section className="course-detail cd-pad cd-sec">
+    <section className="cd-pad cd-sec">
       <div className="mx-auto max-w-[1100px]">
         <span className="fd cd-lbl">{t("eyebrow")}</span>
         <h2 className="fd mt-4 text-3xl font-black sm:text-4xl" style={{ fontFamily: "var(--font-site-display)" }}>
@@ -388,7 +420,7 @@ export function CoursePlanSection() {
   const modules = t.raw("modules") as Module[];
 
   return (
-    <section className="course-detail cd-pad cd-sec" id="plan">
+    <section className="cd-pad cd-sec" id="plan">
       <div className="mx-auto grid max-w-[1100px] gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)]">
         <aside className="cd-plan">
           <span className="fd cd-lbl">{tp("eyebrow")}</span>
@@ -441,7 +473,7 @@ export function CourseOutcomesSection() {
   const to = useTranslations("AcademyPage.outcomes");
 
   return (
-    <section className="course-detail cd-pad cd-sec">
+    <section className="cd-pad cd-sec">
       <div className="mx-auto max-w-[1100px] cd-outcomes">
         <span className="fd cd-lbl">{t("eyebrow")}</span>
         <h2 className="fd">
@@ -469,7 +501,7 @@ export function CourseStoriesSection() {
   const t = useTranslations("AcademyCourseUltimateCadPage.stories");
 
   return (
-    <section className="course-detail cd-pad cd-sec">
+    <section className="cd-pad cd-sec">
       <div className="mx-auto max-w-[1100px]">
         <span className="fd cd-lbl">{t("eyebrow")}</span>
         <h2 className="fd mt-4 text-3xl font-black sm:text-4xl" style={{ fontFamily: "var(--font-site-display)" }}>
@@ -501,10 +533,10 @@ export function CourseCommunitySection() {
   const items = t.raw("items") as string[];
 
   return (
-    <section className="course-detail cd-pad">
+    <section className="cd-pad">
       <div className="fd cd-comm mx-auto max-w-[1100px] lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
         <div>
-          <span className="cd-lbl" style={{ color: "rgb(10 15 28 / .7)" }}>
+          <span className="cd-lbl">
             {t("eyebrow")}
           </span>
           <h2 className="mt-4">
@@ -512,7 +544,7 @@ export function CourseCommunitySection() {
             <br />
             {t("heading2")}
           </h2>
-          <p className="mt-4 max-w-[40ch]" style={{ color: "rgb(10 15 28 / .82)" }}>
+          <p className="mt-4 max-w-[40ch]">
             {t("description")}
           </p>
         </div>
@@ -530,7 +562,7 @@ export function CourseFinalCtaSection() {
   const t = useTranslations("AcademyCourseUltimateCadPage.finalCta");
 
   return (
-    <section className="course-detail cd-pad">
+    <section className="cd-pad">
       <div className="fd cd-final mx-auto max-w-[1100px]">
         <h2>
           {t("heading1")} <em>{t("heading2")}</em>

@@ -20,6 +20,7 @@ export function BrandSplit() {
             <div>
               <p className="text-sm text-(--site-text-secondary)">{t("wholesale.eyebrow")}</p>
               <h3 className="mt-2 text-2xl font-bold">{t("wholesale.title")}</h3>
+              <p className="mt-2 text-sm font-semibold">{t("wholesale.subtitle")}</p>
               <p className="mt-3 text-sm text-(--site-text-secondary)">
                 {t("wholesale.description")}
               </p>
@@ -36,6 +37,7 @@ export function BrandSplit() {
             <div>
               <p className="text-sm text-(--site-text-secondary)">{t("single.eyebrow")}</p>
               <h3 className="mt-2 text-2xl font-bold">{t("single.title")}</h3>
+              <p className="mt-2 text-sm font-semibold">{t("single.subtitle")}</p>
               <p className="mt-3 text-sm text-(--site-text-secondary)">{t("single.description")}</p>
             </div>
             <SiteCta href="/custom-grillz" variant="outline" className="mt-8">

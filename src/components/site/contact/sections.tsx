@@ -39,8 +39,8 @@ const DESIGN_TODAY_KEYS = [
 
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <label className="flex flex-col gap-2 text-sm font-semibold text-(--site-navy)">
-      {label}
+    <label className="contact-field-label flex flex-col gap-2 text-sm font-semibold text-(--site-navy)">
+      <span>{label}</span>
       {children}
     </label>
   );
@@ -50,7 +50,7 @@ const FIELD_CLASS =
   "site-field rounded-xl border border-(--site-border) bg-white px-4 py-3 text-sm font-normal text-(--site-navy) outline-none";
 
 function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
-  return <input {...props} className={FIELD_CLASS} />;
+  return <input placeholder=" " {...props} className={FIELD_CLASS} />;
 }
 
 function TextArea(props: TextareaHTMLAttributes<HTMLTextAreaElement>) {

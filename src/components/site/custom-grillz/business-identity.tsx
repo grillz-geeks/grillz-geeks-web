@@ -28,11 +28,11 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
   }
 
   return (
-    <section className="bg-(--site-mist) py-16 sm:py-24" data-reveal-hero>
-      <div className="mx-auto grid max-w-[980px] gap-10 px-6 sm:grid-cols-[1fr_1.3fr] lg:px-10">
-        <div className="fd flex flex-col overflow-hidden rounded-3xl border border-(--site-border) bg-white">
+    <section className="business-identity-dec16" data-reveal-hero>
+      <div className="business-identity-layout mx-auto grid gap-10 px-6 lg:px-10">
+        <div className="business-identity-visual fd flex flex-col overflow-hidden rounded-3xl border border-(--site-border) bg-white">
           <div className="relative min-h-[320px] flex-1 bg-[#f3f2ee]">
-            <Image src="/brand/site/works/hustler-render.jpg" alt="Render do grillz Hustler" fill priority sizes="(max-width: 640px) 100vw, 40vw" className="object-contain" />
+            <Image src="/brand/site/works/hustler-render.jpg" alt="Render do grillz Hustler" fill priority sizes="(max-width: 640px) 100vw, 45vw" className="object-cover" />
           </div>
           <span
             className="bg-(--site-navy) px-6 py-4 text-xs font-bold tracking-wide text-(--site-yellow) uppercase"
@@ -44,12 +44,12 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
 
         <form
           onSubmit={handleSubmit}
-          className="fd flex flex-col gap-6 rounded-3xl bg-white p-8"
+          className="business-identity-form fd flex flex-col gap-6 rounded-3xl bg-white p-8"
           style={{ transitionDelay: "100ms" }}
         >
           <div>
             <h1
-              className="text-3xl leading-[1.05] font-black text-(--site-navy) uppercase sm:text-4xl"
+              className="text-3xl leading-[1.05] font-black text-(--site-navy) sm:text-4xl"
               style={{ fontFamily: "var(--font-site-display)" }}
             >
               {t("title1")}

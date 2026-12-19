@@ -17,7 +17,7 @@ export async function generateMetadata() {
 
 export default function Page() {
   return (
-    <>
+    <div className="course-detail">
       <CourseDetailHero />
       <CourseInstructorSection />
       <CourseWorkflowsSection />
@@ -26,6 +26,6 @@ export default function Page() {
       <CourseStoriesSection />
       <CourseCommunitySection />
       <CourseFinalCtaSection />
-    </>
+    </div>
   );
 }

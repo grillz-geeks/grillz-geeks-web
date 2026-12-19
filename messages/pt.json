@@ -58,16 +58,18 @@
       "heading": "Design para marcas, em qualquer escala",
       "subheading": "Seja sua empresa produzindo coleções o ano todo ou precisando de uma leva sazonal, temos um modelo que cabe no seu volume.",
       "wholesale": {
-        "eyebrow": "Para sua empresa",
+        "eyebrow": "Para marcas e empresas com pedidos frequentes e de maior volume.",
         "title": "Parceiros atacado",
-        "description": "Design CAD pronto para produção com preços sob medida, prioridade e prazos de entrega para seus projetos recorrentes.",
-        "cta": "Solicitar condições de atacado"
+        "subtitle": "Solicite uma proposta de parceria de atacado",
+        "description": "Suporte CAD recorrente com preço, escopo e cronograma de entrega acordados para o seu volume.",
+        "cta": "Solicitar proposta"
       },
       "single": {
         "eyebrow": "Para marcas e empresas com pedidos sazonais ou de menor volume.",
         "title": "Pedidos avulsos e sazonais",
-        "description": "Design CAD pronto para produção com condições comerciais padrão, orçado por projeto ou pedido para sua empresa.",
-        "cta": "Solicitar orçamento"
+        "subtitle": "Solicite um orçamento",
+        "description": "CAD pronto para produção para um projeto avulso ou coleção sazonal. Monte o pedido e veja a estimativa ou solicite um orçamento.",
+        "cta": "Começar pedido"
       }
     },
     "backstage": {
@@ -281,6 +283,20 @@
           "title": "Acesso vitalício",
           "description": "Aprenda agora, revise quando quiser."
         }
+      }
+    },
+    "studentWork": {
+      "heading": "Feito por alunos.",
+      "placeholder": "[ Imagem ou vídeo ]",
+      "yourWork": "Seu trabalho aqui",
+      "byStudent": "por @aluno",
+      "byYou": "por você",
+      "items": {
+        "classic": "Conjunto clássico",
+        "concept": "Conceito personalizado",
+        "fangs": "Presas de vampiro",
+        "diamond": "Corte de diamante",
+        "next": "Próximo projeto"
       }
     },
     "community": {
