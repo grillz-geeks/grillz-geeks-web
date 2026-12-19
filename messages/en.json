@@ -58,16 +58,18 @@
       "heading": "Design for brands, at any scale",
       "subheading": "Whether your business produces collections year-round or needs a seasonal drop, we have a model that fits your volume.",
       "wholesale": {
-        "eyebrow": "For your company",
+        "eyebrow": "For brands and companies with frequent, higher-volume orders.",
         "title": "Wholesale partners",
-        "description": "Production-ready CAD design with tailored pricing, priority and delivery terms for your recurring projects.",
-        "cta": "Request wholesale terms"
+        "subtitle": "Request a wholesale partnership proposal",
+        "description": "Recurring CAD support with a rate, scope and delivery schedule agreed for your volume.",
+        "cta": "Request a proposal"
       },
       "single": {
         "eyebrow": "For brands and companies with seasonal or lower-volume orders.",
         "title": "Single & seasonal orders",
-        "description": "Production-ready CAD design with standard commercial terms, quoted per project or order for your business.",
-        "cta": "Request a quote"
+        "subtitle": "Request a quote",
+        "description": "Production-ready CAD for a one-off project or seasonal collection. Build your order and review its estimate or request a quote.",
+        "cta": "Start an order"
       }
     },
     "backstage": {
