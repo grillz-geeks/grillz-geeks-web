@@ -507,10 +507,11 @@
 
 .client-shell .roundbtn .dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 0 2px #fff; }
 
-/* Sino 3D do roundbtn de notificações — balança só a parte de baixo no
-   hover (pivô no topo do sino, não no centro), como se tivesse sido
-   tocado. */
-.client-shell .roundbtn .bell3d { width: 26px; height: 26px; display: block; }
+/* Sino 3D do roundbtn de notificações — círculo branco de 32px com o
+   ícone (24px) dentro, que fica sempre visível mesmo quando o botão
+   fica navy no hover. Balança só a parte de baixo no hover (pivô no
+   topo do sino, não no centro), como se tivesse sido tocado. */
+.client-shell .roundbtn .bell3d-wrap { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
 @keyframes bellSwing { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-11deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(2deg); } }
 .client-shell .roundbtn .bell3d { transform-origin: 50% 0%; }
 .client-shell .roundbtn:hover .bell3d { animation: bellSwing .5s ease-in-out; }

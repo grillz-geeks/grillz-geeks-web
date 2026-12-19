@@ -486,10 +486,11 @@
 
 .admin-shell .roundbtn .dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 0 2px #fff; }
 
-/* Sino 3D do roundbtn de notificações — balança só a parte de baixo no
-   hover (pivô no topo do sino, não no centro), como se tivesse sido
-   tocado. */
-.admin-shell .roundbtn .bell3d { width: 26px; height: 26px; display: block; }
+/* Sino 3D do roundbtn de notificações — círculo branco de 32px com o
+   ícone (24px) dentro, que fica sempre visível mesmo quando o botão
+   fica navy no hover. Balança só a parte de baixo no hover (pivô no
+   topo do sino, não no centro), como se tivesse sido tocado. */
+.admin-shell .roundbtn .bell3d-wrap { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
 @keyframes bellSwing { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-11deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(2deg); } }
 .admin-shell .roundbtn .bell3d { transform-origin: 50% 0%; }
 .admin-shell .roundbtn:hover .bell3d { animation: bellSwing .5s ease-in-out; }
@@ -549,9 +550,9 @@
 .admin-shell .tile .ico { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.7); display: grid; place-items: center; font-size: 17px; color: var(--navy); }
 
 /* Ícones 3D (renders fornecidos pela Thais) no lugar dos ícones 2D do
-   Phosphor — caixa maior, sem fundo circular, imagem já centralizada
-   no próprio arquivo (ver public/sprites/icons3d/ e Icon3D). */
-.admin-shell .tile .ico.ico-3d { width: 48px; height: 48px; background: none; }
+   Phosphor — círculo branco de 32px com o ícone (24px, ver Icon3D
+   `size`) centralizado dentro, em qualquer tom de tile. */
+.admin-shell .tile .ico.ico-3d { width: 32px; height: 32px; min-width: 32px; background: #fff; }
 
 .admin-shell .tile .v { font-family: var(--f-display); font-size: 44px; line-height: 1; letter-spacing: -.04em; color: var(--navy); }
 
@@ -1487,7 +1488,7 @@
 .admin-shell .tile.plain { background: #fff; }
  .admin-shell .tile.plain .v { color: var(--navy); }
  .admin-shell .tile.plain .ico { background: var(--lav); }
- .admin-shell .tile.plain .ico.ico-3d { background: none; }
+ .admin-shell .tile.plain .ico.ico-3d { background: #fff; }
 
 .admin-shell .card.p0 { box-shadow: none; }
 
@@ -1659,9 +1660,6 @@
 .admin-shell .tile .ico { width: 30px; height: 30px; min-width: 30px; font-size: 15px; }
 
 .admin-shell .tile .ico .icon { width: 16px; height: 16px; }
-
-.admin-shell .tile .ico.ico-3d { width: 38px; height: 38px; min-width: 38px; }
-.admin-shell .tile .ico.ico-3d .icon { width: 36px; height: 36px; }
 
 .admin-shell .bento { gap: 12px; }
 
