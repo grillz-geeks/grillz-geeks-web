@@ -265,7 +265,7 @@ export function ProposalForm() {
               type="file"
               name="orderList"
               multiple
-              accept="image/*,.pdf"
+              accept="image/png,image/jpeg,image/webp,application/pdf"
               className="site-field rounded-xl border border-dashed border-(--site-border) bg-white px-4 py-3 text-sm text-(--site-text-secondary) file:mr-3 file:rounded-full file:border-0 file:bg-(--site-navy) file:px-4 file:py-1.5 file:text-xs file:font-semibold file:text-white"
             />
             <span className="text-xs text-(--site-text-secondary)">{tMessage("uploadHelper")}</span>

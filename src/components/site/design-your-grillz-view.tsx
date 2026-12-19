@@ -4,13 +4,13 @@
  * Página pública "Design your Grillz" — mesmo seletor "Design it" do
  * passo "Teeth & finish" do fluxo New order (`new-order-flow.tsx`),
  * como a Thais confirmou ("a tela 'design your grillz' é igual a 'new
- * order' da plataforma"). Aqui é captação de lead (sem login): o envio
- * só mostra uma confirmação local, nada é salvo de verdade ainda.
+ * order' da plataforma"). Aqui é captação de lead sem login.
  *
  * A versão B2B ("Design your client's Grillz") reusa este mesmo
  * componente, só trocando o namespace de tradução (`namespace`) — o
  * seletor e o fluxo são idênticos, muda apenas o texto (falar do
- * cliente final, não de "você").
+ * cliente final, não de "você"). Os pedidos são gravados no servidor;
+ * a confirmação só aparece quando o banco aceita o envio.
  */
 import { useReducer, useState } from "react";
 import { useTranslations } from "next-intl";
