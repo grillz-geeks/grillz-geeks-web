@@ -31,7 +31,7 @@ export async function submitContactProposal(form: FormData): Promise<Result> {
     contact_name: name,
     contact_email: email,
     company_name: value(form, "company").slice(0, 160) || null,
-    segment: "recurrent",
+    segment: value(form, "about") === "wholesale" ? "recurrent" : "single",
     summary: `Contact proposal: ${value(form, "about").slice(0, 60) || "general"}`,
     status: "pending",
     design_data: {

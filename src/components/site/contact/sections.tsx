@@ -80,28 +80,18 @@ export function Hero() {
   const t = useTranslations("ContactPage.hero");
 
   return (
-    <section className="bg-(--site-navy) py-20 text-white sm:py-28" data-reveal-hero>
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
+    <section className="contact-hero-dec16" data-reveal-hero>
+      <div className="contact-hero-layout">
+        <p className="contact-kicker">[ Contact / Grillz Geeks ]</p>
         <h1
-          className="fd text-4xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-6xl"
-          style={{ fontFamily: "var(--font-site-display)" }}
+          className="fd"
         >
           {t("line1")}
         </h1>
-        <p className="fd mt-6 max-w-xl text-(--site-slate)" style={{ transitionDelay: "100ms" }}>
+        <p className="fd contact-hero-intro" style={{ transitionDelay: "100ms" }}>
           {t("intro")}
         </p>
 
-        <div
-          className="fd mt-8 inline-flex flex-col gap-1 rounded-2xl border border-white/15 px-5 py-4"
-          style={{ transitionDelay: "180ms" }}
-        >
-          <p className="text-xs tracking-[0.2em] text-(--site-slate) uppercase">
-            {t("salesTeamLabel")}
-          </p>
-          <p className="font-semibold text-(--site-yellow-light)">{t("salesTeamEmail")}</p>
-          <p className="text-xs text-(--site-slate)">{t("salesTeamReply")}</p>
-        </div>
       </div>
     </section>
   );
@@ -110,6 +100,8 @@ export function Hero() {
 export function ProposalForm() {
   const [pending, setPending] = useState(false);
   const [result, setResult] = useState<"success" | "error" | "upload" | null>(null);
+  const [reason, setReason] = useState<(typeof ABOUT_KEYS)[number]>("wholesale");
+  const tHero = useTranslations("ContactPage.hero");
   const tAbout = useTranslations("ContactPage.about");
   const tAboutYou = useTranslations("ContactPage.aboutYou");
   const tVolume = useTranslations("ContactPage.volume");
@@ -117,8 +109,8 @@ export function ProposalForm() {
   const tMessage = useTranslations("ContactPage.message");
 
   return (
-    <section className="bg-(--site-mist) py-20">
-      <form className="mx-auto flex max-w-[860px] flex-col gap-16 px-6 lg:px-10" onSubmit={async (event) => {
+    <section className="contact-body-dec16">
+      <form className="contact-form-layout" onSubmit={async (event) => {
         event.preventDefault();
         const form = event.currentTarget;
         setPending(true);
@@ -126,25 +118,25 @@ export function ProposalForm() {
         try {
           const response = await submitContactProposal(new FormData(form));
           setResult(response.ok ? "success" : response.error === "upload" ? "upload" : "error");
-          if (response.ok) form.reset();
+          if (response.ok) { form.reset(); setReason("wholesale"); }
         } catch {
           setResult("error");
         } finally {
           setPending(false);
         }
       }}>
-        <div className="fd flex flex-col gap-5">
+        <aside className="contact-aside-dec16"><div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
             {tAbout("sectionLabel")}
           </p>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div className="contact-reasons-dec16">
             {ABOUT_KEYS.map((key) => (
               <label
                 key={key}
                 className="flex cursor-pointer flex-col gap-1 rounded-2xl border border-(--site-border) bg-white p-5 has-checked:border-(--site-navy)"
               >
                 <span className="flex items-center gap-2 font-bold text-(--site-navy)">
-                  <input type="radio" name="about" value={key} className="accent-(--site-navy)" />
+                  <input type="radio" name="about" value={key} checked={reason === key} onChange={() => setReason(key)} className="accent-(--site-navy)" />
                   {tAbout(`options.${key}.title`)}
                 </span>
                 <span className="text-sm text-(--site-text-secondary)">
@@ -153,7 +145,8 @@ export function ProposalForm() {
               </label>
             ))}
           </div>
-        </div>
+        </div><div className="contact-channel-dec16"><span>{tHero("salesTeamLabel")}</span><a href={`mailto:${tHero("salesTeamEmail")}`}>{tHero("salesTeamEmail")}</a><small>{tHero("salesTeamReply")}</small></div></aside>
+        <div className="contact-fields-dec16">
 
         <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
@@ -178,7 +171,7 @@ export function ProposalForm() {
           </div>
         </div>
 
-        <div className="fd flex flex-col gap-5">
+        {reason === "wholesale" && <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
             {tVolume("sectionLabel")}
           </p>
@@ -198,9 +191,9 @@ export function ProposalForm() {
               </Pill>
             ))}
           </div>
-        </div>
+        </div>}
 
-        <div className="fd flex flex-col gap-5">
+        {reason === "wholesale" && <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
             {tWork("sectionLabel")}
           </p>
@@ -245,7 +238,7 @@ export function ProposalForm() {
               </Pill>
             ))}
           </div>
-        </div>
+        </div>}
 
         <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
@@ -280,6 +273,7 @@ export function ProposalForm() {
             {tMessage("submit")}
           </SiteCta>
           {result && <p role="status" className="text-sm text-(--site-navy)">{result === "success" ? tMessage("sendSuccess") : result === "upload" ? tMessage("sendUploadError") : tMessage("sendError")}</p>}
+        </div>
         </div>
       </form>
     </section>
