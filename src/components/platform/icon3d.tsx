@@ -13,6 +13,7 @@ const SRC = {
   calendar: "/sprites/icons3d/calendar.png",
   bell: "/sprites/icons3d/bell.png",
   bellNotif: "/sprites/icons3d/bell-notif.png",
+  bug: "/sprites/icons3d/bug.png",
 } as const;
 
 export type Icon3DName = keyof typeof SRC;
