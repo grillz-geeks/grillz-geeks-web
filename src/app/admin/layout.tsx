@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import "./admin-theme.css";
 import { AdminShell } from "@/components/admin/shell";
@@ -7,6 +8,16 @@ import { getCurrentUser } from "@/lib/auth/current-user";
 import { getNotifications } from "@/lib/notifications/notifications-data";
 import { createClient } from "@/lib/supabase/server";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
+
+/**
+ * Título fixo da aba do navegador em toda a Área administrativa.
+ * `template` sem "%s" ignora o `title` de cada page.tsx (ex:
+ * "Dashboard", "Clients") e deixa sempre "Grillz Geeks - Internal
+ * platform" na aba.
+ */
+export const metadata: Metadata = {
+  title: { template: "Grillz Geeks - Internal platform", default: "Grillz Geeks - Internal platform" },
+};
 
 /**
  * Layout da Área administrativa. Exige login e cargo `admin` ou

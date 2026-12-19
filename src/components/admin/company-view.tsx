@@ -242,7 +242,7 @@ function CollaboratorPercentTab({ initial }: { initial: CollaboratorPercentages 
             {mockCollaborators.length === 0 ? (
               <tr>
                 <td colSpan={5} style={{ padding: 0 }}>
-                  <ListEmptyState icon={UsersThree} title="No collaborators yet." />
+                  <ListEmptyState icon={UsersThree} title="No collaborators yet" />
                 </td>
               </tr>
             ) : (
@@ -307,7 +307,7 @@ function CollaboratorPercentTab({ initial }: { initial: CollaboratorPercentages 
           </tbody>
         </table>
       </div>
-      <p className="muted" style={{ fontSize: 12 }}>This feeds the Team payouts section in Invoices.</p>
+      <p className="muted" style={{ fontSize: 12 }}>This feeds the Team payouts section in Invoices</p>
       <SaveButton
         onSave={() =>
           saveCollaboratorPercentages({
@@ -339,6 +339,10 @@ function ProcessTable({
     onChange(rows.map((r) => (r.id === id ? { ...r, label } : r)));
   }
 
+  function updateInternal(id: string, internal: boolean) {
+    onChange(rows.map((r) => (r.id === id ? { ...r, internal } : r)));
+  }
+
   function move(index: number, direction: -1 | 1) {
     const target = index + direction;
     if (target < 0 || target >= rows.length) return;
@@ -363,6 +367,7 @@ function ProcessTable({
             <tr>
               <th>Stage</th>
               <th>SLA</th>
+              <th>Internal step</th>
               <th />
             </tr>
           </thead>
@@ -384,6 +389,17 @@ function ProcessTable({
                     value={stage.sla}
                     onChange={(e) => updateSla(stage.id, e.target.value)}
                   />
+                </td>
+                <td>
+                  <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12.5 }}>
+                    <input
+                      type="checkbox"
+                      aria-label={`Internal step for ${stage.label}`}
+                      checked={!!stage.internal}
+                      onChange={(e) => updateInternal(stage.id, e.target.checked)}
+                    />
+                    Internal step
+                  </label>
                 </td>
                 <td className="row-acts">
                   <button
@@ -455,7 +471,7 @@ export function CompanyView({ initial }: { initial: CompanySettings }) {
       <div className="sec-head sh-row">
         <div>
           <h1 className="page-title">Company</h1>
-          <p className="muted">Pricing and process settings used across the platform.</p>
+          <p className="muted">Pricing and process settings used across the platform</p>
         </div>
         <div className="field" style={{ width: "fit-content" }}>
           <label className="label" htmlFor="company-segment">

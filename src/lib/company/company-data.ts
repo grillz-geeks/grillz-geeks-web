@@ -10,7 +10,7 @@ import {
   type ToothPricingRow,
 } from "@/lib/mock/admin";
 
-export type ProcessStageRow = { id: string; label: string; sla: string };
+export type ProcessStageRow = { id: string; label: string; sla: string; internal?: boolean };
 export type CollaboratorPercentages = {
   defaultSingle: number;
   defaultRecurrent: number;

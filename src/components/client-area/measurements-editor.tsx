@@ -109,7 +109,7 @@ export function MeasurementsEditor({ initialProfiles }: { initialProfiles: Measu
 
   if (profiles.length === 0 && !isNew) {
     return (
-      <ListEmptyState icon={Ruler} title="No measurements recorded yet.">
+      <ListEmptyState icon={Ruler} title="No measurements recorded yet">
         <button type="button" className="btn btn-default" onClick={() => selectProfile("__new")}>
           Add measurements
         </button>
@@ -237,7 +237,7 @@ export function MeasurementsEditor({ initialProfiles }: { initialProfiles: Measu
       {confirmDelete ? (
         <GgModal onClose={() => setConfirmDelete(false)}>
           <h3>Delete &ldquo;{saved?.name}&rdquo;?</h3>
-          <p className="text-sm muted">Orders already using this profile keep their copy.</p>
+          <p className="text-sm muted">Orders already using this profile keep their copy</p>
           <div style={{ display: "flex", gap: 8, justifyContent: "flex-end", marginTop: 16 }}>
             <button type="button" className="btn btn-outline" onClick={() => setConfirmDelete(false)}>
               Cancel

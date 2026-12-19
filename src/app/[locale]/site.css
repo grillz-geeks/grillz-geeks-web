@@ -696,6 +696,11 @@ html:has(.site-shell) {
 .np-site .np-cta:disabled i { background: #c9cfdf; }
 .np-site .np-link { background: none; border: 0; font: inherit; font-size: 14px; color: var(--navy); text-decoration: underline; cursor: pointer; padding: 0; }
 .np-site .np-actions { display: flex; justify-content: flex-end; align-items: center; gap: 22px; border-top: 1px solid rgba(12,34,102,.15); padding-top: 22px; margin-top: 26px; }
+
+/* Design your Grillz: botão fica alinhado com a coluna direita (.di-fields) do seletor */
+.np-site .np-actions-design { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; border-top: none; }
+.np-site .np-actions-design > * { grid-column: 2; justify-self: end; }
+@media (max-width: 1000px) { .np-site .np-actions-design { display: flex; justify-content: flex-end; } }
 .np-site .np-drop { border: 1.5px dashed rgba(12,34,102,.3); border-radius: 24px; background: #fff; display: grid; place-items: center; text-align: center; padding: 44px 20px; gap: 10px; }
 .np-site .np-drop .ic { width: 42px; height: 42px; border-radius: 50%; background: #dbe6fb; display: grid; place-items: center; color: var(--navy); }
 .np-site .np-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 22px; margin-top: 26px; }
@@ -876,6 +881,26 @@ html:has(.site-shell) {
 
 @media (max-width: 1000px) {.np-site .wz-grid { grid-template-columns: 1fr; }
  }
+
+/*
+ * Split de 2 colunas do "Design it" (ToothSelector) — mesma correção
+ * de bug da Área do cliente (ver client-theme.css), aqui pro público
+ * /design-your-grillz e /design-your-clients-grillz.
+ */
+.np-site .selmap.di-split { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 16px; align-items: start; padding: 0; background: transparent; box-shadow: none; }
+
+.np-site .selmap.di-split .sm-stage { grid-column: 1; grid-row: 1; position: sticky; top: 16px; }
+
+.np-site .selmap.di-split .hint { grid-column: 1; grid-row: 2; }
+
+.np-site .selmap.di-split .di-fields { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 4px; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(12,34,102,.09); padding: 16px; max-height: calc(100vh - 280px); overflow-y: auto; }
+
+@media (max-width: 1000px) { .np-site .selmap.di-split { grid-template-columns: 1fr; }
+ .np-site .selmap.di-split .sm-stage { grid-column: 1; grid-row: 1; position: static; }
+ .np-site .selmap.di-split .di-fields { grid-column: 1; grid-row: 2; max-height: none; overflow-y: visible; }
+ .np-site .selmap.di-split .hint { grid-row: 3; }
+}
+
 .np-site .selmap .sm-stage { position: relative; }
 .np-site .selmap .cp { position: relative; display: inline-flex; }
 .np-site .selmap .cp-btn { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--navy); cursor: pointer; padding: 0; }

@@ -21,7 +21,7 @@ export function MeasurementPicker({ selectedId, onSelect }: { selectedId: string
     <div className="card">
       <div className="card-header">
         <p className="card-title">Measurements &amp; mold</p>
-        <p className="card-description">Reuse a profile we already have, or add new measurements just for this project.</p>
+        <p className="card-description">Reuse a profile we already have, or add new measurements just for this project</p>
       </div>
       <div className="fld" style={{ margin: 0, maxWidth: 360 }}>
         <label htmlFor="np-measurements-profile">Profile</label>

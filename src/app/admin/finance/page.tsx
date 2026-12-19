@@ -29,12 +29,6 @@ const KPI_ROW: React.CSSProperties = {
   gap: 16,
 };
 
-const KPI_ROW_4: React.CSSProperties = {
-  display: "grid",
-  gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-  gap: 16,
-};
-
 /** As 3 caixas KPI são `.card` simples no artefato, não `.tile` bento. */
 function KpiCard({ label, value }: { label: string; value: string | number }) {
   return (
@@ -86,7 +80,7 @@ async function MyPayouts({ email }: { email: string }) {
         <h2 className="card-title" style={{ fontSize: 16, marginBottom: 12 }}>Completed orders</h2>
         <div className="card p0">
           {completed.length === 0 ? (
-            <ListEmptyState icon={Package} title="No completed orders yet." />
+            <ListEmptyState icon={Package} title="No completed orders yet" />
           ) : (
             <table className="gg-table">
               <thead>
@@ -151,18 +145,19 @@ export default async function AdminFinancePage() {
     <>
       <div>
         <h1 className="page-title">Invoices</h1>
-        <p className="muted">Financial overview, receivables and invoice documents.</p>
+        <p className="muted">Financial overview, receivables and invoice documents</p>
       </div>
 
-      <div style={KPI_ROW_4}>
-        <BentoTile
-          tone="navy"
-          icon={Receipt}
-          label="Revenue this month"
-          value={formatCurrency(revenueThisMonth)}
-          sub="Paid orders only"
-          className="rev-tile"
-        />
+      <BentoTile
+        tone="navy"
+        icon={Receipt}
+        label="Revenue this month"
+        value={formatCurrency(revenueThisMonth)}
+        sub="Paid orders only"
+        className="rev-tile"
+      />
+
+      <div style={KPI_ROW}>
         <KpiCard label="Paid" value={formatCurrency(paid)} />
         <KpiCard label="Pending" value={formatCurrency(pending)} />
         <KpiCard label="Overdue" value={formatCurrency(overdue)} />
@@ -185,7 +180,7 @@ export default async function AdminFinancePage() {
               {orders.length === 0 ? (
                 <tr>
                   <td colSpan={5} style={{ padding: 0 }}>
-                    <ListEmptyState icon={Receipt} title="No receivables yet." />
+                    <ListEmptyState icon={Receipt} title="No receivables yet" />
                   </td>
                 </tr>
               ) : (

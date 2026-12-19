@@ -172,7 +172,7 @@ function StartScreen({
           <br />
           to start?
         </h1>
-        <p className="np-sub">Pick the way that fits what you have now — specs, an idea or a file.</p>
+        <p className="np-sub">Pick the way that fits what you have now — specs, an idea or a file</p>
       </div>
       <div className="np-cards">
         <button type="button" className="np-card" onClick={() => dispatch({ type: "start", mode: "design" })}>
@@ -253,7 +253,7 @@ function DescribeScreen({ state, dispatch }: { state: ReturnType<typeof newOrder
         <>
           <div>
             <h1 className="np-h">Tell us the specifications.</h1>
-            <p className="np-sub">Quantity, teeth, metal, style, deadline. Use the shortcuts to add a line.</p>
+            <p className="np-sub">Quantity, teeth, metal, style, deadline. Use the shortcuts to add a line</p>
           </div>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             {chips.map((c) => (
@@ -280,7 +280,7 @@ function DescribeScreen({ state, dispatch }: { state: ReturnType<typeof newOrder
         <>
           <div>
             <h1 className="np-h">Add references.</h1>
-            <p className="np-sub">Images, PDFs or documents that help describe your idea. Optional, but it speeds up the quote.</p>
+            <p className="np-sub">Images, PDFs or documents that help describe your idea. Optional, but it speeds up the quote</p>
           </div>
           <div className="np-drop">
             <span className="ic">
@@ -357,7 +357,7 @@ function DesignScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRe
       <div className="wz-head">
         <div>
           <h1 className="np-h">Design it.</h1>
-          <p className="np-sub">Configure teeth, metal and style step by step.</p>
+          <p className="np-sub">Configure teeth, metal and style step by step</p>
         </div>
         <div className="wz-steps">
           {steps.map((label, i) => {
@@ -382,7 +382,7 @@ function DesignScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRe
           <div className="card">
             <div className="card-header">
               <p className="card-title">Style &amp; references</p>
-              <p className="card-description">Pick the mood and add references. We use this as the visual briefing.</p>
+              <p className="card-description">Pick the mood and add references. We use this as the visual briefing</p>
             </div>
             <div className="fld" style={{ marginTop: 12 }}>
               <label>Mood</label>
@@ -430,7 +430,7 @@ function DesignScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRe
         <div className="card">
           <div className="card-header">
             <p className="card-title">Review your brief</p>
-            <p className="card-description">This is the sheet our designer will follow.</p>
+            <p className="card-description">This is the sheet our designer will follow</p>
           </div>
           <dl className="rv-grid">
             <div>
@@ -467,22 +467,24 @@ function DesignScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRe
         </div>
       )}
 
-      <div className="wz-nav">
-        {step > 1 ? (
-          <button type="button" className="btn btn-outline" onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3)}>
-            Back
-          </button>
-        ) : (
-          <button type="button" className="btn btn-outline" onClick={() => dispatch({ type: "go", screen: "start" })}>
-            Cancel
-          </button>
-        )}
-        {step < 3 && (
-          <button type="button" className="btn btn-default" onClick={next}>
-            Next
-          </button>
-        )}
-        {error && <span className="wz-err">{error}</span>}
+      <div className={`wz-nav${step === 1 ? " wz-nav-step1" : ""}`}>
+        <div className="wz-nav-group">
+          {step > 1 ? (
+            <button type="button" className="btn btn-outline" onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3)}>
+              Back
+            </button>
+          ) : (
+            <button type="button" className="btn btn-outline" onClick={() => dispatch({ type: "go", screen: "start" })}>
+              Cancel
+            </button>
+          )}
+          {step < 3 && (
+            <button type="button" className="btn btn-default" onClick={next}>
+              Next
+            </button>
+          )}
+          {error && <span className="wz-err">{error}</span>}
+        </div>
       </div>
       {step === 3 && (
         <div style={{ display: "flex", gap: 10 }}>
@@ -609,7 +611,7 @@ function BatchScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRed
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 16, flexWrap: "wrap" }}>
         <div>
           <h1 className="np-h">{isImport ? "Import your order." : "Review the project."}</h1>
-          <p className="np-sub">Projects with notes, extras or special requests require a quote and a review by the GG team.</p>
+          <p className="np-sub">Projects with notes, extras or special requests require a quote and a review by the GG team</p>
         </div>
         <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
           <button type="button" className="np-cta" onClick={() => dispatch({ type: "go", screen: "start" })}>
@@ -643,7 +645,7 @@ function BatchScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRed
         <div className="card" style={{ textAlign: "center", padding: 48 }}>
           <b style={{ color: "var(--navy)" }}>No projects here yet</b>
           <p className="text-sm muted" style={{ margin: "6px 0 0" }}>
-            Add a project or upload files to start your batch.
+            Add a project or upload files to start your batch
           </p>
         </div>
       ) : (

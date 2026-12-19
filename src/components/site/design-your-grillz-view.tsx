@@ -66,7 +66,7 @@ export function DesignYourGrillzView({
               <label htmlFor="dyg-notes">{t("notesLabel")}</label>
               <textarea id="dyg-notes" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder={t("notesPlaceholder")} />
             </div>
-            <div className="np-actions">
+            <div className="np-actions np-actions-design">
               <button type="submit" className="np-cta" disabled={teeth === 0 && selector.imgs.length === 0 && selector.texts.length === 0}>
                 {t("reviewCta")}
                 <i>↗</i>

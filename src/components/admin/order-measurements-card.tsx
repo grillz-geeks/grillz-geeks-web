@@ -25,7 +25,7 @@ export function OrderMeasurementsCard({
     <div className="card">
       <div className="card-header">
         <p className="card-title">Measurements for this order</p>
-        <p className="card-description">Pick which of {clientName}&apos;s saved profiles this order uses.</p>
+        <p className="card-description">Pick which of {clientName}&apos;s saved profiles this order uses</p>
       </div>
 
       <div className="fld" style={{ margin: "0 0 12px", maxWidth: 320 }}>

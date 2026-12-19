@@ -7,9 +7,23 @@ import { useState, useTransition } from "react";
 import { Badge } from "@/components/platform/badge";
 import { PriorityBadge } from "@/components/admin/priority-badge";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
-import { ListEmptyState } from "@/components/platform/list-empty-state";
+import { MouthSvg } from "@/lib/ggx/mouth";
+import { briefMouthConfig, briefOf } from "@/lib/mock/order-brief";
 import { updateOrderStage } from "@/lib/orders/orders-actions";
 import { ORDER_STAGES, type MockOrder, type OrderStage } from "@/lib/mock/admin";
+
+/**
+ * Miniatura do pedido no card do kanban (.kc-thumb) — a arcada 2D com os
+ * dentes do orçamento, com a referência do cliente desenhada por cima
+ * quando o jeito que ela chegou (desenho à mão / foto enviada / mockup)
+ * tiver uma arte padrão associada (ver briefMouthConfig/DEFART em
+ * order-brief.ts). É a mesma config usada na ficha do pedido — aqui só
+ * em miniatura (zoom recorta pros dentes do meio).
+ */
+function OrderThumb({ order }: { order: MockOrder }) {
+  const config = briefMouthConfig(briefOf(order));
+  return <MouthSvg config={config} zoom={8} />;
+}
 
 const DOT_VAR_BY_STAGE: Record<string, string> = {
   newRequest: "var(--s-new)",
@@ -104,9 +118,7 @@ export function ProductionBoard({ orders: initialOrders }: { orders: MockOrder[]
                 </Badge>
               </div>
               <div className="kanban-cards">
-                {stageOrders.length === 0 ? (
-                  <ListEmptyState icon={Package} title="No orders here." className="border-none p-2 gap-1" />
-                ) : (
+                {stageOrders.length > 0 &&
                   stageOrders.map((order) => (
                     <Link
                       key={order.id}
@@ -121,6 +133,9 @@ export function ProductionBoard({ orders: initialOrders }: { orders: MockOrder[]
                       className={`kanban-card seg-${order.segment}${draggingId === order.id ? " dragging" : ""}`}
                     >
                       <div className="kc-top">
+                        <span className="kc-thumb">
+                          <OrderThumb order={order} />
+                        </span>
                         <div className="kc-info">
                           <div className="kanban-card-row">
                             <span style={{ fontWeight: 700 }}>{order.orderNumber}</span>
@@ -145,8 +160,7 @@ export function ProductionBoard({ orders: initialOrders }: { orders: MockOrder[]
                         <OrderPaymentStatusBadge status={order.paymentStatus} />
                       </div>
                     </Link>
-                  ))
-                )}
+                  ))}
               </div>
             </div>
           );

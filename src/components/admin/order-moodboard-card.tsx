@@ -30,7 +30,7 @@ export function OrderMoodboardCard({ order }: { order: MockOrder }) {
     <div className="card">
       <div className="card-header">
         <p className="card-title">Style &amp; references</p>
-        <p className="card-description">Mood picked by the client in the briefing.</p>
+        <p className="card-description">Mood picked by the client in the briefing</p>
       </div>
       <div className="mood">
         {tiles.map(([label, gradient]) => (

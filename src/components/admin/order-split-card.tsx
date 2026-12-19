@@ -45,7 +45,7 @@ export function OrderSplitCard({
       <div className="card" id="x-split">
         <div className="card-header">
           <p className="card-title">Split by teeth</p>
-          <p className="card-description">Share this order between designers. Each one is measured, and paid, only by their own teeth.</p>
+          <p className="card-description">Share this order between designers. Each one is measured, and paid, only by their own teeth</p>
         </div>
         <p className="text-sm muted" style={{ margin: "8px 0 0" }}>
           One designer does the whole order ({totalTeeth} teeth). Split it when it is too big for one person.
@@ -94,7 +94,7 @@ export function OrderSplitCard({
     <div className="card" id="x-split">
       <div className="card-header">
         <p className="card-title">Split by teeth</p>
-        <p className="card-description">Share this order between designers. Each one is measured, and paid, only by their own teeth.</p>
+        <p className="card-description">Share this order between designers. Each one is measured, and paid, only by their own teeth</p>
       </div>
 
       {draft.map((row, i) => {

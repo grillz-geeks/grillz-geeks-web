@@ -23,7 +23,7 @@ function daysSince(dateStr: string) {
 const MAX_PREVIEWS = 3;
 
 function DocumentLinesIcon3D({ className }: { className?: string }) {
-  return <Icon3D name="documentLines" className={className} size={24} />;
+  return <Icon3D name="documentLines" className={className} size={32} />;
 }
 
 function pieceLabel(piece: BudgetPiece) {
@@ -238,7 +238,7 @@ export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[]
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {items.length === 0 ? (
-              <ListEmptyState icon={File} title="No budget requests yet." />
+              <ListEmptyState icon={File} title="No budget requests yet" />
             ) : (
               items.map((request) => (
                 <RequestRow key={request.id} request={request} onDecide={decide} onEdit={setEditing} />

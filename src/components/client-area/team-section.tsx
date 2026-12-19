@@ -32,7 +32,7 @@ export function TeamSection({ initial }: { initial: TeamMember[] }) {
   return (
     <div className="card-content">
       {teammates.length === 0 ? (
-        <ListEmptyState icon={UsersThree} title="No teammates added yet." />
+        <ListEmptyState icon={UsersThree} title="No teammates added yet" />
       ) : (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {teammates.map((teammate) => {

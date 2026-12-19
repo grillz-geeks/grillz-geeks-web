@@ -48,7 +48,7 @@ export default async function AdminClientsPage() {
             {clients.length === 0 ? (
               <tr>
                 <td colSpan={6} style={{ padding: 0 }}>
-                  <ListEmptyState icon={UsersThree} title="No clients yet." description="Clients show up here once they request a budget or place an order." />
+                  <ListEmptyState icon={UsersThree} title="No clients yet" description="Clients show up here once they request a budget or place an order" />
                 </td>
               </tr>
             ) : (

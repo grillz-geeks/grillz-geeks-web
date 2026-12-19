@@ -55,7 +55,7 @@ export default async function ClientAccountPage() {
       <div className="card">
         <div className="card-header">
           <p className="card-title">Team</p>
-          <p className="card-description">People who can also approve budgets and designs for this account.</p>
+          <p className="card-description">People who can also approve budgets and designs for this account</p>
         </div>
         <TeamSection initial={teamMembers} />
       </div>
