@@ -691,6 +691,8 @@
       "uploadHelper": "PNG, JPG, WebP or PDF · optional, up to 3 files of 180 KB each",
       "agreement": "I agree that GG uses this information to reply to me.",
       "submit": "Request a partnership proposal",
+      "submitAcademy": "Contact Academy support",
+      "submitGeneral": "Send your message",
       "sendSuccess": "Proposal sent. Our team will contact you by email.",
       "sendError": "We could not send your proposal. Please try again or email our team directly.",
       "sendUploadError": "Please choose up to 3 PNG, JPG, WebP or PDF files of 180 KB each."

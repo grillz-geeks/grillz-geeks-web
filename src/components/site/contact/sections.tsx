@@ -270,7 +270,7 @@ export function ProposalForm() {
           </label>
 
           <SiteCta type="submit" variant="secondary" size="lg" className="mt-2" disabled={pending}>
-            {tMessage("submit")}
+            {tMessage(reason === "wholesale" ? "submit" : reason === "academy" ? "submitAcademy" : "submitGeneral")}
           </SiteCta>
           {result && <p role="status" className="text-sm text-(--site-navy)">{result === "success" ? tMessage("sendSuccess") : result === "upload" ? tMessage("sendUploadError") : tMessage("sendError")}</p>}
         </div>
