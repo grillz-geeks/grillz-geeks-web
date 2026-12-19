@@ -482,7 +482,7 @@
 
 .admin-shell .roundbtn { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 0 0 1px rgba(12,34,102,.09); display: grid; place-items: center; cursor: pointer; color: var(--navy); font-size: 18px; }
 
-.admin-shell .roundbtn:hover { background: var(--navy); color: #fff; }
+.admin-shell .roundbtn:hover { box-shadow: 0 0 0 2px var(--navy); }
 
 .admin-shell .roundbtn .dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 0 2px #fff; }
 
