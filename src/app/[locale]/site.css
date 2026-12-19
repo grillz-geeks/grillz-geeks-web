@@ -317,6 +317,9 @@ html:has(.site-shell) {
   color: var(--site-navy);
 }
 .site-shell:has(.site-light-scene) .site-header button { color: var(--site-navy); }
+.site-mobile-navigation{position:absolute;top:100%;left:0;right:0;z-index:50;display:grid;gap:0;padding:12px 24px 24px;background:var(--site-blueprint);color:#fff;box-shadow:0 22px 35px rgba(9,22,64,.18)}
+.site-mobile-navigation a{padding:14px 4px;border-bottom:1px solid currentColor;font-size:18px}
+.site-shell:has(.site-light-scene,.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-mobile-navigation{background:#fff;color:var(--site-navy)}
 .about-hero-dec16 {
   min-height: 100svh;
   padding: 145px clamp(24px, 6vw, 100px) 100px;

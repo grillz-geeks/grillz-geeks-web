@@ -1,4 +1,7 @@
-import { ArrowUpRight, List } from "@phosphor-icons/react/dist/ssr";
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, List, X } from "@phosphor-icons/react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Link } from "@/i18n/navigation";
@@ -14,6 +17,8 @@ const NAV_ITEMS = [
 
 export function SiteHeader() {
   const t = useTranslations("Common.header");
+  const tFooter = useTranslations("Common.footer");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <header className="site-header sticky top-0 z-40 border-b border-white/10 bg-(--site-blueprint)/95 text-white backdrop-blur">
@@ -58,12 +63,25 @@ export function SiteHeader() {
           <button
             type="button"
             aria-label={t("menu")}
+            aria-expanded={menuOpen}
+            aria-controls="site-mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
             className="rounded-full border border-white/30 p-2 text-white lg:hidden"
           >
-            <List className="size-5" />
+            {menuOpen ? <X className="size-5" /> : <List className="size-5" />}
           </button>
         </div>
       </div>
+      {menuOpen && (
+        <nav id="site-mobile-navigation" aria-label={t("menu")} className="site-mobile-navigation lg:hidden">
+          {NAV_ITEMS.map((item) => (
+            <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+              {t(item.key)}
+            </Link>
+          ))}
+          <Link href="/contact" onClick={() => setMenuOpen(false)}>{tFooter("contact")}</Link>
+        </nav>
+      )}
     </header>
   );
 }
