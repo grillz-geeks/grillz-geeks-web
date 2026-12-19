@@ -70,7 +70,7 @@ const images = ["/brand/site/works/hustler-model.png", "/brand/site/works/hustle
 export function ServicesLanding({ audience }: { audience: Audience }) {
   const locale = useLocale() === "pt" ? "pt" : "en";
   const d = copy[locale][audience];
-  const primary = audience === "b2b" ? "/design-your-clients-grillz" : "/design-your-grillz";
+  const primary = audience === "b2b" ? "/custom-grillz" : "/design-your-grillz";
   const secondary = audience === "b2b" ? "/contact" : "#how";
   return <div className="services-dec16">
     <nav className="services-audience" aria-label={locale === "pt" ? "Público" : "Audience"}>
