@@ -13,7 +13,7 @@ export default async function LoginPage() {
   const t = await getTranslations("Auth");
 
   return (
-    <AuthShell title={t("Login.title")}>
+    <AuthShell title={t("Login.title")} logo>
       {isSupabaseConfigured() ? <LoginForm /> : <NotConfiguredNotice />}
     </AuthShell>
   );
