@@ -1395,3 +1395,27 @@ html:has(.site-shell) {
 .design-public-hero-dec16 h1{font-size:clamp(52px,7vw,110px);font-weight:400;letter-spacing:-.06em;text-transform:none}
 .design-public-hero-dec16 p:first-child{color:#a3a7a3}
 @media(max-width:700px){.design-public-hero-dec16{padding:130px 0 70px}}
+
+/* Blueprint Continuum footer from the Codex source, adapted to the live site. */
+.site-footer { position: relative; isolation: isolate; }
+.site-footer-transition {
+  height: clamp(150px, 19vw, 300px);
+  background-color: #eef0f8;
+  background-image: linear-gradient(180deg, #eef0f8 0%, #b7c9ef 55%, #051d4b 100%);
+  position: relative;
+  overflow: hidden;
+}
+.site-footer-transition::after {
+  content: "";
+  position: absolute;
+  inset: 38% 0 0;
+  background: #051d4b;
+  clip-path: polygon(0 83%, 2% 83%, 2% 66%, 4% 66%, 4% 75%, 6% 75%, 6% 45%, 8% 45%, 8% 73%, 10% 73%, 10% 51%, 12% 51%, 12% 90%, 14% 90%, 14% 62%, 16% 62%, 16% 72%, 18% 72%, 18% 39%, 20% 39%, 20% 66%, 22% 66%, 22% 82%, 24% 82%, 24% 50%, 26% 50%, 26% 76%, 28% 76%, 28% 47%, 30% 47%, 30% 79%, 32% 79%, 32% 56%, 34% 56%, 34% 69%, 36% 69%, 36% 42%, 38% 42%, 38% 86%, 40% 86%, 40% 63%, 42% 63%, 42% 72%, 44% 72%, 44% 45%, 46% 45%, 46% 79%, 48% 79%, 48% 51%, 50% 51%, 50% 67%, 52% 67%, 52% 44%, 54% 44%, 54% 83%, 56% 83%, 56% 58%, 58% 58%, 58% 71%, 60% 71%, 60% 39%, 62% 39%, 62% 76%, 64% 76%, 64% 52%, 66% 52%, 66% 84%, 68% 84%, 68% 48%, 70% 48%, 70% 73%, 72% 73%, 72% 41%, 74% 41%, 74% 81%, 76% 81%, 76% 60%, 78% 60%, 78% 74%, 80% 74%, 80% 46%, 82% 46%, 82% 78%, 84% 78%, 84% 53%, 86% 53%, 86% 83%, 88% 83%, 88% 43%, 90% 43%, 90% 69%, 92% 69%, 92% 52%, 94% 52%, 94% 78%, 96% 78%, 96% 47%, 98% 47%, 98% 73%, 100% 73%, 100% 100%, 0 100%);
+}
+.site-footer-sticker { position: absolute; right: clamp(24px,7vw,120px); top: clamp(85px, 9vw,150px); z-index: 2; width: clamp(104px,13vw,190px); transform: rotate(12deg); pointer-events: none; }
+.site-footer-sticker img { width: 100%; height: auto; filter: drop-shadow(0 14px 18px rgba(4,12,40,.38)); }
+.site-footer-sticker span { position: absolute; right: 85%; bottom: -8px; color: #efb941; white-space: nowrap; font: 600 clamp(20px,1.9vw,30px)/1 cursive; transform: rotate(-12deg); }
+.site-footer-mega { max-width: 1440px; margin: 0 auto 56px; padding: 0 40px; color: #efb941; }
+.site-footer-mega span { display: block; font-family: var(--font-site-display), Impact, sans-serif; font-weight: 900; font-size: clamp(32px, 9.35vw, 140px); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
+.site-footer-mega small { display: block; border-top: 1px solid #a8b5d4; margin-top: 10px; padding-top: 12px; color: #a8b5d4; font: 500 11px/1.4 monospace; letter-spacing: .14em; }
+@media (max-width: 767px) { .site-footer-mega { padding: 0 16px; margin-bottom: 36px; } .site-footer-mega span { font-size: 9.1vw; } .site-footer-sticker { top: 90px; right: 18px; } }

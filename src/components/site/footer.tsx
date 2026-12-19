@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import Image from "next/image";
 
 /**
  * Rodapé público — porte fiel do `GrillzFooter`/`GG_FOOTER` do protótipo
@@ -34,12 +35,17 @@ export function SiteFooter() {
 
   return (
     <footer
-      className="text-(--site-footer-ink)"
+      className="site-footer text-(--site-footer-ink)"
       style={{
         backgroundColor: "var(--site-footer-bg)",
         borderTop: "1px solid var(--site-footer-line)",
       }}
     >
+      <div className="site-footer-transition" aria-hidden="true" />
+      <div className="site-footer-sticker" aria-hidden="true">
+        <Image src="/brand/site/dudinha-sticker.svg" alt="" width={190} height={202} />
+        <span>Stay iced! ↗</span>
+      </div>
       <div className="mx-auto grid max-w-[1440px] gap-10 px-6 py-16 lg:grid-cols-[1.3fr_1fr_0.9fr_1fr] lg:px-10">
         <div className="space-y-4">
           <Link
@@ -111,6 +117,11 @@ export function SiteFooter() {
             </a>
           </div>
         </div>
+      </div>
+
+      <div className="site-footer-mega" aria-hidden="true">
+        <span>GRILLZ GEEKS</span>
+        <small>FIG. 01 — WORDMARK</small>
       </div>
 
       <div style={{ borderTop: "1px solid var(--site-footer-line)" }}>
