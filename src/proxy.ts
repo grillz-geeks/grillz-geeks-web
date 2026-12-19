@@ -6,7 +6,23 @@ import { isSupabaseConfigured } from "./lib/supabase/env";
 
 const handleI18nRouting = createMiddleware(routing);
 
+/**
+ * Domínio dedicado à plataforma logada (internal.grillzgeeks.com) —
+ * quem acessa a raiz "/" por esse domínio deve cair direto no login,
+ * não na Home do site institucional. O resto do domínio (/app, /admin,
+ * /login etc.) já funciona normalmente, igual ao domínio principal.
+ */
+const PLATFORM_HOST = "internal.grillzgeeks.com";
+
 export default async function proxy(request: NextRequest) {
+  // request.nextUrl.hostname não reflete o domínio de verdade (fica
+  // "localhost" em dev, e também não é confiável atrás do proxy da
+  // Vercel) — o cabeçalho Host é a fonte certa do domínio acessado.
+  const host = request.headers.get("host")?.split(":")[0];
+  if (host === PLATFORM_HOST && request.nextUrl.pathname === "/") {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
   // A plataforma (/app/... e /admin/...) não faz parte do site com
   // idioma en/pt — ela é sempre em inglês, e troca de idioma é feita
   // pelo Google Tradutor (ver src/lib/google-translate.ts), não por

@@ -162,10 +162,6 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
         </p>
       </div>
 
-      <p className="text-xs muted">
-        Payments will be processed by Stripe. For now, this is just a simulation — nothing is actually charged.
-      </p>
-
       {payingPayment ? (
         <GgModal onClose={() => setPayingId(null)}>
           <h3>Pay {formatCurrency(payingPayment.amount)}</h3>

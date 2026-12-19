@@ -60,9 +60,9 @@
 
 
   
-  .admin-shell.app-shell { display: flex; height: 100vh; min-height: 560px; }
+  .admin-shell.app-shell { display: flex; min-height: 100vh; }
 
-  .admin-shell .sidebar { width: 224px; flex-shrink: 0; display: flex; flex-direction: column; overflow-y: auto; border-right: 1px solid var(--border); background: var(--sidebar); padding: 16px; }
+  .admin-shell .sidebar { width: 224px; flex-shrink: 0; position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; overflow-y: auto; border-right: 1px solid var(--border); background: var(--sidebar); padding: 16px; }
 
   .admin-shell .sidebar-header { display: flex; flex-direction: column; align-items: center; padding: 12px 8px; text-align: center; }
 
@@ -87,7 +87,7 @@
   .admin-shell .sidebar-footer { padding: 0 8px; margin-top: 12px; }
 
 
-  .admin-shell .main { flex: 1; overflow-y: auto; min-width: 0; }
+  .admin-shell .main { flex: 1; min-width: 0; }
 
   .admin-shell .page { padding: 32px; display: flex; flex-direction: column; gap: 24px; max-width: 1180px; }
 
@@ -400,10 +400,10 @@
 
 
 
-.admin-shell.app-shell { padding: 0; gap: 0; height: 100vh; }
+.admin-shell.app-shell { padding: 0; gap: 0; min-height: 100vh; }
 
 .admin-shell .sidebar {
-  position: relative; width: 252px; padding: 0; gap: 0;
+  position: sticky; top: 0; height: 100vh; width: 252px; padding: 0; gap: 0;
   background: #fff; color: var(--navy); border: 0; border-right: 1px solid rgba(12,34,102,.10); border-radius: 0;
   overflow: hidden; box-shadow: none;
 }
@@ -486,6 +486,15 @@
 
 .admin-shell .roundbtn .dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 0 2px #fff; }
 
+/* Sino 3D do roundbtn de notificações — balança só a parte de baixo no
+   hover (pivô no topo do sino, não no centro), como se tivesse sido
+   tocado. */
+.admin-shell .roundbtn .bell3d { width: 26px; height: 26px; display: block; }
+@keyframes bellSwing { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-11deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(2deg); } }
+.admin-shell .roundbtn .bell3d { transform-origin: 50% 0%; }
+.admin-shell .roundbtn:hover .bell3d { animation: bellSwing .5s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .admin-shell .roundbtn:hover .bell3d { animation: none !important; } }
+
 .admin-shell .userpill { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px 0 5px; background: #fff; border-radius: 999px; box-shadow: 0 0 0 1px rgba(12,34,102,.09); }
 
 .admin-shell .userpill .av { width: 32px; height: 32px; border-radius: 50%; background: var(--navy); color: var(--gold-l); font-family: var(--f-display); font-size: 12px; display: grid; place-items: center; }
@@ -538,6 +547,11 @@
  .admin-shell .tile .k::after { content: " ]"; }
 
 .admin-shell .tile .ico { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.7); display: grid; place-items: center; font-size: 17px; color: var(--navy); }
+
+/* Ícones 3D (renders fornecidos pela Thais) no lugar dos ícones 2D do
+   Phosphor — caixa maior, sem fundo circular, imagem já centralizada
+   no próprio arquivo (ver public/sprites/icons3d/ e Icon3D). */
+.admin-shell .tile .ico.ico-3d { width: 48px; height: 48px; background: none; }
 
 .admin-shell .tile .v { font-family: var(--f-display); font-size: 44px; line-height: 1; letter-spacing: -.04em; color: var(--navy); }
 
@@ -686,6 +700,18 @@
 .admin-shell .input, .admin-shell .textarea, .admin-shell .select-trigger { border-radius: 16px; padding: 10px 14px; border: 1px solid rgba(12,34,102,.14); background: #fff; font-size: 14px; }
 
 .admin-shell .input:focus, .admin-shell .textarea:focus, .admin-shell .select-trigger:focus { border-color: var(--navy); box-shadow: 0 0 0 4px rgba(12,34,102,.12); }
+
+/* select.input nativo: a seta do navegador fica colada na borda do
+   pílula (border-radius alto), parecendo cortada — troca pela seta
+   custom respeitando o mesmo padding do resto do input. */
+.admin-shell select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'><path d='M1 1L5 5L9 1' stroke='%230C2266' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
 
 .admin-shell .select-popover, .admin-shell .dropdown-menu { border-radius: 20px; border-color: rgba(12,34,102,.1); box-shadow: 0 24px 48px -20px rgba(12,34,102,.45); }
 
@@ -845,7 +871,7 @@
 .admin-shell .sidebar-nav { margin-top: 40px; padding-top: 0; }
 
 
-.admin-shell .px-edge svg { opacity: .3; }
+.admin-shell .px-edge svg { opacity: .18; }
 
 .admin-shell .nav-link.active { background: rgba(12,34,102,.16); color: var(--navy); box-shadow: none; }
 
@@ -1239,11 +1265,11 @@
 
 .admin-shell .settings-table .price-cell .input, .admin-shell .settings-table input.price-in { text-align: center; margin: 0 auto; display: block; width: 110px; padding-left: 8px; padding-right: 8px; }
 
-.admin-shell .price-range { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.admin-shell .price-range { display: flex; align-items: center; justify-content: center; gap: 8px; }
 
 .admin-shell .price-range span { color: var(--muted-foreground); }
 
-.admin-shell .price-range .input { width: 78px !important; text-align: center; margin: 0; padding-left: 6px; padding-right: 6px; }
+.admin-shell .price-range .input { width: 38px !important; text-align: center; margin: 0; padding-left: 6px; padding-right: 6px; }
 
 
 .admin-shell .ds-split { display: grid; grid-template-columns: minmax(0,1fr) 330px; gap: 18px; align-items: start; }
@@ -1301,13 +1327,27 @@
 
 .admin-shell .pin.done { opacity: .55; }
 
-.admin-shell .cat-head { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
+.admin-shell .cat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--border); }
 
 .admin-shell .cat-head .cat-name { width: 260px; max-width: 100%; font-weight: 700; }
 
 .admin-shell .settings-table .row-acts { text-align: right; white-space: nowrap; }
 
 .admin-shell .settings-table td > input.input[data-style], .admin-shell .settings-table td > input.input[data-desc] { width: 100%; max-width: none; }
+
+/* Tabela de "Basic styles"/"Simple customs"/"Complex customs": Style
+   compacto, Description ocupa o resto do espaço da tabela, Price com
+   largura fixa que acomoda tanto o input único quanto o range (min–max),
+   e Price alinhado/centralizado com os próprios inputs. */
+.admin-shell .pricing-table { table-layout: fixed; }
+
+.admin-shell .pricing-table th:nth-child(1), .admin-shell .pricing-table td:nth-child(1) { width: 200px; }
+
+.admin-shell .pricing-table th:nth-child(3), .admin-shell .pricing-table td:nth-child(3) { width: 150px; }
+
+.admin-shell .pricing-table th:last-child, .admin-shell .pricing-table td:last-child { width: 44px; }
+
+.admin-shell .pricing-table th.price-cell { text-align: center; }
 
 
 .admin-shell .hero { background: transparent; color: var(--navy); padding: 0; min-height: 0; border-radius: 0; overflow: visible; display: flex; align-items: baseline; justify-content: space-between; gap: 16px; box-shadow: none; }
@@ -1435,6 +1475,7 @@
 .admin-shell .tile.plain { background: #fff; }
  .admin-shell .tile.plain .v { color: var(--navy); }
  .admin-shell .tile.plain .ico { background: var(--lav); }
+ .admin-shell .tile.plain .ico.ico-3d { background: none; }
 
 .admin-shell .card.p0 { box-shadow: none; }
 
@@ -1575,16 +1616,18 @@
 
 @keyframes npJelly { 0% { opacity: 0; transform: scale(.35,.2); } 22% { opacity: 1; transform: scale(1.1,.78); } 42% { transform: scale(.92,1.1); } 62% { transform: scale(1.04,.97); } 80% { transform: scale(.99,1.01); } 100% { opacity: 1; transform: scale(1,1); } }
 
-.admin-shell .notifpanel:not([hidden]) { transform-origin: 88% 0; animation: npJelly .7s cubic-bezier(.3,.6,.4,1) both; }
-
 .admin-shell .roundbtn.nb-wob { animation: sbBtn .6s cubic-bezier(.3,.6,.4,1) both; }
 
-@media (prefers-reduced-motion: reduce) { .admin-shell .notifpanel:not([hidden]), .admin-shell .roundbtn.nb-wob { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .admin-shell .roundbtn.nb-wob { animation: none !important; }
 }
 
-.admin-shell .usermenu:not([hidden]) { transform-origin: 88% 0; animation: npJelly .7s cubic-bezier(.3,.6,.4,1) both; }
+/* Dropdown (menu da conta, notificações, busca): abre com um fade +
+   leve translação/escala, sem o bounce do npJelly antigo. */
+@keyframes ddOpen { 0% { opacity: 0; transform: translateY(-6px) scale(.97); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 
-@media (prefers-reduced-motion: reduce) { .admin-shell .usermenu:not([hidden]) { animation: none !important; }
+.admin-shell .usermenu:not([hidden]), .admin-shell .notifpanel:not([hidden]), .admin-shell .sr-panel { transform-origin: 90% 0; animation: ddOpen .18s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) { .admin-shell .usermenu:not([hidden]), .admin-shell .notifpanel:not([hidden]), .admin-shell .sr-panel { animation: none !important; }
 }
 
 .admin-shell .kanban-card-meta { white-space: nowrap; }
@@ -1604,6 +1647,9 @@
 .admin-shell .tile .ico { width: 30px; height: 30px; min-width: 30px; font-size: 15px; }
 
 .admin-shell .tile .ico .icon { width: 16px; height: 16px; }
+
+.admin-shell .tile .ico.ico-3d { width: 38px; height: 38px; min-width: 38px; }
+.admin-shell .tile .ico.ico-3d .icon { width: 36px; height: 36px; }
 
 .admin-shell .bento { gap: 12px; }
 

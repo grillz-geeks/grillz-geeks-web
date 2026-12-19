@@ -12,6 +12,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type ComponentType } from "react";
 import { markAllNotificationsRead, markNotificationRead } from "@/lib/notifications/notifications-actions";
+import { Icon3D } from "@/components/platform/icon3d";
 import type { MockNotification, NotificationKind } from "@/lib/mock/notifications";
 
 const ICON: Record<NotificationKind, ComponentType<{ className?: string }>> = {
@@ -104,7 +105,9 @@ export function NotificationsPanel({ items }: { items: (MockNotification & { rea
           setFilter("all");
         }}
       >
-        <Bell className="icon" />
+        <span className="bell3d">
+          <Icon3D name={unreadCount > 0 ? "bellNotif" : "bell"} />
+        </span>
         {unreadCount > 0 && <i aria-hidden="true" className="dot" />}
       </button>
 

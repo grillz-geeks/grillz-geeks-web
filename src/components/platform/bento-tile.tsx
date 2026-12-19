@@ -7,6 +7,8 @@ type BentoTileProps = {
   value: string | number;
   sub?: string;
   icon?: ComponentType<{ className?: string }>;
+  /** Ícone é um dos renders 3D (ver Icon3D) — usa caixa maior, sem fundo circular. */
+  icon3d?: boolean;
   tone?: "plain" | "navy" | "approve" | "late" | "design" | "done" | "review" | "wide";
   goLabel?: string;
   onClick?: () => void;
@@ -20,13 +22,13 @@ type BentoTileProps = {
  * com a setinha ".tile-go" que aparece no hover (usado no tile de
  * "Budget requests", que abre a gaveta com todos os pedidos).
  */
-export function BentoTile({ label, value, sub, icon: Icon, tone = "plain", goLabel, onClick, className }: BentoTileProps) {
+export function BentoTile({ label, value, sub, icon: Icon, icon3d, tone = "plain", goLabel, onClick, className }: BentoTileProps) {
   const content = (
     <>
       <div className="tile-top">
         <span className="k">{label}</span>
         {Icon ? (
-          <span className="ico">
+          <span className={icon3d ? "ico ico-3d" : "ico"}>
             <Icon className="icon" />
           </span>
         ) : null}

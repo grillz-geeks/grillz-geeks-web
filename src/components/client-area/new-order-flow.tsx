@@ -17,6 +17,7 @@
  * "Teeth & finish" via ToothSelector) — só Mood + galeria de referências,
  * que são os campos que o artefato realmente acrescenta nesse passo.
  */
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useReducer, useState } from "react";
 import {
@@ -25,7 +26,6 @@ import {
   FileImage,
   ListBullets,
   PencilSimple,
-  SlidersHorizontal,
   Trash,
   UploadSimple,
 } from "@phosphor-icons/react/dist/ssr";
@@ -177,7 +177,7 @@ function StartScreen({
       <div className="np-cards">
         <button type="button" className="np-card" onClick={() => dispatch({ type: "start", mode: "design" })}>
           <div className="art">
-            <SlidersHorizontal className="icon" style={{ fontSize: 64, color: "#fff" }} />
+            <Image src="/sprites/card_design.webp" alt="" width={280} height={160} className="art-img" />
           </div>
           <div className="row">
             <h3>Design it.</h3>
@@ -187,7 +187,7 @@ function StartScreen({
         </button>
         <button type="button" className="np-card" onClick={() => dispatch({ type: "start", mode: "describe" })}>
           <div className="art">
-            <PencilSimple className="icon" style={{ fontSize: 64, color: "#fff" }} />
+            <Image src="/sprites/card_describe.webp" alt="" width={280} height={160} className="art-img" />
           </div>
           <div className="row">
             <h3>Describe it.</h3>
@@ -197,7 +197,7 @@ function StartScreen({
         </button>
         <button type="button" className="np-card" onClick={() => dispatch({ type: "start", mode: "import" })}>
           <div className="art">
-            <UploadSimple className="icon" style={{ fontSize: 64, color: "#fff" }} />
+            <Image src="/sprites/card_upload.webp" alt="" width={280} height={160} className="art-img" />
           </div>
           <div className="row">
             <h3>Import it.</h3>
