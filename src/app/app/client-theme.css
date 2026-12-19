@@ -1450,7 +1450,7 @@
 
 .client-shell .tile .ico { flex-shrink: 0; min-width: 36px; aspect-ratio: 1 / 1; }
 
-.client-shell .tile .tile-top { align-items: flex-start; gap: 10px; }
+.client-shell .tile .tile-top { align-items: center; gap: 10px; }
 
 .client-shell .tile.plain { background: #fff; }
  .client-shell .tile.plain .v { color: var(--navy); }

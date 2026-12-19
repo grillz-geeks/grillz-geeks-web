@@ -560,9 +560,9 @@
 .admin-shell .tile .ico { width: 36px; height: 36px; border-radius: 50%; background: rgba(255,255,255,.7); display: grid; place-items: center; font-size: 17px; color: var(--navy); }
 
 /* Ícones 3D (renders fornecidos pela Thais) no lugar dos ícones 2D do
-   Phosphor — círculo branco de 32px com o ícone (24px, ver Icon3D
+   Phosphor — círculo branco de 40px com o ícone (32px, ver Icon3D
    `size`) centralizado dentro, em qualquer tom de tile. */
-.admin-shell .tile .ico.ico-3d { width: 32px; height: 32px; min-width: 32px; background: #fff; }
+.admin-shell .tile .ico.ico-3d { width: 40px; height: 40px; min-width: 40px; background: #fff; display: grid; place-items: center; }
 
 .admin-shell .tile .v { font-family: var(--f-display); font-size: 44px; line-height: 1; letter-spacing: -.04em; color: var(--navy); }
 
@@ -1493,7 +1493,7 @@
 
 .admin-shell .tile .ico { flex-shrink: 0; min-width: 36px; aspect-ratio: 1 / 1; }
 
-.admin-shell .tile .tile-top { align-items: flex-start; gap: 10px; }
+.admin-shell .tile .tile-top { align-items: center; gap: 10px; }
 
 .admin-shell .tile.plain { background: #fff; }
  .admin-shell .tile.plain .v { color: var(--navy); }

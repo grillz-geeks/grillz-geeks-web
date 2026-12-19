@@ -16,16 +16,15 @@ import {
   type MockOrder,
 } from "@/lib/mock/admin";
 
-export const metadata = { title: "Dashboard" };
 
 function WarningIcon3D({ className }: { className?: string }) {
-  return <Icon3D name="warning" className={className} size={24} />;
+  return <Icon3D name="warning" className={className} size={32} />;
 }
 function CubeIcon3D({ className }: { className?: string }) {
-  return <Icon3D name="cube" className={className} size={24} />;
+  return <Icon3D name="cube" className={className} size={32} />;
 }
 function HistoryIcon3D({ className }: { className?: string }) {
-  return <Icon3D name="history" className={className} size={24} />;
+  return <Icon3D name="history" className={className} size={32} />;
 }
 
 function averageTurnaroundDays(orders: MockOrder[]) {

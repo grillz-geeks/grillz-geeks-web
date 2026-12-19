@@ -158,9 +158,7 @@ export function MyTasksBoard({ collaborator, orders: initialOrders }: { collabor
                   </Badge>
                 </div>
                 <div className="kanban-cards">
-                  {stageOrders.length === 0 ? (
-                    <p className="text-xs muted">No tasks here.</p>
-                  ) : (
+                  {stageOrders.length > 0 &&
                     stageOrders.map((order) => (
                       <Link
                         key={order.id}
@@ -192,8 +190,7 @@ export function MyTasksBoard({ collaborator, orders: initialOrders }: { collabor
                           <b>{formatCurrency(share(order))}</b>
                         </div>
                       </Link>
-                    ))
-                  )}
+                    ))}
                 </div>
               </div>
             );

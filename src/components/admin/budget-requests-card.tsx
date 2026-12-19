@@ -23,7 +23,7 @@ function daysSince(dateStr: string) {
 const MAX_PREVIEWS = 3;
 
 function DocumentLinesIcon3D({ className }: { className?: string }) {
-  return <Icon3D name="documentLines" className={className} size={24} />;
+  return <Icon3D name="documentLines" className={className} size={32} />;
 }
 
 function pieceLabel(piece: BudgetPiece) {

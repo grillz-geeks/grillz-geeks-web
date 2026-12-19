@@ -7,7 +7,6 @@ import { useState, useTransition } from "react";
 import { Badge } from "@/components/platform/badge";
 import { PriorityBadge } from "@/components/admin/priority-badge";
 import { OrderPaymentStatusBadge } from "@/components/admin/order-payment-status-badge";
-import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { MouthSvg } from "@/lib/ggx/mouth";
 import { briefMouthConfig, briefOf } from "@/lib/mock/order-brief";
 import { updateOrderStage } from "@/lib/orders/orders-actions";
@@ -119,9 +118,7 @@ export function ProductionBoard({ orders: initialOrders }: { orders: MockOrder[]
                 </Badge>
               </div>
               <div className="kanban-cards">
-                {stageOrders.length === 0 ? (
-                  <ListEmptyState icon={Package} title="No orders here." className="border-none p-2 gap-1" />
-                ) : (
+                {stageOrders.length > 0 &&
                   stageOrders.map((order) => (
                     <Link
                       key={order.id}
@@ -163,8 +160,7 @@ export function ProductionBoard({ orders: initialOrders }: { orders: MockOrder[]
                         <OrderPaymentStatusBadge status={order.paymentStatus} />
                       </div>
                     </Link>
-                  ))
-                )}
+                  ))}
               </div>
             </div>
           );

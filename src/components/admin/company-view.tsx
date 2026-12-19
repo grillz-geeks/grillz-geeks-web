@@ -339,6 +339,10 @@ function ProcessTable({
     onChange(rows.map((r) => (r.id === id ? { ...r, label } : r)));
   }
 
+  function updateInternal(id: string, internal: boolean) {
+    onChange(rows.map((r) => (r.id === id ? { ...r, internal } : r)));
+  }
+
   function move(index: number, direction: -1 | 1) {
     const target = index + direction;
     if (target < 0 || target >= rows.length) return;
@@ -363,6 +367,7 @@ function ProcessTable({
             <tr>
               <th>Stage</th>
               <th>SLA</th>
+              <th>Internal step</th>
               <th />
             </tr>
           </thead>
@@ -384,6 +389,17 @@ function ProcessTable({
                     value={stage.sla}
                     onChange={(e) => updateSla(stage.id, e.target.value)}
                   />
+                </td>
+                <td>
+                  <label style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12.5 }}>
+                    <input
+                      type="checkbox"
+                      aria-label={`Internal step for ${stage.label}`}
+                      checked={!!stage.internal}
+                      onChange={(e) => updateInternal(stage.id, e.target.checked)}
+                    />
+                    Internal step
+                  </label>
                 </td>
                 <td className="row-acts">
                   <button
