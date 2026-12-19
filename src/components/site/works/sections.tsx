@@ -12,7 +12,7 @@ export function Hero() {
         >
           {t("headline")}
         </h1>
-        <p className="fd">{t("comingSoon.description")}</p>
+        <p className="fd">{t("galleryNote")}</p>
       </div>
     </section>
   );

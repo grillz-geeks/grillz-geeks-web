@@ -376,7 +376,7 @@ html:has(.site-shell) {
 .works-page-dec16 {
   min-height: 100svh;
   overflow: hidden;
-  padding-top: 140px;
+  padding-top: 110px;
 }
 .works-hero-dec16 { padding: 0 clamp(24px, 3vw, 50px); }
 .works-hero-dec16 h1 {
@@ -387,13 +387,13 @@ html:has(.site-shell) {
   letter-spacing: -.02em;
 }
 .works-hero-dec16 p { margin-top: 24px; font-size: 13px; }
-.works-gallery-dec16 { position: relative; padding-top: 55px; }
+.works-gallery-dec16 { position: relative; padding-top: 40px; }
 .works-gallery-track {
   display: flex;
   align-items: center;
   gap: 0;
   width: max-content;
-  transition: transform .7s cubic-bezier(.16, 1, .3, 1);
+  transform: translateX(calc(50vw - 950px));
 }
 .works-gallery-card {
   position: relative;

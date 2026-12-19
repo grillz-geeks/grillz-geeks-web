@@ -18,11 +18,14 @@ export function CasesGallery() {
   const locale = useLocale();
   const [active, setActive] = useState(0);
   const count = CASES.length;
+  const visible = Array.from({ length: count }, (_, position) => (active + position - 2 + count) % count);
 
   return (
     <section className="works-gallery-dec16" aria-label={locale === "pt" ? "Galeria de cases" : "Case gallery"}>
-      <div className="works-gallery-track" style={{ transform: `translateX(calc(50vw - ${(active + 0.5) * 380}px))` }}>
-        {CASES.map((item, index) => (
+      <div className="works-gallery-track">
+        {visible.map((index) => {
+          const item = CASES[index];
+          return (
           <article className={`works-gallery-card ${index === active ? "is-active" : ""}`} key={index}>
             <span className="works-gallery-tag">CASE {index + 1}</span>
             <div className="works-gallery-image">
@@ -42,7 +45,8 @@ export function CasesGallery() {
               )}
             </div>
           </article>
-        ))}
+          );
+        })}
       </div>
       <div className="works-gallery-controls">
         <button type="button" aria-label={locale === "pt" ? "Case anterior" : "Previous case"} onClick={() => setActive((active + count - 1) % count)}>↙</button>
