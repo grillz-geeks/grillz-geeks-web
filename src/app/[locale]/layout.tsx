@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { notFound } from "next/navigation";
 import { HtmlLangSync } from "@/components/html-lang-sync";
-import { SiteFooter } from "@/components/site/footer";
-import { SiteHeader } from "@/components/site/header";
+import { ChromeGate } from "@/components/site/chrome-gate";
 import { SiteReveal } from "@/components/site/site-reveal";
 import { routing } from "@/i18n/routing";
 import "./site.css";
@@ -32,9 +31,7 @@ export default async function LocaleLayout({
       <HtmlLangSync />
       <SiteReveal />
       <div className="site-shell flex min-h-full flex-col">
-        <SiteHeader />
-        <main className="flex-1">{children}</main>
-        <SiteFooter />
+        <ChromeGate>{children}</ChromeGate>
       </div>
     </NextIntlClientProvider>
   );
