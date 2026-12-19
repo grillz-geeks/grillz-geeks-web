@@ -15,7 +15,7 @@ export function AuthShell({
   children,
   logo,
 }: {
-  title: string;
+  title?: string;
   children: ReactNode;
   logo?: boolean;
 }) {
@@ -28,8 +28,8 @@ export function AuthShell({
         <img src="/brand/logo-full.svg" alt="Grillz Geeks" className="mb-8 h-28 w-auto" />
       )}
       <div className="w-full max-w-sm rounded-3xl border border-(--site-border) bg-white p-8 sm:p-10">
-        <h1 className="text-2xl font-bold text-(--site-navy)">{title}</h1>
-        <div className="mt-6">{children}</div>
+        {title && <h1 className="text-2xl font-bold text-(--site-navy)">{title}</h1>}
+        <div className={title ? "mt-6" : undefined}>{children}</div>
       </div>
     </main>
   );

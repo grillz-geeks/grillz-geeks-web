@@ -1,8 +1,8 @@
 "use client";
 
-import { Bug } from "@phosphor-icons/react/dist/ssr";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { Icon3D } from "@/components/platform/icon3d";
 import { getActivityLog } from "@/lib/bug-reports/activity-log";
 import { submitBugReport } from "@/lib/bug-reports/actions";
 
@@ -199,7 +199,9 @@ export function BugReportButton() {
           disabled={step === "capturing"}
           onClick={startCapture}
         >
-          <Bug className="size-[18px]" weight="regular" />
+          <span className="bug3d-wrap">
+            <Icon3D name="bug" className="bug3d" size={24} />
+          </span>
         </button>
 
         <div className="notifpanel bugpanel" hidden={step !== "review"}>

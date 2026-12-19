@@ -503,18 +503,29 @@
 
 .client-shell .roundbtn { position: relative; width: 42px; height: 42px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 0 0 1px rgba(12,34,102,.09); display: grid; place-items: center; cursor: pointer; color: var(--navy); font-size: 18px; }
 
-.client-shell .roundbtn:hover { background: var(--navy); color: #fff; }
+.client-shell .roundbtn:hover { box-shadow: 0 0 0 2px var(--navy); }
 
 .client-shell .roundbtn .dot { position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 2px; background: var(--gold); box-shadow: 0 0 0 2px #fff; }
 
-/* Sino 3D do roundbtn de notificações — balança só a parte de baixo no
-   hover (pivô no topo do sino, não no centro), como se tivesse sido
-   tocado. */
-.client-shell .roundbtn .bell3d { width: 26px; height: 26px; display: block; }
+/* Sino 3D do roundbtn de notificações — círculo branco de 32px com o
+   ícone (24px) dentro, que fica sempre visível mesmo quando o botão
+   fica navy no hover. Balança só a parte de baixo no hover (pivô no
+   topo do sino, não no centro), como se tivesse sido tocado. */
+.client-shell .roundbtn .bell3d-wrap { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
 @keyframes bellSwing { 0%, 100% { transform: rotate(0deg); } 20% { transform: rotate(-11deg); } 40% { transform: rotate(8deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(2deg); } }
 .client-shell .roundbtn .bell3d { transform-origin: 50% 0%; }
 .client-shell .roundbtn:hover .bell3d { animation: bellSwing .5s ease-in-out; }
 @media (prefers-reduced-motion: reduce) { .client-shell .roundbtn:hover .bell3d { animation: none !important; } }
+
+/* Bug 3D do roundbtn de "Report a bug" — mesmo tratamento do sino
+   (círculo branco de 32px com o ícone de 24px dentro). O PNG é uma
+   render única (sem as patinhas separadas pra animar andando de
+   verdade), então no hover ele dá uma leve "tremidinha" no lugar. */
+.client-shell .roundbtn .bug3d-wrap { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+@keyframes bugWiggle { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 15% { transform: translate(-1px, 0) rotate(-6deg); } 30% { transform: translate(1px, -1px) rotate(5deg); } 45% { transform: translate(-1px, 0) rotate(-5deg); } 60% { transform: translate(1px, -1px) rotate(6deg); } 75% { transform: translate(-1px, 0) rotate(-3deg); } 90% { transform: translate(1px, 0) rotate(2deg); } }
+.client-shell .roundbtn .bug3d { transform-origin: 50% 50%; }
+.client-shell .roundbtn:hover .bug3d { animation: bugWiggle .5s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .client-shell .roundbtn:hover .bug3d { animation: none !important; } }
 
 .client-shell .userpill { display: flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px 0 5px; background: #fff; border-radius: 999px; box-shadow: 0 0 0 1px rgba(12,34,102,.09); }
 

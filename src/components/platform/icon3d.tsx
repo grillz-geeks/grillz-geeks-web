@@ -13,6 +13,7 @@ const SRC = {
   calendar: "/sprites/icons3d/calendar.png",
   bell: "/sprites/icons3d/bell.png",
   bellNotif: "/sprites/icons3d/bell-notif.png",
+  bug: "/sprites/icons3d/bug.png",
 } as const;
 
 export type Icon3DName = keyof typeof SRC;
@@ -22,8 +23,12 @@ export type Icon3DName = keyof typeof SRC;
  * 2D do Phosphor em alguns pontos da plataforma. Cada PNG já foi
  * recortado/centralizado no próprio arquivo (ver public/sprites/icons3d/),
  * então aqui só precisa de object-fit: contain dentro de um quadrado.
+ *
+ * `size` (px) fixa o tamanho do ícone em vez de preencher 100% do pai —
+ * usado quando o ícone precisa ficar menor que a caixa/círculo que o
+ * contém (ex: ícone de 24px dentro de um círculo de 32px).
  */
-export function Icon3D({ name, className }: { name: Icon3DName; className?: string }) {
+export function Icon3D({ name, className, size }: { name: Icon3DName; className?: string; size?: number }) {
   return (
     <Image
       src={SRC[name]}
@@ -31,7 +36,7 @@ export function Icon3D({ name, className }: { name: Icon3DName; className?: stri
       width={64}
       height={64}
       className={className}
-      style={{ width: "100%", height: "100%", objectFit: "contain" }}
+      style={size ? { width: size, height: size, objectFit: "contain" } : { width: "100%", height: "100%", objectFit: "contain" }}
     />
   );
 }

@@ -19,13 +19,13 @@ import {
 export const metadata = { title: "Dashboard" };
 
 function WarningIcon3D({ className }: { className?: string }) {
-  return <Icon3D name="warning" className={className} />;
+  return <Icon3D name="warning" className={className} size={24} />;
 }
 function CubeIcon3D({ className }: { className?: string }) {
-  return <Icon3D name="cube" className={className} />;
+  return <Icon3D name="cube" className={className} size={24} />;
 }
 function HistoryIcon3D({ className }: { className?: string }) {
-  return <Icon3D name="history" className={className} />;
+  return <Icon3D name="history" className={className} size={24} />;
 }
 
 function averageTurnaroundDays(orders: MockOrder[]) {

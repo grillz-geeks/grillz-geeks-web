@@ -105,8 +105,8 @@ export function NotificationsPanel({ items }: { items: (MockNotification & { rea
           setFilter("all");
         }}
       >
-        <span className="bell3d">
-          <Icon3D name={unreadCount > 0 ? "bellNotif" : "bell"} />
+        <span className="bell3d-wrap">
+          <Icon3D name={unreadCount > 0 ? "bellNotif" : "bell"} className="bell3d" size={24} />
         </span>
         {unreadCount > 0 && <i aria-hidden="true" className="dot" />}
       </button>
