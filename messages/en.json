@@ -513,6 +513,7 @@
     "emailLabel": "Email",
     "backCta": "Back to selector",
     "submitCta": "Request a quote",
+    "sendError": "We could not send your request. Please try again.",
     "doneTitle": "Request submitted ✓",
     "doneBody": "We will prepare a budget and get back to you soon."
   },
@@ -532,6 +533,7 @@
     "emailLabel": "Your email",
     "backCta": "Back to selector",
     "submitCta": "Request a quote",
+    "sendError": "We could not send your request. Please try again.",
     "doneTitle": "Request submitted ✓",
     "doneBody": "We will prepare a budget for your client and get back to you soon."
   },
@@ -686,9 +688,12 @@
       "label": "Anything else?",
       "helper": "Current turnaround, deadlines or software you use",
       "uploadLabel": "Upload your order list",
-      "uploadHelper": "Screenshot, photo or PDF · optional, up to 3 files",
+      "uploadHelper": "PNG, JPG, WebP or PDF · optional, up to 3 files of 180 KB each",
       "agreement": "I agree that GG uses this information to reply to me.",
-      "submit": "Request a partnership proposal"
+      "submit": "Request a partnership proposal",
+      "sendSuccess": "Proposal sent. Our team will contact you by email.",
+      "sendError": "We could not send your proposal. Please try again or email our team directly.",
+      "sendUploadError": "Please choose up to 3 PNG, JPG, WebP or PDF files of 180 KB each."
     }
   },
   "ServicesB2bPage": {

@@ -17,6 +17,7 @@ import { useTranslations } from "next-intl";
 import { ToothSelector } from "@/components/client-area/tooth-selector";
 import { estimate, money } from "@/lib/ggx/design-estimate";
 import { INITIAL_SELECTOR_STATE, selectorReducer } from "@/lib/ggx/tooth-selector-state";
+import { submitPublicDesign } from "@/lib/orders/public-leads";
 
 export function DesignYourGrillzView({
   namespace = "DesignYourGrillzPage",
@@ -29,6 +30,8 @@ export function DesignYourGrillzView({
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [step, setStep] = useState<"build" | "review" | "done">("build");
+  const [pending, setPending] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   const teeth = selector.top.length + selector.bot.length + Object.keys(selector.gaps).length;
   const est = estimate(selector);
@@ -106,9 +109,23 @@ export function DesignYourGrillzView({
             </dl>
             <form
               className="mt-8 space-y-4"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                setStep("done");
+                setPending(true);
+                setSendError(false);
+                try {
+                  const result = await submitPublicDesign({
+                    name, email, notes,
+                    audience: namespace === "DesignYourClientsGrillzPage" ? "business" : "consumer",
+                    selector,
+                  });
+                  if (result.ok) setStep("done");
+                  else setSendError(true);
+                } catch {
+                  setSendError(true);
+                } finally {
+                  setPending(false);
+                }
               }}
             >
               <div className="np-field">
@@ -123,11 +140,12 @@ export function DesignYourGrillzView({
                 <button type="button" className="np-link" onClick={() => setStep("build")}>
                   {t("backCta")}
                 </button>
-                <button type="submit" className="np-cta">
+                <button type="submit" className="np-cta" disabled={pending}>
                   {t("submitCta")}
                   <i>↗</i>
                 </button>
               </div>
+              {sendError && <p role="alert" className="text-sm text-red-700">{t("sendError")}</p>}
             </form>
           </div>
         )}

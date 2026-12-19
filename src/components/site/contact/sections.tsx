@@ -1,6 +1,10 @@
+"use client";
+
 import type { InputHTMLAttributes, ReactNode, TextareaHTMLAttributes } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { SiteCta } from "@/components/site/site-cta";
+import { submitContactProposal } from "@/lib/orders/public-leads";
 
 const ABOUT_KEYS = ["wholesale", "retail", "academy", "other"] as const;
 const TEETH_KEYS = [
@@ -104,6 +108,8 @@ export function Hero() {
 }
 
 export function ProposalForm() {
+  const [pending, setPending] = useState(false);
+  const [result, setResult] = useState<"success" | "error" | "upload" | null>(null);
   const tAbout = useTranslations("ContactPage.about");
   const tAboutYou = useTranslations("ContactPage.aboutYou");
   const tVolume = useTranslations("ContactPage.volume");
@@ -112,7 +118,21 @@ export function ProposalForm() {
 
   return (
     <section className="bg-(--site-mist) py-20">
-      <form className="mx-auto flex max-w-[860px] flex-col gap-16 px-6 lg:px-10">
+      <form className="mx-auto flex max-w-[860px] flex-col gap-16 px-6 lg:px-10" onSubmit={async (event) => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        setPending(true);
+        setResult(null);
+        try {
+          const response = await submitContactProposal(new FormData(form));
+          setResult(response.ok ? "success" : response.error === "upload" ? "upload" : "error");
+          if (response.ok) form.reset();
+        } catch {
+          setResult("error");
+        } finally {
+          setPending(false);
+        }
+      }}>
         <div className="fd flex flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.3em] text-(--site-text-secondary) uppercase">
             {tAbout("sectionLabel")}
@@ -256,9 +276,10 @@ export function ProposalForm() {
             {tMessage("agreement")}
           </label>
 
-          <SiteCta type="submit" variant="secondary" size="lg" className="mt-2">
+          <SiteCta type="submit" variant="secondary" size="lg" className="mt-2" disabled={pending}>
             {tMessage("submit")}
           </SiteCta>
+          {result && <p role="status" className="text-sm text-(--site-navy)">{result === "success" ? tMessage("sendSuccess") : result === "upload" ? tMessage("sendUploadError") : tMessage("sendError")}</p>}
         </div>
       </form>
     </section>
