@@ -1339,6 +1339,11 @@ html:has(.site-shell) {
 .contact-body-dec16 label:has(input.sr-only){background:#fff;border-color:rgba(20,36,95,.3);color:var(--site-navy)}
 .contact-body-dec16 label:has(input.sr-only:checked){background:var(--site-navy);color:#fff}
 .contact-body-dec16 .site-cta{background:var(--site-navy);color:#fff}
+.contact-field-label:has(input.site-field){position:relative;display:block}
+.contact-field-label:has(input.site-field)>span{position:absolute;left:20px;top:50%;transform:translateY(-50%);pointer-events:none;color:#58637e;font-size:16px;font-weight:400;transition:top .15s,font-size .15s}
+.contact-field-label:has(input.site-field) input.site-field{width:100%;min-height:68px;padding-top:22px}
+.contact-field-label:has(input.site-field:focus)>span,.contact-field-label:has(input.site-field:not(:placeholder-shown))>span{top:15px;font-size:11px}
+.contact-field-label:has(textarea.site-field)>span{color:var(--site-navy)}
 .business-identity-dec16{min-height:calc(100svh - 80px);padding:65px 0 80px;background-color:#fff;background-image:linear-gradient(90deg,rgba(20,36,95,.075) 1px,transparent 1px),linear-gradient(rgba(20,36,95,.075) 1px,transparent 1px),radial-gradient(ellipse at 86% 40%,rgba(239,185,65,.65),transparent 58%),radial-gradient(ellipse at 6% 90%,rgba(125,145,228,.42),transparent 50%);background-size:68px 68px,68px 68px,100% 100%,100% 100%}
 .business-identity-layout{max-width:1600px;grid-template-columns:1.05fr 1fr;gap:clamp(36px,7vw,115px)}
 .business-identity-visual{min-height:760px;background:#b8b8b8;border:0}
