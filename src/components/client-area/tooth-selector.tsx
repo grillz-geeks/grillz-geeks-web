@@ -161,7 +161,8 @@ export function ToothSelector({ state, dispatch }: { state: ToothSelectorState; 
   }
 
   return (
-    <div className="selmap">
+    <div className="selmap di-split">
+      <div className="di-fields">
       <div className="fld">
         <label>Quick select</label>
         <div className="chipsel">
@@ -328,6 +329,7 @@ export function ToothSelector({ state, dispatch }: { state: ToothSelectorState; 
         </div>
       </div>
       )}
+      </div>
 
       <div className="sm-stage">
       <div className="sm-canvas">

@@ -1996,7 +1996,14 @@
 .client-shell .wz-pill.on i { background: #fff; color: var(--navy); }
 .client-shell .wz-pill.done i { background: var(--gold); color: var(--navy); }
 .client-shell .wz-nav { display: flex; gap: 10px; align-items: center; }
+.client-shell .wz-nav-group { display: flex; gap: 10px; align-items: center; }
 .client-shell .wz-err { color: #b3361f; font-size: 13px; font-weight: 600; }
+
+/* Passo 1 (Design it): botões ficam alinhados com a coluna direita (.di-fields) do seletor */
+.client-shell .wz-nav-step1 { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; }
+.client-shell .wz-nav-step1 .wz-nav-group { grid-column: 2; display: flex; gap: 10px; align-items: center; }
+@media (max-width: 1000px) { .client-shell .wz-nav-step1 { display: block; } }
+
 .client-shell .selmap { background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(12,34,102,.09); padding: 16px; }
 .client-shell .selmap-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .client-shell .selmap-bar .sm-sp { flex: 1; }
@@ -2089,6 +2096,28 @@
 
 @media (max-width: 1000px) {.client-shell .wz-grid { grid-template-columns: 1fr; }
  }
+
+/*
+ * Split de 2 colunas do "Design it" (ToothSelector): card da arcada
+ * fixo na esquerda, card dos seletores com scroll próprio na direita
+ * — correção de bug reportada pela Thais (o CSS acima, .wz-grid/
+ * .wz-left, é do artefato mas nunca foi usado pelo New order/Design
+ * your Grillz; em vez de reescrever os dois fluxos, o próprio
+ * ToothSelector agrupa seus campos em .di-fields e vira a grade aqui).
+ */
+.client-shell .selmap.di-split { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; gap: 16px; align-items: start; padding: 0; background: transparent; box-shadow: none; }
+
+.client-shell .selmap.di-split .sm-stage { grid-column: 1; grid-row: 1; position: sticky; top: 16px; }
+
+.client-shell .selmap.di-split .hint { grid-column: 1; grid-row: 2; }
+
+.client-shell .selmap.di-split .di-fields { grid-column: 2; grid-row: 1 / span 2; display: flex; flex-direction: column; gap: 4px; background: #fff; border-radius: 20px; box-shadow: 0 0 0 1px rgba(12,34,102,.09); padding: 16px; max-height: calc(100vh - 280px); overflow-y: auto; }
+
+@media (max-width: 1000px) { .client-shell .selmap.di-split { grid-template-columns: 1fr; }
+ .client-shell .selmap.di-split .sm-stage { grid-column: 1; grid-row: 1; position: static; }
+ .client-shell .selmap.di-split .di-fields { grid-column: 1; grid-row: 2; max-height: none; overflow-y: visible; }
+ .client-shell .selmap.di-split .hint { grid-row: 3; }
+}
 .client-shell .selmap .sm-stage { position: relative; }
 .client-shell .selmap .cp { position: relative; display: inline-flex; }
 .client-shell .selmap .cp-btn { width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--navy); cursor: pointer; padding: 0; }

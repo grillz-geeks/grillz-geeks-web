@@ -467,22 +467,24 @@ function DesignScreen({ state, dispatch }: { state: ReturnType<typeof newOrderRe
         </div>
       )}
 
-      <div className="wz-nav">
-        {step > 1 ? (
-          <button type="button" className="btn btn-outline" onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3)}>
-            Back
-          </button>
-        ) : (
-          <button type="button" className="btn btn-outline" onClick={() => dispatch({ type: "go", screen: "start" })}>
-            Cancel
-          </button>
-        )}
-        {step < 3 && (
-          <button type="button" className="btn btn-default" onClick={next}>
-            Next
-          </button>
-        )}
-        {error && <span className="wz-err">{error}</span>}
+      <div className={`wz-nav${step === 1 ? " wz-nav-step1" : ""}`}>
+        <div className="wz-nav-group">
+          {step > 1 ? (
+            <button type="button" className="btn btn-outline" onClick={() => setStep((s) => (s - 1) as 1 | 2 | 3)}>
+              Back
+            </button>
+          ) : (
+            <button type="button" className="btn btn-outline" onClick={() => dispatch({ type: "go", screen: "start" })}>
+              Cancel
+            </button>
+          )}
+          {step < 3 && (
+            <button type="button" className="btn btn-default" onClick={next}>
+              Next
+            </button>
+          )}
+          {error && <span className="wz-err">{error}</span>}
+        </div>
       </div>
       {step === 3 && (
         <div style={{ display: "flex", gap: 10 }}>
