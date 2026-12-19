@@ -962,6 +962,18 @@
 
 .admin-shell .np-empty { padding: 36px 18px; text-align: center; font-size: 13px; color: var(--muted-foreground); }
 
+/* Painel do "Report a bug" (dropdown igual ao de notificações, ver
+   src/components/platform/bug-report-button.tsx) — reaproveita .notifpanel
+   pra posição/sombra e só adiciona o conteúdo do formulário. */
+.admin-shell .bugpanel { width: 360px; }
+.admin-shell .bugp-body { display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 18px; }
+.admin-shell .bugp-shot { width: 100%; max-height: 160px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(12,34,102,.14); }
+.admin-shell .bugp-body .textarea { resize: vertical; min-height: 110px; }
+.admin-shell .bugp-msg { font-size: 12.5px; }
+.admin-shell .bugp-msg.err { color: #b42318; }
+.admin-shell .bugp-msg.ok { color: var(--navy); font-weight: 600; }
+.admin-shell .bugp-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
 
 .admin-shell .bento.b5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
