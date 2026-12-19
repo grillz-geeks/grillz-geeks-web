@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { HeroAsciiLight } from "@/components/site/home/hero-ascii-light";
+import { ContinuumBackground } from "@/components/site/home/continuum-background";
 import { HeroStats } from "@/components/site/home/hero-stats";
 import { SiteCta } from "@/components/site/site-cta";
 
@@ -18,7 +19,7 @@ export function Hero() {
       className="home-hero relative overflow-hidden bg-(--site-blueprint) text-white"
       data-reveal-hero
     >
-      <div className="hero-bg-grid" aria-hidden="true" />
+      <ContinuumBackground />
       <div className="hero-bg-grain" aria-hidden="true" />
 
       <div className="relative z-[1] mx-auto grid max-w-[1440px] items-center gap-10 px-6 pt-16 pb-20 md:pb-[240px] lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-24">
