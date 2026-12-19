@@ -1312,7 +1312,8 @@ html:has(.site-shell) {
 }
 .site-shell:has(.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-header-nav,
 .site-shell:has(.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-header-nav a { color: var(--site-navy); }
-.site-shell:has(.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-header img { filter:brightness(0) saturate(100%) invert(13%) sepia(38%) saturate(1616%) hue-rotate(202deg); }
+.site-shell:has(.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-header-logo-default { display:none; }
+.site-shell:has(.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-header-logo-light { display:block; }
 .site-shell:has(.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-header .site-cta,
 .site-shell:has(.contact-hero-dec16,.faq-hero-dec16,.business-identity-dec16) .site-header button { color: var(--site-navy); border-color: var(--site-navy); }
 .contact-hero-dec16,.contact-body-dec16 {

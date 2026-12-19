@@ -24,7 +24,15 @@ export function SiteHeader() {
             alt="Grillz Geeks"
             width={64}
             height={64}
-            className="h-11 w-11 lg:h-16 lg:w-16"
+            className="site-header-logo-default h-11 w-11 lg:h-16 lg:w-16"
+          />
+          <Image
+            src="/brand/site/academy-stickers/logoBlue.svg"
+            alt=""
+            aria-hidden="true"
+            width={64}
+            height={64}
+            className="site-header-logo-light hidden h-11 w-11 lg:h-16 lg:w-16"
           />
         </Link>
 
