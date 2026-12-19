@@ -4,17 +4,15 @@ export function Hero() {
   const t = useTranslations("WorksPage");
 
   return (
-    <section className="bg-(--site-navy) py-20 text-white sm:py-28" data-reveal-hero>
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-yellow) uppercase">
-          {t("eyebrow")}
-        </p>
+    <section className="works-hero-dec16" data-reveal-hero>
+      <div>
         <h1
-          className="fd mt-4 max-w-3xl text-4xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-6xl"
+          className="fd"
           style={{ fontFamily: "var(--font-site-display)", transitionDelay: "100ms" }}
         >
           {t("headline")}
         </h1>
+        <p className="fd">{t("galleryNote")}</p>
       </div>
     </section>
   );

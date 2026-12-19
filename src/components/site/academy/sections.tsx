@@ -1,27 +1,35 @@
 import { useTranslations } from "next-intl";
+import Image from "next/image";
+import { ContinuumBackground } from "@/components/site/home/continuum-background";
 import { SiteCta } from "@/components/site/site-cta";
 
 export function Hero() {
   const t = useTranslations("AcademyPage.hero");
 
   return (
-    <section className="bg-(--site-navy) py-20 text-white sm:py-28" data-reveal-hero>
-      <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-        <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-yellow) uppercase">
-          {t("eyebrow")}
-        </p>
-        <h1
-          className="fd mt-4 max-w-2xl text-4xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-6xl"
-          style={{ fontFamily: "var(--font-site-display)", transitionDelay: "80ms" }}
-        >
-          {t("headline")}
-        </h1>
-        <p className="fd mt-6 max-w-xl text-(--site-slate)" style={{ transitionDelay: "160ms" }}>
-          {t("description")}
-        </p>
-        <SiteCta href="/academy/courses" className="fd mt-8" style={{ transitionDelay: "240ms" }}>
-          {t("cta")}
-        </SiteCta>
+    <section className="academy-hero-dec16 relative isolate min-h-[680px] overflow-hidden bg-(--site-blueprint) text-white" data-reveal-hero>
+      <ContinuumBackground />
+      <div className="hero-bg-grain" aria-hidden="true" />
+      <div className="academy-hero-name academy-hero-name-first" aria-hidden="true">EDUARDO</div>
+      <div className="academy-hero-name academy-hero-name-last" aria-hidden="true">CORRÊA<span>.</span></div>
+      <Image
+        src="/brand/site/academy-eduardo.webp"
+        alt=""
+        width={1155}
+        height={1500}
+        priority
+        className="academy-hero-person"
+      />
+      <div className="academy-hero-bottom">
+        <div>
+          <h1 className="fd max-w-[420px] font-black leading-[1.05]" style={{ fontFamily: "var(--font-site-display)" }}>
+            {t("headline")}
+          </h1>
+          <SiteCta href="/academy/courses" icon className="fd mt-7" style={{ transitionDelay: "160ms" }}>
+            {t("cta")}
+          </SiteCta>
+        </div>
+        <p className="fd academy-hero-description" style={{ transitionDelay: "240ms" }}>{t("description")}</p>
       </div>
     </section>
   );

@@ -3,9 +3,8 @@
 /**
  * Tela "Let's get to know your business." — porte literal do passo
  * `identity` (`GGBusinessIdentity.render`) do protótipo `site/index.html`
- * ("Custom Grillz" sem login). Só captura nome/e-mail pra personalizar a
- * mensagem final; não salva nada de verdade (mesma regra do resto da
- * plataforma). O reconhecimento de "já é parceiro" por domínio de e-mail
+ * ("Custom Grillz" sem login). Captura a identidade usada na solicitação
+ * de orçamento. O reconhecimento de "já é parceiro" por domínio de e-mail
  * do protótipo era só uma demonstração visual (não muda preço/navegação
  * de verdade) — deixado de fora aqui.
  */
@@ -13,6 +12,7 @@ import { type FormEvent, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { SiteCta } from "@/components/site/site-cta";
+import Image from "next/image";
 
 export type BusinessIdentity = { companyName: string; contactName: string; email: string };
 
@@ -31,8 +31,8 @@ export function BusinessIdentityScreen({ onContinue }: { onContinue: (identity: 
     <section className="bg-(--site-mist) py-16 sm:py-24" data-reveal-hero>
       <div className="mx-auto grid max-w-[980px] gap-10 px-6 sm:grid-cols-[1fr_1.3fr] lg:px-10">
         <div className="fd flex flex-col overflow-hidden rounded-3xl border border-(--site-border) bg-white">
-          <div className="flex min-h-[320px] flex-1 items-center justify-center bg-(--site-mist) text-xs font-semibold tracking-wide text-(--site-text-secondary) uppercase">
-            Placeholder
+          <div className="relative min-h-[320px] flex-1 bg-[#f3f2ee]">
+            <Image src="/brand/site/works/hustler-render.jpg" alt="Render do grillz Hustler" fill priority sizes="(max-width: 640px) 100vw, 40vw" className="object-contain" />
           </div>
           <span
             className="bg-(--site-navy) px-6 py-4 text-xs font-bold tracking-wide text-(--site-yellow) uppercase"

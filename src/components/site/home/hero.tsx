@@ -22,10 +22,10 @@ export function Hero() {
       <ContinuumBackground />
       <div className="hero-bg-grain" aria-hidden="true" />
 
-      <div className="relative z-[1] mx-auto grid max-w-[1440px] items-center gap-10 px-6 pt-16 pb-20 md:pb-[240px] lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-24">
+      <div className="home-hero-content relative z-[1] mx-auto grid max-w-[1440px] items-center gap-10 px-6 pt-16 pb-20 md:pb-[240px] lg:grid-cols-[1fr_auto] lg:px-10 lg:pt-24">
         <div>
           <h1
-            className="fd text-7xl leading-[0.95] font-black text-(--site-yellow) uppercase sm:text-8xl lg:text-9xl"
+            className="home-hero-title fd text-7xl leading-[0.95] font-black text-(--site-yellow) uppercase sm:text-8xl lg:text-9xl"
             style={{ fontFamily: "var(--font-site-display)" }}
           >
             {t("line1")}
@@ -36,7 +36,7 @@ export function Hero() {
           </h1>
 
           <div className="fd mt-10 flex flex-wrap items-center gap-4" style={{ transitionDelay: "150ms" }}>
-            <SiteCta href="/custom-grillz" icon>
+            <SiteCta href="/custom-grillz" variant="inverse" icon>
               {t("ctaPrimary")}
             </SiteCta>
             <SiteCta href="/works" variant="outline-light">

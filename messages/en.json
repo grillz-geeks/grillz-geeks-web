@@ -188,6 +188,7 @@
     "title": "Works",
     "eyebrow": "Works / Cases",
     "headline": "A showcase of custom designs created for clients around the world",
+    "galleryNote": "Structural gallery · authorized cases to be added.",
     "comingSoon": {
       "label": "Case studies coming soon",
       "description": "We are preparing authorized client cases to showcase here. Check back soon."
@@ -512,6 +513,7 @@
     "emailLabel": "Email",
     "backCta": "Back to selector",
     "submitCta": "Request a quote",
+    "sendError": "We could not send your request. Please try again.",
     "doneTitle": "Request submitted ✓",
     "doneBody": "We will prepare a budget and get back to you soon."
   },
@@ -531,6 +533,7 @@
     "emailLabel": "Your email",
     "backCta": "Back to selector",
     "submitCta": "Request a quote",
+    "sendError": "We could not send your request. Please try again.",
     "doneTitle": "Request submitted ✓",
     "doneBody": "We will prepare a budget for your client and get back to you soon."
   },
@@ -685,22 +688,41 @@
       "label": "Anything else?",
       "helper": "Current turnaround, deadlines or software you use",
       "uploadLabel": "Upload your order list",
-      "uploadHelper": "Screenshot, photo or PDF · optional, up to 3 files",
+      "uploadHelper": "PNG, JPG, WebP or PDF · optional, up to 3 files of 180 KB each",
       "agreement": "I agree that GG uses this information to reply to me.",
-      "submit": "Request a partnership proposal"
+      "submit": "Request a partnership proposal",
+      "submitAcademy": "Contact Academy support",
+      "submitGeneral": "Send your message",
+      "sendSuccess": "Proposal sent. Our team will contact you by email.",
+      "sendError": "We could not send your proposal. Please try again or email our team directly.",
+      "sendUploadError": "Please choose up to 3 PNG, JPG, WebP or PDF files of 180 KB each."
     }
   },
   "ServicesB2bPage": {
     "title": "B2B"
   },
   "ServicesB2bCadPage": {
-    "title": "CAD"
+    "title": "CAD",
+    "headline": "Precision to create.",
+    "intro": "Digital CAD design for grillz, with a project scope agreed before work starts.",
+    "scope": { "title": "Scope", "description": "We define the brief, fit, style and deliverables for each project." },
+    "renders": { "title": "CAD & renders", "description": "Review the digital model and client-facing renders before production." },
+    "files": { "title": "Final files", "description": "Receive production files and specifications for the approved scope." },
+    "cta": "Request a quote"
   },
   "ServicesB2bCasesPage": {
     "title": "Cases"
   },
   "ServicesB2bHowItWorksPage": {
-    "title": "How it works"
+    "title": "How it works",
+    "headline": "From brief to after-sales.",
+    "intro": "Deliverables and approvals are defined for each step.",
+    "brief": { "title": "Brief", "description": "Share the client, mould, design idea and references." },
+    "render": { "title": "Sketch / Render", "description": "We model the design and send renders for approval." },
+    "review": { "title": "Review", "description": "Comment on the design before the final files are prepared." },
+    "files": { "title": "Final files", "description": "Receive files and specifications for your maker." },
+    "after": { "title": "After-sales", "description": "Contact us about variations or support for the approved project." },
+    "cta": "Start a project"
   },
   "ServicesB2bContactPage": {
     "title": "Contact"

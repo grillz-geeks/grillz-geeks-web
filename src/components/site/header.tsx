@@ -16,8 +16,8 @@ export function SiteHeader() {
   const t = useTranslations("Common.header");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-(--site-blueprint)/95 text-white backdrop-blur">
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-6 lg:px-10">
+    <header className="site-header sticky top-0 z-40 border-b border-white/10 bg-(--site-blueprint)/95 text-white backdrop-blur">
+      <div className="site-header-inner mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-6 px-6 lg:px-10">
         <Link href="/" className="flex shrink-0 items-center gap-2">
           <Image
             src="/brand/logo-mark.svg"
@@ -28,7 +28,7 @@ export function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-8 text-sm font-medium tracking-wide text-white/90 lg:flex">
+        <nav className="site-header-nav hidden items-center gap-8 text-sm font-medium tracking-wide text-white/90 lg:flex">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.href}

@@ -188,6 +188,7 @@
     "title": "Works",
     "eyebrow": "Works / Cases",
     "headline": "Uma vitrine de designs personalizados criados para clientes ao redor do mundo",
+    "galleryNote": "Galeria estrutural · novos cases autorizados serão adicionados.",
     "comingSoon": {
       "label": "Cases em breve",
       "description": "Estamos preparando os cases de clientes autorizados para mostrar aqui. Volte em breve."
@@ -512,6 +513,7 @@
     "emailLabel": "E-mail",
     "backCta": "Voltar ao seletor",
     "submitCta": "Solicitar orçamento",
+    "sendError": "Não conseguimos enviar sua solicitação. Tente novamente.",
     "doneTitle": "Solicitação enviada ✓",
     "doneBody": "Vamos preparar um orçamento e retornar em breve."
   },
@@ -531,6 +533,7 @@
     "emailLabel": "Seu e-mail",
     "backCta": "Voltar ao seletor",
     "submitCta": "Solicitar orçamento",
+    "sendError": "Não conseguimos enviar sua solicitação. Tente novamente.",
     "doneTitle": "Solicitação enviada ✓",
     "doneBody": "Vamos preparar um orçamento para o seu cliente e retornar em breve."
   },
@@ -685,22 +688,41 @@
       "label": "Mais alguma coisa?",
       "helper": "Prazo atual, deadlines ou software que você usa",
       "uploadLabel": "Envie sua lista de pedidos",
-      "uploadHelper": "Print, foto ou PDF · opcional, até 3 arquivos",
+      "uploadHelper": "PNG, JPG, WebP ou PDF · opcional, até 3 arquivos de 180 KB cada",
       "agreement": "Concordo que a GG use essas informações pra me responder.",
-      "submit": "Pedir uma proposta de parceria"
+      "submit": "Pedir uma proposta de parceria",
+      "submitAcademy": "Falar com o suporte da Academy",
+      "submitGeneral": "Enviar mensagem",
+      "sendSuccess": "Proposta enviada. Nossa equipe entrará em contato por e-mail.",
+      "sendError": "Não conseguimos enviar sua proposta. Tente novamente ou escreva diretamente para nossa equipe.",
+      "sendUploadError": "Escolha até 3 arquivos PNG, JPG, WebP ou PDF de 180 KB cada."
     }
   },
   "ServicesB2bPage": {
     "title": "B2B"
   },
   "ServicesB2bCadPage": {
-    "title": "CAD"
+    "title": "CAD",
+    "headline": "Precisão para criar.",
+    "intro": "Design CAD digital para grillz, com o escopo de cada projeto definido antes do início.",
+    "scope": { "title": "Escopo", "description": "Definimos briefing, encaixe, estilo e entregáveis de cada projeto." },
+    "renders": { "title": "CAD e renders", "description": "Revise o modelo digital e os renders antes da produção." },
+    "files": { "title": "Arquivos finais", "description": "Receba arquivos de produção e especificações do escopo aprovado." },
+    "cta": "Solicitar orçamento"
   },
   "ServicesB2bCasesPage": {
     "title": "Cases"
   },
   "ServicesB2bHowItWorksPage": {
-    "title": "Como funciona"
+    "title": "Como funciona",
+    "headline": "Do briefing ao pós-venda.",
+    "intro": "Entregáveis e aprovações definidos por etapa.",
+    "brief": { "title": "Briefing", "description": "Compartilhe cliente, moldagem, ideia e referências." },
+    "render": { "title": "Sketch / Render", "description": "Modelamos o design e enviamos renders para aprovação." },
+    "review": { "title": "Revisão", "description": "Comente o design antes da preparação dos arquivos finais." },
+    "files": { "title": "Arquivos finais", "description": "Receba arquivos e especificações para seu fabricante." },
+    "after": { "title": "Pós-venda", "description": "Fale conosco sobre variações ou suporte para o projeto aprovado." },
+    "cta": "Iniciar projeto"
   },
   "ServicesB2bContactPage": {
     "title": "Contato"

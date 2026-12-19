@@ -4,19 +4,20 @@
  * Página pública "Design your Grillz" — mesmo seletor "Design it" do
  * passo "Teeth & finish" do fluxo New order (`new-order-flow.tsx`),
  * como a Thais confirmou ("a tela 'design your grillz' é igual a 'new
- * order' da plataforma"). Aqui é captação de lead (sem login): o envio
- * só mostra uma confirmação local, nada é salvo de verdade ainda.
+ * order' da plataforma"). Aqui é captação de lead sem login.
  *
  * A versão B2B ("Design your client's Grillz") reusa este mesmo
  * componente, só trocando o namespace de tradução (`namespace`) — o
  * seletor e o fluxo são idênticos, muda apenas o texto (falar do
- * cliente final, não de "você").
+ * cliente final, não de "você"). Os pedidos são gravados no servidor;
+ * a confirmação só aparece quando o banco aceita o envio.
  */
 import { useReducer, useState } from "react";
 import { useTranslations } from "next-intl";
 import { ToothSelector } from "@/components/client-area/tooth-selector";
 import { estimate, money } from "@/lib/ggx/design-estimate";
 import { INITIAL_SELECTOR_STATE, selectorReducer } from "@/lib/ggx/tooth-selector-state";
+import { submitPublicDesign } from "@/lib/orders/public-leads";
 
 export function DesignYourGrillzView({
   namespace = "DesignYourGrillzPage",
@@ -29,24 +30,25 @@ export function DesignYourGrillzView({
   const [email, setEmail] = useState("");
   const [notes, setNotes] = useState("");
   const [step, setStep] = useState<"build" | "review" | "done">("build");
+  const [pending, setPending] = useState(false);
+  const [sendError, setSendError] = useState(false);
 
   const teeth = selector.top.length + selector.bot.length + Object.keys(selector.gaps).length;
   const est = estimate(selector);
 
   return (
-    <div className="np-site">
-      <section className="bg-(--site-navy) py-16 text-white sm:py-20" data-reveal-hero>
+    <div className="np-site design-public-dec16">
+      <section className="design-public-hero-dec16" data-reveal-hero>
         <div className="mx-auto max-w-[1440px] px-6 lg:px-10">
-          <p className="fd text-xs font-semibold tracking-[0.3em] text-(--site-yellow) uppercase">
+          <p className="fd text-xs font-semibold tracking-[0.3em] uppercase">
             {t("eyebrow")}
           </p>
           <h1
-            className="fd mt-4 max-w-2xl text-3xl leading-[1.05] font-black text-(--site-yellow) uppercase sm:text-5xl"
-            style={{ fontFamily: "var(--font-site-display)" }}
+            className="fd mt-4 max-w-3xl leading-[.95]"
           >
             {t("title")}
           </h1>
-          <p className="mt-4 max-w-xl text-sm text-white/70">{t("intro")}</p>
+          <p className="mt-6 max-w-xl text-lg text-white/70">{t("intro")}</p>
         </div>
       </section>
 
@@ -106,9 +108,23 @@ export function DesignYourGrillzView({
             </dl>
             <form
               className="mt-8 space-y-4"
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                setStep("done");
+                setPending(true);
+                setSendError(false);
+                try {
+                  const result = await submitPublicDesign({
+                    name, email, notes,
+                    audience: namespace === "DesignYourClientsGrillzPage" ? "business" : "consumer",
+                    selector,
+                  });
+                  if (result.ok) setStep("done");
+                  else setSendError(true);
+                } catch {
+                  setSendError(true);
+                } finally {
+                  setPending(false);
+                }
               }}
             >
               <div className="np-field">
@@ -123,11 +139,12 @@ export function DesignYourGrillzView({
                 <button type="button" className="np-link" onClick={() => setStep("build")}>
                   {t("backCta")}
                 </button>
-                <button type="submit" className="np-cta">
+                <button type="submit" className="np-cta" disabled={pending}>
                   {t("submitCta")}
                   <i>↗</i>
                 </button>
               </div>
+              {sendError && <p role="alert" className="text-sm text-red-700">{t("sendError")}</p>}
             </form>
           </div>
         )}
