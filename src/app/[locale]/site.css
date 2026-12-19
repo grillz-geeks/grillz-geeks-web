@@ -201,6 +201,45 @@ html:has(.site-shell) {
 .hero-grillz {
   isolation: isolate;
 }
+
+/* The December 16 Continuum places the navigation over the Home scene and
+   keeps the title and product in one compact composition. Other site routes
+   retain their own header surface. */
+@media (min-width: 1024px) {
+  .site-shell:has(.home-hero) .site-header {
+    position: absolute;
+    inset: 0 0 auto;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .site-shell:has(.home-hero) .site-header-inner {
+    max-width: none;
+    justify-content: flex-start;
+    padding-inline: 28px;
+  }
+  .site-shell:has(.home-hero) .site-header-nav {
+    margin-left: clamp(48px, 5vw, 96px);
+    gap: clamp(32px, 4vw, 64px);
+  }
+  .site-shell:has(.home-hero) .site-header-inner > :last-child {
+    margin-left: auto;
+  }
+  .home-hero-content {
+    max-width: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    padding-top: 124px;
+    padding-inline: 28px;
+  }
+  .home-hero-title {
+    font-size: clamp(64px, 7.2vw, 100px);
+    line-height: .84;
+    letter-spacing: .025em;
+  }
+  .home-hero-content .hero-grillz {
+    max-width: none;
+  }
+}
 .hero-grillz__ascii {
   position: absolute;
   inset: 0;
