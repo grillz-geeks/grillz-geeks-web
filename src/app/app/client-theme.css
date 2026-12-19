@@ -2196,3 +2196,13 @@
   .client-shell .selmap .sm-tools { flex-direction: column; }
   .client-shell .selmap .sm-pop { left: auto; right: calc(100% + 10px); bottom: auto; top: 50%; transform: translateY(-50%); flex-direction: column; align-items: stretch; max-width: 220px; }
 }
+
+/* Empty state de quadro inteiro (sem nenhum projeto) — process board real de fundo + véu branco 40% */
+.client-shell .bd-empty { position: relative; }
+.client-shell .bd-empty-board { pointer-events: none; user-select: none; }
+.client-shell .bd-empty-veil { position: absolute; inset: 0; background: rgba(255,255,255,.4); border-radius: 16px; }
+.client-shell .bd-empty-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px; }
+.client-shell .bd-empty-icon { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(12,34,102,.14); }
+.client-shell .bd-empty-icon .icon { width: 20px; height: 20px; color: var(--navy); }
+.client-shell .bd-empty-title { margin: 0; font-weight: 600; color: var(--navy); }
+.client-shell .bd-empty-desc { margin: 0; font-size: 13px; color: var(--muted-foreground); max-width: 320px; }

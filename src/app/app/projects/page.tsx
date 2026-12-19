@@ -1,7 +1,8 @@
-import { CaretRight } from "@phosphor-icons/react/dist/ssr";
+import { CaretRight, FolderOpen } from "@phosphor-icons/react/dist/ssr";
 import { ClickableRow } from "@/components/admin/clickable-row";
 import { ProjectStatusBadge } from "@/components/client-area/project-status-badge";
 import { Badge } from "@/components/platform/badge";
+import { BoardEmptyOverlay } from "@/components/platform/board-empty-overlay";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { fallbackCompanySettings, getCompanySettings, type ProcessStageRow } from "@/lib/company/company-data";
 import { displayNameFromEmail } from "@/lib/display-name";
@@ -88,27 +89,47 @@ export default async function ClientProjectsPage() {
             Follow each project through the process and see the time left until it moves on
           </p>
         </div>
-        <div className="pb-grid" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
-          {columns.map((stage) => {
-            const cards = orders.filter((order) => clientColumnFor(order, processRows) === stage.id);
-            return (
-              <div className="pb-col" key={stage.id}>
-                <div className="pb-head">
-                  <b>{stage.label}</b>
-                  <small>{stage.sla || "—"}</small>
-                  <Badge>{cards.length}</Badge>
+        {orders.length > 0 ? (
+          <div className="pb-grid" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
+            {columns.map((stage) => {
+              const cards = orders.filter((order) => clientColumnFor(order, processRows) === stage.id);
+              return (
+                <div className="pb-col" key={stage.id}>
+                  <div className="pb-head">
+                    <b>{stage.label}</b>
+                    <small>{stage.sla || "—"}</small>
+                    <Badge>{cards.length}</Badge>
+                  </div>
+                  {cards.length > 0 &&
+                    cards.map((order) => (
+                      <div className="pb-card" key={order.id}>
+                        <p>{order.project}</p>
+                        <em>{daysInStageText(order)}</em>
+                      </div>
+                    ))}
                 </div>
-                {cards.length > 0 &&
-                  cards.map((order) => (
-                    <div className="pb-card" key={order.id}>
-                      <p>{order.project}</p>
-                      <em>{daysInStageText(order)}</em>
-                    </div>
-                  ))}
-              </div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        ) : (
+          <BoardEmptyOverlay
+            icon={FolderOpen}
+            title="No projects yet"
+            description="Once you start a project, it shows up here moving through each stage"
+          >
+            <div className="pb-grid" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
+              {columns.map((stage) => (
+                <div className="pb-col" key={stage.id}>
+                  <div className="pb-head">
+                    <b>{stage.label}</b>
+                    <small>{stage.sla || "—"}</small>
+                    <Badge>0</Badge>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </BoardEmptyOverlay>
+        )}
       </section>
 
       {past.length > 0 && (

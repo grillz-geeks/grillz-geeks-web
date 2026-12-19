@@ -1838,3 +1838,13 @@
 @media (max-width: 480px) {
   .admin-shell .bento.b5 { grid-template-columns: 1fr; }
 }
+
+/* Empty state de quadro inteiro (sem nenhum pedido) — kanban real de fundo + véu branco 40% */
+.admin-shell .bd-empty { position: relative; }
+.admin-shell .bd-empty-board { pointer-events: none; user-select: none; }
+.admin-shell .bd-empty-veil { position: absolute; inset: 0; background: rgba(255,255,255,.4); border-radius: 16px; }
+.admin-shell .bd-empty-content { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; padding: 24px; }
+.admin-shell .bd-empty-icon { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(12,34,102,.14); }
+.admin-shell .bd-empty-icon .icon { width: 20px; height: 20px; color: var(--navy); }
+.admin-shell .bd-empty-title { margin: 0; font-weight: 600; color: var(--navy); }
+.admin-shell .bd-empty-desc { margin: 0; font-size: 13px; color: var(--muted-foreground); max-width: 320px; }

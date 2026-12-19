@@ -4,17 +4,29 @@ import { BudgetRequestsCard } from "@/components/admin/budget-requests-card";
 import { MyTasksBoard } from "@/components/admin/my-tasks-board";
 import { ProductionBoard } from "@/components/admin/production-board";
 import { TeamWorkloadSection } from "@/components/admin/team-workload-section";
+import { Badge } from "@/components/platform/badge";
 import { BentoTile } from "@/components/platform/bento-tile";
+import { BoardEmptyOverlay } from "@/components/platform/board-empty-overlay";
 import { Icon3D } from "@/components/platform/icon3d";
-import { ListEmptyState } from "@/components/platform/list-empty-state";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { getBudgetRequests } from "@/lib/orders/data";
 import { getOrders } from "@/lib/orders/orders-data";
 import { displayNameFromEmail } from "@/lib/display-name";
 import {
   getMockCollaboratorByEmail,
+  ORDER_STAGES,
   type MockOrder,
 } from "@/lib/mock/admin";
+
+const BOARD_STAGES = ORDER_STAGES.filter((stage) => stage.value !== "archived");
+
+const DOT_VAR_BY_STAGE: Record<string, string> = {
+  newRequest: "var(--s-new)",
+  inDesign: "var(--s-design)",
+  awaitingApproval: "var(--s-approve)",
+  needsRevision: "var(--s-late)",
+  delivered: "var(--s-done)",
+};
 
 
 function WarningIcon3D({ className }: { className?: string }) {
@@ -94,7 +106,31 @@ export default async function AdminDashboardPage() {
         {collaborator ? (
           <MyTasksBoard collaborator={collaborator} orders={orders} />
         ) : (
-          <ListEmptyState icon={Package} title="No orders assigned to your account yet" />
+          <BoardEmptyOverlay
+            icon={Package}
+            title="No orders assigned to your account yet"
+            description="Once the team assigns an order to you, it shows up here moving through each stage"
+          >
+            <section className="mt-sec">
+              <div className="sec-head">
+                <h2 className="sec-title">My Tasks</h2>
+              </div>
+              <div className="kanban-grid" style={{ gridTemplateColumns: `repeat(${BOARD_STAGES.length}, minmax(188px, 1fr))` }}>
+                {BOARD_STAGES.map((stage) => (
+                  <div className="kanban-col" key={stage.value}>
+                    <div className="kanban-col-head">
+                      <span className="kanban-dot" style={{ background: DOT_VAR_BY_STAGE[stage.value] }} />
+                      {stage.label}
+                      <Badge variant="outline" className="rounded-full" style={{ background: "var(--card)" }}>
+                        0
+                      </Badge>
+                    </div>
+                    <div className="kanban-cards" />
+                  </div>
+                ))}
+              </div>
+            </section>
+          </BoardEmptyOverlay>
         )}
       </>
     );
