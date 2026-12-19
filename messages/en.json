@@ -285,6 +285,20 @@
         }
       }
     },
+    "studentWork": {
+      "heading": "Made by students.",
+      "placeholder": "[ Image or video ]",
+      "yourWork": "Your work here",
+      "byStudent": "by @student",
+      "byYou": "by you",
+      "items": {
+        "classic": "Classic set",
+        "concept": "Custom concept",
+        "fangs": "Vampire fangs",
+        "diamond": "Diamond cut",
+        "next": "Next project"
+      }
+    },
     "community": {
       "heading": "Join a global community",
       "description": "Connect with creators, jewelers and brands from around the world. Share your work, get feedback and grow together in our private Discord, with members from NYC, LA, South Africa, France, Germany, Brazil, Korea and more.",

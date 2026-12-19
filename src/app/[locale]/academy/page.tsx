@@ -7,6 +7,7 @@ import {
   FinalCta,
   Hero,
   OutcomesSection,
+  StudentWorkSection,
   TestimonialsSection,
 } from "@/components/site/academy/sections";
 
@@ -23,6 +24,7 @@ export default function Page() {
       <CoursesSection />
       <OutcomesSection />
       <FeaturesSection />
+      <StudentWorkSection />
       <CommunitySection />
       <TestimonialsSection />
       <FinalCta />

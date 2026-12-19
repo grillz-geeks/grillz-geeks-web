@@ -1419,3 +1419,16 @@ html:has(.site-shell) {
 .site-footer-mega span { display: block; font-family: var(--font-site-display), Impact, sans-serif; font-weight: 900; font-size: clamp(32px, 9.35vw, 140px); line-height: 1; letter-spacing: -.045em; white-space: nowrap; }
 .site-footer-mega small { display: block; border-top: 1px solid #a8b5d4; margin-top: 10px; padding-top: 12px; color: #a8b5d4; font: 500 11px/1.4 monospace; letter-spacing: .14em; }
 @media (max-width: 767px) { .site-footer-mega { padding: 0 16px; margin-bottom: 36px; } .site-footer-mega span { font-size: 9.1vw; } .site-footer-sticker { top: 90px; right: 18px; } }
+
+.academy-course-device { width: 100%; height: clamp(180px, 26vw, 320px); object-fit: contain; }
+.academy-outcomes { background: var(--site-blueprint); color: white; }
+.academy-feature-image { width: 100%; height: 170px; object-fit: contain; margin-bottom: 20px; }
+.academy-student-work { background: var(--site-blueprint); overflow: hidden; }
+.academy-student-track { display: flex; gap: 18px; overflow-x: auto; padding: 0 0 24px; scroll-snap-type: x mandatory; scrollbar-color: var(--site-yellow) transparent; }
+.academy-student-card { flex: 0 0 min(34vw, 430px); min-width: 260px; scroll-snap-align: start; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); }
+.academy-student-media { height: 350px; display: grid; place-items: center; background: #eef0f8; color: var(--site-navy); text-transform: uppercase; font: 11px/1.4 monospace; letter-spacing: .13em; overflow: hidden; }
+.academy-student-media img { width: 100%; height: 100%; object-fit: cover; }
+.academy-student-caption { padding: 20px; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+.academy-student-caption h3 { font-size: 22px; font-weight: 700; }
+.academy-student-caption span { color: var(--site-yellow); font: 11px/1.3 monospace; text-transform: uppercase; white-space: nowrap; }
+@media(max-width:767px) { .academy-student-card { flex-basis: 78vw; } .academy-student-media { height: 290px; } }

@@ -285,6 +285,20 @@
         }
       }
     },
+    "studentWork": {
+      "heading": "Feito por alunos.",
+      "placeholder": "[ Imagem ou vídeo ]",
+      "yourWork": "Seu trabalho aqui",
+      "byStudent": "por @aluno",
+      "byYou": "por você",
+      "items": {
+        "classic": "Conjunto clássico",
+        "concept": "Conceito personalizado",
+        "fangs": "Presas de vampiro",
+        "diamond": "Corte de diamante",
+        "next": "Próximo projeto"
+      }
+    },
     "community": {
       "heading": "Entre numa comunidade global",
       "description": "Conecte-se com criadores, joalheiros e marcas do mundo todo. Compartilhe seu trabalho, receba feedback e cresça junto no nosso Discord privado, com membros de Nova York, Los Angeles, África do Sul, França, Alemanha, Brasil, Coreia e muito mais.",
