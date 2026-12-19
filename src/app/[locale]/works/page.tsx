@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
-import { CasesComingSoon, Hero } from "@/components/site/works/sections";
+import { Hero } from "@/components/site/works/sections";
+import { CasesGallery } from "@/components/site/works/cases-gallery";
 
 export async function generateMetadata() {
   const t = await getTranslations("WorksPage");
@@ -9,8 +10,10 @@ export async function generateMetadata() {
 export default function Page() {
   return (
     <>
-      <Hero />
-      <CasesComingSoon />
+      <div className="site-light-scene works-page-dec16">
+        <Hero />
+        <CasesGallery />
+      </div>
     </>
   );
 }
