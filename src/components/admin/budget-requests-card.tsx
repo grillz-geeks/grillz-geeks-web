@@ -238,7 +238,7 @@ export function BudgetRequestsCard({ requests }: { requests: MockBudgetRequest[]
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {items.length === 0 ? (
-              <ListEmptyState icon={File} title="No budget requests yet." />
+              <ListEmptyState icon={File} title="No budget requests yet" />
             ) : (
               items.map((request) => (
                 <RequestRow key={request.id} request={request} onDecide={decide} onEdit={setEditing} />

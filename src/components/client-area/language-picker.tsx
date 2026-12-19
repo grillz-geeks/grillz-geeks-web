@@ -77,7 +77,7 @@ export function LanguagePicker() {
         <div className="select-list">
           {filtered.length === 0 ? (
             <p className="text-sm muted" style={{ padding: 10 }}>
-              No language found.
+              No language found
             </p>
           ) : (
             filtered.map((language) => (

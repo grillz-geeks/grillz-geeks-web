@@ -28,7 +28,7 @@ export function OrderActivityFeedCard({ activity }: { activity: ActivityEntry[] 
     <div className="card" id="x-feed">
       <div className="card-header">
         <p className="card-title">Activity timeline</p>
-        <p className="card-description">Every stage, file, comment and payment on this order.</p>
+        <p className="card-description">Every stage, file, comment and payment on this order</p>
       </div>
 
       <div className="feed-chips">
@@ -60,7 +60,7 @@ export function OrderActivityFeedCard({ activity }: { activity: ActivityEntry[] 
           })}
         </ul>
       ) : (
-        <ListEmptyState icon={Clock} title="Nothing here yet." />
+        <ListEmptyState icon={Clock} title="Nothing here yet" />
       )}
     </div>
   );

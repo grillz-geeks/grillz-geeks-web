@@ -41,7 +41,7 @@ export function TeamWorkloadSection({ orders }: { orders: MockOrder[] }) {
         {!overCount && !limitCount && team.length > 0 ? <span className="wl-chip ok">Everyone has room</span> : null}
       </div>
       {team.length === 0 ? (
-        <ListEmptyState icon={UsersThree} title="No collaborators yet." />
+        <ListEmptyState icon={UsersThree} title="No collaborators yet" />
       ) : (
       <div className="wl-grid">
         {team.map(({ collaborator, teeth, capacity, over, atLimit, orderCount }) => {

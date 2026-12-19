@@ -38,7 +38,7 @@ export function PasswordCard() {
     <form className="card" onSubmit={handleSubmit}>
       <div className="card-header">
         <p className="card-title">Password</p>
-        <p className="card-description">Change the password you use to log in.</p>
+        <p className="card-description">Change the password you use to log in</p>
       </div>
       <div className="card-content">
         <div className="field">

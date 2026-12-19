@@ -10,7 +10,7 @@ type Tab = "delivered" | "archived";
 
 function OrdersTable({ orders }: { orders: MockOrder[] }) {
   if (orders.length === 0) {
-    return <ListEmptyState icon={Package} title="Nothing here yet." className="border-none" />;
+    return <ListEmptyState icon={Package} title="Nothing here yet" className="border-none" />;
   }
 
   return (

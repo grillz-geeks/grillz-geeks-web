@@ -65,7 +65,7 @@ export function TeamPayoutsTable({
           {mockCollaborators.length === 0 ? (
             <tr>
               <td colSpan={6} style={{ padding: 0 }}>
-                <ListEmptyState icon={UsersThree} title="No collaborators yet." />
+                <ListEmptyState icon={UsersThree} title="No collaborators yet" />
               </td>
             </tr>
           ) : (

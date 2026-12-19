@@ -94,7 +94,7 @@ export default async function AdminDashboardPage() {
         {collaborator ? (
           <MyTasksBoard collaborator={collaborator} orders={orders} />
         ) : (
-          <ListEmptyState icon={Package} title="No orders assigned to your account yet." />
+          <ListEmptyState icon={Package} title="No orders assigned to your account yet" />
         )}
       </>
     );

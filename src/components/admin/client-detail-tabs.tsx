@@ -116,7 +116,7 @@ export function ClientDetailTabs({
 
         {tab === "orders" ? (
           stats.orders.length === 0 ? (
-            <ListEmptyState icon={Package} title="No orders from this client yet." />
+            <ListEmptyState icon={Package} title="No orders from this client yet" />
           ) : (
             <div className="card p0">
               <table className="gg-table">
@@ -149,7 +149,7 @@ export function ClientDetailTabs({
 
         {tab === "payments" ? (
           stats.orders.length === 0 ? (
-            <ListEmptyState icon={CreditCard} title="No payments from this client yet." />
+            <ListEmptyState icon={CreditCard} title="No payments from this client yet" />
           ) : (
             <div className="card p0">
               <table className="gg-table">

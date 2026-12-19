@@ -38,7 +38,7 @@ export function NewProjectPanel({ clients }: { clients: ClientOption[] }) {
         <div>
           <h1 className="page-title">Clients</h1>
           <p className="text-sm muted" style={{ marginTop: 4 }}>
-            Everyone who has requested a budget or placed an order.
+            Everyone who has requested a budget or placed an order
           </p>
         </div>
         <button type="button" className="btn btn-default" onClick={() => setOpen((v) => !v)}>
@@ -53,20 +53,20 @@ export function NewProjectPanel({ clients }: { clients: ClientOption[] }) {
             <>
               <div className="card-header">
                 <p className="card-title">New project</p>
-                <p className="card-description">Create a project on behalf of a client.</p>
+                <p className="card-description">Create a project on behalf of a client</p>
               </div>
-              <ListEmptyState icon={UsersThree} title="No clients yet." description="Add a client first." />
+              <ListEmptyState icon={UsersThree} title="No clients yet" description="Add a client first" />
             </>
           ) : createdFor ? (
             <>
               <p style={{ fontWeight: 600 }}>Project created for {createdFor} ✓</p>
-              <p className="text-sm muted">It now shows up on the production board as a new request.</p>
+              <p className="text-sm muted">It now shows up on the production board as a new request</p>
             </>
           ) : (
             <>
               <div className="card-header">
                 <p className="card-title">New project</p>
-                <p className="card-description">Create a project on behalf of a client.</p>
+                <p className="card-description">Create a project on behalf of a client</p>
               </div>
               <form style={{ display: "flex", flexDirection: "column", gap: 16 }} onSubmit={handleSubmit}>
                 <div className="field">

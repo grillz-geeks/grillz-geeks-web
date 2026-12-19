@@ -54,7 +54,7 @@ export function InvoiceDocumentsTable({
         {orders.length === 0 ? (
           <tr>
             <td colSpan={5} style={{ padding: 0 }}>
-              <ListEmptyState icon={File} title="No invoice documents yet." />
+              <ListEmptyState icon={File} title="No invoice documents yet" />
             </td>
           </tr>
         ) : (

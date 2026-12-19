@@ -94,10 +94,10 @@ export function ProjectDetailTabs({ project }: { project: MockProject }) {
           <div className="card">
             <div className="card-header">
               <p className="card-title">Approvals</p>
-              <p className="card-description">Approve or request changes separately for each arch.</p>
+              <p className="card-description">Approve or request changes separately for each arch</p>
             </div>
             {approvals.length === 0 ? (
-              <p className="text-sm muted">No pending approvals for this project right now.</p>
+              <p className="text-sm muted">No pending approvals for this project right now</p>
             ) : (
               approvals.map((approval) => (
                 <div className="arch-row" key={approval.id}>
@@ -132,7 +132,7 @@ export function ProjectDetailTabs({ project }: { project: MockProject }) {
       {tab === "documents" && (
         <div className="card p0" style={{ marginTop: 16 }}>
           {documents.length === 0 ? (
-            <ListEmptyState icon={File} title="No documents released for download yet." />
+            <ListEmptyState icon={File} title="No documents released for download yet" />
           ) : (
             <>
               <ul className="divide-y">

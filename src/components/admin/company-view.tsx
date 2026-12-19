@@ -242,7 +242,7 @@ function CollaboratorPercentTab({ initial }: { initial: CollaboratorPercentages 
             {mockCollaborators.length === 0 ? (
               <tr>
                 <td colSpan={5} style={{ padding: 0 }}>
-                  <ListEmptyState icon={UsersThree} title="No collaborators yet." />
+                  <ListEmptyState icon={UsersThree} title="No collaborators yet" />
                 </td>
               </tr>
             ) : (
@@ -307,7 +307,7 @@ function CollaboratorPercentTab({ initial }: { initial: CollaboratorPercentages 
           </tbody>
         </table>
       </div>
-      <p className="muted" style={{ fontSize: 12 }}>This feeds the Team payouts section in Invoices.</p>
+      <p className="muted" style={{ fontSize: 12 }}>This feeds the Team payouts section in Invoices</p>
       <SaveButton
         onSave={() =>
           saveCollaboratorPercentages({
@@ -471,7 +471,7 @@ export function CompanyView({ initial }: { initial: CompanySettings }) {
       <div className="sec-head sh-row">
         <div>
           <h1 className="page-title">Company</h1>
-          <p className="muted">Pricing and process settings used across the platform.</p>
+          <p className="muted">Pricing and process settings used across the platform</p>
         </div>
         <div className="field" style={{ width: "fit-content" }}>
           <label className="label" htmlFor="company-segment">

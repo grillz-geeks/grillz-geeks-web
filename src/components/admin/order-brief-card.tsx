@@ -43,7 +43,7 @@ export function OrderBriefCard({
     <div className="card ficha">
       <div className="card-header">
         <p className="card-title">Order brief</p>
-        <p className="card-description">What the client asked for. Follow this sheet.</p>
+        <p className="card-description">What the client asked for. Follow this sheet</p>
       </div>
 
       <dl className="detail-grid">
@@ -134,7 +134,7 @@ export function OrderBriefCard({
         </div>
       ) : (
         <p className="text-sm muted" style={{ margin: "6px 0 0" }}>
-          No references sent.
+          No references sent
         </p>
       )}
 

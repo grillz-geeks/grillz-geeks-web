@@ -85,7 +85,7 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
       <div>
         <h1 className="page-title">Payments</h1>
         <p className="text-sm muted" style={{ marginTop: 4 }}>
-          Check your balance, payment history and what is due per project.
+          Check your balance, payment history and what is due per project
         </p>
       </div>
 
@@ -115,7 +115,7 @@ export function PaymentsTable({ payments: initialPayments }: { payments: MockPay
             {payments.length === 0 ? (
               <tr>
                 <td colSpan={5} style={{ padding: 0 }}>
-                  <ListEmptyState icon={CreditCard} title="No payments yet." />
+                  <ListEmptyState icon={CreditCard} title="No payments yet" />
                 </td>
               </tr>
             ) : (

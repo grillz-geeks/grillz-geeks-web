@@ -123,7 +123,7 @@ export default async function OrderDetailPage({
           <p className="card-title">Items</p>
         </div>
         {order.items.length === 0 ? (
-          <ListEmptyState icon={Package} title="No items on this order yet." />
+          <ListEmptyState icon={Package} title="No items on this order yet" />
         ) : (
           <ul className="divide-y">
             {order.items.map((item) => (

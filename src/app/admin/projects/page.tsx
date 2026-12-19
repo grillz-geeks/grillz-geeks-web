@@ -24,7 +24,7 @@ export default async function AdminProjectsPage() {
     <>
       <div>
         <h1 className="page-title">Project history</h1>
-        <p className="muted">Every order that has left production, delivered or archived.</p>
+        <p className="muted">Every order that has left production, delivered or archived</p>
       </div>
 
       <ProjectHistoryTabs delivered={delivered} archived={archived} />

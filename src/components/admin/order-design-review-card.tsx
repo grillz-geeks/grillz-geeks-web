@@ -247,7 +247,7 @@ export function OrderDesignReviewCard({
     <div className="card">
       <div className="card-header">
         <p className="card-title">Design versions &amp; feedback</p>
-        <p className="card-description">Compare versions side by side and read the client&apos;s comments pinned on the design.</p>
+        <p className="card-description">Compare versions side by side and read the client&apos;s comments pinned on the design</p>
       </div>
 
       <div className="ds-tabs">
